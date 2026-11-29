@@ -6,24 +6,136 @@
  "motsCles": "trier classement ordre décroissant barres graphique lisible",
  "syntaxe": "Données › Trier",
  "ruban": true,
- "graphique": {"type":"col","labels":"A2:A6","series":["B2:B6"],"title":"Clients par ville","at":"D2:H8"},
+ "graphique": {
+  "type": "col",
+  "labels": "A2:A6",
+  "series": [
+   "B2:B6"
+  ],
+  "title": "Clients par ville",
+  "at": "D2:H8"
+ },
  "arguments": [
-  ["Trier le tableau","Le graphique suit l'ordre des lignes"],
-  ["Du plus grand au plus petit","Le classement se lit de gauche à droite"],
-  ["Exception","Ne pas trier des mois ou des tranches d'âge"]
+  [
+   "Trier le tableau",
+   "Le graphique suit l'ordre des lignes"
+  ],
+  [
+   "Du plus grand au plus petit",
+   "Le classement se lit de gauche à droite"
+  ],
+  [
+   "Exception",
+   "Ne pas trier des mois ou des tranches d'âge"
+  ]
  ],
  "grille": [
-  ["Ville","Clients"],
-  ["Bordeaux","140"],
-  ["Lille","95"],
-  ["Lyon","210"],
-  ["Nantes","120"],
-  ["Paris","310"]
+  [
+   "Ville",
+   "Clients"
+  ],
+  [
+   "Bordeaux",
+   "140"
+  ],
+  [
+   "Lille",
+   "95"
+  ],
+  [
+   "Lyon",
+   "210"
+  ],
+  [
+   "Nantes",
+   "120"
+  ],
+  [
+   "Paris",
+   "310"
+  ]
  ],
+ "titreSeo": "Trier les barres d'un graphique Excel",
  "etapes": [
-  {"c":"A1","tab":"Données","chart":1,"t":"Par ordre alphabétique, il faut lire chaque barre pour trouver le classement."},
-  {"c":"B2","tab":"Données","btn":"Trier","set":{"A2":"Paris","B2":"310","A3":"Lyon","B3":"210","A4":"Bordeaux","B4":"140","A5":"Nantes","B5":"120","A6":"Lille","B6":"95"},"t":"Triez la colonne des valeurs du plus grand au plus petit : le graphique suit l'ordre du tableau."},
-  {"c":"B2","tab":"Données","chart":{"hi":0},"mark":"B2","t":"Le classement se lit maintenant de gauche à droite, sans effort."},
-  {"c":"A1","tab":"Données","chart":{"hi":null},"t":"Exception : ne triez pas quand l'ordre a un sens, comme des mois ou des tranches d'âge."}
+  {
+   "c": "A1",
+   "tab": "Données",
+   "chart": 1,
+   "t": "Par ordre alphabétique, il faut lire chaque barre pour trouver le classement."
+  },
+  {
+   "c": "B2",
+   "tab": "Données",
+   "btn": "Trier",
+   "set": {
+    "A2": "Paris",
+    "B2": "310",
+    "A3": "Lyon",
+    "B3": "210",
+    "A4": "Bordeaux",
+    "B4": "140",
+    "A5": "Nantes",
+    "B5": "120",
+    "A6": "Lille",
+    "B6": "95"
+   },
+   "t": "Triez la colonne des valeurs du plus grand au plus petit : le graphique suit l'ordre du tableau."
+  },
+  {
+   "c": "B2",
+   "tab": "Données",
+   "chart": {
+    "hi": 0
+   },
+   "mark": "B2",
+   "t": "Le classement se lit maintenant de gauche à droite, sans effort."
+  },
+  {
+   "c": "A1",
+   "tab": "Données",
+   "chart": {
+    "hi": null
+   },
+   "t": "Exception : ne triez pas quand l'ordre a un sens, comme des mois ou des tranches d'âge."
+  }
+ ],
+ "guide": {
+  "question": "Comment trier les barres d'un graphique Excel du plus grand au plus petit ?",
+  "intro": "Un graphique suit l'ordre des lignes du tableau. Pour classer ses barres, triez donc les données : sélectionnez une cellule de la colonne des valeurs, puis Données › Trier du plus grand au plus petit. Le graphique se réorganise aussitôt et le classement se lit sans effort.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Données › Trier de Z à A",
+   "explication": "Clients par ville : Paris 310, Lyon 210, Bordeaux 140, Nantes 120, Lille 95. Triées, les barres descendent de gauche à droite."
+  },
+  "erreurs": [
+   [
+    "En barres horizontales, le plus grand est en bas",
+    "Excel dessine la première ligne en bas : triez dans l'ordre croissant, ou cochez Catégories en ordre inverse."
+   ],
+   [
+    "Le tri a mélangé les données",
+    "Une seule colonne était sélectionnée : cliquez sur une seule cellule avant de trier, Excel prend tout le tableau."
+   ]
+  ],
+  "faq": [
+   [
+    "Faut-il trier les mois ?",
+    "Non : quand l'ordre a un sens (mois, âges, étapes), gardez-le."
+   ],
+   [
+    "Peut-on trier sans toucher au tableau ?",
+    "Oui, avec TRIER dans une autre zone, et le graphique construit sur cette copie triée."
+   ],
+   [
+    "Et dans un tableau croisé ?",
+    "Clic droit sur une valeur › Trier."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "graphique-en-barres",
+  "histogramme",
+  "trier-et-filtrer",
+  "tcd-trier"
  ]
 }

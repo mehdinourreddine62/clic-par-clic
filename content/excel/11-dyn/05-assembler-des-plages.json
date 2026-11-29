@@ -6,20 +6,149 @@
  "motsCles": "assemb.v assemb.h vstack hstack empiler fusionner listes réunir",
  "syntaxe": "=ASSEMB.V(plage1; plage2; …)",
  "arguments": [
-  ["ASSEMB.V","Empile les plages l'une sous l'autre"],
-  ["ASSEMB.H","Les place côte à côte"],
-  ["Version","Microsoft 365"]
+  [
+   "ASSEMB.V",
+   "Empile les plages l'une sous l'autre"
+  ],
+  [
+   "ASSEMB.H",
+   "Les place côte à côte"
+  ],
+  [
+   "Version",
+   "Microsoft 365"
+  ]
  ],
  "grille": [
-  ["Équipe A","Points","","Équipe B","Points","","Classement",""],
-  ["Léa","12","","Tom","9","","",""],
-  ["Hugo","15","","Nora","14","","",""],
-  ["","","","Inès","11","","",""]
+  [
+   "Équipe A",
+   "Points",
+   "",
+   "Équipe B",
+   "Points",
+   "",
+   "Classement",
+   ""
+  ],
+  [
+   "Léa",
+   "12",
+   "",
+   "Tom",
+   "9",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Hugo",
+   "15",
+   "",
+   "Nora",
+   "14",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "Inès",
+   "11",
+   "",
+   "",
+   ""
+  ]
  ],
+ "titreSeo": "ASSEMB.V dans Excel : réunir plusieurs listes",
  "etapes": [
-  {"c":"G2","f":"=ASSEMB.V(A2:B3;D2:E4)","v":"Léa","set":{"H2":"12","G3":"Hugo","H3":"15","G4":"Tom","H4":"9","G5":"Nora","H5":"14","G6":"Inès","H6":"11"},"spill":"G2:H6","t":"ASSEMB.V empile plusieurs plages l'une sous l'autre, en une seule liste."},
-  {"c":"E2","f":"13","set":{"H4":"13"},"mark":"H4","t":"La liste reste liée à ses sources : modifiez un score, il change aussi dans la liste."},
-  {"c":"G2","f":"=TRIER(ASSEMB.V(A2:B3;D2:E4);2;-1)","v":"Hugo","set":{"H2":"15","G3":"Nora","H3":"14","G4":"Tom","H4":"13","G5":"Léa","H5":"12","G6":"Inès","H6":"11"},"t":"Enveloppé dans TRIER, on obtient un classement général des deux équipes."},
-  {"c":"G2","t":"ASSEMB.H fait la même chose côte à côte. Pratique aussi pour réunir des feuilles construites à l'identique."}
+  {
+   "c": "G2",
+   "f": "=ASSEMB.V(A2:B3;D2:E4)",
+   "v": "Léa",
+   "set": {
+    "H2": "12",
+    "G3": "Hugo",
+    "H3": "15",
+    "G4": "Tom",
+    "H4": "9",
+    "G5": "Nora",
+    "H5": "14",
+    "G6": "Inès",
+    "H6": "11"
+   },
+   "spill": "G2:H6",
+   "t": "ASSEMB.V empile plusieurs plages l'une sous l'autre, en une seule liste."
+  },
+  {
+   "c": "E2",
+   "f": "13",
+   "set": {
+    "H4": "13"
+   },
+   "mark": "H4",
+   "t": "La liste reste liée à ses sources : modifiez un score, il change aussi dans la liste."
+  },
+  {
+   "c": "G2",
+   "f": "=TRIER(ASSEMB.V(A2:B3;D2:E4);2;-1)",
+   "v": "Hugo",
+   "set": {
+    "H2": "15",
+    "G3": "Nora",
+    "H3": "14",
+    "G4": "Tom",
+    "H4": "13",
+    "G5": "Léa",
+    "H5": "12",
+    "G6": "Inès",
+    "H6": "11"
+   },
+   "t": "Enveloppé dans TRIER, on obtient un classement général des deux équipes."
+  },
+  {
+   "c": "G2",
+   "t": "ASSEMB.H fait la même chose côte à côte. Pratique aussi pour réunir des feuilles construites à l'identique."
+  }
+ ],
+ "guide": {
+  "question": "Comment réunir plusieurs listes en une seule dans Excel ?",
+  "intro": "ASSEMB.V (VSTACK en anglais) empile plusieurs plages l'une sous l'autre en une seule liste, qui reste liée à ses sources ; ASSEMB.H (HSTACK) les place côte à côte. Enveloppée dans TRIER ou UNIQUE, elle produit un classement ou une liste sans doublon. Disponible dans Excel 365.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "=TRIER(ASSEMB.V(A2:B3;D2:E4);2;-1)",
+   "explication": "Équipe A (Léa 12, Hugo 15) et équipe B (Tom 9, Nora 14, Inès 11) : le classement général donne Hugo, Nora, Léa, Inès, Tom."
+  },
+  "erreurs": [
+   [
+    "Des #N/A dans le résultat",
+    "Les plages n'ont pas le même nombre de colonnes : Excel complète avec #N/A ; ajoutez SIERREUR."
+   ],
+   [
+    "Des lignes vides apparaissent comme des 0",
+    "La plage inclut des lignes vides : réduisez-la, ou filtrez-les avec FILTRE."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on assembler des plages de plusieurs feuilles ?",
+    "Oui : =ASSEMB.V(Janvier!A2:B10;Février!A2:B10)."
+   ],
+   [
+    "La liste suit-elle les modifications ?",
+    "Oui, elle est recalculée dès qu'une source change."
+   ],
+   [
+    "Et pour retirer les doublons ?",
+    "=UNIQUE(ASSEMB.V(…))."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "unique-trier",
+  "prendre-exclure",
+  "erreur-propagation",
+  "somme-sur-plusieurs-feuilles"
  ]
 }

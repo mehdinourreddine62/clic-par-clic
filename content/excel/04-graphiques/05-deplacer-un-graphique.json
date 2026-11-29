@@ -6,23 +6,129 @@
  "motsCles": "déplacer redimensionner taille poignées feuille graphique emplacement",
  "syntaxe": "Glisser le contour · tirer une poignée",
  "ruban": true,
- "graphique": {"type":"col","labels":"A2:A5","series":["B2:B5"],"title":"Ventes","at":"C1:F6"},
+ "graphique": {
+  "type": "col",
+  "labels": "A2:A5",
+  "series": [
+   "B2:B5"
+  ],
+  "title": "Ventes",
+  "at": "C1:F6"
+ },
  "arguments": [
-  ["Contour","Faire glisser pour déplacer"],
-  ["Poignées","Tirer pour redimensionner"],
-  ["Déplacer le graphique","L'installer seul sur une nouvelle feuille"]
+  [
+   "Contour",
+   "Faire glisser pour déplacer"
+  ],
+  [
+   "Poignées",
+   "Tirer pour redimensionner"
+  ],
+  [
+   "Déplacer le graphique",
+   "L'installer seul sur une nouvelle feuille"
+  ]
  ],
  "grille": [
-  ["Mois","Ventes"],
-  ["Janvier","120"],
-  ["Février","90"],
-  ["Mars","150"],
-  ["Avril","110"]
+  [
+   "Mois",
+   "Ventes"
+  ],
+  [
+   "Janvier",
+   "120"
+  ],
+  [
+   "Février",
+   "90"
+  ],
+  [
+   "Mars",
+   "150"
+  ],
+  [
+   "Avril",
+   "110"
+  ]
  ],
+ "titreSeo": "Déplacer et redimensionner un graphique Excel",
  "etapes": [
-  {"c":"A1","chart":{"selected":1},"t":"Cliquez sur le graphique pour le sélectionner : des poignées apparaissent sur son contour."},
-  {"c":"A1","chart":{"at":"E3:H8"},"t":"Faites-le glisser par son contour pour le déplacer."},
-  {"c":"A1","chart":{"at":"C2:H9"},"t":"Tirez une poignée d'angle pour changer sa taille."},
-  {"c":"A1","tab":"Création de graphique","btn":"Déplacer le graphique","chart":{"at":"all","selected":0},"sheets":{"list":["Feuil1","Graphique1"],"on":1},"t":"« Déplacer le graphique » l'installe seul, en grand, sur une nouvelle feuille."}
+  {
+   "c": "A1",
+   "chart": {
+    "selected": 1
+   },
+   "t": "Cliquez sur le graphique pour le sélectionner : des poignées apparaissent sur son contour."
+  },
+  {
+   "c": "A1",
+   "chart": {
+    "at": "E3:H8"
+   },
+   "t": "Faites-le glisser par son contour pour le déplacer."
+  },
+  {
+   "c": "A1",
+   "chart": {
+    "at": "C2:H9"
+   },
+   "t": "Tirez une poignée d'angle pour changer sa taille."
+  },
+  {
+   "c": "A1",
+   "tab": "Création de graphique",
+   "btn": "Déplacer le graphique",
+   "chart": {
+    "at": "all",
+    "selected": 0
+   },
+   "sheets": {
+    "list": [
+     "Feuil1",
+     "Graphique1"
+    ],
+    "on": 1
+   },
+   "t": "« Déplacer le graphique » l'installe seul, en grand, sur une nouvelle feuille."
+  }
+ ],
+ "guide": {
+  "question": "Comment déplacer et agrandir un graphique dans Excel ?",
+  "intro": "Cliquez sur le graphique pour le sélectionner : un cadre avec des poignées apparaît. Faites-le glisser par son contour pour le déplacer, et tirez une poignée d'angle pour changer sa taille sans le déformer. Création de graphique › Déplacer le graphique l'installe seul, en grand, sur une nouvelle feuille.",
+  "exemple": {
+   "titre": "Astuce",
+   "formule": "Alt en déplaçant",
+   "explication": "Maintenez Alt pendant le déplacement ou le redimensionnement : le graphique s'aligne sur le quadrillage des cellules."
+  },
+  "erreurs": [
+   [
+    "Le graphique se déforme",
+    "Vous avez tiré une poignée du milieu d'un côté : utilisez une poignée d'angle."
+   ],
+   [
+    "Le graphique ne bouge pas, une barre est sélectionnée",
+    "Vous avez cliqué à l'intérieur : cliquez sur le bord blanc du graphique."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment copier un graphique dans Word ou PowerPoint ?",
+    "Sélectionnez-le, Ctrl + C, puis Ctrl + V dans le document."
+   ],
+   [
+    "Comment l'empêcher de bouger quand on insère des colonnes ?",
+    "Format de la zone de graphique › Propriétés › Ne pas déplacer ou dimensionner avec les cellules."
+   ],
+   [
+    "Comment le remettre sur la feuille de données ?",
+    "Déplacer le graphique › Objet dans, puis choisissez la feuille."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "creer-un-graphique",
+  "elements-d-un-graphique",
+  "modifier-les-donnees-d-un-graphique",
+  "couleurs-du-graphique"
  ]
 }

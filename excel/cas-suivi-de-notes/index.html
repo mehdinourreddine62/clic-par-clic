@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Calculer moyennes, mentions et classement sur Excel</title>
-<meta name="description" content="Moyennes pondérées, mentions, classement et statistiques d'une classe. Leçon Excel animée en 10 étapes, niveau intermédiaire, gratuite.">
+<title>Calculer ses moyennes sur Excel : cas pratique de notes</title>
+<meta name="description" content="Ce cas pratique calcule la moyenne pondérée de chaque élève avec SOMMEPROD et les coefficients figés par $, arrondie avec ARRONDI ; attribue une mention avec…">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/cas-suivi-de-notes/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Calculer moyennes, mentions et classement sur Excel">
-<meta property="og:description" content="Moyennes pondérées, mentions, classement et statistiques d'une classe. Leçon Excel animée en 10 étapes, niveau intermédiaire, gratuite.">
+<meta property="og:title" content="Calculer ses moyennes sur Excel : cas pratique de notes">
+<meta property="og:description" content="Ce cas pratique calcule la moyenne pondérée de chaque élève avec SOMMEPROD et les coefficients figés par $, arrondie avec ARRONDI ; attribue une mention avec…">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/cas-suivi-de-notes/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <a class="dl" href="../../fichiers/excel/cas-suivi-de-notes.xlsx" download="cas-suivi-de-notes.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a><div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>SOMMEPROD · SI.CONDITIONS · RANG · NB.SI · graphique</code></summary><dl><dt>Notions utilisées</dt><dd>Moyenne pondérée, références absolues, SI.CONDITIONS, RANG, MOYENNE, NB.SI, mise en forme conditionnelle, graphique en barres</dd><dt>Durée</dt><dd>Environ 20 minutes en refaisant le fichier</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Les notes de trois matières, et leur coefficient en ligne 2. Objectif : moyenne, mention et rang de chaque élève.</li><li>Moyenne pondérée : SOMMEPROD applique les coefficients, SOMME les additionne, ARRONDI garde 2 décimales.</li><li>Les coefficients sont figés avec des $ : la formule se recopie pour toute la classe.</li><li>SI.CONDITIONS attribue la mention, en testant les seuils du plus haut au plus bas.</li><li>RANG classe chaque élève dans la classe.</li><li>En rouge, les moyennes sous 10 : on repère tout de suite qui est en difficulté.</li><li>La moyenne de la classe, arrondie elle aussi.</li><li>NB.SI compte les élèves qui ont au moins 10.</li><li>Sélectionnez les noms et les moyennes, puis Insertion › Barres : la classe d'un coup d'œil.</li><li>Une note corrigée ? Moyenne, mention, couleurs, statistiques et graphique se mettent à jour.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../cas-budget-etudiant/"><b>Cas pratique : budget mensuel d'étudiant</b><small>Construire un budget complet : totaux, écarts, couleurs et graphique.</small></a><a href="../cas-facture/"><b>Cas pratique : facture</b><small>Construire une facture complète : RECHERCHEV, remise, TVA et impression.</small></a><a href="../cas-analyse-de-ventes/"><b>Cas pratique : analyse de ventes</b><small>Nettoyer des données, puis les analyser avec un tableau croisé et un segment.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment faire un tableau de suivi de notes avec coefficients sur Excel ?</h2>
+      <p>Ce cas pratique calcule la moyenne pondérée de chaque élève avec SOMMEPROD et les coefficients figés par $, arrondie avec ARRONDI ; attribue une mention avec SI.CONDITIONS ; classe les élèves avec RANG ; colore les moyennes sous 10 ; calcule la moyenne de la classe et le nombre d'admis avec NB.SI ; puis trace un graphique en barres.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">=ARRONDI(SOMMEPROD(B3:D3;$B$2:$D$2)/SOMME($B$2:$D$2);2)</code></p>
+      <p>Coefficients 3, 2, 1 : Léa obtient 13,67 (Assez bien), Inès 15,83 (Bien, 1re), Tom 9,33 (Insuffisant). Moyenne de la classe : 12,6 ; 4 admis sur 5.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Les moyennes sont fausses en recopiant</b>Les coefficients ne sont pas figés : écrivez $B$2:$D$2.</li><li><b>La mention est toujours « Très bien » ou toujours la même</b>Les conditions de SI.CONDITIONS ne sont pas dans l'ordre : testez du seuil le plus haut au plus bas.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Peut-on télécharger le fichier ?</h4><p>Oui, le fichier d'exercice est proposé sous la leçon.</p><h4>Comment ajouter une matière ?</h4><p>Insérez une colonne avant Moyenne et élargissez les plages de SOMMEPROD.</p><h4>Deux élèves ont la même moyenne ?</h4><p>RANG leur donne le même rang, et saute le suivant.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../moyenne-ponderee/"><b>Moyenne pondérée</b><small>Calculer une moyenne avec des coefficients.</small></a><a href="../sommeprod/"><b>SOMMEPROD</b><small>Multiplier deux colonnes ligne par ligne, puis tout additionner.</small></a><a href="../si-conditions/"><b>SI.CONDITIONS</b><small>Gérer plusieurs cas sans imbriquer des SI.</small></a><a href="../rang/"><b>RANG</b><small>Donner le classement de chaque valeur.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../cas-budget-etudiant/"><small>← Précédente</small>Cas pratique : budget mensuel d'étudiant</a><a class="nx" id="nextLesson" href="../cas-facture/"><small>Suivante →</small>Cas pratique : facture</a></nav>
   </main>
 </div>

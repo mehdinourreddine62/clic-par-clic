@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Les plus hautes valeurs – Excel en animation | Clic par clic</title>
-<meta name="description" content="Colorer le podium, ou tout ce qui dépasse la moyenne. Leçon Excel animée en 4 étapes, niveau débutant, gratuite.">
+<title>Colorer les plus hautes valeurs dans Excel (podium, moyenne)</title>
+<meta name="description" content="Sélectionnez les valeurs, puis Accueil › Mise en forme conditionnelle › Règles des valeurs de plage haute/basse.">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/mfc-valeurs-les-plus-elevees/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Les plus hautes valeurs – Excel en animation | Clic par clic">
-<meta property="og:description" content="Colorer le podium, ou tout ce qui dépasse la moyenne. Leçon Excel animée en 4 étapes, niveau débutant, gratuite.">
+<meta property="og:title" content="Colorer les plus hautes valeurs dans Excel (podium, moyenne)">
+<meta property="og:description" content="Sélectionnez les valeurs, puis Accueil › Mise en forme conditionnelle › Règles des valeurs de plage haute/basse.">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/mfc-valeurs-les-plus-elevees/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Règles des valeurs de plage haute/basse</code></summary><dl><dt>10 valeurs les plus élevées</dt><dd>Le nombre se règle : 3 pour un podium</dd><dt>Au-dessus de la moyenne</dt><dd>Excel calcule la moyenne tout seul</dd><dt>Gérer les règles</dt><dd>Pour revoir ou supprimer les règles</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>« 10 valeurs les plus élevées », réglé sur 3 : le podium se colore.</li><li>« Au-dessus de la moyenne » : Excel calcule la moyenne tout seul et colore ce qui la dépasse.</li><li>Farid n'est pas sur le podium, mais il dépasse la moyenne : sa cellule se colore aussi.</li><li>Les règles se cumulent. Pour les revoir ou les supprimer : Mise en forme conditionnelle › Gérer les règles.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../mise-en-forme-conditionnelle/"><b>Mise en forme conditionnelle</b><small>Colorer automatiquement les cellules selon leur valeur.</small></a><a href="../mfc-barres-de-donnees/"><b>Barres de données</b><small>Une barre dans chaque cellule, proportionnelle à sa valeur.</small></a><a href="../mfc-nuances-de-couleurs/"><b>Nuances de couleurs</b><small>Transformer un tableau de chiffres en carte de chaleur.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment colorer les meilleures valeurs ou celles au-dessus de la moyenne dans Excel ?</h2>
+      <p>Sélectionnez les valeurs, puis Accueil › Mise en forme conditionnelle › Règles des valeurs de plage haute/basse. « 10 valeurs les plus élevées », réglé sur 3, colore le podium ; « Au-dessus de la moyenne » colore tout ce qui dépasse la moyenne, calculée par Excel. Les règles se cumulent et se mettent à jour avec les données.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Valeurs les plus élevées : 3</code></p>
+      <p>Ventes de 150 à 900 : le podium colore 900, 780 et 660. La moyenne vaut 581,67 : au-dessus de la moyenne, Farid (600) est aussi coloré.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Plus de trois cellules sont colorées</b>Deux valeurs sont à égalité : Excel colore les ex aequo.</li><li><b>La ligne de total est colorée</b>Elle était dans la sélection : appliquez la règle aux seules valeurs.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Comment colorer les plus petites valeurs ?</h4><p>Même menu : 10 valeurs les moins élevées, ou En dessous de la moyenne.</p><h4>Peut-on choisir un pourcentage ?</h4><p>Oui : 10 % les plus élevés.</p><h4>Comment modifier ou supprimer une règle ?</h4><p>Mise en forme conditionnelle › Gérer les règles.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../mise-en-forme-conditionnelle/"><b>Mise en forme conditionnelle</b><small>Colorer automatiquement les cellules selon leur valeur.</small></a><a href="../mfc-barres-de-donnees/"><b>Barres de données</b><small>Une barre dans chaque cellule, proportionnelle à sa valeur.</small></a><a href="../grande-valeur-petite-valeur/"><b>GRANDE.VALEUR et PETITE.VALEUR</b><small>Trouver la 2e, la 3e… plus grande ou plus petite valeur.</small></a><a href="../mfc-jeux-d-icones/"><b>Jeux d'icônes</b><small>Une flèche ou un feu tricolore à côté de chaque valeur.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../mfc-doublons/"><small>← Précédente</small>Repérer les doublons</a><a class="nx" id="nextLesson" href="../trier-sur-plusieurs-colonnes/"><small>Suivante →</small>Trier sur plusieurs colonnes</a></nav>
   </main>
 </div>

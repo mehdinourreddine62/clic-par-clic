@@ -6,17 +6,131 @@
  "motsCles": "options de recopie incrémentée jours ouvrés mois copier ctrl",
  "syntaxe": "Bouton « Options de recopie incrémentée »",
  "arguments": [
-  ["Copier les cellules","Répète la même valeur"],
-  ["Incrémenter une série","Continue la suite"],
-  ["Jours ouvrés, mois","Avance en sautant les week-ends, ou de mois en mois"]
+  [
+   "Copier les cellules",
+   "Répète la même valeur"
+  ],
+  [
+   "Incrémenter une série",
+   "Continue la suite"
+  ],
+  [
+   "Jours ouvrés, mois",
+   "Avance en sautant les week-ends, ou de mois en mois"
+  ]
  ],
  "grille": [
-  ["Échéance","Numéro"]
+  [
+   "Échéance",
+   "Numéro"
+  ]
  ],
+ "titreSeo": "Options de recopie Excel : jours, mois, copie",
  "etapes": [
-  {"c":"A2","f":"05/01/2026","fill":{"A3":"06/01/2026","A4":"07/01/2026","A5":"08/01/2026"},"dd":{"at":"A5"},"t":"Après une recopie, un petit bouton apparaît en bas de la sélection : les options de recopie."},
-  {"c":"A2","sel":"A2:A5","dd":{"at":"A5","items":["Copier les cellules","Incrémenter une série","Incrémenter les jours ouvrés","Incrémenter les mois"],"open":1,"pick":3},"set":{"A3":"05/02/2026","A4":"05/03/2026","A5":"05/04/2026"},"t":"Choisissez « Incrémenter les mois » : la date avance d'un mois à chaque ligne."},
-  {"c":"A2","sel":"A2:A5","dd":{"at":"A5","items":["Copier les cellules","Incrémenter une série","Incrémenter les jours ouvrés","Incrémenter les mois"],"open":1,"pick":0},"set":{"A3":"05/01/2026","A4":"05/01/2026","A5":"05/01/2026"},"t":"« Copier les cellules » répète la même valeur partout."},
-  {"c":"B2","f":"10","keys":"Ctrl","fill":{"B3":"11","B4":"12","B5":"13"},"t":"Avec un seul nombre, maintenez Ctrl en tirant pour obtenir une suite au lieu d'une copie."}
+  {
+   "c": "A2",
+   "f": "05/01/2026",
+   "fill": {
+    "A3": "06/01/2026",
+    "A4": "07/01/2026",
+    "A5": "08/01/2026"
+   },
+   "dd": {
+    "at": "A5"
+   },
+   "t": "Après une recopie, un petit bouton apparaît en bas de la sélection : les options de recopie."
+  },
+  {
+   "c": "A2",
+   "sel": "A2:A5",
+   "dd": {
+    "at": "A5",
+    "items": [
+     "Copier les cellules",
+     "Incrémenter une série",
+     "Incrémenter les jours ouvrés",
+     "Incrémenter les mois"
+    ],
+    "open": 1,
+    "pick": 3
+   },
+   "set": {
+    "A3": "05/02/2026",
+    "A4": "05/03/2026",
+    "A5": "05/04/2026"
+   },
+   "t": "Choisissez « Incrémenter les mois » : la date avance d'un mois à chaque ligne."
+  },
+  {
+   "c": "A2",
+   "sel": "A2:A5",
+   "dd": {
+    "at": "A5",
+    "items": [
+     "Copier les cellules",
+     "Incrémenter une série",
+     "Incrémenter les jours ouvrés",
+     "Incrémenter les mois"
+    ],
+    "open": 1,
+    "pick": 0
+   },
+   "set": {
+    "A3": "05/01/2026",
+    "A4": "05/01/2026",
+    "A5": "05/01/2026"
+   },
+   "t": "« Copier les cellules » répète la même valeur partout."
+  },
+  {
+   "c": "B2",
+   "f": "10",
+   "keys": "Ctrl",
+   "fill": {
+    "B3": "11",
+    "B4": "12",
+    "B5": "13"
+   },
+   "t": "Avec un seul nombre, maintenez Ctrl en tirant pour obtenir une suite au lieu d'une copie."
+  }
+ ],
+ "guide": {
+  "question": "Comment choisir ce que recopie la poignée dans Excel ?",
+  "intro": "Après avoir tiré la poignée de recopie, un petit bouton apparaît en bas de la sélection : Options de recopie incrémentée. Il permet de choisir Copier les cellules, Incrémenter une série, Incrémenter les jours ouvrés, les mois ou les années. Avec un seul nombre, maintenez Ctrl en tirant pour obtenir une suite au lieu d'une copie.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Options de recopie › Incrémenter les mois",
+   "explication": "Une échéance au 31/01/2026, recopiée par mois, donne 28/02/2026, 31/03/2026, 30/04/2026 : Excel s'arrête au dernier jour de chaque mois."
+  },
+  "erreurs": [
+   [
+    "Le bouton n'apparaît pas",
+    "L'option est désactivée : Fichier › Options › Options avancées › Afficher le bouton Options de collage."
+   ],
+   [
+    "Le nombre se recopie au lieu d'augmenter",
+    "Avec une seule valeur, Excel copie : tirez en maintenant Ctrl, ou tapez les deux premières valeurs."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment recopier sans la mise en forme ?",
+    "Options de recopie › Recopier les valeurs sans la mise en forme."
+   ],
+   [
+    "Comment créer une suite de 5 en 5 ?",
+    "Tapez 5 et 10, sélectionnez les deux, puis tirez la poignée."
+   ],
+   [
+    "Et une suite de dates de jours ouvrés ?",
+    "Options de recopie › Incrémenter les jours ouvrés : les week-ends sont sautés."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "recopier-une-serie",
+  "remplissage-instantane",
+  "copier-coller-annuler",
+  "mois-decaler"
  ]
 }

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lignes et colonnes – Excel en animation | Clic par clic</title>
-<meta name="description" content="Croiser deux informations dans le même tableau. Leçon Excel animée en 4 étapes, niveau intermédiaire, gratuite.">
+<title>Lignes et colonnes d'un tableau croisé dynamique</title>
+<meta name="description" content="Dans la liste des champs, glissez un premier champ dans Lignes et un second dans Colonnes ">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/tcd-lignes-et-colonnes/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Lignes et colonnes – Excel en animation | Clic par clic">
-<meta property="og:description" content="Croiser deux informations dans le même tableau. Leçon Excel animée en 4 étapes, niveau intermédiaire, gratuite.">
+<meta property="og:title" content="Lignes et colonnes d'un tableau croisé dynamique">
+<meta property="og:description" content="Dans la liste des champs, glissez un premier champ dans Lignes et un second dans Colonnes ">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/tcd-lignes-et-colonnes/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Glisser un champ dans Lignes ou Colonnes</code></summary><dl><dt>Lignes</dt><dd>Un champ affiché de haut en bas</dd><dt>Colonnes</dt><dd>Un champ affiché de gauche à droite</dd><dt>Échanger</dt><dd>Glisser un champ d'une zone à l'autre</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Point de départ : le total des ventes par région.</li><li>Glissez Produit dans la zone Colonnes : le tableau se croise, région en ligne et produit en colonne.</li><li>Chaque case répond à une question précise : le Sud a vendu pour 80 de cahiers.</li><li>Échangez les deux champs pour changer de point de vue, en une seconde.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../creer-un-tableau-croise-dynamique/"><b>Créer un tableau croisé dynamique</b><small>Résumer un tableau en quelques clics, sans formule.</small></a><a href="../tcd-somme-nombre-moyenne/"><b>Somme, nombre ou moyenne</b><small>Changer le calcul affiché dans le tableau croisé.</small></a><a href="../tcd-filtrer/"><b>Filtrer un tableau croisé</b><small>N'afficher qu'une partie des données, sans les modifier.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment croiser deux informations dans un tableau croisé dynamique ?</h2>
+      <p>Dans la liste des champs, glissez un premier champ dans Lignes et un second dans Colonnes : chaque case du tableau croisé répond alors à une question précise, par exemple les ventes de cahiers dans le Sud. Échanger les deux champs change le point de vue en une seconde.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Région en Lignes, Produit en Colonnes</code></p>
+      <p>Nord : stylos 210, cahiers 220 ; Sud : stylos 210, cahiers 80. Le Sud vend surtout des stylos.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Le tableau devient très large</b>Le champ en colonnes a trop de valeurs : placez-le en lignes, ou filtrez.</li><li><b>Des cases vides</b>Aucune vente pour cette combinaison ; Options › Pour les cellules vides, afficher : 0.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Peut-on mettre deux champs en lignes ?</h4><p>Oui : ils s'imbriquent, par exemple Région puis Vendeur.</p><h4>Comment afficher les totaux en bas seulement ?</h4><p>Création › Totaux généraux › Activé pour les colonnes uniquement.</p><h4>Comment revenir à la disposition de départ ?</h4><p>Glissez le champ hors de la zone pour le retirer.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../creer-un-tableau-croise-dynamique/"><b>Créer un tableau croisé dynamique</b><small>Résumer un tableau en quelques clics, sans formule.</small></a><a href="../tcd-somme-nombre-moyenne/"><b>Somme, nombre ou moyenne</b><small>Changer le calcul affiché dans le tableau croisé.</small></a><a href="../tcd-pourcentage-du-total/"><b>Afficher des pourcentages</b><small>Transformer les montants en parts du total.</small></a><a href="../tcd-filtrer/"><b>Filtrer un tableau croisé</b><small>N'afficher qu'une partie des données, sans les modifier.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../creer-un-tableau-croise-dynamique/"><small>← Précédente</small>Créer un tableau croisé dynamique</a><a class="nx" id="nextLesson" href="../tcd-somme-nombre-moyenne/"><small>Suivante →</small>Somme, nombre ou moyenne</a></nav>
   </main>
 </div>

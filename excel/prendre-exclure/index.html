@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PRENDRE et EXCLURE – Excel en animation | Clic par clic</title>
-<meta name="description" content="Garder ou retirer les premières ou dernières lignes d'un tableau. Leçon Excel animée en 4 étapes, niveau avancé, gratuite.">
+<title>PRENDRE et EXCLURE dans Excel : exemple simple</title>
+<meta name="description" content="PRENDRE (TAKE en anglais) garde les premières lignes d'un tableau, ou les dernières avec un nombre négatif ; EXCLURE (DROP) retire les premières ou les…">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/prendre-exclure/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="PRENDRE et EXCLURE – Excel en animation | Clic par clic">
-<meta property="og:description" content="Garder ou retirer les premières ou dernières lignes d'un tableau. Leçon Excel animée en 4 étapes, niveau avancé, gratuite.">
+<meta property="og:title" content="PRENDRE et EXCLURE dans Excel : exemple simple">
+<meta property="og:description" content="PRENDRE (TAKE en anglais) garde les premières lignes d'un tableau, ou les dernières avec un nombre négatif ; EXCLURE (DROP) retire les premières ou les…">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/prendre-exclure/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>=PRENDRE(tableau; lignes)</code></summary><dl><dt>PRENDRE</dt><dd>Garde des lignes : positif depuis le haut, négatif depuis le bas</dd><dt>EXCLURE</dt><dd>Retire des lignes, avec la même logique</dd><dt>Version</dt><dd>Microsoft 365</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>PRENDRE garde les premières lignes d'un tableau : ici, les 3 premières.</li><li>Avec un nombre négatif, il prend les dernières.</li><li>Combiné avec TRIER, il donne un podium qui se met à jour tout seul.</li><li>EXCLURE fait l'inverse : il retire des lignes. Ici, la première.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../filtre/"><b>FILTRE</b><small>Extraire les lignes d'un tableau qui respectent une condition.</small></a><a href="../unique-trier/"><b>UNIQUE et TRIER</b><small>Obtenir une liste sans doublons, classée automatiquement.</small></a><a href="../sequence/"><b>SEQUENCE</b><small>Générer automatiquement une suite de nombres.</small></a></div></section>
+    <section class="guide">
+      <h2>À quoi servent PRENDRE et EXCLURE dans Excel ?</h2>
+      <p>PRENDRE (TAKE en anglais) garde les premières lignes d'un tableau, ou les dernières avec un nombre négatif ; EXCLURE (DROP) retire les premières ou les dernières lignes. Combinées à TRIER, elles donnent un podium ou un top 3 qui se met à jour tout seul. Disponibles dans Excel 365.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">=PRENDRE(TRIER(A2:B6;2;-1);3)</code></p>
+      <p>Scores 82, 95, 70, 88, 91 : le podium affiche Hugo (95), Nora (91) et Tom (88). =PRENDRE(A2:B6;-2) donne les deux dernières lignes, Tom et Nora.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>#PROPAGATION!</b>Le résultat a besoin de plusieurs cellules et l'une est occupée : libérez la place.</li><li><b>#NOM?</b>Version d'Excel trop ancienne : ces fonctions n'existent que dans Excel 365.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Peut-on prendre des colonnes ?</h4><p>Oui, avec le troisième argument : =PRENDRE(A2:D6;;2) garde les deux premières colonnes.</p><h4>Quelle différence avec FILTRE ?</h4><p>FILTRE garde les lignes selon un critère ; PRENDRE selon leur position.</p><h4>Le podium se met-il à jour ?</h4><p>Oui : modifiez un score, le classement change aussitôt.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../unique-trier/"><b>UNIQUE et TRIER</b><small>Obtenir une liste sans doublons, classée automatiquement.</small></a><a href="../filtre/"><b>FILTRE</b><small>Extraire les lignes d'un tableau qui respectent une condition.</small></a><a href="../grande-valeur-petite-valeur/"><b>GRANDE.VALEUR et PETITE.VALEUR</b><small>Trouver la 2e, la 3e… plus grande ou plus petite valeur.</small></a><a href="../erreur-propagation/"><b>Corriger #PROPAGATION!</b><small>Libérer la place dont une formule dynamique a besoin.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../sequence/"><small>← Précédente</small>SEQUENCE</a><a class="nx" id="nextLesson" href="../assembler-des-plages/"><small>Suivante →</small>ASSEMB.V : réunir plusieurs listes</a></nav>
   </main>
 </div>

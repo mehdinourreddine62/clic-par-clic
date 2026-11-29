@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Combiner plusieurs filtres dans Excel | Clic par clic</title>
-<meta name="description" content="Filtrer sur deux colonnes à la fois. Leçon Excel animée en 4 étapes, niveau débutant, gratuite.">
+<title>Filtrer sur plusieurs colonnes dans Excel | Clic par clic</title>
+<meta name="description" content="Activez le filtre (Données › Filtrer), puis filtrez une première colonne, puis une seconde ">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/combiner-plusieurs-filtres/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Combiner plusieurs filtres dans Excel | Clic par clic">
-<meta property="og:description" content="Filtrer sur deux colonnes à la fois. Leçon Excel animée en 4 étapes, niveau débutant, gratuite.">
+<meta property="og:title" content="Filtrer sur plusieurs colonnes dans Excel | Clic par clic">
+<meta property="og:description" content="Activez le filtre (Données › Filtrer), puis filtrez une première colonne, puis une seconde ">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/combiner-plusieurs-filtres/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Un filtre par colonne, cumulés</code></summary><dl><dt>Cumul</dt><dd>Chaque filtre réduit le résultat du précédent</dd><dt>Entonnoir</dt><dd>Signale une colonne filtrée</dd><dt>Données › Effacer</dt><dd>Retire tous les filtres d'un coup</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Activez le filtre : chaque colonne peut recevoir son propre filtre.</li><li>Filtrez la région sur Nord. Un entonnoir remplace la flèche pour signaler la colonne filtrée.</li><li>Ajoutez un filtre sur le montant : les deux se cumulent. Il ne reste que le Nord au-dessus de 300.</li><li>Données › Effacer retire tous les filtres d'un coup, sans désactiver les flèches.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../trier-sur-plusieurs-colonnes/"><b>Trier sur plusieurs colonnes</b><small>Classer par région, puis par montant à l'intérieur de chaque région.</small></a><a href="../tri-personnalise/"><b>Trier dans un ordre personnalisé</b><small>Classer selon un ordre logique, et non alphabétique.</small></a><a href="../filtrer-par-couleur/"><b>Filtrer par couleur</b><small>N'afficher que les lignes surlignées d'une couleur.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment filtrer sur deux colonnes à la fois dans Excel ?</h2>
+      <p>Activez le filtre (Données › Filtrer), puis filtrez une première colonne, puis une seconde : les filtres se cumulent et seules restent les lignes qui respectent toutes les conditions. Un entonnoir remplace la flèche sur chaque colonne filtrée. Données › Effacer retire tous les filtres d'un coup.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Région : Nord, puis Montant supérieur à 300</code></p>
+      <p>Il ne reste que Bruno (450) et Emma (610) : les ventes du Nord au-dessus de 300.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Le filtre ne garde rien</b>Les conditions s'excluent : vérifiez chaque entonnoir et assouplissez l'une d'elles.</li><li><b>Une colonne n'a pas de flèche</b>Une colonne vide sépare le tableau : supprimez-la, puis réactivez le filtre.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Comment faire « Nord OU montant &gt; 300 » ?</h4><p>Les filtres de colonnes font toujours ET ; pour un OU, utilisez la fonction FILTRE ou un filtre avancé.</p><h4>Comment compter les lignes filtrées ?</h4><p>=SOUS.TOTAL(3;A2:A100), ou regardez la barre d'état.</p><h4>Comment retirer le filtre d'une seule colonne ?</h4><p>Flèche de la colonne › Effacer le filtre de.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../trier-et-filtrer/"><b>Trier et filtrer</b><small>Classer une liste et n'afficher que certaines lignes.</small></a><a href="../filtres-numeriques/"><b>Filtres numériques</b><small>Filtrer au-dessus d'un seuil, entre deux valeurs ou les meilleurs résultats.</small></a><a href="../filtrer-par-couleur/"><b>Filtrer par couleur</b><small>N'afficher que les lignes surlignées d'une couleur.</small></a><a href="../filtre/"><b>FILTRE</b><small>Extraire les lignes d'un tableau qui respectent une condition.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../filtres-numeriques/"><small>← Précédente</small>Filtres numériques</a><a class="nx" id="nextLesson" href="../supprimer-les-doublons/"><small>Suivante →</small>Supprimer les doublons</a></nav>
   </main>
 </div>

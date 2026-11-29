@@ -7,20 +7,113 @@
  "syntaxe": "Bouton Partager",
  "ruban": true,
  "arguments": [
-  ["OneDrive ou SharePoint","Le classeur doit y être enregistré"],
-  ["Partager","Inviter et choisir : peut modifier ou peut afficher"],
-  ["Coédition","Chacun voit les modifications des autres en direct"]
+  [
+   "OneDrive ou SharePoint",
+   "Le classeur doit y être enregistré"
+  ],
+  [
+   "Partager",
+   "Inviter et choisir : peut modifier ou peut afficher"
+  ],
+  [
+   "Coédition",
+   "Chacun voit les modifications des autres en direct"
+  ]
  ],
  "grille": [
-  ["Client","Ville","Montant"],
-  ["Durand","Lille","120"],
-  ["Martin","Lyon","340"],
-  ["Petit","Nantes","210"]
+  [
+   "Client",
+   "Ville",
+   "Montant"
+  ],
+  [
+   "Durand",
+   "Lille",
+   "120"
+  ],
+  [
+   "Martin",
+   "Lyon",
+   "340"
+  ],
+  [
+   "Petit",
+   "Nantes",
+   "210"
+  ]
  ],
+ "titreSeo": "Travailler à plusieurs sur un fichier Excel (co-édition)",
  "etapes": [
-  {"c":"A1","tab":"Fichier","btn":"Enregistrer sous","t":"Pour travailler à plusieurs, enregistrez d'abord le classeur sur OneDrive ou SharePoint."},
-  {"c":"A1","menu":"Bouton <b>Partager</b>, en haut à droite › adresse du collègue › Peut modifier","t":"Cliquez sur Partager, invitez vos collègues et choisissez s'ils peuvent modifier ou seulement lire."},
-  {"c":"A2","tab":"Accueil","peer":{"at":"C4","name":"Léa"},"t":"Chacun voit la cellule où travaillent les autres, en couleur et avec leur nom."},
-  {"c":"A2","tab":"Accueil","peer":{"at":"C4","name":"Léa"},"set":{"C4":"250"},"t":"Les modifications apparaissent en direct, sans s'envoyer le fichier par e-mail."}
+  {
+   "c": "A1",
+   "tab": "Fichier",
+   "btn": "Enregistrer sous",
+   "t": "Pour travailler à plusieurs, enregistrez d'abord le classeur sur OneDrive ou SharePoint."
+  },
+  {
+   "c": "A1",
+   "menu": "Bouton <b>Partager</b>, en haut à droite › adresse du collègue › Peut modifier",
+   "t": "Cliquez sur Partager, invitez vos collègues et choisissez s'ils peuvent modifier ou seulement lire."
+  },
+  {
+   "c": "A2",
+   "tab": "Accueil",
+   "peer": {
+    "at": "C4",
+    "name": "Léa"
+   },
+   "t": "Chacun voit la cellule où travaillent les autres, en couleur et avec leur nom."
+  },
+  {
+   "c": "A2",
+   "tab": "Accueil",
+   "peer": {
+    "at": "C4",
+    "name": "Léa"
+   },
+   "set": {
+    "C4": "250"
+   },
+   "t": "Les modifications apparaissent en direct, sans s'envoyer le fichier par e-mail."
+  }
+ ],
+ "guide": {
+  "question": "Comment travailler à plusieurs sur le même fichier Excel ?",
+  "intro": "Enregistrez le classeur sur OneDrive ou SharePoint, puis cliquez sur Partager, en haut à droite : invitez vos collègues et choisissez s'ils peuvent modifier ou seulement consulter. Chacun voit en couleur la cellule où travaillent les autres, et les modifications apparaissent en direct, sans s'envoyer le fichier par mail.",
+  "exemple": {
+   "titre": "Le principe",
+   "formule": "Un seul fichier partagé, au lieu de dix copies",
+   "explication": "Plus de « version finale 3 » : tout le monde travaille sur la même version, toujours à jour."
+  },
+  "erreurs": [
+   [
+    "Le bouton Partager demande d'enregistrer sur OneDrive",
+    "La co-édition ne fonctionne pas avec un fichier sur l'ordinateur ou une clé USB."
+   ],
+   [
+    "Un collègue ne voit pas les modifications",
+    "Il a ouvert une copie téléchargée : il doit ouvrir le lien reçu par mail."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on voir qui a modifié quoi ?",
+    "Oui : clic droit sur une cellule › Afficher les modifications."
+   ],
+   [
+    "Peut-on revenir à une version précédente ?",
+    "Fichier › Informations › Historique des versions."
+   ],
+   [
+    "Et avec Google Sheets ?",
+    "Le principe est le même : partage depuis Google Drive, modifications en direct."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "commentaires",
+  "proteger-une-feuille",
+  "proteger-par-mot-de-passe",
+  "masquer-des-colonnes"
  ]
 }

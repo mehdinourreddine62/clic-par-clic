@@ -58,5 +58,9 @@
  [
   "word/styles-de-titres",
   "powerpoint/diapositives-depuis-un-plan-word"
+ ],
+ [
+  "excel/deplacer-un-graphique",
+  "powerpoint/tableau-et-graphique-powerpoint"
  ]
 ]

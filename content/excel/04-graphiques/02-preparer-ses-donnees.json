@@ -5,24 +5,140 @@
  "resume": "Un tableau propre donne un graphique juste.",
  "motsCles": "données tableau préparer ligne vide total titres graphique faux",
  "syntaxe": "Un bloc continu, avec une ligne de titres",
- "graphique": {"type":"col","labels":"A2:A6","series":["B2:B6"],"title":"Ventes","at":"D2:H8"},
+ "graphique": {
+  "type": "col",
+  "labels": "A2:A6",
+  "series": [
+   "B2:B6"
+  ],
+  "title": "Ventes",
+  "at": "D2:H8"
+ },
  "arguments": [
-  ["Ligne de titres","Sert à nommer les axes et la légende"],
-  ["Bloc continu","Aucune ligne ni colonne vide au milieu"],
-  ["Total","À laisser hors de la sélection"]
+  [
+   "Ligne de titres",
+   "Sert à nommer les axes et la légende"
+  ],
+  [
+   "Bloc continu",
+   "Aucune ligne ni colonne vide au milieu"
+  ],
+  [
+   "Total",
+   "À laisser hors de la sélection"
+  ]
  ],
  "grille": [
-  ["Mois","Ventes"],
-  ["Janvier","120"],
-  ["",""],
-  ["Février","90"],
-  ["Mars","150"],
-  ["Total","360"]
+  [
+   "Mois",
+   "Ventes"
+  ],
+  [
+   "Janvier",
+   "120"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "Février",
+   "90"
+  ],
+  [
+   "Mars",
+   "150"
+  ],
+  [
+   "Total",
+   "360"
+  ]
  ],
+ "titreSeo": "Préparer ses données avant de faire un graphique Excel",
  "etapes": [
-  {"c":"A1","chart":1,"mark":"A3 A6","t":"Ce graphique est faussé : une ligne vide crée un trou, et le total écrase les autres barres."},
-  {"c":"A3","sel":"row:3","set":{"A3":"Février","B3":"90","A4":"Mars","B4":"150","A5":"Total","B5":"360","A6":"","B6":""},"chart":{"labels":"A2:A5","series":["B2:B5"]},"t":"Supprimez les lignes vides : les données doivent former un bloc continu."},
-  {"c":"A1","sel":"A1:B4","chart":{"labels":"A2:A4","series":["B2:B4"]},"mark":"A5 B5","t":"Laissez le total hors de la sélection : ce n'est pas une catégorie comme les autres."},
-  {"c":"A1","sel":"A1:B1","mark":"A1 B1","t":"Gardez une ligne de titres : Excel s'en sert pour nommer les axes et la légende."}
+  {
+   "c": "A1",
+   "chart": 1,
+   "mark": "A3 A6",
+   "t": "Ce graphique est faussé : une ligne vide crée un trou, et le total écrase les autres barres."
+  },
+  {
+   "c": "A3",
+   "sel": "row:3",
+   "set": {
+    "A3": "Février",
+    "B3": "90",
+    "A4": "Mars",
+    "B4": "150",
+    "A5": "Total",
+    "B5": "360",
+    "A6": "",
+    "B6": ""
+   },
+   "chart": {
+    "labels": "A2:A5",
+    "series": [
+     "B2:B5"
+    ]
+   },
+   "t": "Supprimez les lignes vides : les données doivent former un bloc continu."
+  },
+  {
+   "c": "A1",
+   "sel": "A1:B4",
+   "chart": {
+    "labels": "A2:A4",
+    "series": [
+     "B2:B4"
+    ]
+   },
+   "mark": "A5 B5",
+   "t": "Laissez le total hors de la sélection : ce n'est pas une catégorie comme les autres."
+  },
+  {
+   "c": "A1",
+   "sel": "A1:B1",
+   "mark": "A1 B1",
+   "t": "Gardez une ligne de titres : Excel s'en sert pour nommer les axes et la légende."
+  }
+ ],
+ "guide": {
+  "question": "Comment préparer ses données pour un graphique Excel ?",
+  "intro": "Un graphique juste commence par un tableau propre : un bloc continu sans ligne ni colonne vide, une ligne de titres en haut, une seule information par colonne, et des nombres saisis comme nombres. Laissez les lignes de total en dehors de la sélection : elles écrasent les autres barres.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Un bloc continu, avec une ligne de titres",
+   "explication": "Ventes de janvier à mars (120, 90, 150) : avec une ligne vide et le total de 360 dans la sélection, le graphique montre un trou et une barre géante."
+  },
+  "erreurs": [
+   [
+    "Une barre bien plus haute que les autres",
+    "La ligne de total est dans la sélection : sélectionnez sans elle."
+   ],
+   [
+    "Les titres deviennent une série de chiffres",
+    "La ligne de titres contient des nombres (années) : écrivez « Ventes 2026 »."
+   ]
+  ],
+  "faq": [
+   [
+    "Faut-il trier les données ?",
+    "Seulement si l'ordre n'a pas de sens (villes, produits) ; jamais pour des mois."
+   ],
+   [
+    "Les cellules fusionnées posent-elles problème ?",
+    "Oui, évitez-les dans les données d'un graphique."
+   ],
+   [
+    "Comment éviter de refaire la sélection ?",
+    "Mettez les données sous forme de tableau : le graphique suivra les ajouts."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "creer-un-graphique",
+  "choisir-un-type-de-graphique",
+  "mettre-sous-forme-de-tableau",
+  "graphique-qui-s-agrandit"
  ]
 }

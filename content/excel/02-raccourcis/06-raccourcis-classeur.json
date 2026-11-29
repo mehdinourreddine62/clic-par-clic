@@ -6,23 +6,134 @@
  "motsCles": "raccourci clavier enregistrer rechercher remplacer imprimer feuille ctrl s f h p",
  "syntaxe": "Ctrl + S",
  "arguments": [
-  ["Ctrl + S","Enregistrer"],
-  ["Ctrl + F","Rechercher"],
-  ["Ctrl + H","Remplacer"],
-  ["Ctrl + P","Imprimer"],
-  ["Ctrl + Page suivante","Feuille suivante"]
+  [
+   "Ctrl + S",
+   "Enregistrer"
+  ],
+  [
+   "Ctrl + F",
+   "Rechercher"
+  ],
+  [
+   "Ctrl + H",
+   "Remplacer"
+  ],
+  [
+   "Ctrl + P",
+   "Imprimer"
+  ],
+  [
+   "Ctrl + Page suivante",
+   "Feuille suivante"
+  ]
  ],
  "grille": [
-  ["Produit","Prix","Stock"],
-  ["Stylo","1,20 €","40"],
-  ["Cahier","3,50 €","25"],
-  ["Classeur","5,90 €","12"]
+  [
+   "Produit",
+   "Prix",
+   "Stock"
+  ],
+  [
+   "Stylo",
+   "1,20 €",
+   "40"
+  ],
+  [
+   "Cahier",
+   "3,50 €",
+   "25"
+  ],
+  [
+   "Classeur",
+   "5,90 €",
+   "12"
+  ]
  ],
+ "titreSeo": "Raccourcis Excel : enregistrer, rechercher, imprimer",
  "etapes": [
-  {"c":"A1","sheets":{"list":["Feuil1","Feuil2"],"on":0},"keys":"Ctrl + S","t":"Ctrl + S enregistre le classeur. À faire souvent."},
-  {"c":"A3","kb":1,"keys":"Ctrl + F","mark":"A3","t":"Ctrl + F recherche un mot dans la feuille, ici « Cahier »."},
-  {"c":"A3","keys":"Ctrl + H","set":{"A3":"Carnet"},"t":"Ctrl + H remplace un texte par un autre, partout à la fois."},
-  {"c":"A3","keys":"Ctrl + P","t":"Ctrl + P ouvre l'aperçu avant impression."},
-  {"c":"A3","sheets":{"list":["Feuil1","Feuil2"],"on":1},"keys":"Ctrl + Page suivante","spot":"tabs","t":"Ctrl + Page suivante passe à la feuille suivante."}
+  {
+   "c": "A1",
+   "sheets": {
+    "list": [
+     "Feuil1",
+     "Feuil2"
+    ],
+    "on": 0
+   },
+   "keys": "Ctrl + S",
+   "t": "Ctrl + S enregistre le classeur. À faire souvent."
+  },
+  {
+   "c": "A3",
+   "kb": 1,
+   "keys": "Ctrl + F",
+   "mark": "A3",
+   "t": "Ctrl + F recherche un mot dans la feuille, ici « Cahier »."
+  },
+  {
+   "c": "A3",
+   "keys": "Ctrl + H",
+   "set": {
+    "A3": "Carnet"
+   },
+   "t": "Ctrl + H remplace un texte par un autre, partout à la fois."
+  },
+  {
+   "c": "A3",
+   "keys": "Ctrl + P",
+   "t": "Ctrl + P ouvre l'aperçu avant impression."
+  },
+  {
+   "c": "A3",
+   "sheets": {
+    "list": [
+     "Feuil1",
+     "Feuil2"
+    ],
+    "on": 1
+   },
+   "keys": "Ctrl + Page suivante",
+   "spot": "tabs",
+   "t": "Ctrl + Page suivante passe à la feuille suivante."
+  }
+ ],
+ "guide": {
+  "question": "Quels raccourcis pour gérer un classeur Excel ?",
+  "intro": "Cinq raccourcis couvrent la gestion du classeur : Ctrl + S enregistre, Ctrl + F recherche un mot, Ctrl + H remplace un texte partout, Ctrl + P ouvre l'aperçu avant impression, et Ctrl + Page suivante passe à la feuille suivante (Ctrl + Page précédente revient).",
+  "exemple": {
+   "titre": "À retenir",
+   "formule": "Ctrl + S   Ctrl + F   Ctrl + H   Ctrl + P",
+   "explication": "Ctrl + F, tapez « Cahier », Entrée : Excel sélectionne la cellule qui le contient."
+  },
+  "erreurs": [
+   [
+    "Ctrl + F ne trouve rien",
+    "La recherche porte sur la sélection en cours : cliquez sur une seule cellule, puis recommencez."
+   ],
+   [
+    "Le remplacement touche trop de cellules",
+    "Cochez Respecter la casse ou Totalité du contenu de la cellule dans les options."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment chercher dans tout le classeur ?",
+    "Dans Rechercher, Options › Dans : Classeur."
+   ],
+   [
+    "Comment enregistrer sous un autre nom ?",
+    "F12 ouvre directement Enregistrer sous."
+   ],
+   [
+    "Et sur un portable sans touche Page suivante ?",
+    "Utilisez Fn + flèche bas, ou cliquez sur l'onglet de la feuille."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "raccourcis-se-deplacer",
+  "rechercher-et-remplacer",
+  "feuilles-du-classeur",
+  "raccourcis-saisir"
  ]
 }

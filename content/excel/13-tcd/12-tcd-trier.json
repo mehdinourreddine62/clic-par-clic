@@ -6,27 +6,189 @@
  "motsCles": "tcd trier classement ordre décroissant tableau croisé dynamique",
  "syntaxe": "Clic droit sur une valeur › Trier",
  "ruban": true,
- "largeurs": {"E":26},
+ "largeurs": {
+  "E": 26
+ },
  "arguments": [
-  ["Clic droit sur une valeur","Trier selon les montants"],
-  ["Clic droit sur une étiquette","Trier par ordre alphabétique"],
-  ["Mémoire","Le tri est conservé après une actualisation"]
+  [
+   "Clic droit sur une valeur",
+   "Trier selon les montants"
+  ],
+  [
+   "Clic droit sur une étiquette",
+   "Trier par ordre alphabétique"
+  ],
+  [
+   "Mémoire",
+   "Le tri est conservé après une actualisation"
+  ]
  ],
  "grille": [
-  ["Vendeur","Région","Produit","Montant"],
-  ["Alice","Nord","Stylos","120"],
-  ["Bruno","Sud","Cahiers","80"],
-  ["Alice","Sud","Stylos","60"],
-  ["Chloé","Nord","Cahiers","150"],
-  ["Bruno","Nord","Stylos","90"],
-  ["Chloé","Sud","Stylos","110"],
-  ["Alice","Nord","Cahiers","70"],
-  ["Bruno","Sud","Stylos","40"]
+  [
+   "Vendeur",
+   "Région",
+   "Produit",
+   "Montant"
+  ],
+  [
+   "Alice",
+   "Nord",
+   "Stylos",
+   "120"
+  ],
+  [
+   "Bruno",
+   "Sud",
+   "Cahiers",
+   "80"
+  ],
+  [
+   "Alice",
+   "Sud",
+   "Stylos",
+   "60"
+  ],
+  [
+   "Chloé",
+   "Nord",
+   "Cahiers",
+   "150"
+  ],
+  [
+   "Bruno",
+   "Nord",
+   "Stylos",
+   "90"
+  ],
+  [
+   "Chloé",
+   "Sud",
+   "Stylos",
+   "110"
+  ],
+  [
+   "Alice",
+   "Nord",
+   "Cahiers",
+   "70"
+  ],
+  [
+   "Bruno",
+   "Sud",
+   "Stylos",
+   "40"
+  ]
  ],
+ "titreSeo": "Trier un tableau croisé dynamique Excel",
  "etapes": [
-  {"c":"F1","tab":"Analyse du tableau croisé","pivot":{"fields":["Vendeur","Région","Produit","Montant"],"filt":[],"cols":[],"rows":["Vendeur"],"vals":["Somme de Montant"]},"set":{"F1":"Étiquettes de lignes","G1":"Somme de Montant","F2":"Alice","G2":"250","F3":"Bruno","G3":"210","F4":"Chloé","G4":"260","F5":"Total général","G5":"720"},"fmt":{"F1:G1":"h","F5:G5":"b"},"t":"Par défaut, les lignes sont classées par ordre alphabétique."},
-  {"c":"G2","menu":"Clic droit sur une valeur › Trier › <b>Trier du plus grand au plus petit</b>","set":{"F2":"Chloé","G2":"260","F3":"Alice","G3":"250","F4":"Bruno","G4":"210"},"t":"Clic droit sur un montant, Trier, du plus grand au plus petit : la meilleure vendeuse passe en tête."},
-  {"c":"D2","f":"20","tab":"Analyse du tableau croisé","t":"Modifions une vente d'Alice dans les données : 120 devient 20."},
-  {"c":"G2","tab":"Analyse du tableau croisé","btn":"Actualiser","set":{"F3":"Bruno","G3":"210","F4":"Alice","G4":"150","G5":"620"},"mark":"F4 G4","t":"Après Actualiser, le classement se refait tout seul : le tri est mémorisé."}
+  {
+   "c": "F1",
+   "tab": "Analyse du tableau croisé",
+   "pivot": {
+    "fields": [
+     "Vendeur",
+     "Région",
+     "Produit",
+     "Montant"
+    ],
+    "filt": [],
+    "cols": [],
+    "rows": [
+     "Vendeur"
+    ],
+    "vals": [
+     "Somme de Montant"
+    ]
+   },
+   "set": {
+    "F1": "Étiquettes de lignes",
+    "G1": "Somme de Montant",
+    "F2": "Alice",
+    "G2": "250",
+    "F3": "Bruno",
+    "G3": "210",
+    "F4": "Chloé",
+    "G4": "260",
+    "F5": "Total général",
+    "G5": "720"
+   },
+   "fmt": {
+    "F1:G1": "h",
+    "F5:G5": "b"
+   },
+   "t": "Par défaut, les lignes sont classées par ordre alphabétique."
+  },
+  {
+   "c": "G2",
+   "menu": "Clic droit sur une valeur › Trier › <b>Trier du plus grand au plus petit</b>",
+   "set": {
+    "F2": "Chloé",
+    "G2": "260",
+    "F3": "Alice",
+    "G3": "250",
+    "F4": "Bruno",
+    "G4": "210"
+   },
+   "t": "Clic droit sur un montant, Trier, du plus grand au plus petit : la meilleure vendeuse passe en tête."
+  },
+  {
+   "c": "D2",
+   "f": "20",
+   "tab": "Analyse du tableau croisé",
+   "t": "Modifions une vente d'Alice dans les données : 120 devient 20."
+  },
+  {
+   "c": "G2",
+   "tab": "Analyse du tableau croisé",
+   "btn": "Actualiser",
+   "set": {
+    "F3": "Bruno",
+    "G3": "210",
+    "F4": "Alice",
+    "G4": "150",
+    "G5": "620"
+   },
+   "mark": "F4 G4",
+   "t": "Après Actualiser, le classement se refait tout seul : le tri est mémorisé."
+  }
+ ],
+ "guide": {
+  "question": "Comment trier un tableau croisé dynamique du plus grand au plus petit ?",
+  "intro": "Faites un clic droit sur une valeur du tableau croisé, puis Trier › Trier du plus grand au plus petit : les lignes se classent selon ce montant. Le tri est mémorisé : après une modification des données et un clic sur Actualiser, le classement se refait tout seul.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Clic droit sur une valeur › Trier",
+   "explication": "Ventes par vendeur : Chloé 260, Alice 250, Bruno 210. Si la vente de 120 d'Alice devient 20, après Actualiser : Chloé 260, Bruno 210, Alice 150."
+  },
+  "erreurs": [
+   [
+    "Le tri ne change rien",
+    "Vous avez trié sur les étiquettes (noms) : faites le clic droit sur un montant."
+   ],
+   [
+    "Le classement n'est pas à jour",
+    "Les données ont changé sans Actualiser : Alt + F5."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment trier par ordre alphabétique ?",
+    "Clic droit sur un nom › Trier de A à Z."
+   ],
+   [
+    "Comment garder seulement les 3 premiers ?",
+    "Flèche de l'en-tête de lignes › Filtres s'appliquant aux valeurs › 10 premiers, réglé sur 3."
+   ],
+   [
+    "Peut-on trier une colonne précise d'un tableau croisé ?",
+    "Oui : faites le clic droit sur une valeur de cette colonne."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "tcd-actualiser",
+  "tcd-filtrer",
+  "trier-un-graphique",
+  "creer-un-tableau-croise-dynamique"
  ]
 }

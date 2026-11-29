@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Liste déroulante : messages dans Excel | Clic par clic</title>
-<meta name="description" content="Bloquer les mauvaises saisies et guider la personne qui remplit. Leçon Excel animée en 4 étapes, niveau intermédiaire, gratuite.">
+<title>Liste déroulante Excel : message d'erreur et d'aide</title>
+<meta name="description" content="Une liste déroulante refuse par défaut toute valeur absente de la liste, avec un message peu clair.">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/liste-deroulante-message-d-erreur/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Liste déroulante : messages dans Excel | Clic par clic">
-<meta property="og:description" content="Bloquer les mauvaises saisies et guider la personne qui remplit. Leçon Excel animée en 4 étapes, niveau intermédiaire, gratuite.">
+<meta property="og:title" content="Liste déroulante Excel : message d'erreur et d'aide">
+<meta property="og:description" content="Une liste déroulante refuse par défaut toute valeur absente de la liste, avec un message peu clair.">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/liste-deroulante-message-d-erreur/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Validation des données › Alerte d'erreur</code></summary><dl><dt>Alerte d'erreur</dt><dd>Le message affiché quand la saisie est refusée</dd><dt>Message de saisie</dt><dd>L'aide affichée quand on clique sur la cellule</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Tapez une valeur absente de la liste : Excel la refuse.</li><li>Ce message est peu clair. Dans l'onglet « Alerte d'erreur », écrivez le vôtre.</li><li>La personne qui remplit le fichier comprend tout de suite quoi faire.</li><li>L'onglet « Message de saisie » affiche une aide dès qu'on clique sur la cellule.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../mettre-sous-forme-de-tableau/"><b>Mettre sous forme de tableau</b><small>Un vrai tableau : mise en forme, filtres et total automatiques.</small></a><a href="../liste-deroulante/"><b>Créer une liste déroulante</b><small>Faire choisir une valeur dans une liste, sans faute de frappe.</small></a><a href="../liste-deroulante-depuis-une-plage/"><b>Liste déroulante depuis une plage</b><small>Une liste qui se met à jour quand ses choix changent.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment personnaliser le message d'erreur d'une liste déroulante Excel ?</h2>
+      <p>Une liste déroulante refuse par défaut toute valeur absente de la liste, avec un message peu clair. Dans Données › Validation des données, l'onglet Alerte d'erreur permet d'écrire votre propre titre et message ; l'onglet Message de saisie affiche une aide dès qu'on clique sur la cellule.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Validation des données › Alerte d'erreur</code></p>
+      <p>Message : « Choisissez un statut dans la liste : À faire, En cours ou Terminé. » La personne qui remplit comprend tout de suite quoi faire.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>La valeur fausse est acceptée</b>Le style d'alerte est Avertissement ou Informations : choisissez Arrêt pour bloquer.</li><li><b>Le message ne s'affiche pas</b>La valeur a été collée : la validation ne contrôle que ce qui est tapé.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Peut-on autoriser une autre valeur ?</h4><p>Oui, avec le style Avertissement : Excel prévient mais laisse passer.</p><h4>Comment repérer les valeurs invalides déjà saisies ?</h4><p>Données › Validation des données › Entourer les données non valides.</p><h4>Le message de saisie gêne-t-il ?</h4><p>Il disparaît dès qu'on quitte la cellule ; gardez-le court.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../liste-deroulante/"><b>Créer une liste déroulante</b><small>Faire choisir une valeur dans une liste, sans faute de frappe.</small></a><a href="../liste-deroulante-depuis-une-plage/"><b>Liste déroulante depuis une plage</b><small>Une liste qui se met à jour quand ses choix changent.</small></a><a href="../proteger-une-feuille/"><b>Protéger une feuille</b><small>Empêcher qu'une formule soit effacée par erreur.</small></a><a href="../mettre-sous-forme-de-tableau/"><b>Mettre sous forme de tableau</b><small>Un vrai tableau : mise en forme, filtres et total automatiques.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../liste-deroulante-depuis-une-plage/"><small>← Précédente</small>Liste déroulante depuis une plage</a><a class="nx" id="nextLesson" href="../figer-la-ligne-de-titres/"><small>Suivante →</small>Figer la ligne de titres</a></nav>
   </main>
 </div>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nommer une cellule – Excel en animation | Clic par clic</title>
-<meta name="description" content="Donner un nom à un taux pour ne plus penser aux $. Leçon Excel animée en 4 étapes, niveau intermédiaire, gratuite.">
+<title>Nommer une cellule dans Excel (remplacer les $)</title>
+<meta name="description" content="Cliquez sur la cellule, tapez un nom sans espace dans la zone Nom (à gauche de la barre de formule), puis Entrée.">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/nommer-une-cellule/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Nommer une cellule – Excel en animation | Clic par clic">
-<meta property="og:description" content="Donner un nom à un taux pour ne plus penser aux $. Leçon Excel animée en 4 étapes, niveau intermédiaire, gratuite.">
+<meta property="og:title" content="Nommer une cellule dans Excel (remplacer les $)">
+<meta property="og:description" content="Cliquez sur la cellule, tapez un nom sans espace dans la zone Nom (à gauche de la barre de formule), puis Entrée.">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/nommer-une-cellule/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>=B2*(1+TauxTVA)</code></summary><dl><dt>TauxTVA</dt><dd>Le nom donné à la cellule du taux</dd><dt>Avantage</dt><dd>Le nom désigne toujours la même cellule</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Cliquez sur la cellule du taux et tapez TauxTVA dans la zone Nom.</li><li>Utilisez ce nom dans la formule, à la place de $E$2.</li><li>Un nom désigne toujours la même cellule : la formule se recopie sans penser aux $.</li><li>Changez le taux à un seul endroit : tous les prix suivent.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../reference-a-une-autre-feuille/"><b>Utiliser une cellule d'une autre feuille</b><small>Reprendre un résultat calculé sur une autre feuille.</small></a><a href="../somme-sur-plusieurs-feuilles/"><b>Additionner plusieurs feuilles</b><small>Faire le total de la même cellule sur plusieurs feuilles.</small></a><a href="../nommer-une-plage/"><b>Nommer une plage</b><small>Remplacer une référence par un nom lisible.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment nommer une cellule dans Excel ?</h2>
+      <p>Cliquez sur la cellule, tapez un nom sans espace dans la zone Nom (à gauche de la barre de formule), puis Entrée. Ce nom s'utilise ensuite dans les formules à la place de l'adresse : il désigne toujours la même cellule, comme une référence absolue, sans avoir à écrire de $.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">=B2*(1+TauxTVA)</code></p>
+      <p>Avec TauxTVA à 20 % en E2 : la chaise à 45,00 € HT coûte 54,00 € TTC, la table à 180,00 € HT, 216,00 € TTC. Changez le taux une fois, tous les prix suivent.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Le nom est refusé</b>Il contient un espace, commence par un chiffre, ou ressemble à une adresse comme TVA1.</li><li><b>#NOM? dans la formule</b>Le nom est mal orthographié : choisissez-le dans la liste proposée pendant la saisie.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Comment modifier ou supprimer un nom ?</h4><p>Formules › Gestionnaire de noms.</p><h4>Le nom vaut-il pour tout le classeur ?</h4><p>Oui, par défaut, sur toutes les feuilles.</p><h4>Nommer une cellule ou utiliser $ ?</h4><p>Les deux marchent ; un nom rend la formule lisible et évite d'oublier un $.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../nommer-une-plage/"><b>Nommer une plage</b><small>Remplacer une référence par un nom lisible.</small></a><a href="../references-absolues/"><b>Références absolues ($)</b><small>Empêcher une référence de bouger quand on recopie.</small></a><a href="../tva-ht-et-ttc/"><b>TVA : passer du HT au TTC</b><small>Ajouter la TVA, et la retirer sans se tromper.</small></a><a href="../let/"><b>LET</b><small>Nommer un calcul pour ne l'écrire qu'une fois.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../nommer-une-plage/"><small>← Précédente</small>Nommer une plage</a><a class="nx" id="nextLesson" href="../erreur-div-0/"><small>Suivante →</small>Corriger #DIV/0!</a></nav>
   </main>
 </div>

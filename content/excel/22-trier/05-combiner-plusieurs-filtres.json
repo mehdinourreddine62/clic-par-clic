@@ -7,23 +7,147 @@
  "syntaxe": "Un filtre par colonne, cumulés",
  "ruban": true,
  "arguments": [
-  ["Cumul","Chaque filtre réduit le résultat du précédent"],
-  ["Entonnoir","Signale une colonne filtrée"],
-  ["Données › Effacer","Retire tous les filtres d'un coup"]
+  [
+   "Cumul",
+   "Chaque filtre réduit le résultat du précédent"
+  ],
+  [
+   "Entonnoir",
+   "Signale une colonne filtrée"
+  ],
+  [
+   "Données › Effacer",
+   "Retire tous les filtres d'un coup"
+  ]
  ],
  "grille": [
-  ["Vendeur","Région","Montant"],
-  ["Alice","Sud","300"],
-  ["Bruno","Nord","450"],
-  ["Chloé","Sud","520"],
-  ["David","Nord","200"],
-  ["Emma","Nord","610"],
-  ["Farid","Sud","150"]
+  [
+   "Vendeur",
+   "Région",
+   "Montant"
+  ],
+  [
+   "Alice",
+   "Sud",
+   "300"
+  ],
+  [
+   "Bruno",
+   "Nord",
+   "450"
+  ],
+  [
+   "Chloé",
+   "Sud",
+   "520"
+  ],
+  [
+   "David",
+   "Nord",
+   "200"
+  ],
+  [
+   "Emma",
+   "Nord",
+   "610"
+  ],
+  [
+   "Farid",
+   "Sud",
+   "150"
+  ]
  ],
+ "titreSeo": "Filtrer sur plusieurs colonnes dans Excel",
  "etapes": [
-  {"c":"A1","tab":"Données","btn":"Filtrer","set":{"A1":"Vendeur ▾","B1":"Région ▾","C1":"Montant ▾"},"t":"Activez le filtre : chaque colonne peut recevoir son propre filtre."},
-  {"c":"B1","menu":"Flèche de Région › cocher <b>Nord</b> uniquement","hide":[2,4,7],"set":{"B1":"Région ⧩"},"t":"Filtrez la région sur Nord. Un entonnoir remplace la flèche pour signaler la colonne filtrée."},
-  {"c":"C1","menu":"Flèche de Montant › Filtres numériques › <b>Supérieur à…</b>","rule":"300","hide":[2,4,5,7],"set":{"C1":"Montant ⧩"},"t":"Ajoutez un filtre sur le montant : les deux se cumulent. Il ne reste que le Nord au-dessus de 300."},
-  {"c":"A1","tab":"Données","btn":"Effacer","hide":[],"set":{"A1":"Vendeur ▾","B1":"Région ▾","C1":"Montant ▾"},"t":"Données › Effacer retire tous les filtres d'un coup, sans désactiver les flèches."}
+  {
+   "c": "A1",
+   "tab": "Données",
+   "btn": "Filtrer",
+   "set": {
+    "A1": "Vendeur ▾",
+    "B1": "Région ▾",
+    "C1": "Montant ▾"
+   },
+   "t": "Activez le filtre : chaque colonne peut recevoir son propre filtre."
+  },
+  {
+   "c": "B1",
+   "menu": "Flèche de Région › cocher <b>Nord</b> uniquement",
+   "hide": [
+    2,
+    4,
+    7
+   ],
+   "set": {
+    "B1": "Région ⧩"
+   },
+   "t": "Filtrez la région sur Nord. Un entonnoir remplace la flèche pour signaler la colonne filtrée."
+  },
+  {
+   "c": "C1",
+   "menu": "Flèche de Montant › Filtres numériques › <b>Supérieur à…</b>",
+   "rule": "300",
+   "hide": [
+    2,
+    4,
+    5,
+    7
+   ],
+   "set": {
+    "C1": "Montant ⧩"
+   },
+   "t": "Ajoutez un filtre sur le montant : les deux se cumulent. Il ne reste que le Nord au-dessus de 300."
+  },
+  {
+   "c": "A1",
+   "tab": "Données",
+   "btn": "Effacer",
+   "hide": [],
+   "set": {
+    "A1": "Vendeur ▾",
+    "B1": "Région ▾",
+    "C1": "Montant ▾"
+   },
+   "t": "Données › Effacer retire tous les filtres d'un coup, sans désactiver les flèches."
+  }
+ ],
+ "guide": {
+  "question": "Comment filtrer sur deux colonnes à la fois dans Excel ?",
+  "intro": "Activez le filtre (Données › Filtrer), puis filtrez une première colonne, puis une seconde : les filtres se cumulent et seules restent les lignes qui respectent toutes les conditions. Un entonnoir remplace la flèche sur chaque colonne filtrée. Données › Effacer retire tous les filtres d'un coup.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Région : Nord, puis Montant supérieur à 300",
+   "explication": "Il ne reste que Bruno (450) et Emma (610) : les ventes du Nord au-dessus de 300."
+  },
+  "erreurs": [
+   [
+    "Le filtre ne garde rien",
+    "Les conditions s'excluent : vérifiez chaque entonnoir et assouplissez l'une d'elles."
+   ],
+   [
+    "Une colonne n'a pas de flèche",
+    "Une colonne vide sépare le tableau : supprimez-la, puis réactivez le filtre."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment faire « Nord OU montant > 300 » ?",
+    "Les filtres de colonnes font toujours ET ; pour un OU, utilisez la fonction FILTRE ou un filtre avancé."
+   ],
+   [
+    "Comment compter les lignes filtrées ?",
+    "=SOUS.TOTAL(3;A2:A100), ou regardez la barre d'état."
+   ],
+   [
+    "Comment retirer le filtre d'une seule colonne ?",
+    "Flèche de la colonne › Effacer le filtre de."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "trier-et-filtrer",
+  "filtres-numeriques",
+  "filtrer-par-couleur",
+  "filtre"
  ]
 }

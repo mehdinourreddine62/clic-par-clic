@@ -6,18 +6,108 @@
  "motsCles": "nommer cellule constante taux nom défini référence absolue dollar",
  "syntaxe": "=B2*(1+TauxTVA)",
  "arguments": [
-  ["TauxTVA","Le nom donné à la cellule du taux"],
-  ["Avantage","Le nom désigne toujours la même cellule"]
+  [
+   "TauxTVA",
+   "Le nom donné à la cellule du taux"
+  ],
+  [
+   "Avantage",
+   "Le nom désigne toujours la même cellule"
+  ]
  ],
  "grille": [
-  ["Produit","Prix HT","Prix TTC","","Taux TVA"],
-  ["Chaise","45,00 €","","","20 %"],
-  ["Table","180,00 €","","",""]
+  [
+   "Produit",
+   "Prix HT",
+   "Prix TTC",
+   "",
+   "Taux TVA"
+  ],
+  [
+   "Chaise",
+   "45,00 €",
+   "",
+   "",
+   "20 %"
+  ],
+  [
+   "Table",
+   "180,00 €",
+   "",
+   "",
+   ""
+  ]
  ],
+ "titreSeo": "Nommer une cellule dans Excel (remplacer les $)",
  "etapes": [
-  {"c":"E2","nb":"TauxTVA","spot":"namebox","keys":"Entrée","t":"Cliquez sur la cellule du taux et tapez TauxTVA dans la zone Nom."},
-  {"c":"C2","f":"=B2*(1+TauxTVA)","v":"54,00 €","mark":"E2","t":"Utilisez ce nom dans la formule, à la place de $E$2."},
-  {"c":"C2","fill":{"C3":"216,00 €"},"t":"Un nom désigne toujours la même cellule : la formule se recopie sans penser aux $."},
-  {"c":"E2","f":"10 %","set":{"C2":"49,50 €","C3":"198,00 €"},"t":"Changez le taux à un seul endroit : tous les prix suivent."}
+  {
+   "c": "E2",
+   "nb": "TauxTVA",
+   "spot": "namebox",
+   "keys": "Entrée",
+   "t": "Cliquez sur la cellule du taux et tapez TauxTVA dans la zone Nom."
+  },
+  {
+   "c": "C2",
+   "f": "=B2*(1+TauxTVA)",
+   "v": "54,00 €",
+   "mark": "E2",
+   "t": "Utilisez ce nom dans la formule, à la place de $E$2."
+  },
+  {
+   "c": "C2",
+   "fill": {
+    "C3": "216,00 €"
+   },
+   "t": "Un nom désigne toujours la même cellule : la formule se recopie sans penser aux $."
+  },
+  {
+   "c": "E2",
+   "f": "10 %",
+   "set": {
+    "C2": "49,50 €",
+    "C3": "198,00 €"
+   },
+   "t": "Changez le taux à un seul endroit : tous les prix suivent."
+  }
+ ],
+ "guide": {
+  "question": "Comment nommer une cellule dans Excel ?",
+  "intro": "Cliquez sur la cellule, tapez un nom sans espace dans la zone Nom (à gauche de la barre de formule), puis Entrée. Ce nom s'utilise ensuite dans les formules à la place de l'adresse : il désigne toujours la même cellule, comme une référence absolue, sans avoir à écrire de $.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "=B2*(1+TauxTVA)",
+   "explication": "Avec TauxTVA à 20 % en E2 : la chaise à 45,00 € HT coûte 54,00 € TTC, la table à 180,00 € HT, 216,00 € TTC. Changez le taux une fois, tous les prix suivent."
+  },
+  "erreurs": [
+   [
+    "Le nom est refusé",
+    "Il contient un espace, commence par un chiffre, ou ressemble à une adresse comme TVA1."
+   ],
+   [
+    "#NOM? dans la formule",
+    "Le nom est mal orthographié : choisissez-le dans la liste proposée pendant la saisie."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment modifier ou supprimer un nom ?",
+    "Formules › Gestionnaire de noms."
+   ],
+   [
+    "Le nom vaut-il pour tout le classeur ?",
+    "Oui, par défaut, sur toutes les feuilles."
+   ],
+   [
+    "Nommer une cellule ou utiliser $ ?",
+    "Les deux marchent ; un nom rend la formule lisible et évite d'oublier un $."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "nommer-une-plage",
+  "references-absolues",
+  "tva-ht-et-ttc",
+  "let"
  ]
 }

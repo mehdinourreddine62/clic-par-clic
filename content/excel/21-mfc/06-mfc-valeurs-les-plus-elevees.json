@@ -7,23 +7,123 @@
  "syntaxe": "Règles des valeurs de plage haute/basse",
  "ruban": true,
  "arguments": [
-  ["10 valeurs les plus élevées","Le nombre se règle : 3 pour un podium"],
-  ["Au-dessus de la moyenne","Excel calcule la moyenne tout seul"],
-  ["Gérer les règles","Pour revoir ou supprimer les règles"]
+  [
+   "10 valeurs les plus élevées",
+   "Le nombre se règle : 3 pour un podium"
+  ],
+  [
+   "Au-dessus de la moyenne",
+   "Excel calcule la moyenne tout seul"
+  ],
+  [
+   "Gérer les règles",
+   "Pour revoir ou supprimer les règles"
+  ]
  ],
  "grille": [
-  ["Vendeur","Ventes"],
-  ["Alice","900"],
-  ["Bruno","400"],
-  ["Chloé","660"],
-  ["David","150"],
-  ["Emma","780"],
-  ["Farid","600"]
+  [
+   "Vendeur",
+   "Ventes"
+  ],
+  [
+   "Alice",
+   "900"
+  ],
+  [
+   "Bruno",
+   "400"
+  ],
+  [
+   "Chloé",
+   "660"
+  ],
+  [
+   "David",
+   "150"
+  ],
+  [
+   "Emma",
+   "780"
+  ],
+  [
+   "Farid",
+   "600"
+  ]
  ],
+ "titreSeo": "Colorer les plus hautes valeurs dans Excel (podium, moyenne)",
  "etapes": [
-  {"c":"B2","sel":"B2:B7","drag":1,"menu":"Règles des valeurs de plage haute/basse › <b>10 valeurs les plus élevées</b>","rule":"3","fmt":{"B2":"g","B4":"g","B6":"g"},"t":"« 10 valeurs les plus élevées », réglé sur 3 : le podium se colore."},
-  {"c":"B2","sel":"B2:B7","menu":"Règles des valeurs de plage haute/basse › <b>Au-dessus de la moyenne</b>","fmt":{"B7":"g"},"t":"« Au-dessus de la moyenne » : Excel calcule la moyenne tout seul et colore ce qui la dépasse."},
-  {"c":"B7","tab":"Accueil","mark":"A7","t":"Farid n'est pas sur le podium, mais il dépasse la moyenne : sa cellule se colore aussi."},
-  {"c":"B2","tab":"Accueil","btn":"Mise en forme conditionnelle","t":"Les règles se cumulent. Pour les revoir ou les supprimer : Mise en forme conditionnelle › Gérer les règles."}
+  {
+   "c": "B2",
+   "sel": "B2:B7",
+   "drag": 1,
+   "menu": "Règles des valeurs de plage haute/basse › <b>10 valeurs les plus élevées</b>",
+   "rule": "3",
+   "fmt": {
+    "B2": "g",
+    "B4": "g",
+    "B6": "g"
+   },
+   "t": "« 10 valeurs les plus élevées », réglé sur 3 : le podium se colore."
+  },
+  {
+   "c": "B2",
+   "sel": "B2:B7",
+   "menu": "Règles des valeurs de plage haute/basse › <b>Au-dessus de la moyenne</b>",
+   "fmt": {
+    "B7": "g"
+   },
+   "t": "« Au-dessus de la moyenne » : Excel calcule la moyenne tout seul et colore ce qui la dépasse."
+  },
+  {
+   "c": "B7",
+   "tab": "Accueil",
+   "mark": "A7",
+   "t": "Farid n'est pas sur le podium, mais il dépasse la moyenne : sa cellule se colore aussi."
+  },
+  {
+   "c": "B2",
+   "tab": "Accueil",
+   "btn": "Mise en forme conditionnelle",
+   "t": "Les règles se cumulent. Pour les revoir ou les supprimer : Mise en forme conditionnelle › Gérer les règles."
+  }
+ ],
+ "guide": {
+  "question": "Comment colorer les meilleures valeurs ou celles au-dessus de la moyenne dans Excel ?",
+  "intro": "Sélectionnez les valeurs, puis Accueil › Mise en forme conditionnelle › Règles des valeurs de plage haute/basse. « 10 valeurs les plus élevées », réglé sur 3, colore le podium ; « Au-dessus de la moyenne » colore tout ce qui dépasse la moyenne, calculée par Excel. Les règles se cumulent et se mettent à jour avec les données.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Valeurs les plus élevées : 3",
+   "explication": "Ventes de 150 à 900 : le podium colore 900, 780 et 660. La moyenne vaut 581,67 : au-dessus de la moyenne, Farid (600) est aussi coloré."
+  },
+  "erreurs": [
+   [
+    "Plus de trois cellules sont colorées",
+    "Deux valeurs sont à égalité : Excel colore les ex aequo."
+   ],
+   [
+    "La ligne de total est colorée",
+    "Elle était dans la sélection : appliquez la règle aux seules valeurs."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment colorer les plus petites valeurs ?",
+    "Même menu : 10 valeurs les moins élevées, ou En dessous de la moyenne."
+   ],
+   [
+    "Peut-on choisir un pourcentage ?",
+    "Oui : 10 % les plus élevés."
+   ],
+   [
+    "Comment modifier ou supprimer une règle ?",
+    "Mise en forme conditionnelle › Gérer les règles."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mise-en-forme-conditionnelle",
+  "mfc-barres-de-donnees",
+  "grande-valeur-petite-valeur",
+  "mfc-jeux-d-icones"
  ]
 }

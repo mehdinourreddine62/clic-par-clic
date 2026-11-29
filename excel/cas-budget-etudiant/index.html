@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Faire son budget étudiant sur Excel | Clic par clic</title>
-<meta name="description" content="Construire un budget complet : totaux, écarts, couleurs et graphique. Leçon Excel animée en 10 étapes, niveau débutant, gratuite.">
+<title>Faire un budget étudiant sur Excel : cas pratique</title>
+<meta name="description" content="Ce cas pratique construit un budget mensuel complet : SOMME pour les totaux, une soustraction pour l'écart entre prévu et réel, une mise en forme…">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/cas-budget-etudiant/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Faire son budget étudiant sur Excel | Clic par clic">
-<meta property="og:description" content="Construire un budget complet : totaux, écarts, couleurs et graphique. Leçon Excel animée en 10 étapes, niveau débutant, gratuite.">
+<meta property="og:title" content="Faire un budget étudiant sur Excel : cas pratique">
+<meta property="og:description" content="Ce cas pratique construit un budget mensuel complet : SOMME pour les totaux, une soustraction pour l'écart entre prévu et réel, une mise en forme…">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/cas-budget-etudiant/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <a class="dl" href="../../fichiers/excel/cas-budget-etudiant.xlsx" download="cas-budget-etudiant.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a><div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>SOMME · écart · % du total · SI · graphique</code></summary><dl><dt>Notions utilisées</dt><dd>SOMME, recopie, écart, références absolues, pourcentages, SI, mise en forme conditionnelle, graphique en secteurs</dd><dt>Durée</dt><dd>Environ 15 minutes en refaisant le fichier</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Un budget en colonnes : ce qui était prévu, ce qui a été dépensé, puis l'écart. Les montants du mois sont déjà saisis.</li><li>Commencez par les totaux : SOMME additionne le prévu.</li><li>Recopiez vers la droite pour le réel : 888 €, plus que prévu.</li><li>L'écart, c'est le réel moins le prévu. Positif : vous avez dépensé plus que prévu.</li><li>Une mise en forme conditionnelle colore en rouge les postes qui dépassent.</li><li>La part de chaque poste dans le total, avec le total figé par des $, au format %.</li><li>Ce qu'il reste à la fin du mois : les revenus moins les dépenses réelles.</li><li>Un SI affiche un message clair selon le reste.</li><li>Sélectionnez les postes, puis le réel avec Ctrl, et Insertion › Secteurs : la répartition saute aux yeux.</li><li>Tout est relié : corrigez une dépense, et totaux, écarts, couleurs et graphique suivent.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../cas-suivi-de-notes/"><b>Cas pratique : suivi de notes</b><small>Moyennes pondérées, mentions, classement et statistiques d'une classe.</small></a><a href="../cas-facture/"><b>Cas pratique : facture</b><small>Construire une facture complète : RECHERCHEV, remise, TVA et impression.</small></a><a href="../cas-analyse-de-ventes/"><b>Cas pratique : analyse de ventes</b><small>Nettoyer des données, puis les analyser avec un tableau croisé et un segment.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment faire un budget étudiant complet sur Excel ?</h2>
+      <p>Ce cas pratique construit un budget mensuel complet : SOMME pour les totaux, une soustraction pour l'écart entre prévu et réel, une mise en forme conditionnelle pour les dépassements, la part de chaque poste avec un total figé par $, le reste à vivre, un message avec SI et un graphique en secteurs. Tout reste relié : corriger une dépense met tout à jour.</p>
+      <h3>Le résultat</h3>
+      <p><code class="gx">=SI(H2&gt;=0;&quot;Budget tenu&quot;;&quot;Dépassement&quot;)</code></p>
+      <p>850 € prévus, 888 € dépensés : 38 € de plus que prévu. Avec 900 € de revenus, il reste 12 € : « Budget tenu ». Le loyer représente 51 % des dépenses.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>La part du total est fausse en recopiant</b>Le total n'est pas figé : écrivez =C2/$C$8.</li><li><b>Le graphique inclut le total</b>Sélectionnez seulement les postes et le réel, sans la ligne Total.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Peut-on télécharger le fichier ?</h4><p>Oui, le fichier d'exercice est proposé sous la leçon.</p><h4>Comment l'adapter à son propre budget ?</h4><p>Remplacez les postes et les montants : toutes les formules suivent.</p><h4>Comment suivre plusieurs mois ?</h4><p>Dupliquez la feuille pour chaque mois, puis additionnez-les avec SOMME sur plusieurs feuilles.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../somme/"><b>SOMME</b><small>Additionner une plage de cellules.</small></a><a href="../pourcentages/"><b>Pourcentages</b><small>Calculer une évolution et une part du total.</small></a><a href="../mise-en-forme-conditionnelle/"><b>Mise en forme conditionnelle</b><small>Colorer automatiquement les cellules selon leur valeur.</small></a><a href="../graphique-en-secteurs/"><b>Secteurs (camembert)</b><small>Montrer comment un total se répartit, et savoir quand l'éviter.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../lambda/"><small>← Précédente</small>LAMBDA : créer sa propre fonction</a><a class="nx" id="nextLesson" href="../cas-suivi-de-notes/"><small>Suivante →</small>Cas pratique : suivi de notes</a></nav>
   </main>
 </div>

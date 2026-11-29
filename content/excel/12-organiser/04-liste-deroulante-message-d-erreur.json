@@ -6,19 +6,113 @@
  "motsCles": "liste déroulante alerte d'erreur message de saisie validation refuser",
  "syntaxe": "Validation des données › Alerte d'erreur",
  "arguments": [
-  ["Alerte d'erreur","Le message affiché quand la saisie est refusée"],
-  ["Message de saisie","L'aide affichée quand on clique sur la cellule"]
+  [
+   "Alerte d'erreur",
+   "Le message affiché quand la saisie est refusée"
+  ],
+  [
+   "Message de saisie",
+   "L'aide affichée quand on clique sur la cellule"
+  ]
  ],
  "grille": [
-  ["Tâche","Statut"],
-  ["Devis","En cours"],
-  ["Facture",""],
-  ["Relance",""]
+  [
+   "Tâche",
+   "Statut"
+  ],
+  [
+   "Devis",
+   "En cours"
+  ],
+  [
+   "Facture",
+   ""
+  ],
+  [
+   "Relance",
+   ""
+  ]
  ],
+ "titreSeo": "Liste déroulante Excel : message d'erreur et d'aide",
  "etapes": [
-  {"c":"B3","f":"Fini","v":"","dd":{"at":"B3"},"retry":1,"msg":"Cette valeur ne correspond pas aux restrictions de validation des données définies pour cette cellule.","t":"Tapez une valeur absente de la liste : Excel la refuse."},
-  {"c":"B3","menu":"Validation des données › onglet <b>Alerte d'erreur</b>","rule":"Choisissez un statut dans la liste.","dd":{"at":"B3"},"t":"Ce message est peu clair. Dans l'onglet « Alerte d'erreur », écrivez le vôtre."},
-  {"c":"B3","f":"Fini","v":"","dd":{"at":"B3"},"retry":1,"msg":"Choisissez un statut dans la liste.","t":"La personne qui remplit le fichier comprend tout de suite quoi faire."},
-  {"c":"B3","menu":"Validation des données › onglet <b>Message de saisie</b>","rule":"Cliquez sur la flèche","dd":{"at":"B3"},"t":"L'onglet « Message de saisie » affiche une aide dès qu'on clique sur la cellule."}
+  {
+   "c": "B3",
+   "f": "Fini",
+   "v": "",
+   "dd": {
+    "at": "B3"
+   },
+   "retry": 1,
+   "msg": "Cette valeur ne correspond pas aux restrictions de validation des données définies pour cette cellule.",
+   "t": "Tapez une valeur absente de la liste : Excel la refuse."
+  },
+  {
+   "c": "B3",
+   "menu": "Validation des données › onglet <b>Alerte d'erreur</b>",
+   "rule": "Choisissez un statut dans la liste.",
+   "dd": {
+    "at": "B3"
+   },
+   "t": "Ce message est peu clair. Dans l'onglet « Alerte d'erreur », écrivez le vôtre."
+  },
+  {
+   "c": "B3",
+   "f": "Fini",
+   "v": "",
+   "dd": {
+    "at": "B3"
+   },
+   "retry": 1,
+   "msg": "Choisissez un statut dans la liste.",
+   "t": "La personne qui remplit le fichier comprend tout de suite quoi faire."
+  },
+  {
+   "c": "B3",
+   "menu": "Validation des données › onglet <b>Message de saisie</b>",
+   "rule": "Cliquez sur la flèche",
+   "dd": {
+    "at": "B3"
+   },
+   "t": "L'onglet « Message de saisie » affiche une aide dès qu'on clique sur la cellule."
+  }
+ ],
+ "guide": {
+  "question": "Comment personnaliser le message d'erreur d'une liste déroulante Excel ?",
+  "intro": "Une liste déroulante refuse par défaut toute valeur absente de la liste, avec un message peu clair. Dans Données › Validation des données, l'onglet Alerte d'erreur permet d'écrire votre propre titre et message ; l'onglet Message de saisie affiche une aide dès qu'on clique sur la cellule.",
+  "exemple": {
+   "titre": "Exemple",
+   "formule": "Validation des données › Alerte d'erreur",
+   "explication": "Message : « Choisissez un statut dans la liste : À faire, En cours ou Terminé. » La personne qui remplit comprend tout de suite quoi faire."
+  },
+  "erreurs": [
+   [
+    "La valeur fausse est acceptée",
+    "Le style d'alerte est Avertissement ou Informations : choisissez Arrêt pour bloquer."
+   ],
+   [
+    "Le message ne s'affiche pas",
+    "La valeur a été collée : la validation ne contrôle que ce qui est tapé."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on autoriser une autre valeur ?",
+    "Oui, avec le style Avertissement : Excel prévient mais laisse passer."
+   ],
+   [
+    "Comment repérer les valeurs invalides déjà saisies ?",
+    "Données › Validation des données › Entourer les données non valides."
+   ],
+   [
+    "Le message de saisie gêne-t-il ?",
+    "Il disparaît dès qu'on quitte la cellule ; gardez-le court."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "liste-deroulante",
+  "liste-deroulante-depuis-une-plage",
+  "proteger-une-feuille",
+  "mettre-sous-forme-de-tableau"
  ]
 }

@@ -8,19 +8,118 @@
  "ruban": true,
  "sansEnTete": true,
  "arguments": [
-  ["Un clic sur le pinceau","Applique la mise en forme une fois"],
-  ["Double-clic","La garde active pour plusieurs applications"],
-  ["Échap","Désactive le pinceau"]
+  [
+   "Un clic sur le pinceau",
+   "Applique la mise en forme une fois"
+  ],
+  [
+   "Double-clic",
+   "La garde active pour plusieurs applications"
+  ],
+  [
+   "Échap",
+   "Désactive le pinceau"
+  ]
  ],
  "grille": [
-  ["Produit","Prix","","Article","Tarif"],
-  ["Stylo","1,20 €","","Gomme","0,80 €"],
-  ["Cahier","3,50 €","","Règle","1,50 €"]
+  [
+   "Produit",
+   "Prix",
+   "",
+   "Article",
+   "Tarif"
+  ],
+  [
+   "Stylo",
+   "1,20 €",
+   "",
+   "Gomme",
+   "0,80 €"
+  ],
+  [
+   "Cahier",
+   "3,50 €",
+   "",
+   "Règle",
+   "1,50 €"
+  ]
  ],
+ "titreSeo": "Reproduire la mise en forme dans Excel (pinceau)",
  "etapes": [
-  {"c":"A1","tab":"Accueil","fmt":{"A1:B1":"h","A3:B3":"z"},"t":"Le premier tableau est mis en forme, le second non."},
-  {"c":"A1","sel":"A1:B3","drag":1,"tab":"Accueil","btn":"Reproduire la mise en forme","copy":"A1:B3","t":"Sélectionnez le modèle, puis cliquez sur le pinceau « Reproduire la mise en forme »."},
-  {"c":"D1","sel":"D1:E3","drag":1,"tab":"Accueil","copy":"","fmt":{"D1:E1":"h","D3:E3":"z"},"t":"Faites glisser sur l'autre tableau : il reçoit la même mise en forme, sans toucher aux valeurs."},
-  {"c":"D1","tab":"Accueil","btn":"Reproduire la mise en forme","t":"Double-cliquez sur le pinceau pour l'appliquer à plusieurs endroits à la suite."}
+  {
+   "c": "A1",
+   "tab": "Accueil",
+   "fmt": {
+    "A1:B1": "h",
+    "A3:B3": "z"
+   },
+   "t": "Le premier tableau est mis en forme, le second non."
+  },
+  {
+   "c": "A1",
+   "sel": "A1:B3",
+   "drag": 1,
+   "tab": "Accueil",
+   "btn": "Reproduire la mise en forme",
+   "copy": "A1:B3",
+   "t": "Sélectionnez le modèle, puis cliquez sur le pinceau « Reproduire la mise en forme »."
+  },
+  {
+   "c": "D1",
+   "sel": "D1:E3",
+   "drag": 1,
+   "tab": "Accueil",
+   "copy": "",
+   "fmt": {
+    "D1:E1": "h",
+    "D3:E3": "z"
+   },
+   "t": "Faites glisser sur l'autre tableau : il reçoit la même mise en forme, sans toucher aux valeurs."
+  },
+  {
+   "c": "D1",
+   "tab": "Accueil",
+   "btn": "Reproduire la mise en forme",
+   "t": "Double-cliquez sur le pinceau pour l'appliquer à plusieurs endroits à la suite."
+  }
+ ],
+ "guide": {
+  "question": "Comment copier la mise en forme d'une cellule à une autre dans Excel ?",
+  "intro": "Sélectionnez la cellule ou le tableau qui sert de modèle, cliquez sur le pinceau Accueil › Reproduire la mise en forme, puis faites glisser sur la zone à mettre en forme. Seule l'apparence est copiée : couleurs, bordures, police, format des nombres ; les valeurs ne changent pas. Un double-clic sur le pinceau permet de l'appliquer à plusieurs endroits.",
+  "exemple": {
+   "titre": "Astuce",
+   "formule": "Double-clic sur le pinceau",
+   "explication": "Le pinceau reste actif jusqu'à ce que vous appuyiez sur Échap : pratique pour plusieurs tableaux."
+  },
+  "erreurs": [
+   [
+    "Les valeurs ont changé",
+    "Vous avez fait un copier-coller : annulez avec Ctrl + Z et utilisez le pinceau."
+   ],
+   [
+    "La largeur des colonnes n'a pas suivi",
+    "Le pinceau sur des cellules ne copie pas la largeur : sélectionnez les colonnes entières du modèle."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on reproduire la mise en forme conditionnelle ?",
+    "Oui, elle est copiée avec le reste."
+   ],
+   [
+    "Existe-t-il un équivalent au clavier ?",
+    "Collage spécial › Formats : Ctrl + C, puis Ctrl + Alt + V et Formats."
+   ],
+   [
+    "Le pinceau existe-t-il dans Word et PowerPoint ?",
+    "Oui, au même endroit, dans l'onglet Accueil."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mettre-en-forme",
+  "mettre-sous-forme-de-tableau",
+  "coller-les-valeurs",
+  "raccourcis-mise-en-forme"
  ]
 }

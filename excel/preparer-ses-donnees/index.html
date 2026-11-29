@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bien préparer ses données dans Excel | Clic par clic</title>
-<meta name="description" content="Un tableau propre donne un graphique juste. Leçon Excel animée en 4 étapes, niveau débutant, gratuite.">
+<title>Préparer ses données avant de faire un graphique Excel</title>
+<meta name="description" content="Un graphique juste commence par un tableau propre : un bloc continu sans ligne ni colonne vide, une ligne de titres en haut, une seule information par…">
 <link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/preparer-ses-donnees/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Clic par clic">
-<meta property="og:title" content="Bien préparer ses données dans Excel | Clic par clic">
-<meta property="og:description" content="Un tableau propre donne un graphique juste. Leçon Excel animée en 4 étapes, niveau débutant, gratuite.">
+<meta property="og:title" content="Préparer ses données avant de faire un graphique Excel">
+<meta property="og:description" content="Un graphique juste commence par un tableau propre : un bloc continu sans ligne ni colonne vide, une ligne de titres en haut, une seule information par…">
 <meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/preparer-ses-donnees/">
 <meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,18 @@
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Un bloc continu, avec une ligne de titres</code></summary><dl><dt>Ligne de titres</dt><dd>Sert à nommer les axes et la légende</dd><dt>Bloc continu</dt><dd>Aucune ligne ni colonne vide au milieu</dd><dt>Total</dt><dd>À laisser hors de la sélection</dd></dl></details>
     <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Ce graphique est faussé : une ligne vide crée un trou, et le total écrase les autres barres.</li><li>Supprimez les lignes vides : les données doivent former un bloc continu.</li><li>Laissez le total hors de la sélection : ce n'est pas une catégorie comme les autres.</li><li>Gardez une ligne de titres : Excel s'en sert pour nommer les axes et la légende.</li></ol></details>
-    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../creer-un-graphique/"><b>Créer un graphique</b><small>Transformer un tableau en graphique en deux clics.</small></a><a href="../choisir-un-type-de-graphique/"><b>Choisir le bon type</b><small>Histogramme, courbe, secteurs ou barres : à chaque question son graphique.</small></a><a href="../elements-d-un-graphique/"><b>Les éléments d'un graphique</b><small>Titre, axes, étiquettes et légende : les afficher ou les masquer.</small></a></div></section>
+    <section class="guide">
+      <h2>Comment préparer ses données pour un graphique Excel ?</h2>
+      <p>Un graphique juste commence par un tableau propre : un bloc continu sans ligne ni colonne vide, une ligne de titres en haut, une seule information par colonne, et des nombres saisis comme nombres. Laissez les lignes de total en dehors de la sélection : elles écrasent les autres barres.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Un bloc continu, avec une ligne de titres</code></p>
+      <p>Ventes de janvier à mars (120, 90, 150) : avec une ligne vide et le total de 360 dans la sélection, le graphique montre un trou et une barre géante.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Une barre bien plus haute que les autres</b>La ligne de total est dans la sélection : sélectionnez sans elle.</li><li><b>Les titres deviennent une série de chiffres</b>La ligne de titres contient des nombres (années) : écrivez « Ventes 2026 ».</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Faut-il trier les données ?</h4><p>Seulement si l'ordre n'a pas de sens (villes, produits) ; jamais pour des mois.</p><h4>Les cellules fusionnées posent-elles problème ?</h4><p>Oui, évitez-les dans les données d'un graphique.</p><h4>Comment éviter de refaire la sélection ?</h4><p>Mettez les données sous forme de tableau : le graphique suivra les ajouts.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../creer-un-graphique/"><b>Créer un graphique</b><small>Transformer un tableau en graphique en deux clics.</small></a><a href="../choisir-un-type-de-graphique/"><b>Choisir le bon type</b><small>Histogramme, courbe, secteurs ou barres : à chaque question son graphique.</small></a><a href="../mettre-sous-forme-de-tableau/"><b>Mettre sous forme de tableau</b><small>Un vrai tableau : mise en forme, filtres et total automatiques.</small></a><a href="../graphique-qui-s-agrandit/"><b>Un graphique qui s'agrandit tout seul</b><small>Faire suivre le graphique quand on ajoute des données.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../creer-un-graphique/"><small>← Précédente</small>Créer un graphique</a><a class="nx" id="nextLesson" href="../choisir-un-type-de-graphique/"><small>Suivante →</small>Choisir le bon type</a></nav>
   </main>
 </div>
