@@ -34,6 +34,11 @@ subprocess.run(["pdftoppm", "-r", "110", "-png", f"{tmp}/l.pdf", f"{tmp}/ll"], c
 lp = sorted(glob.glob(f"{tmp}/ll-*.png")); assert len(lp) == 1, "la lettre doit tenir sur une page"
 webp(lp[0], "lettre-1.webp", 640)
 
+shutil.copy("src/modeles/compte-rendu-de-reunion.docx", f"{tmp}/c.docx")
+subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, f"{tmp}/c.docx"], check=True, capture_output=True)
+subprocess.run(["pdftoppm", "-r", "110", "-png", f"{tmp}/c.pdf", f"{tmp}/cc"], check=True)
+webp(sorted(glob.glob(f"{tmp}/cc-*.png"))[0], "compte-rendu-1.webp", 640)
+
 # ---------- PowerPoint ----------
 shutil.copy("src/modeles/soutenance-de-stage.pptx", f"{tmp}/s.pptx")
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, f"{tmp}/s.pptx"], check=True, capture_output=True)

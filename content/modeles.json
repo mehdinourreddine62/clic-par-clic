@@ -312,6 +312,92 @@
   ]
  },
  {
+  "id": "compte-rendu-de-reunion-word",
+  "logiciel": "word",
+  "fichier": "compte-rendu-de-reunion.docx",
+  "titre": "Modèle de compte rendu de réunion (Word)",
+  "court": "Compte rendu de réunion",
+  "titreSeo": "Modèle de compte rendu de réunion Word gratuit",
+  "resume": "Un compte rendu de réunion prêt à remplir sur une page : participants, ordre du jour, échanges et décisions point par point, relevé des actions avec responsable et échéance.",
+  "apercus": [
+   [
+    "compte-rendu-1.webp",
+    "Le compte rendu complet, avec les consignes en gris"
+   ]
+  ],
+  "contenu": [
+   [
+    "Informations pratiques en tableau : date et heure, lieu, animateur, rédacteur, liste de diffusion",
+    "word/inserer-un-tableau"
+   ],
+   [
+    "Participants présents, excusés et absents",
+    null
+   ],
+   [
+    "Ordre du jour, puis déroulement point par point : échanges, puis décision",
+    null
+   ],
+   [
+    "Titres de points en style Titre 2, pour les retrouver dans le volet de navigation",
+    "word/styles-de-titres"
+   ],
+   [
+    "Relevé des actions : action, responsable, échéance, statut",
+    null
+   ],
+   [
+    "En-tête avec le nom de l'organisation et pied de page « page 1 sur 2 » automatique",
+    "word/en-tetes-et-pieds-de-page"
+   ],
+   [
+    "Rappel pour l'envoi en PDF sous 48 heures",
+    "word/exporter-en-pdf"
+   ]
+  ],
+  "etapes": [
+   [
+    "Préparez-le avant la réunion",
+    "Remplissez l'objet, la date, les participants et l'ordre du jour : il ne reste que les échanges à noter."
+   ],
+   [
+    "Prenez des notes par point",
+    "Pour chaque point de l'ordre du jour, notez l'essentiel des échanges, puis la décision prise."
+   ],
+   [
+    "Remplissez le relevé des actions",
+    "Une ligne par action, avec un verbe (envoyer, préparer, contacter), une personne responsable et une date."
+   ],
+   [
+    "Relisez sur un ton neutre",
+    "À la 3e personne, sans jugement : « Le service propose… », « Il est décidé… ». Faites relire par l'animateur."
+   ],
+   [
+    "Envoyez en PDF",
+    "Dans les 48 heures, à toute la liste de diffusion : Fichier › Exporter › Créer un document PDF."
+   ]
+  ],
+  "lien": null,
+  "faq": [
+   [
+    "Quelle différence entre compte rendu et procès-verbal ?",
+    "Le compte rendu résume les échanges et les décisions pour informer. Le procès-verbal est un document officiel, plus formel, exigé pour certaines instances (assemblée générale, conseil d'administration)."
+   ],
+   [
+    "Faut-il tout noter pendant la réunion ?",
+    "Non : notez les idées principales, les décisions et les actions. Un compte rendu se lit en deux minutes ; il ne retranscrit pas chaque prise de parole."
+   ],
+   [
+    "Quel temps utiliser pour rédiger ?",
+    "Le présent ou le passé composé, à la 3e personne : « Le groupe valide le budget », « Il a été décidé de reporter le salon »."
+   ],
+   [
+    "Et si la réunion n'aboutit à aucune décision ?",
+    "Écrivez-le : « Point reporté à la prochaine réunion », et ajoutez si besoin une action pour préparer la décision."
+   ]
+  ]
+ },
+ {
   "id": "soutenance-de-stage-powerpoint",
   "logiciel": "powerpoint",
   "fichier": "soutenance-de-stage.pptx",
