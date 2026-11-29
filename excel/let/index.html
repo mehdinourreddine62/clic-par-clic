@@ -25,22 +25,24 @@
 <link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/app.css?v=5d68ed1e">
+<link rel="stylesheet" href="../../assets/app.css?v=d51ab1b5">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <div class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></div>
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
   <main id="lesson">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-dyn">Formules dynamiques</a><span aria-hidden="true">›</span><span>LET</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
     <div class="lhead">
-      <div class="meta"><span class="tag" style="--k:var(--k8)"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg>Formules dynamiques</span><span><span class="lvl" title="Avancé" aria-label="Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span> Avancé</span></div>
+      <div class="meta"><span class="tag" style="--k:var(--k8)"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg>Formules dynamiques</span><span><span class="lvl" role="img" title="Avancé" aria-label="Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span> Avancé</span></div>
       <h1>LET</h1>
       <p>Nommer un calcul pour ne l'écrire qu'une fois.</p>
       <p class="enl">En anglais : <b lang="en">LET</b> · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a></p>
     </div>
     <div class="win">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" hidden></div></div>
+      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
       <div class="stage"><div class="sheetwrap" id="sheetwrap"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
@@ -60,7 +62,7 @@
     <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>=LET(nom; valeur; calcul)</code></summary><dl><dt>nom</dt><dd>Le nom donné au calcul intermédiaire</dd><dt>valeur</dt><dd>Le calcul à nommer</dd><dt>calcul</dt><dd>La formule finale, qui utilise le nom</dd><dt>Version</dt><dd>Excel 2021 et Microsoft 365</dd></dl></details>
-    <details class="sx"><summary>Résumé écrit des étapes</summary><ol class="steps"><li>Remise de 10 % au-dessus de 100 € TTC. Le prix TTC est calculé trois fois : long et facile à mal recopier.</li><li>LET donne un nom au calcul, ici ttc. On l'écrit une fois, on l'utilise autant de fois que nécessaire.</li><li>Le résultat est identique, mais la formule se lit presque comme une phrase.</li><li>On peut nommer plusieurs calculs à la suite. Ces noms n'existent qu'à l'intérieur de la formule.</li></ol></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Remise de 10 % au-dessus de 100 € TTC. Le prix TTC est calculé trois fois : long et facile à mal recopier.</li><li>LET donne un nom au calcul, ici ttc. On l'écrit une fois, on l'utilise autant de fois que nécessaire.</li><li>Le résultat est identique, mais la formule se lit presque comme une phrase.</li><li>On peut nommer plusieurs calculs à la suite. Ces noms n'existent qu'à l'intérieur de la formule.</li></ol></details>
     <section class="guide">
       <h2>À quoi sert la fonction LET dans Excel ?</h2>
       <p>LET donne un nom à un calcul à l'intérieur d'une formule : on l'écrit une seule fois, puis on réutilise ce nom. La formule devient plus courte, plus lisible et plus rapide. Les noms n'existent qu'à l'intérieur de la formule. LET est disponible dans Excel 365 et 2021.</p>
@@ -77,8 +79,8 @@
   </main>
 </div>
 <script type="application/json" id="lesson-data">{"id":"let","g":[["Prix HT","TVA","Remise","Prix final"],["100","20 %","10 %",""],["80","20 %","10 %",""]],"s":[{"c":"D2","f":"=SI(A2*(1+B2)>100;A2*(1+B2)*(1-C2);A2*(1+B2))","v":"108","t":"Remise de 10 % au-dessus de 100 € TTC. Le prix TTC est calculé trois fois : long et facile à mal recopier."},{"c":"D2","f":"=LET(ttc;A2*(1+B2);SI(ttc>100;ttc*(1-C2);ttc))","v":"108","t":"LET donne un nom au calcul, ici ttc. On l'écrit une fois, on l'utilise autant de fois que nécessaire."},{"c":"D2","fill":{"D3":"96"},"t":"Le résultat est identique, mais la formule se lit presque comme une phrase."},{"c":"D2","t":"On peut nommer plusieurs calculs à la suite. Ces noms n'existent qu'à l'intérieur de la formule."}]}</script>
-<script src="../../assets/app.js?v=4acc518c"></script>
-<script src="../../assets/player.js?v=e345543b"></script>
+<script src="../../assets/app.js?v=9ca18093"></script>
+<script src="../../assets/player.js?v=3185ae50"></script>
 <footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
 </body>
 </html>

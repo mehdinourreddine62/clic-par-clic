@@ -189,6 +189,15 @@ Le lecteur `src/player-word.js` affiche des pages. Une leçon Word remplace `gri
 | `ctx` | Menu affiché sous le bouton `btn` : `{"items": ["…", "Modifier…"], "hot": 1}` ; le curseur clique sur l'élément `hot` |
 | `dialog` | Fenêtre de dialogue : `{"titre": "…", "lignes": [["Taille", "24"]], "hot": [0], "apercu": [[1, "I. Titre 1"]], "ok": true}`. Le curseur clique sur chaque ligne `hot` (la valeur passe de celle de l'étape précédente, ou de la troisième valeur de la ligne, à la nouvelle) ; `plus` : nombre de dernières lignes cachées derrière le bouton « Plus », puis sur OK si `ok`. Sans `ok`, la fenêtre reste ouverte pour l'étape suivante |
 
+## Accessibilité
+
+Vérifiée le 29 novembre 2026 avec axe-core (normes WCAG 2 A et AA), sans défaut sur 14 pages types, en mode clair et sombre. À conserver :
+- lien « Aller au contenu » en tête de page (`.skip`, cible `#contenu`), en-tête `<header class="topbar">`, contenu dans `<main>` ;
+- lien « Lire cette leçon en version texte » (`[data-open-text]`, visible au clavier seulement), qui ouvre `#etapes-texte` (toutes les étapes en texte) ;
+- couleur de rubrique en texte : `var(--kt)` (assombrie en mode clair pour le contraste), jamais `var(--k)` seule pour du texte ;
+- zones qui défilent (`#ribpanel`, `#wdoc`, `#wnav`) avec `tabindex="0"` et `aria-label` ;
+- texte masqué pour les lecteurs d'écran : classe `.sr-only`.
+
 ## Liens entre logiciels
 
 `content/liens-logiciels.json` liste des paires de leçons de logiciels différents (`["word/exporter-en-pdf", "powerpoint/exporter-en-pdf-powerpoint"]`). Chaque leçon de la paire affiche l'autre dans « Voir aussi », avec la mention « Dans Word », « Dans PowerPoint »… Une leçon d'un logiciel non publié n'est pas affichée ; un identifiant introuvable arrête la génération.

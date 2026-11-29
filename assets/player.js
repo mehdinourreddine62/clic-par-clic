@@ -78,7 +78,7 @@ function stateAt(les,i){
 }
 function build(les){
   const{C,R}=dims(les);curC=C;curR=R;
-  let h="<thead><tr><th class='corner'></th>";
+  let h="<thead><tr><th class='corner'><span class='sr-only'>Coin de la feuille</span></th>";
   for(let c=0;c<C;c++)h+=`<th data-c="${c}">${colName(c)}</th>`;
   h+="</tr></thead><tbody>";
   for(let r=0;r<R;r++){h+=`<tr data-r="${r+1}"><th data-r="${r}">${r+1}</th>`;

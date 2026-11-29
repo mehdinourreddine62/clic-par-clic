@@ -16,7 +16,7 @@ const readJson=f=>JSON.parse(fs.readFileSync(f,"utf8"));
 const VER={};const ver=n=>VER[n]??=(()=>{const src=n==="app.css"?"src/style.css":`src/${n}`;return fs.existsSync(src)?crypto.createHash("sha1").update(fs.readFileSync(src)).digest("hex").slice(0,8):"0";})();
 const write=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(f.endsWith(".html")){s=s.replace(/assets\/([\w-]+\.(?:css|js))"/g,(m,n)=>`assets/${n}?v=${ver(n)}"`);
     if(f!=="404.html")s=s.replace("</body>",`<footer class="sfoot"><a href="${SITE.url}mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>\n</body>`);}fs.writeFileSync(f,s);};
-const bars=n=>`<span class="lvl" title="${LV[n]}" aria-label="${LV[n]}">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`;
+const bars=n=>`<span class="lvl" role="img" title="${LV[n]}" aria-label="${LV[n]}">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`;
 const kbd=x=>x.split(" + ").map(k=>`<kbd>${esc(k)}</kbd>`).join(" + ");
 const ico=c=>`<svg viewBox="0 0 24 24">${c.icone}</svg>`;
 
@@ -108,8 +108,9 @@ ${FONTS}
 <link rel="stylesheet" href="${root}assets/app.css">
 ${SITE.goatcounter?`<script data-goatcounter="https://${SITE.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n`:""}</head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <div class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></div>
+  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
 `;}
 
 /* ---------- accueil ---------- */
@@ -129,7 +130,7 @@ function softHome({sw,cats,lessons,parcours:PARCOURS}){
 ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=>l.cat===c).length;return n?`<a class="tile" href="#theme-${c.id}" data-c="${c.id}" data-n="${n}" style="--k:var(--${c.couleur})"><span class="ico" aria-hidden="true">${ico(c)}</span><span class="tt"><b>${esc(c.nom)}</b><small>${n} leçon${n>1?"s":""}</small></span><span class="tp" aria-hidden="true"><i></i></span></a>`:"";}).join("\n")}
 </div></section>`).join("\n");
   const first=lessons[0];
-  return head({title,desc,url,root:"../",ld,extra:jsonld(crumbs),noindex:sw.disponible!==true})+`  <div id="home">
+  return head({title,desc,url,root:"../",ld,extra:jsonld(crumbs),noindex:sw.disponible!==true})+`  <main id="home">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>${esc(sw.nom)}</span></nav>
     <header class="hero">
       <h1>${sw.titreHero}</h1>
@@ -153,7 +154,7 @@ ${tiles}
 ${sections}
     <p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche.</p>
     </div>
-  </div>
+  </main>
 </div>
 <script src="../assets/app.js"></script>
 <script src="../assets/home.js"></script>
@@ -173,7 +174,7 @@ function rootHome(racine=false){
   const ld={"@context":"https://schema.org","@type":"WebSite",name:SITE.nom,alternateName:["Clic-par-clic","Clic par clic, leçons animées"],url:home,inLanguage:"fr",description:desc,publisher:{"@type":"Organization",name:SITE.nom,url:SITE.url,logo:`${SITE.url}assets/favicon-192.png`}};
   const verif=SITE.verificationGoogle?`<meta name="google-site-verification" content="${SITE.verificationGoogle}">\n`:"";
   const softs=SOFTS.map(sw=>{const c=LIVE.find(x=>x.sw===sw);
-    const inner=`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sw.icone}</svg></span><span class="sb"><b>${esc(sw.nom)}</b><span class="sd">${esc(sw.accroche)}</span><small>${c?`${c.lessons.length} leçons${c.parcours.length?` · ${c.parcours.length} parcours guidés`:""}`:"Bientôt disponible"}</small></span>`;
+    const inner=`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sw.icone}</svg></span><span class="sb"><b>${esc(sw.nom)}</b><span class="sd">${esc(sw.accroche)}</span><small>${c?`${c.lessons.length} leçons${c.parcours.length?` · ${c.parcours.length} parcours guidé${c.parcours.length>1?"s":""}`:""}`:"Bientôt disponible"}</small></span>`;
     return c?`<a class="soft" href="${sw.id}/" data-sw="${sw.id}" data-ids="${c.lessons.map(l=>l.id).join(" ")}" style="--k:var(--${sw.couleur})">${inner}<span class="tp" aria-hidden="true"><i></i></span></a>`
             :`<div class="soft soon" aria-disabled="true" style="--k:var(--${sw.couleur})">${inner}</div>`;}).join("\n");
   const results=LIVE.map(({sw,lessons})=>lessons.map(l=>`<a class="card" hidden href="${sw.id}/${l.id}/" data-id="${l.id}" data-sw="${sw.id}" data-s="${esc(norm(`${sw.nom} ${l.titre} ${l.resume} ${l.motsCles||""} ${l.cat.nom} ${(l.en||[]).map(f=>f.en).join(" ")}`))}"><span class="cn">${esc(l.titre)}</span><span class="cd">${esc(l.resume)}</span><span class="cf"><span class="swt" style="--k:var(--${sw.couleur})">${esc(sw.nom)} · ${esc(l.cat.nom)}</span><span>${l.etapes.length} étapes</span></span></a>`).join("\n")).join("\n");
@@ -189,7 +190,7 @@ function rootHome(racine=false){
     ${featL.length?`<section class="feat"><h2 class="lbl">Les leçons les plus consultées</h2><div class="cards">\n${featL.map(lessonCard).join("\n")}\n</div></section>`:""}
     ${featC.length?`<section class="feat"><h2 class="lbl">Cas pratiques</h2><div class="rgrid">\n${featC.map(caseCard).join("\n")}\n</div></section>`:""}`;
   const themes={};LIVE.forEach(({sw,cats})=>cats.forEach(c=>{if(!themes[c.id])themes[c.id]=sw.id;}));
-  return head({title,desc,url:home,root:"",ld,extra:(racine?`<base href="${SITE.url}">\n`:"")+verif})+`  <div id="root">
+  return head({title,desc,url:home,root:"",ld,extra:(racine?`<base href="${SITE.url}">\n`:"")+verif})+`  <main id="root">
     <header class="hero">
       <h1>Vos logiciels, <em>étape par étape.</em></h1>
       <p>Des leçons animées et gratuites : on voit le geste, puis on le refait. Choisissez un logiciel, ou cherchez directement ce qui vous bloque.</p>
@@ -205,7 +206,7 @@ ${softs}
     <section id="results" hidden><div class="cards">
 ${results}
     </div><p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche.</p></section>
-  </div>
+  </main>
 </div>
 <script type="application/json" id="themes">${JSON.stringify(themes)}</script>
 <script src="assets/app.js"></script>
@@ -251,6 +252,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
   if(l.ruban)data.rib=1;if(l.sansEnTete)data.nh=1;if(l.largeurs)data.w=l.largeurs;if(l.graphique)data.chart=l.graphique;
   return head({title,desc,url,root:"../../",ld,extra:`<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g,"\\u003c")}</script>\n`,noindex:sw.disponible!==true})+`  <main id="lesson">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">${esc(sw.nom)}</a><span aria-hidden="true">›</span><a href="../#theme-${c.id}">${esc(c.nom)}</a><span aria-hidden="true">›</span><span>${esc(l.titre)}</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
     <div class="lhead">
       <div class="meta"><span class="tag" style="--k:var(--${c.couleur})">${ico(c)}${esc(c.nom)}</span><span>${bars(l.niveau)} ${LV[l.niveau]}</span></div>
       <h1>${esc(l.titre)}</h1>
@@ -258,10 +260,10 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a></p>`:""}
     </div>
     ${isWord?`<div class="win wword${isPpt?" wppt":""}">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" hidden></div></div>
-      <div class="wstage"><aside class="wnav" id="wnav" hidden></aside><div class="wdoc" id="wdoc"></div><div class="keys" id="keys" hidden></div></div>
+      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="wstage"><aside class="wnav" id="wnav" tabindex="0" aria-label="Volet de gauche" hidden></aside><div class="wdoc" id="wdoc" tabindex="0" aria-label="Document"></div><div class="keys" id="keys" hidden></div></div>
       <div class="wstatus" id="wstatus"></div><div class="cursor" id="wcursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.6-4.2 3 7 2.9-1.2-3-6.9h6.3z"/></svg></div>`:`<div class="win${l.etapes.some(e=>e.pivot)?" haspv":""}">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" hidden></div></div>
+      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
       <div class="stage"><div class="sheetwrap" id="sheetwrap"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>`}
@@ -281,7 +283,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
     <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
     ${l.hasFile?`<a class="dl" href="../../fichiers/${sw.id}/${l.id}.xlsx" download="${l.id}.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a>`:""}<div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>${esc(l.syntaxe)}</code></summary><dl>${l.arguments.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></details>
-    <details class="sx"><summary>Résumé écrit des étapes</summary><ol class="steps">${l.etapes.map(s=>`<li>${s.t}</li>`).join("")}</ol></details>${guide}${also}
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps">${l.etapes.map(s=>`<li>${s.t}</li>`).join("")}</ol></details>${guide}${also}
     <nav class="lnav" aria-label="Leçons voisines">${prev?`<a href="../${prev.id}/"><small>← Précédente</small>${esc(prev.titre)}</a>`:""}${next?`<a class="nx" id="nextLesson" href="../${next.id}/"><small>Suivante →</small>${esc(next.titre)}</a>`:""}</nav>
   </main>
 </div>
@@ -297,7 +299,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
 const EXOS={};
 function exoTable(x){const w=Math.max(...x.grille.map(r=>r.length)),cols=[...Array(w)].map((_,i)=>String.fromCharCode(65+i));
   const all=[x.cible,...(x.recopie||[])];
-  return `<table class="xsheet"><thead><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${x.grille.map((r,ri)=>`<tr><th>${ri+1}</th>${cols.map((c,ci)=>{const k=c+(ri+1),v=r[ci]??"",num=/^-?[\d\s\u00a0,]+(€|%)?$/.test(String(v).trim())&&v!=="";
+  return `<table class="xsheet"><thead><tr><th><span class="sr-only">Coin</span></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${x.grille.map((r,ri)=>`<tr><th>${ri+1}</th>${cols.map((c,ci)=>{const k=c+(ri+1),v=r[ci]??"",num=/^-?[\d\s\u00a0,]+(€|%)?$/.test(String(v).trim())&&v!=="";
     return `<td data-k="${k}" class="${[num?"xn":"",k===x.cible?"xtarget":"",all.indexOf(k)>0?"xrec":"",ri===0?"xhead":""].join(" ").trim()}">${k===x.cible?"?":esc(v)}</td>`;}).join("")}</tr>`).join("")}</tbody></table>`;}
 function exercisePage(x,i,list,{sw}){
   const url=`${SITE.url}${sw.id}/${x.id}/`,next=list[i+1];

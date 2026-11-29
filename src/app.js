@@ -30,7 +30,7 @@ function kind(v){
   return["",v];
 }
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const bars=n=>`<span class="lvl" title="${LV[n]}" aria-label="${LV[n]}">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`;
+const bars=n=>`<span class="lvl" role="img" title="${LV[n]}" aria-label="${LV[n]}">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`;
 let seen=[];try{seen=JSON.parse(localStorage.getItem("cpc-seen")||"[]");}catch(e){}
 function markSeen(id){if(seen.includes(id))return;seen.push(id);try{localStorage.setItem("cpc-seen",JSON.stringify(seen));}catch(e){}}
 
@@ -116,3 +116,6 @@ window.cpcSayText=function(html){
   const L={0.75:["0,75×","lente"],1:["1×","normale"],1.5:["1,5×","rapide"]};
   const paint=()=>{b.textContent=L[SPD][0];b.setAttribute("aria-label","Vitesse "+L[SPD][1]+" : cliquer pour changer");b.title="Vitesse "+L[SPD][1];b.classList.toggle("on",SPD!==1);};
   paint();b.addEventListener("click",()=>{const n=SPD===1?1.5:SPD===1.5?0.75:1;setSpd(n);try{localStorage.setItem("cpc-vitesse",String(n));}catch(e){}paint();});})();
+
+/* accessibilité : le lien « version texte » ouvre et atteint le résumé écrit des étapes */
+document.addEventListener("click",e=>{const a=e.target.closest("[data-open-text]");if(!a)return;const d=document.getElementById("etapes-texte");if(!d)return;e.preventDefault();d.open=true;const s=d.querySelector("summary");s.focus();d.scrollIntoView({block:"start"});});

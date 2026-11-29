@@ -25,22 +25,24 @@
 <link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/app.css?v=5d68ed1e">
+<link rel="stylesheet" href="../../assets/app.css?v=d51ab1b5">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <div class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></div>
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
   <main id="lesson">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-graphiques">Graphiques</a><span aria-hidden="true">›</span><span>Couleurs et styles</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
     <div class="lhead">
-      <div class="meta"><span class="tag" style="--k:var(--k11)"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15.5 3.6a9 9 0 0 1 4.9 4.9h-4.9z"/></svg>Graphiques</span><span><span class="lvl" title="Débutant" aria-label="Débutant"><i class="on"></i><i class=""></i><i class=""></i></span> Débutant</span></div>
+      <div class="meta"><span class="tag" style="--k:var(--k11)"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15.5 3.6a9 9 0 0 1 4.9 4.9h-4.9z"/></svg>Graphiques</span><span><span class="lvl" role="img" title="Débutant" aria-label="Débutant"><i class="on"></i><i class=""></i><i class=""></i></span> Débutant</span></div>
       <h1>Couleurs et styles</h1>
       <p>Changer les couleurs et mettre une barre en évidence.</p>
       
     </div>
     <div class="win">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" hidden></div></div>
+      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
       <div class="stage"><div class="sheetwrap" id="sheetwrap"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
@@ -60,7 +62,7 @@
     <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Création de graphique › Modifier les couleurs</code></summary><dl><dt>Modifier les couleurs</dt><dd>Applique une palette à tout le graphique</dd><dt>Deux clics sur une barre</dt><dd>La sélectionne seule pour la colorer</dd><dt>Conseil</dt><dd>Une seule couleur forte, pour guider le regard</dd></dl></details>
-    <details class="sx"><summary>Résumé écrit des étapes</summary><ol class="steps"><li>Un clic sur le graphique fait apparaître l'onglet Création de graphique.</li><li>« Modifier les couleurs » applique une autre palette à tout le graphique.</li><li>Cliquez deux fois sur une barre pour la sélectionner seule, et gardez-lui une couleur vive.</li><li>Une seule couleur forte guide le regard. Évitez l'arc-en-ciel : il ne veut rien dire.</li></ol></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Un clic sur le graphique fait apparaître l'onglet Création de graphique.</li><li>« Modifier les couleurs » applique une autre palette à tout le graphique.</li><li>Cliquez deux fois sur une barre pour la sélectionner seule, et gardez-lui une couleur vive.</li><li>Une seule couleur forte guide le regard. Évitez l'arc-en-ciel : il ne veut rien dire.</li></ol></details>
     <section class="guide">
       <h2>Comment changer les couleurs d'un graphique Excel ?</h2>
       <p>Sélectionnez le graphique, puis Création de graphique › Modifier les couleurs pour changer toute la palette, ou Styles de graphique pour un autre rendu. Pour mettre une barre en évidence, cliquez deux fois sur elle (deux clics séparés) pour la sélectionner seule, puis choisissez une couleur de remplissage. Une seule couleur forte guide le regard.</p>
@@ -77,8 +79,8 @@
   </main>
 </div>
 <script type="application/json" id="lesson-data">{"id":"couleurs-du-graphique","g":[["Produit","Ventes"],["Stylos","320"],["Cahiers","210"],["Classeurs","140"],["Trousses","260"]],"s":[{"c":"A1","tab":"Création de graphique","chart":{"selected":1},"t":"Un clic sur le graphique fait apparaître l'onglet Création de graphique."},{"c":"A1","tab":"Création de graphique","btn":"Modifier les couleurs","chart":{"color":"r4"},"t":"« Modifier les couleurs » applique une autre palette à tout le graphique."},{"c":"A1","tab":"Création de graphique","chart":{"color":"r0","hi":0},"t":"Cliquez deux fois sur une barre pour la sélectionner seule, et gardez-lui une couleur vive."},{"c":"A1","tab":"Création de graphique","chart":{"selected":0},"t":"Une seule couleur forte guide le regard. Évitez l'arc-en-ciel : il ne veut rien dire."}],"parcours":[{"id":"rapport-et-memoire","t":"Préparer un rapport ou un mémoire","l":[["preparer-ses-donnees","Bien préparer ses données"],["choisir-un-type-de-graphique","Choisir le bon type"],["elements-d-un-graphique","Les éléments d'un graphique"],["titre-et-etiquettes","Titre et étiquettes"],["couleurs-du-graphique","Couleurs et styles"],["regler-les-axes","Régler les axes"],["mettre-en-forme","Mettre en forme un tableau"],["formats-de-nombre","Formats de nombre"],["tenir-sur-une-page","Faire tenir sur une page"],["repeter-les-titres","Répéter les titres sur chaque page"]]}],"rib":1,"chart":{"type":"col","labels":"A2:A5","series":["B2:B5"],"title":"Ventes par produit","at":"D2:H8"}}</script>
-<script src="../../assets/app.js?v=4acc518c"></script>
-<script src="../../assets/player.js?v=e345543b"></script>
+<script src="../../assets/app.js?v=9ca18093"></script>
+<script src="../../assets/player.js?v=3185ae50"></script>
 <footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
 </body>
 </html>

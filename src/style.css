@@ -46,7 +46,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 code,kbd{font-family:var(--f-mono);font-size:.88em}
 code{background:var(--head);padding:1px 5px;border-radius:4px}
 kbd{border:1px solid var(--line);border-bottom-width:2px;padding:0 5px;border-radius:4px;background:var(--surface)}
@@ -210,7 +210,7 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .sb b{font-family:var(--f-display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;line-height:1.1}
 .sd{font-size:.93rem}
 .sb small{font-size:.82rem;color:var(--muted);font-weight:500}
-.soft.started .sb small{color:var(--k);font-weight:600}
+.soft.started .sb small{color:var(--kt);font-weight:600}
 .soft.soon{opacity:.62}
 .soft.soon .sb small{font-style:italic}
 .soft .tp{position:absolute;left:0;right:0;bottom:0;height:5px}
@@ -218,8 +218,8 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .soft .tp i{display:block;height:100%;width:0;background:var(--k);transition:width .5s}
 #results .cards{margin-bottom:10px}
 .feat{margin-bottom:30px}
-.route.case.started .rn{color:var(--k)}
-.swt{color:var(--k);font-weight:600}
+.route.case.started .rn{color:var(--kt)}
+.swt{color:var(--kt);font-weight:600}
 .resume.off{display:none}
 #home .crumbs{margin-bottom:6px}
 .routes{margin-bottom:30px}
@@ -234,10 +234,10 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .rh small{font-size:.8rem;color:var(--muted)}
 .rd{font-size:.9rem;color:var(--ink);flex:1}
 .rf .rn{font-size:.8rem;color:var(--muted);font-weight:500}
-.route.started .rn{color:var(--k);font-weight:600}
+.route.started .rn{color:var(--kt);font-weight:600}
 .route .tp{position:absolute;left:0;right:0;bottom:0;height:4px}
 .route.started .tp{background:var(--grid)}
-#route .tag{color:var(--k)}
+#route .tag{color:var(--kt)}
 .rprog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;max-width:440px}
 .rprog .tp{flex:1;height:6px;border-radius:3px;background:var(--grid);overflow:hidden}
 .rprog .tile .tp i,.route .tp i{display:block;height:100%;width:0;background:var(--k);transition:width .5s}
@@ -250,7 +250,7 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .rlist li.done .rnum{font-size:0}
 .rlist li.done .rnum::after{content:"✓";font-size:.95rem}
 .rt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.rt b{font-family:var(--f-mono);font-size:.95rem;color:var(--k)}
+.rt b{font-family:var(--f-mono);font-size:.95rem;color:var(--kt)}
 .rt small{font-size:.86rem;color:var(--muted)}
 .rs{flex:none}
 .dl{display:inline-flex;align-items:center;gap:12px;margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 16px 10px 12px;text-decoration:none;max-width:100%}
@@ -275,7 +275,7 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .tt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tt b{font-family:var(--f-display);font-weight:800;font-size:1.04rem;line-height:1.15;letter-spacing:-.01em}
 .tt small{font-size:.8rem;color:var(--muted)}
-.tile.started .tt small{color:var(--k);font-weight:600}
+.tile.started .tt small{color:var(--kt);font-weight:600}
 .tile .tp{position:absolute;left:0;right:0;bottom:0;height:4px;background:transparent}
 .tile.started .tp{background:var(--grid)}
 .tp i{display:block;height:100%;width:0;background:var(--k);transition:width .5s}
@@ -293,7 +293,7 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:10px}
 .card{display:flex;flex-direction:column;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px 11px;text-decoration:none;min-width:0;transition:transform .15s,border-color .15s}
 .card:hover{border-color:var(--k);transform:translateY(-2px)}
-.cn{font-family:var(--f-mono);font-weight:600;font-size:.95rem;color:var(--k);overflow-wrap:anywhere}
+.cn{font-family:var(--f-mono);font-weight:600;font-size:.95rem;color:var(--kt);overflow-wrap:anywhere}
 .cd{font-size:.9rem;color:var(--ink);flex:1}
 .cf{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--muted);margin-top:4px}
 .cf .seen{color:var(--accent);font-weight:600}
@@ -307,7 +307,7 @@ a.soft:hover{border-color:var(--k);transform:translateY(-2px)}
 .back:hover{color:var(--ink)}
 .lhead{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.82rem;color:var(--muted)}
-.meta .tag{display:inline-flex;align-items:center;gap:6px;color:var(--k);font-weight:600}
+.meta .tag{display:inline-flex;align-items:center;gap:6px;color:var(--kt);font-weight:600}
 .meta .tag i{width:9px;height:9px;border-radius:2px;background:var(--k)}
 .lhead h1{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
 .lhead p{margin:0;color:var(--muted);font-size:1.02rem}
@@ -756,3 +756,16 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 @media (max-width:640px){.ppv{grid-template-columns:1fr 1fr;gap:6px}.ppv-notes{font-size:11px;padding:6px}.ppv-top b{font-size:13px}}
 .pe-tableau td,.pe-tableau th{height:3.6cqw}
 .wdoc.pshow .pmain{width:auto}
+
+/* accessibilité */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip,.sr-focus:focus{position:fixed!important;left:12px;top:12px;width:auto;height:auto;clip:auto;margin:0;overflow:visible;z-index:100;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip{transform:translateY(-200%)}
+.skip:focus{transform:none}
+#contenu:focus{outline:0}
+.wdoc:focus-visible,.wnav:focus-visible,.ribpanel:focus-visible{outline-offset:-3px}
+
+/* couleur de rubrique lisible en texte (contraste AA) : plus sombre en mode clair */
+*{--kt:color-mix(in srgb,var(--k) 68%,#000)}
+:root[data-theme="dark"] *{--kt:var(--k)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) *{--kt:var(--k)}}

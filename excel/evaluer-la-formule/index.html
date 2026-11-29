@@ -25,22 +25,24 @@
 <link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/app.css?v=5d68ed1e">
+<link rel="stylesheet" href="../../assets/app.css?v=d51ab1b5">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <div class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></div>
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
   <main id="lesson">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-erreurs">Erreurs et vérification</a><span aria-hidden="true">›</span><span>Évaluer une formule pas à pas</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
     <div class="lhead">
-      <div class="meta"><span class="tag" style="--k:var(--r1)"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Erreurs et vérification</span><span><span class="lvl" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span></div>
+      <div class="meta"><span class="tag" style="--k:var(--r1)"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Erreurs et vérification</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span></div>
       <h1>Évaluer une formule pas à pas</h1>
       <p>Regarder Excel calculer une formule, morceau par morceau.</p>
       
     </div>
     <div class="win">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" hidden></div></div>
+      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
       <div class="stage"><div class="sheetwrap" id="sheetwrap"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
@@ -60,7 +62,7 @@
     <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
     <div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>Formules › Évaluer la formule</code></summary><dl><dt>Évaluer</dt><dd>Remplace un morceau de la formule par sa valeur</dd><dt>Intérêt</dt><dd>Voir à quelle étape le calcul déraille</dd></dl></details>
-    <details class="sx"><summary>Résumé écrit des étapes</summary><ol class="steps"><li>Pour comprendre une formule compliquée, sélectionnez-la et ouvrez « Évaluer la formule ».</li><li>Chaque clic sur Évaluer remplace un morceau par sa valeur : B2 devient 14.</li><li>Puis le test est calculé : 14 est bien supérieur ou égal à 10, donc VRAI.</li><li>Et enfin le résultat. On voit exactement à quelle étape une formule se trompe.</li></ol></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Pour comprendre une formule compliquée, sélectionnez-la et ouvrez « Évaluer la formule ».</li><li>Chaque clic sur Évaluer remplace un morceau par sa valeur : B2 devient 14.</li><li>Puis le test est calculé : 14 est bien supérieur ou égal à 10, donc VRAI.</li><li>Et enfin le résultat. On voit exactement à quelle étape une formule se trompe.</li></ol></details>
     <section class="guide">
       <h2>Comment comprendre une formule Excel étape par étape ?</h2>
       <p>Formules › Évaluer la formule ouvre une fenêtre qui calcule la formule sélectionnée morceau par morceau : chaque clic sur Évaluer remplace la partie soulignée par sa valeur. On voit exactement à quelle étape une formule donne un résultat inattendu.</p>
@@ -77,8 +79,8 @@
   </main>
 </div>
 <script type="application/json" id="lesson-data">{"id":"evaluer-la-formule","g":[["Élève","Note","Résultat"],["Léa","14","Admis"]],"s":[{"c":"C2","tab":"Formules","btn":"Évaluer la formule","bar":"=SI(B2>=10;\"Admis\";\"Ajourné\")","t":"Pour comprendre une formule compliquée, sélectionnez-la et ouvrez « Évaluer la formule »."},{"c":"C2","bar":"=SI(B2>=10;\"Admis\";\"Ajourné\")","menu":"Évaluer la formule › \u003cb>Évaluer\u003c/b>","rule":"=SI(14>=10;\"Admis\";\"Ajourné\")","t":"Chaque clic sur Évaluer remplace un morceau par sa valeur : B2 devient 14."},{"c":"C2","bar":"=SI(B2>=10;\"Admis\";\"Ajourné\")","menu":"Évaluer la formule › \u003cb>Évaluer\u003c/b>","rule":"=SI(VRAI;\"Admis\";\"Ajourné\")","t":"Puis le test est calculé : 14 est bien supérieur ou égal à 10, donc VRAI."},{"c":"C2","bar":"=SI(B2>=10;\"Admis\";\"Ajourné\")","menu":"Évaluer la formule › \u003cb>Évaluer\u003c/b>","rule":"\"Admis\"","t":"Et enfin le résultat. On voit exactement à quelle étape une formule se trompe."}],"rib":1}</script>
-<script src="../../assets/app.js?v=4acc518c"></script>
-<script src="../../assets/player.js?v=e345543b"></script>
+<script src="../../assets/app.js?v=9ca18093"></script>
+<script src="../../assets/player.js?v=3185ae50"></script>
 <footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
 </body>
 </html>
