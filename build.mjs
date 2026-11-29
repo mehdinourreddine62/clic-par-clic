@@ -83,6 +83,7 @@ function fitTitle(full){const sfx=` | ${SITE.nom}`,ok=x=>x.length<=60;let b=full
   for(const f of steps){b=f(b);if(ok(b+sfx))return b+sfx;}
   if(ok(b))return b;const i=b.lastIndexOf(" : ");if(i>=20)b=b.slice(0,i);return ok(b+sfx)?b+sfx:b;}
 function ogImage(url){const m=SOFTS.find(x=>url.startsWith(SITE.url+x.id+"/"));return`${SITE.url}assets/${m&&fs.existsSync(`src/og/og-${m.id}.png`)?`og-${m.id}.png`:"og-site.png"}`;}
+const LOGO=`<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 function head({title,desc,url,root,ld,extra="",noindex=false}){title=fitTitle(title);
   return `<!doctype html>
 <html lang="fr">
@@ -117,7 +118,7 @@ ${SITE.goatcounter?`<script data-goatcounter="https://${SITE.goatcounter}.goatco
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true">${LOGO}</span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
 `;}
 
 /* ---------- accueil ---------- */
@@ -190,6 +191,15 @@ function toolsTile(){
   if(GLOSSAIRE.length)T.push(["glossaire/","?","Glossaire",`${GLOSSAIRE.length} mots d'Excel, Word, PowerPoint et de l'ordinateur, expliqués simplement.`]);
   if((ex.exercices||[]).length)T.push(["excel/exercices/","✎","Exercices Excel interactifs","Tapez la formule, le site corrige aussitôt."]);
   return`<section class="otile" aria-labelledby="outils-t"><h2 class="lbl" id="outils-t">Outils gratuits</h2><div class="ogrid">${T.map(([h,i,t,d])=>`<a class="ocard" href="${h}"><span class="oi" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="og" aria-hidden="true">→</span></a>`).join("")}</div></section>`;}
+/* démonstration animée de l'accueil (CSS seul, décorative) */
+const LEA=`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#e4eaf4"/><path d="M9 44c1-9 6-13 13-13s12 4 13 13z" fill="#2f4b7c"/><circle cx="22" cy="19" r="8.5" fill="#e9b99a"/><path d="M13 20c-1-8 4-12 9.5-12C29 8 32 12 31 20c-2-4-5-6-9-6.5-3 2.5-6 4.5-9 6.5zM13 20c-1 6 0 11 2 13l2-9zM31 20c1 6 0 11-2 13l-2-9z" fill="#3b2a22"/></svg>`;
+const DEMO=`<div class="hdemo" aria-hidden="true"><div class="hd-bar"><i></i><i></i><i></i><span>Démonstration</span></div>
+<div class="hd-fx"><b>B5</b><span class="f1">=SOMME(</span><span class="f2">=SOMME(B2:B4)</span></div>
+<div class="hd-grid"><table><colgroup><col style="width:30px"><col style="width:130px"><col></colgroup><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td><b>Poste</b></td><td><b>Montant</b></td></tr>
+<tr><th>2</th><td>Loyer</td><td class="n">450,00 €</td></tr><tr><th>3</th><td>Courses</td><td class="n">220,00 €</td></tr><tr><th>4</th><td>Transport</td><td class="n">60,00 €</td></tr>
+<tr><th>5</th><td><b>Total</b></td><td class="n hd-b5"><span class="c1">=SOMME(</span><span class="c2">=SOMME(B2:B4)</span><span class="c3">730,00 €</span></td></tr></table>
+<span class="hd-sel"></span><span class="hd-rip"></span><svg class="hd-cur" viewBox="0 0 24 24"><path d="M5 3v16l4-3.6 3 6.1 2.8-1.3-2.9-5.9 5.4-.3z"/></svg></div>
+<div class="hd-say">${LEA}<span><b>Léa</b> · Tapez =SOMME, sélectionnez B2 à B4, puis Entrée : le total s'affiche.</span></div></div>`;
 function rootHome(racine=false){
   /* racine : copie de l'accueil publiée à l'adresse principale du compte, pour que Google y lise le nom et l'icône du site */
   const ROOT=new URL(SITE.url).origin+"/",home=racine?ROOT:SITE.url;
@@ -218,11 +228,11 @@ function rootHome(racine=false){
     ${featC.length?`<section class="feat"><h2 class="lbl">Cas pratiques</h2><div class="rgrid">\n${featC.map(caseCard).join("\n")}\n</div></section>`:""}`;
   const themes={};LIVE.forEach(({sw,cats})=>cats.forEach(c=>{if(!themes[c.id])themes[c.id]=sw.id;}));
   return head({title,desc,url:home,root:"",ld,extra:(racine?`<base href="${SITE.url}">\n`:"")+verif})+`  <main id="root">
-    <header class="hero">
-      <h1>Vos logiciels, <em>étape par étape.</em></h1>
-      <p>Des leçons animées et gratuites : on voit le geste, puis on le refait. Choisissez un logiciel, ou cherchez directement ce qui vous bloque.</p>
-    </header>
-    <div class="tools"><input id="q" type="search" placeholder="Rechercher une leçon dans tous les logiciels…" aria-label="Rechercher une leçon"></div>
+    <header class="hero hdemo-wrap"><div class="htxt">
+      <h1>Vos logiciels, <em>clic par clic.</em></h1>
+      <p>Des leçons animées et gratuites : on voit le geste, puis on le refait. Excel, Word, PowerPoint et les bases de l'ordinateur.</p>
+      <div class="tools"><input id="q" type="search" placeholder="Rechercher : sommaire Word, RECHERCHEV, faire un PDF…" aria-label="Rechercher une leçon"></div>
+    </div>${DEMO}</header>
     <a class="resume" id="resume" href="${LIVE[0].sw.id}/" hidden><span><small>Continuer</small><b></b></span><span aria-hidden="true">→</span></a>
     <section id="softs"><h2 class="lbl">Choisir un logiciel</h2><div class="sgrid">
 ${softs}

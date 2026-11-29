@@ -261,3 +261,10 @@ Accueil général : sous la tuile des modèles, une section « Outils gratuits �
 ## Glossaire
 
 `content/glossaire.json` : une entrée par mot (`id`, `mot`, `logiciel` parmi excel, word, powerpoint, informatique, `court` (une phrase, sert de description et dans la recherche), `definition`, `exemple`, `lies` (ids d'autres mots), `lecons` (`logiciel/idLeçon`, au moins une), `motsCles` (synonymes pour la recherche)). Le générateur produit `/glossaire/<id>/` et l'index `/glossaire/` (avec un filtre), ajoute les mots en tête des résultats de la recherche de l'accueil, une carte dans « Outils gratuits », et une ligne « Glossaire : … » sous le guide de chaque leçon citée dans `lecons`. Un mot lié ou une leçon introuvable arrête la génération.
+
+## Identité visuelle (29 novembre 2026)
+
+Direction « bleu nuit » choisie par le propriétaire : couleur du site `--accent` #2f4b7c (clair) / #8fb0da (sombre), fonds gris-bleu (`--bg`, `--line`, `--muted` dans `src/style.css`). Les fenêtres des leçons (`.win`) et les feuilles d'exercice (`.xsheet`) gardent le vert d'Excel : elles redéfinissent `--accent` pour imiter le logiciel ; ne pas les rattacher à la couleur du site.
+Logo : curseur de souris avec onde de clic dans un carré bleu nuit (`LOGO` dans build.mjs, `src/favicon.svg`), nom « Clic par <span>clic</span> ». Accroche : « Vos logiciels, clic par clic. » et « Excel, clic par clic. »… (`titreHero` dans `content/logiciels.json`).
+Accueil : démonstration animée en CSS seul (`DEMO` dans build.mjs, styles `.hdemo` / `hd-*`), décorative (`aria-hidden`), à l'arrêt si l'utilisateur réduit les animations, masquée sous 380 px. Léa Martin y apparaît en avatar (`LEA`). Pas de mention « créé par un enseignant » (choix du propriétaire).
+Icônes PNG et images de partage : `node outils/images_site.js` les redessine (`src/favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png`, `src/og/og-*.png`).
