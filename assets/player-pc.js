@@ -10,6 +10,7 @@ const APPS={
    "Explorateur de fichiers":[["Créer",["Nouveau"]],["Presse-papiers",["Couper","Copier","Coller"]],["Organiser",["Renommer","Supprimer"]],["Compressé",["Extraire tout"]],["Affichage",["Trier","Afficher"]]]}},
  navigateur:{nom:"Chrome"},
  drive:{nom:"Google Drive"},
+ onedrive:{nom:"OneDrive"},
  bureau:{nom:"Bureau"},
  assist:{nom:"Ancrage"},
  gmail:{nom:"Gmail"}
@@ -40,6 +41,8 @@ function stateAt(i){
     if(s.lecture!==undefined)st.lecture=s.lecture;
     if(s.gvue)st.gvue=s.gvue;
     if(s.sig!==undefined)st.sig=s.sig;
+    (s.sync?Object.entries(s.sync):[]).forEach(([id,v])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.sync=v;});
+    (s.partage?Object.entries(s.partage):[]).forEach(([id,v])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.type=v;});
     (s.renomme?Object.entries(s.renomme):[]).forEach(([id,nom])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.nom=nom;});
     ls(s.fichierSuppr).forEach(id=>{st.fichiers=st.fichiers.filter(x=>x.id!==id);});
     if(s.edit!==undefined)st.edit=s.edit;
@@ -53,13 +56,15 @@ function stateAt(i){
 /* ---------- rendu ---------- */
 const FICO={dossier:"📁",docx:"W",pdf:"PDF",xlsx:"X",pptx:"P",zip:"ZIP",jpg:"IMG"};
 const fico=t=>`<span class="pcfi pcfi-${t}" aria-hidden="true">${FICO[t]||"•"}</span>`;
+const CLOUD='<svg viewBox="0 0 16 12" width="14" height="11"><path d="M4.5 11h7.3a3.2 3.2 0 0 0 .4-6.4A4.3 4.3 0 0 0 4 4.2 3.4 3.4 0 0 0 4.5 11z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+const SYNC={nuage:"Disponible en ligne",local:"Disponible sur cet appareil",toujours:"Toujours disponible sur cet appareil"};
 const BAR=[["explorateur","📁","Explorateur de fichiers"],["navigateur","🌐","Chrome"],["word","W","Word"]];
-function listHtml(st,sel){return st.fichiers.map(f=>`<div class="pcrow${sel.has(f.id)?" psel":""}" data-e="${f.id}">${fico(f.t)}<span class="pcn${st.edit===f.id?" pcedit":""}">${esc(f.nom)}</span><span>${esc(f.date||"")}</span><span>${esc(f.type||"")}</span></div>`).join("")||`<p class="pcvide">Ce dossier est vide.</p>`;}
+function listHtml(st,sel){return st.fichiers.map(f=>`<div class="pcrow${sel.has(f.id)?" psel":""}" data-e="${f.id}">${fico(f.t)}<span class="pcn${st.edit===f.id?" pcedit":""}">${esc(f.nom)}${f.sync?`<i class="pcsync pcs-${f.sync}" title="${SYNC[f.sync]}" aria-hidden="true">${f.sync==="nuage"?CLOUD:"✓"}</i>`:""}</span><span>${esc(f.date||"")}</span><span>${esc(f.type||"")}</span></div>`).join("")||`<p class="pcvide">Ce dossier est vide.</p>`;}
 function winOf(st,s,app){
   const sel=new Set(ls(s.sel));
   if(app==="word")return`<div class="pcwin pc-word"><div class="pctitle" data-pv="titre"><span class="pcapp pcapp-w">W</span><b>${esc(st.titre)} – Word</b></div><div class="pcwbody"><div class="pcpage" data-pv="page">${st.texte.map((p,k)=>typeof p==="object"?`<div class="pccap" data-e="img-capture"><span>Capture d'écran</span></div>`:`<p class="${k?"":"pch"}">${esc(p)}</p>`).join("")}</div></div></div>`;
   if(app==="explorateur"){
-    const places=["Accueil","Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)","Corbeille"];
+    const places=["Accueil",...(cur.doc.onedrive?["OneDrive - Personnel"]:[]),"Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)","Corbeille"];
     return`<div class="pcwin pc-explo"><div class="pctitle"><span class="pcapp">📁</span><b>${esc(st.chemin[st.chemin.length-1])}</b></div>
     <div class="pcaddr"><span data-pv="chemin">${st.chemin.map(esc).join(" › ")}</span><span class="pcxs" data-e="x-recherche">🔍 ${st.recherche?esc(st.recherche):"Rechercher"}</span></div>
     <div class="pcxbody"><ul class="pcnav">${places.map(p=>`<li data-b="nav-${p}"${st.chemin.includes(p)?' class="on"':""}>${esc(p)}</li>`).join("")}</ul>
@@ -69,6 +74,9 @@ function winOf(st,s,app){
   if(app==="drive")return`<div class="pcwin pc-web pc-gmail"><div class="pcbrowser"><span class="pctab">Mon Drive – Google Drive</span><div class="pcurl">drive.google.com</div></div>
     <div class="pcg"><div class="pcgside"><span class="pcgnew" data-e="d-nouveau">＋ Nouveau</span><ul><li class="on">Mon Drive</li><li>Partagés avec moi</li><li>Récents</li><li>Corbeille</li></ul></div>
     <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Taille</span></div>${listHtml(st,sel)}</div></div></div>`;
+  if(app==="onedrive")return`<div class="pcwin pc-web pc-gmail pc-od"><div class="pcbrowser"><span class="pctab">Mes fichiers – OneDrive</span><div class="pcurl">onedrive.live.com</div></div>
+    <div class="pcg"><div class="pcgside"><span class="pcgnew" data-e="o-nouveau">＋ Ajouter nouveau</span><ul><li class="on">Mes fichiers</li><li>Récents</li><li>Partagés</li><li>Corbeille</li></ul></div>
+    <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Partage</span></div>${listHtml(st,sel)}</div></div></div>`;
   if(app==="gmail"){const c=st.compose,L=st.lecture!==null&&st.lecture!==undefined?st.mails[st.lecture]:null;
     let main;
     if(st.gvue==="parametres")main=`<div class="pcgset" data-pv="parametres"><div class="pcgtabs"><b>Général</b><span>Libellés</span><span>Boîte de réception</span><span>Comptes</span></div><div class="pcgsig"><small>Signature</small><span class="pcgbtn" data-e="g-sig-creer">＋ Créer</span><div class="pcgsigt" data-e="g-sig">${esc(st.sig||"Aucune signature").replace(/\n/g,"<br>")}</div><small>Pour les nouveaux e-mails : ${st.sig?"Ma signature":"Aucune signature"}</small></div><span class="pcgsend pcgsave" data-e="g-sig-ok">Enregistrer les modifications</span></div>`;
@@ -102,7 +110,7 @@ function renderDoc(st,s,prev){
     if(JSON.stringify(prev.chemin)!==JSON.stringify(st.chemin)){const t=doc.querySelector('[data-pv="chemin"]');if(t)t.classList.add("pop");}
     if(prev.compose&&st.compose){["a","objet","corps"].forEach(k=>{if(prev.compose[k]!==st.compose[k]){const t=doc.querySelector(`[data-e="g-${k==="corps"?"corps":k}"]`);if(t)t.classList.add("pop");}});}
   }
-  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${BAR.map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}<span class="pcclock">14:35</span>`;
+  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${BAR.map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive","onedrive"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}${cur.doc.onedrive?`<span class="pctask pcod" data-b="tache-onedrive" title="OneDrive">${CLOUD}</span>`:""}<span class="pcclock">14:35</span>`;
   const ts=$(".wstage");let to=document.getElementById("wtoast");if(s.toast){if(!to){to=document.createElement("div");to.id="wtoast";to.className="wtoast";ts.appendChild(to);}to.textContent=s.toast;to.hidden=false;to.classList.remove("in");void to.offsetWidth;to.classList.add("in");}else if(to)to.hidden=true;
 }
 

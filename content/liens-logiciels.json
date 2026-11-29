@@ -70,5 +70,21 @@
  [
   "excel/rechercher-et-remplacer",
   "word/rechercher-remplacer-word"
+ ],
+ [
+  "powerpoint/preparer-a-plusieurs-powerpoint",
+  "word/rediger-a-plusieurs-word"
+ ],
+ [
+  "informatique/partager-un-lien-onedrive",
+  "word/rediger-a-plusieurs-word"
+ ],
+ [
+  "word/restaurer-une-version-word",
+  "informatique/enregistrer-sur-onedrive"
+ ],
+ [
+  "informatique/enregistrer-sur-onedrive",
+  "excel/travailler-a-plusieurs"
  ]
 ]

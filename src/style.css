@@ -1100,3 +1100,24 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .qfc a{margin-top:auto;font-size:.88rem;font-weight:600}
 @media (max-width:420px){.qfl{grid-template-columns:1fr}}
 @media (max-width:640px){.qfn{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.qfn .chip{flex:none}}
+.ribbon .wright{margin-left:auto;position:sticky;right:0;display:flex;align-items:center;gap:5px;padding-left:10px;background:var(--surface)}
+.wav{width:22px;height:22px;border-radius:50%;background:var(--pc);color:#fff;font-size:.62rem;font-weight:700;display:inline-grid;place-items:center;letter-spacing:.02em}
+.wshare{border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:2px 10px;font-weight:600;font-size:.76rem}
+.wb[data-pr]{position:relative;box-shadow:-3px 0 0 var(--pc)}
+.wprf{position:relative;display:inline-block;margin-right:5px;vertical-align:1px;left:0;top:0;background:var(--pc);color:#fff;font:600 9px/1 system-ui,sans-serif;padding:3px 5px;border-radius:3px 3px 3px 0;white-space:nowrap;text-indent:0;font-style:normal}
+.wment{color:#1a5fb4;font-weight:600}
+.wassign{display:block;margin-top:3px;font-size:.92em;color:#555;font-style:italic}
+.wver{position:absolute;right:0;top:0;bottom:0;width:min(230px,62%);background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 20px -12px rgba(0,0,0,.35);padding:10px;z-index:6;font-size:.8rem;overflow:hidden;animation:keyin .3s ease-out}
+.wver>b{display:block;margin-bottom:8px;font-size:.85rem}
+.wv{padding:7px 8px;border-radius:6px;border:1px solid transparent;margin-bottom:4px;display:flex;flex-direction:column;gap:2px}
+.wv small{color:var(--muted)}
+.wv.on{background:var(--accent-soft);border-color:var(--accent)}
+.wvr{align-self:flex-start;margin-top:4px;background:var(--accent);color:#fff;border-radius:5px;padding:2px 10px;font-weight:600}
+.pthumb.ppr{position:relative}
+.pthumb.ppr .pmini{box-shadow:0 0 0 2px var(--pc)}
+.ppav{position:absolute;right:-3px;top:-5px;width:18px;height:18px;font-size:.55rem;z-index:2;box-shadow:0 0 0 2px var(--surface)}
+.pcsync{font-style:normal;margin-left:6px;font-size:.8em;display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;vertical-align:-1px}
+.pcs-nuage{color:#2b6cb0;width:16px}
+.pcs-local{color:#1f8a46;border:1.3px solid #1f8a46;font-size:.62em}
+.pcs-toujours{background:#1f8a46;color:#fff;font-size:.62em}
+.pcod{color:#2b6cb0}

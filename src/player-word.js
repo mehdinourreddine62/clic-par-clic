@@ -1,7 +1,7 @@
 /* Lecteur animé d'une leçon Word : une page de traitement de texte, le ruban, le volet de navigation */
 const W_TABS=["Fichier","Accueil","Insertion","Conception","Mise en page","Références","Révision","Affichage"];
 const W_RIB={
- "Fichier":[["Fichier",["Informations","Ouvrir","Enregistrer sous","Exporter","Imprimer","Options"]]],
+ "Fichier":[["Fichier",["Informations","Historique des versions","Ouvrir","Enregistrer sous","Exporter","Imprimer","Options"]]],
  "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["Police","Taille","G","I","S","Couleur"]],["Paragraphe",["Puces","Numérotation","Liste à plusieurs niveaux","Aligner à gauche","Centrer","Justifier","Interligne","Afficher tout"]],["Styles",["Normal","Titre","Titre 1","Titre 2","Titre 3"]],["Édition",["Rechercher","Remplacer"]]],
  "Insertion":[["Pages",["Page de garde","Saut de page"]],["Tableaux",["Tableau"]],["Illustrations",["Images","Formes","Graphique"]],["Liens",["Lien","Renvoi"]],["En-tête et pied de page",["En-tête","Pied de page","Numéro de page"]],["Texte",["Objet"]]],
  "Conception":[["Mise en forme du document",["Thèmes","Couleurs","Polices"]]],
@@ -17,7 +17,7 @@ const W_RIB={
 const HEAD={titre1:1,titre2:2,titre3:3};
 /* apparence par défaut des styles (taille en points, comme dans Word) */
 const DEFS={titre1:{taille:20,couleur:"#0f4761"},titre2:{taille:16,couleur:"#0f4761"},titre3:{taille:14,couleur:"#0f4761"}};
-let cur=null,idx=0,playing=false,running=false,token=0,curDefs=clone0(DEFS),curSuivi=false;
+let cur=null,idx=0,playing=false,running=false,token=0,curDefs=clone0(DEFS),curSuivi=false,curCo=null;
 function clone0(o){return JSON.parse(JSON.stringify(o));}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clone=clone0;
@@ -51,7 +51,7 @@ function pageNo(st,p){const k=secOf(st,p),x=st.secs[k];if(k>0&&x.debut)return x.
 function showNum(st,p){const k=secOf(st,p);return secNum(st,k)&&!(k===0&&p===1&&st.footer&&st.footer.first);}
 function stateAt(i){
   const d=cur.doc,st={pages:clone(d.pages),nav:!!d.nav,footer:d.footer?clone(d.footer):null,header:d.entete?clone(d.entete):null,edit:false,marques:!!d.marques,
-    marges:{haut:2.5,bas:2.5,gauche:2.5,droite:2.5,...(d.marges||{})},secs:[{page:1},...clone(d.sections||[])],defs:clone(DEFS),num:d.numerotation?clone(d.numerotation):null,toc:null,tof:null,sources:clone(d.sources||{}),suivi:false,pdf:false,mot:null};
+    marges:{haut:2.5,bas:2.5,gauche:2.5,droite:2.5,...(d.marges||{})},secs:[{page:1},...clone(d.sections||[])],defs:clone(DEFS),num:d.numerotation?clone(d.numerotation):null,toc:null,tof:null,sources:clone(d.sources||{}),suivi:false,pdf:false,mot:null,presence:clone(d.presence||{}),co:d.coauteurs?clone(d.coauteurs):null,ver:null};
   for(const[k,v]of Object.entries(d.styles||{}))st.defs[k]={...st.defs[k],...v};
   if(d.tocAuto)st.toc=headings(st);
   if(d.tofAuto)st.tof=figures(st);
@@ -72,6 +72,9 @@ function stateAt(i){
     for(const[id,v]of Object.entries(s.sources||{}))st.sources[id]=clone(v);
     if(s.accepter)st.pages.flat().forEach(b=>{if(!b.ins)return;b.ins.filter(x=>x.t==="rempl").forEach(x=>{b.txt=b.txt.replace(x.mot,x.par);});b.ins=b.ins.filter(x=>x.t!=="rempl");});
     if(s.suivi!==undefined)st.suivi=!!s.suivi;
+    for(const[id,v]of Object.entries(s.presence||{})){if(v)st.presence[id]=v;else delete st.presence[id];}
+    if(s.versions!==undefined)st.ver=s.versions?clone(s.versions):null;
+    if(s.coauteurs!==undefined)st.co=s.coauteurs?clone(s.coauteurs):null;
     if(s.pdf!==undefined)st.pdf=!!s.pdf;
     for(const[id,o]of Object.entries(s.orient||{})){const f=findBlock(st,id);if(f)f.b.orient=o;}
     ls(s.show).forEach(id=>{const f=findBlock(st,id);if(f)f.b.hide=false;});
@@ -122,8 +125,8 @@ function blockHtml(st,b,nm,nn){const C=`class="wb w-${b.s||"normal"} %C%" data-b
   if(b.s==="tableau")return`<div ${C}><table class="wtab ts-${b.tstyle||"grille"}${b.ajuste?" wfit":""}">${(b.lignes||[]).map((r,k)=>`<tr>${r.map(c=>k?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
   if(b.s==="image")return`<div ${C} style="${b.habillage==="carre"?`float:right;width:${b.largeur||50}%;margin:2px 0 4px 10px`:`text-align:center`}"><div class="wimg" style="width:${b.habillage==="carre"?100:(b.largeur||100)}%">${IMG[b.img]||""}</div></div>`;
   if(b.s==="legende"){const f=figures(st).find(x=>x.id===b.id);return`<p ${C}>Figure ${f?f.n:"?"} : ${esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
-  const n=nm.get(b.id);
-  return`<p ${C} style="${look(st,b)}">${n?`<span class="wnum">${n}</span>`:""}${b.ins||st.marques||st.mot&&st.mot[0]===b.id?richText(st,b,nn,st.mot&&st.mot[0]===b.id?st.mot[1]:null):esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
+  const n=nm.get(b.id),pr=st.presence[b.id]&&(st.co||[]).find(x=>x.ini===st.presence[b.id]);
+  return`<p ${C} style="${look(st,b)}${pr?`--pc:${pr.c}`:""}"${pr?' data-pr="1"':""}>${pr?`<span class="wprf" aria-hidden="true">${esc(pr.ini)}</span>`:""}${n?`<span class="wnum">${n}</span>`:""}${b.ins||st.marques||st.mot&&st.mot[0]===b.id?richText(st,b,nn,st.mot&&st.mot[0]===b.id?st.mot[1]:null):esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
 function renderDoc(st,s,prev){
   const sel=new Set(ls(s.sel)),nm=numMap(st),nn=noteNums(st);
   const pm=prev&&numMap(prev),pn=prev&&noteNums(prev);
@@ -140,7 +143,7 @@ function renderDoc(st,s,prev){
       body+=`<div class="wnotes">${notes.map(x=>`<div class="wnote${pt&&!pt.has(x.id+"|"+nn.get(x.id)+"|"+x.txt)?" pop":""}" data-nt="${x.id}"><sup>${nn.get(x.id)}</sup> ${esc(x.txt||"")}</div>`).join("")}</div>`;}
     const coms=vis.flatMap(b=>(b.ins||[]).filter(x=>x.t==="com"));
     const pc=prev?new Set(prev.pages.flat().flatMap(b=>(b.ins||[]).filter(x=>x.t==="com").map(x=>x.id))):null;
-    const comHtml=coms.length?`<div class="wcoms">${coms.map(x=>`<div class="wcom${pc&&!pc.has(x.id)?" pop":""}" data-nt="${x.id}"><b>${esc(x.auteur||"")}</b>${esc(x.txt||"")}</div>`).join("")}</div>`:"";
+    const comHtml=coms.length?`<div class="wcoms">${coms.map(x=>`<div class="wcom${pc&&!pc.has(x.id)?" pop":""}" data-nt="${x.id}"><b>${esc(x.auteur||"")}</b>${esc(x.txt||"").replace(/@([A-ZÉ][a-zéèëïç]+(?: [A-ZÉ][a-zéèëïç]+)?)/g,'<span class="wment">@$1</span>')}${x.assigne?`<small class="wassign">Attribué à ${esc(x.assigne)}</small>`:""}${x.resolu?`<small class="wassign">✓ Résolu</small>`:""}</div>`).join("")}</div>`:"";
     const p=pi+1,land=pg.some(b=>b.orient==="paysage");
     const fh=foot(st,p),pfh=prev&&prev.pages.length>=p?foot(prev,p):fh,hh=head(st,p),phh=prev&&prev.pages.length>=p?head(prev,p):hh;
     const m=st.marges,ins=`${(m.haut*20).toFixed(0)}px ${(m.droite*19.2).toFixed(0)}px ${(m.bas*21.6).toFixed(0)}px ${(m.gauche*19.2).toFixed(0)}px`;
@@ -149,7 +152,9 @@ function renderDoc(st,s,prev){
     return`<div class="wpage${st.edit?" wedit":""}${land?" wland":""}${coms.length?" wcomp":""}" data-p="${p}">${comHtml}<div class="whead${hh!==phh?" pop":""}" data-h="${p}">${st.edit?`<small class="wtag">En-tête${sn}</small>`:""}${hh}</div><div class="wbody${mpop}" style="inset:${ins}">${body}</div><div class="wfoot${fh!==pfh?" pop":""}" data-f="${p}">${st.edit?`<small class="wtag">Pied de page${sn}</small>${same}`:""}${fh}</div></div>`;
   }).join("");
   const doc=$("#wdoc");doc.innerHTML=`${st.pdf?`<div class="wpdfbar"><b>PDF</b>${esc(cur.doc.pdfNom||"Document.pdf")}<span>Page 1 sur ${st.pages.length}</span></div>`:""}<div class="wpages">${pages}</div>`;doc.classList.toggle("wpdf",!!st.pdf);
-  curSuivi=!!st.suivi;
+  curSuivi=!!st.suivi;curCo=st.co;
+  {let v=document.getElementById("wver");const V=st.ver;if(V){if(!v){v=document.createElement("aside");v.id="wver";v.className="wver";$(".wstage").appendChild(v);}
+    v.innerHTML=`<b>Historique des versions</b>${V.liste.map(([d,a],k)=>`<div class="wv${k===V.hot?" on":""}" data-b="ver-${k}"><span>${esc(d)}</span><small>${esc(a)}</small>${k===V.hot&&V.restaurer?'<span class="wvr" data-b="ver-restaurer">Restaurer</span>':""}</div>`).join("")}`;v.hidden=false;}else if(v)v.hidden=true;}
   const ts=$(".wstage");let to=document.getElementById("wtoast");if(s.toast){if(!to){to=document.createElement("div");to.id="wtoast";to.className="wtoast";ts.appendChild(to);}to.textContent=s.toast;to.hidden=false;to.classList.remove("in");void to.offsetWidth;to.classList.add("in");}else if(to)to.hidden=true;
   curDefs=st.defs;
   const nav=$("#wnav");
@@ -184,8 +189,9 @@ function setApercu(d){const a=$("#wdlg .dl-ap");if(a&&d.apercu)a.innerHTML=d.ape
 function hideDlg(){const g=document.getElementById("wdlg");if(g)g.hidden=true;}
 function ribbon(s,press){
   const rb=$("#ribbon"),pn=$("#ribpanel"),tab=s.tab||"Accueil";
-  if(s.menu)rb.innerHTML=`<span class="tab cur">${esc(tab)}</span><span class="path">${s.menu}${s.rule?` &nbsp;<code>${esc(s.rule)}</code>`:""}</span>`;
-  else{const tabs=W_TABS.includes(tab)?W_TABS:[...W_TABS,tab];rb.innerHTML=tabs.map(t=>`<span class="tab${t===tab?" cur":""}">${t}</span>`).join("");const ct=rb.querySelector(".tab.cur");if(ct)reveal(ct);}
+  const right=curCo?`<span class="wright">${curCo.map(x=>`<span class="wav" style="--pc:${x.c}" title="${esc(x.nom)}">${esc(x.ini)}</span>`).join("")}<span class="wshare" data-b="partager">Partager</span></span>`:"";
+  if(s.menu)rb.innerHTML=`<span class="tab cur">${esc(tab)}</span><span class="path">${s.menu}${s.rule?` &nbsp;<code>${esc(s.rule)}</code>`:""}</span>${right}`;
+  else{const tabs=W_TABS.includes(tab)?W_TABS:[...W_TABS,tab];rb.innerHTML=tabs.map(t=>`<span class="tab${t===tab?" cur":""}">${t}</span>`).join("")+right;const ct=rb.querySelector(".tab.cur");if(ct)reveal(ct);}
   pn.hidden=false;
   if(pn.dataset.tab!==tab){pn.dataset.tab=tab;pn.scrollLeft=0;
     pn.innerHTML=(W_RIB[tab]||[]).map(([g,bs])=>`<div class="rg" data-g="${esc(g)}"><div class="rbs">${bs.map(b=>`<span class="rb${g==="Styles"?" wsty wsty-"+b.replace(/ /g,""):""}" data-b="${esc(b)}">${esc(b)}</span>`).join("")}</div><small>${esc(g)}</small></div>`).join("");}

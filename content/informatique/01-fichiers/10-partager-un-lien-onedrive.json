@@ -1,0 +1,221 @@
+{
+ "id": "partager-un-lien-onedrive",
+ "titre": "Partager un fichier OneDrive (lecture ou modification)",
+ "niveau": 1,
+ "resume": "Envoyer un lien vers un fichier, choisir lecture seule ou modification, puis arrêter le partage.",
+ "motsCles": "onedrive partager lien lecture seule modification peut afficher peut modifier arrêter le partage gérer l'accès copier le lien",
+ "syntaxe": "Clic droit › Partager · Gérer l'accès",
+ "titreSeo": "Partager un fichier OneDrive : lien, lecture seule",
+ "arguments": [
+  [
+   "Partager",
+   "Envoie un lien à une personne"
+  ],
+  [
+   "Peut afficher",
+   "Lecture seule"
+  ],
+  [
+   "Peut modifier",
+   "La personne peut changer le fichier"
+  ],
+  [
+   "Gérer l'accès › Arrêter le partage",
+   "Le lien ne fonctionne plus"
+  ]
+ ],
+ "document": {
+  "app": "onedrive",
+  "fichiers": [
+   {
+    "id": "o0",
+    "nom": "Documents",
+    "t": "dossier",
+    "date": "02/09/2026",
+    "type": "Privé"
+   },
+   {
+    "id": "o1",
+    "nom": "Rapport de stage - Lea Martin.docx",
+    "t": "docx",
+    "date": "29/11/2026",
+    "type": "Privé"
+   },
+   {
+    "id": "o2",
+    "nom": "Convention de stage.pdf",
+    "t": "pdf",
+    "date": "29/11/2026",
+    "type": "Privé"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "o1",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Partager",
+     "Copier le lien",
+     "Gérer l'accès",
+     "Télécharger",
+     "Supprimer"
+    ],
+    "hot": 1
+   },
+   "dialog": {
+    "titre": "Partager « Rapport de stage »",
+    "lignes": [
+     [
+      "Ajouter un nom ou une adresse",
+      "s.durand@lumen-exemple.fr",
+      ""
+     ],
+     [
+      "Autorisation",
+      "Peut modifier"
+     ]
+    ],
+    "hot": [
+     0
+    ]
+   },
+   "t": "Clic droit sur le fichier › Partager, puis tapez l'adresse de la personne."
+  },
+  {
+   "at": "o1",
+   "dialog": {
+    "titre": "Partager « Rapport de stage »",
+    "lignes": [
+     [
+      "Ajouter un nom ou une adresse",
+      "s.durand@lumen-exemple.fr"
+     ],
+     [
+      "Autorisation",
+      "Peut afficher",
+      "Peut modifier"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Envoyer"
+   },
+   "partage": {
+    "o1": "Partagé"
+   },
+   "toast": "Lien envoyé à s.durand@lumen-exemple.fr",
+   "t": "Choisissez « Peut afficher » pour une lecture seule : votre tuteur lit le rapport sans pouvoir le changer."
+  },
+  {
+   "at": "o2",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Partager",
+     "Copier le lien",
+     "Gérer l'accès",
+     "Télécharger",
+     "Supprimer"
+    ],
+    "hot": 2
+   },
+   "dialog": {
+    "titre": "Lien copié",
+    "lignes": [
+     [
+      "Lien",
+      "https://1drv.ms/b/…"
+     ],
+     [
+      "Toute personne disposant du lien",
+      "Peut afficher"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Fermer"
+   },
+   "partage": {
+    "o2": "Partagé"
+   },
+   "toast": "Lien copié",
+   "t": "Copier le lien : collez-le ensuite dans un mail, une messagerie ou sur l'ENT de l'établissement."
+  },
+  {
+   "spot": "pv:liste",
+   "t": "La colonne Partage montre ce qui est partagé : vous savez toujours ce que d'autres peuvent voir."
+  },
+  {
+   "at": "o2",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Partager",
+     "Copier le lien",
+     "Gérer l'accès",
+     "Télécharger",
+     "Supprimer"
+    ],
+    "hot": 3
+   },
+   "dialog": {
+    "titre": "Gérer l'accès",
+    "lignes": [
+     [
+      "Lien « Peut afficher »",
+      "Arrêter le partage"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Fermer"
+   },
+   "partage": {
+    "o2": "Privé"
+   },
+   "t": "Gérer l'accès › Arrêter le partage : le lien ne fonctionne plus, pour personne."
+  }
+ ],
+ "guide": {
+  "question": "Comment partager un fichier OneDrive en lecture seule ?",
+  "intro": "Partager un fichier OneDrive, c'est envoyer un lien plutôt qu'une pièce jointe : le destinataire voit toujours la dernière version. Vous choisissez s'il peut seulement lire (Peut afficher) ou aussi modifier (Peut modifier), et vous pouvez arrêter le partage à tout moment.",
+  "exemple": {
+   "formule": "Clic droit › Partager › Peut afficher › Envoyer",
+   "explication": "Votre tuteur reçoit un lien vers le rapport, en lecture seule."
+  },
+  "erreurs": [
+   [
+    "Laisser « Peut modifier » par défaut",
+    "Pour un rapport à relire ou à noter, choisissez « Peut afficher » : personne ne pourra changer votre texte."
+   ],
+   [
+    "Oublier un lien ouvert à tous",
+    "Un lien « Toute personne disposant du lien » fonctionne pour quiconque le reçoit. Arrêtez le partage quand il n'est plus utile."
+   ]
+  ],
+  "faq": [
+   [
+    "Le destinataire doit-il avoir un compte Microsoft ?",
+    "Pas forcément : selon les réglages de votre établissement, un lien peut s'ouvrir dans le navigateur sans compte."
+   ],
+   [
+    "Puis-je voir qui a accès ?",
+    "Oui : Gérer l'accès liste les personnes et les liens actifs."
+   ],
+   [
+    "Lien ou pièce jointe ?",
+    "Le lien évite d'envoyer un gros fichier et garantit que chacun voit la version à jour."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "enregistrer-sur-onedrive",
+  "synchroniser-onedrive",
+  "joindre-un-fichier-gmail"
+ ]
+}

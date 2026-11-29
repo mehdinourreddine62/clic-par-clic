@@ -15,7 +15,7 @@ const W_RIB={
  "Création SmartArt":[["Créer un graphique",["Ajouter une forme","Volet Texte"]],["Dispositions",["Processus","Cycle","Liste"]],["Styles SmartArt",["Modifier les couleurs","Styles"]]],
  "Masque des diapositives":[["Modifier le masque",["Insérer une disposition"]],["Modifier le thème",["Thèmes","Couleurs","Polices"]],["Arrière-plan",["Styles d'arrière-plan"]],["Fermer",["Fermer le mode Masque"]]]
 };
-let cur=null,idx=0,playing=false,running=false,token=0,curDefs={},curSuivi=false;
+let cur=null,idx=0,playing=false,running=false,token=0,curDefs={},curSuivi=false,curCo=null;
 function clone0(o){return JSON.parse(JSON.stringify(o));}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clone=clone0;
@@ -26,8 +26,11 @@ function findSlide(st,id){return st.slides.find(x=>x.id===id);}
 function findEl(st,id){for(const sl of st.slides){const e=(sl.el||[]).find(x=>x.id===id);if(e)return{sl,e};}return null;}
 function stateAt(i){
   const d=cur.doc,st={slides:clone(d.slides),theme:d.theme||"office",cur:d.cur||(d.slides[0]&&d.slides[0].id),vue:d.vue||"normal",pied:d.pied?clone(d.pied):null,logo:!!d.logo,notesVue:!!d.notesVue,build:0,toast:null,police:d.police||"",couleurs:d.couleurs||"",chrono:"",impr:"pleine",gris:false,coach:""};
+  st.co=d.coauteurs?clone(d.coauteurs):null;st.presence=clone(d.presence||{});
   for(let n=0;n<=i;n++){const s=cur.s[n];
     if(s.theme)st.theme=s.theme;
+    if(s.coauteurs!==undefined)st.co=s.coauteurs?clone(s.coauteurs):null;
+    for(const[id,v]of Object.entries(s.presence||{})){if(v)st.presence[id]=v;else delete st.presence[id];}
     {const id=s.at||ls(s.sel)[0],f=id&&findEl(st,id);if(f)st.cur=f.sl.id;else if(id&&findSlide(st,id))st.cur=id;}
     (s.ajout||[]).forEach(a=>{let sl;if(a.copie){const src=findSlide(st,a.copie);sl=clone(src);sl.id=a.id;(sl.el||[]).forEach(e=>e.id=a.id+"-"+e.id.replace(/^[^-]*-/,""));}else sl=clone(a.slide);
       const k=a.after?st.slides.findIndex(x=>x.id===a.after):st.slides.length-1;st.slides.splice(k+1,0,sl);st.cur=sl.id;});
@@ -95,7 +98,7 @@ function guidesHtml(sl){const f=(sl.el||[]).filter(e=>e.k==="forme");if(!f.lengt
   return`<i class="pguide ph" style="top:${y}%"></i><i class="pguide ph" style="top:${y+h}%"></i>`;}
 const MASTER={id:"m",layout:"titre-contenu",el:[{id:"m-t",k:"titre",txt:"Modifier le style du titre"},{id:"m-c",k:"puces",items:["Modifier les styles du texte du masque",["Deuxième niveau"]]}]};
 const LAYS=[{id:"m-l1",layout:"titre",el:[{id:"l1-t",k:"titre",txt:"Modifier le style du titre"},{id:"l1-s",k:"sous",txt:"Modifier le style des sous-titres"}]},{id:"m-l2",layout:"titre-contenu",el:[{id:"l2-t",k:"titre",txt:"Modifier le style du titre"},{id:"l2-c",k:"puces",items:["Texte"]}]},{id:"m-l3",layout:"deux",el:[{id:"l3-t",k:"titre",txt:"Modifier le style du titre"},{id:"l3-a",k:"puces",items:["Texte"]},{id:"l3-b",k:"puces",items:["Texte"]}]}];
-function renderDoc(st,s,prev){
+function renderDoc(st,s,prev){curCo=st.co;
   const sel=new Set(ls(s.sel)),cs=findSlide(st,st.cur)||st.slides[0],v=st.vue,nav=$("#wnav"),doc=$("#wdoc");
   doc.className="wdoc"+(v==="diaporama"||v==="noir"?" pshow":v==="presentateur"?" ppres":v==="pdf"?" wpdf ppdf":v==="impression"?" pimprv":"");
   nav.hidden=v!=="normal"&&v!=="masque";const full=["diaporama","noir","presentateur","pdf","impression"].includes(v),stg=$(".wstage"),rw=$("#ribwrap");rw.style.visibility=full?"hidden":"";stg.style.marginTop="";stg.style.height="";
@@ -129,7 +132,8 @@ function renderDoc(st,s,prev){
     const pm=doc.querySelector(".pmain");if(pm)pm.style.width=Math.min(doc.clientWidth,doc.clientHeight*16/9)+"px";
   }else{
     nav.innerHTML=st.slides.map((sl,k)=>{const o=prev&&findSlide(prev,sl.id),pop=prev&&prev.vue===v&&(!o||sig(prev,o)!==sig(st,sl));
-      return`<div class="pthumb${sl.id===cs.id?" on":""}${sel.has(sl.id)?" psel":""}${pop?" pop":""}" data-b="${sl.id}"><span class="pn">${k+1}${sl.trans?'<i class="ptr" title="Transition">★</i>':""}</span><div class="pmini">${slideHtml(st,sl,{mini:true})}</div></div>`;}).join("");
+      const pr=st.presence[sl.id]&&(st.co||[]).find(x=>x.ini===st.presence[sl.id]);
+      return`<div class="pthumb${sl.id===cs.id?" on":""}${sel.has(sl.id)?" psel":""}${pop?" pop":""}${pr?" ppr":""}" data-b="${sl.id}"${pr?` style="--pc:${pr.c}"`:""}>${pr?`<span class="wav ppav" title="${esc(pr.nom)}">${esc(pr.ini)}</span>`:""}<span class="pn">${k+1}${sl.trans?'<i class="ptr" title="Transition">★</i>':""}</span><div class="pmini">${slideHtml(st,sl,{mini:true})}</div></div>`;}).join("");
     const o=prev&&prev.vue===v&&findSlide(prev,cs.id),changed=new Set();
     if(o){(cs.el||[]).forEach(e=>{const f=findEl(prev,e.id);if(!f||elHtml(prev,f.e,null)!==elHtml(st,e,null))changed.add(e.id);});}
     let main=slideHtml(st,cs,{sel});
@@ -165,8 +169,9 @@ function setApercu(d){const a=$("#wdlg .dl-ap");if(a&&d.apercu)a.innerHTML=d.ape
 function hideDlg(){const g=document.getElementById("wdlg");if(g)g.hidden=true;}
 function ribbon(s,press){
   const rb=$("#ribbon"),pn=$("#ribpanel"),tab=s.tab||"Accueil";
-  if(s.menu)rb.innerHTML=`<span class="tab cur">${esc(tab)}</span><span class="path">${s.menu}${s.rule?` &nbsp;<code>${esc(s.rule)}</code>`:""}</span>`;
-  else{const tabs=W_TABS.includes(tab)?W_TABS:[...W_TABS,tab];rb.innerHTML=tabs.map(t=>`<span class="tab${t===tab?" cur":""}">${t}</span>`).join("");const ct=rb.querySelector(".tab.cur");if(ct)reveal(ct);}
+  const right=curCo?`<span class="wright">${curCo.map(x=>`<span class="wav" style="--pc:${x.c}" title="${esc(x.nom)}">${esc(x.ini)}</span>`).join("")}<span class="wshare" data-b="partager">Partager</span></span>`:"";
+  if(s.menu)rb.innerHTML=`<span class="tab cur">${esc(tab)}</span><span class="path">${s.menu}${s.rule?` &nbsp;<code>${esc(s.rule)}</code>`:""}</span>${right}`;
+  else{const tabs=W_TABS.includes(tab)?W_TABS:[...W_TABS,tab];rb.innerHTML=tabs.map(t=>`<span class="tab${t===tab?" cur":""}">${t}</span>`).join("")+right;const ct=rb.querySelector(".tab.cur");if(ct)reveal(ct);}
   pn.hidden=false;
   if(pn.dataset.tab!==tab){pn.dataset.tab=tab;pn.scrollLeft=0;
     pn.innerHTML=(W_RIB[tab]||[]).map(([g,bs])=>`<div class="rg" data-g="${esc(g)}"><div class="rbs">${bs.map(b=>`<span class="rb${g==="Styles"?" wsty wsty-"+b.replace(/ /g,""):""}" data-b="${esc(b)}">${esc(b)}</span>`).join("")}</div><small>${esc(g)}</small></div>`).join("");}

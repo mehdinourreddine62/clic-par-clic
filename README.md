@@ -186,6 +186,10 @@ Le lecteur `src/player-word.js` affiche des pages. Une leçon Word remplace `gri
 | `voir` | Bloc à garder visible à l'écran en plus de la cible (page voisine) |
 | `at: "header"` | Avec `page`, vise un en-tête |
 | `couleur1` | Nouvelle couleur du style Titre 1 (raccourci de `modifStyle`) |
+| `coauteurs` | Coédition : `[{"ini": "HB", "nom": "Hugo Bernard", "c": "#c2410c"}]` (aussi dans `document`) ; affiche les initiales et le bouton Partager (cible `partager`) à droite des onglets. Même champ dans PowerPoint |
+| `presence` | Drapeau de couleur d'un coauteur sur un paragraphe : `{"p2": "HB"}` (`null` le retire). Dans PowerPoint, sur une miniature : `{"s3": "HB"}` |
+| `versions` | Volet Historique des versions : `{"liste": [["Aujourd'hui, 16:42", "Hugo Bernard"]], "hot": 1, "restaurer": true}` (cibles `ver-1`, `ver-restaurer`) ; reste ouvert jusqu'à `"versions": null` |
+| `insAjout` (commentaires) | `assigne` (« Attribué à … ») et `resolu` ; un `@Prénom Nom` dans le texte est mis en évidence |
 | `modifStyle` | Modifie un style, donc tous ses blocs : `{"titre2": {"couleur": "#1c7a43", "taille": 18}}` |
 | `forme`, `effacerForme` | Mise en forme posée à la main sur un bloc (`{"h3": {"couleur": "…"}}`) ; l'effacer (`"h3"`) |
 | `numerotation` | Applique (ou retire avec `null`) la numérotation des titres |
@@ -205,7 +209,7 @@ Vérifiée le 29 novembre 2026 avec axe-core (normes WCAG 2 A et AA), sans défa
 
 ## Leçons « Bases de l'informatique »
 
-Lecteur `src/player-pc.js` (même moteur que PowerPoint : ruban, menus `ctx`, fenêtres `dialog`, `keys`, `toast`, `spot`, `at`). Il dessine un bureau Windows avec une fenêtre et la barre des tâches (cibles `tache-explorateur`, `tache-navigateur`, `tache-word`). `document` : `app` (`word`, `explorateur`, `navigateur`, `gmail`), `titre` (fenêtre Word), `texte` (paragraphes Word), `chemin` (explorateur, ex. `["Ce PC","Documents","Stage"]`), `fichiers` (`{id, nom, t: docx|pdf|xlsx|pptx|zip|jpg|dossier, date, type}`), `web` (`{onglet, url, html}`), `mails` (boîte Gmail : `{de, objet, date, lu}`). Champs d'étape en plus : `app`, `titre`, `texte`, `chemin`, `fichiers`, `fichierAjout`, `mail` (fusionné dans le message en cours : `a`, `objet`, `corps`, `pj` ; `null` le ferme), `envoye`. Cibles Gmail : `g-nouveau`, `g-a`, `g-objet`, `g-corps`, `g-pj` (trombone), `g-fichier`, `g-envoyer` ; `spot` : `pv:titre`, `pv:page`, `pv:chemin`, `pv:liste`, `pv:url`, `pv:compose`. Les vues navigateur et Gmail masquent le ruban.
+Lecteur `src/player-pc.js` (même moteur que PowerPoint : ruban, menus `ctx`, fenêtres `dialog`, `keys`, `toast`, `spot`, `at`). Il dessine un bureau Windows avec une fenêtre et la barre des tâches (cibles `tache-explorateur`, `tache-navigateur`, `tache-word`). `document` : `app` (`word`, `explorateur`, `navigateur`, `gmail`), `titre` (fenêtre Word), `texte` (paragraphes Word), `chemin` (explorateur, ex. `["Ce PC","Documents","Stage"]`), `fichiers` (`{id, nom, t: docx|pdf|xlsx|pptx|zip|jpg|dossier, date, type}`), `web` (`{onglet, url, html}`), `mails` (boîte Gmail : `{de, objet, date, lu}`). Champs d'étape en plus : `app`, `titre`, `texte`, `chemin`, `fichiers`, `fichierAjout`, `mail` (fusionné dans le message en cours : `a`, `objet`, `corps`, `pj` ; `null` le ferme), `envoye`. Cibles Gmail : `g-nouveau`, `g-a`, `g-objet`, `g-corps`, `g-pj` (trombone), `g-fichier`, `g-envoyer` ; `spot` : `pv:titre`, `pv:page`, `pv:chemin`, `pv:liste`, `pv:url`, `pv:compose`. Les vues navigateur et Gmail masquent le ruban. App `onedrive` (site onedrive.live.com, bouton `o-nouveau`, colonne Partage tirée de `type`) ; `document.onedrive: true` ajoute « OneDrive - Personnel » dans l'explorateur et un nuage dans la barre des tâches (`tache-onedrive`). Un fichier peut porter `sync` (`nuage`, `local`, `toujours`) ; champs d'étape `sync` (`{"o2": "toujours"}`) et `partage` (`{"o1": "Partagé"}`).
 
 ## Questions fréquentes
 

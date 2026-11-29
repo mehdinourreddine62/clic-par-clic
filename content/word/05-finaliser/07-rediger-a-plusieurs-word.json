@@ -1,0 +1,187 @@
+{
+ "id": "rediger-a-plusieurs-word",
+ "titre": "Rédiger à plusieurs dans Word",
+ "niveau": 2,
+ "resume": "Partager un document et écrire à plusieurs en même temps, sans s'envoyer de versions.",
+ "motsCles": "word rédiger à plusieurs coédition travail de groupe partager document collaboratif en même temps onedrive co-auteur dossier de groupe",
+ "syntaxe": "Partager › Peut modifier",
+ "titreSeo": "Rédiger à plusieurs dans Word (coédition)",
+ "arguments": [
+  [
+   "Partager",
+   "Invite le groupe à modifier le document"
+  ],
+  [
+   "Initiales en haut à droite",
+   "Qui a le document ouvert"
+  ],
+  [
+   "Drapeau de couleur",
+   "Où chacun écrit"
+  ],
+  [
+   "Enregistrement automatique",
+   "Un seul fichier, toujours à jour"
+  ]
+ ],
+ "document": {
+  "coauteurs": [
+   {
+    "ini": "LM",
+    "nom": "Léa Martin",
+    "c": "#2f6fb3"
+   }
+  ],
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Dossier : la communication de Lumen"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Léa Martin, Hugo Bernard, Inès Moreau · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Lumen, fabricant lyonnais de luminaires, souhaite se faire connaître des magasins de décoration."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Les réseaux sociaux"
+    },
+    {
+     "id": "p2",
+     "txt": "L'entreprise publie trois publications par semaine sur Instagram et LinkedIn."
+    },
+    {
+     "id": "h3",
+     "s": "titre1",
+     "txt": "Le site internet"
+    },
+    {
+     "id": "p3",
+     "txt": "Le site présente le catalogue et permet de demander un devis."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "partager",
+   "dialog": {
+    "titre": "Partager « Dossier de groupe »",
+    "lignes": [
+     [
+      "Ajouter des personnes",
+      "hugo.bernard@etu-exemple.fr, ines.moreau@etu-exemple.fr",
+      ""
+     ],
+     [
+      "Autorisation",
+      "Peut modifier"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Envoyer"
+   },
+   "toast": "Invitation envoyée à 2 personnes",
+   "t": "Le document est sur OneDrive : cliquez sur Partager, ajoutez les adresses du groupe, puis Envoyer."
+  },
+  {
+   "at": "p2",
+   "coauteurs": [
+    {
+     "ini": "LM",
+     "nom": "Léa Martin",
+     "c": "#2f6fb3"
+    },
+    {
+     "ini": "HB",
+     "nom": "Hugo Bernard",
+     "c": "#c2410c"
+    },
+    {
+     "ini": "IM",
+     "nom": "Inès Moreau",
+     "c": "#15803d"
+    }
+   ],
+   "presence": {
+    "p2": "HB"
+   },
+   "t": "Quand Hugo ouvre le document, ses initiales s'affichent en haut et un drapeau montre où il écrit."
+  },
+  {
+   "at": "p3",
+   "presence": {
+    "p3": "IM"
+   },
+   "texte": {
+    "p3": "Le site présente le catalogue et permet de demander un devis. Il reçoit 2 000 visites par mois."
+   },
+   "t": "Inès complète sa partie en même temps : son texte apparaît chez tous en quelques secondes."
+  },
+  {
+   "at": "p2",
+   "texte": {
+    "p2": "L'entreprise publie trois publications par semaine sur Instagram et LinkedIn, surtout des photos de projets."
+   },
+   "t": "Chacun écrit dans sa partie : plus besoin de fusionner plusieurs fichiers à la fin."
+  },
+  {
+   "spot": "onglets",
+   "t": "Il n'existe qu'un seul fichier, enregistré automatiquement : tout le groupe voit toujours la dernière version."
+  }
+ ],
+ "guide": {
+  "question": "Comment écrire à plusieurs sur le même document Word ?",
+  "intro": "Avec Microsoft 365, un document enregistré sur OneDrive peut être modifié par plusieurs personnes en même temps : c'est la coédition. Chacun voit les initiales des autres et l'endroit où ils écrivent. Plus de « version finale 3 » envoyée par mail : il n'existe qu'un seul fichier, toujours à jour.",
+  "exemple": {
+   "formule": "Partager › adresses du groupe › Peut modifier › Envoyer",
+   "explication": "Chaque membre reçoit un lien et peut écrire dans le document, dans Word ou dans le navigateur."
+  },
+  "erreurs": [
+   [
+    "Partager un fichier enregistré sur l'ordinateur",
+    "La coédition ne marche que pour un fichier sur OneDrive ou SharePoint. Enregistrez-le d'abord en ligne."
+   ],
+   [
+    "Envoyer le fichier en pièce jointe",
+    "Chacun modifie alors sa propre copie, et il faut tout recopier à la fin. Partagez plutôt un lien."
+   ]
+  ],
+  "faq": [
+   [
+    "Deux personnes peuvent-elles écrire dans le même paragraphe ?",
+    "Oui, mais c'est plus clair de se répartir les parties. Le drapeau montre où chacun travaille."
+   ],
+   [
+    "Et sans Word installé ?",
+    "Le lien ouvre Word dans le navigateur : la coédition y fonctionne aussi."
+   ],
+   [
+    "Comment savoir qui a écrit quoi ?",
+    "Activez le suivi des modifications ou consultez l'historique des versions."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "commentaires-avec-mention-word",
+  "restaurer-une-version-word",
+  "suivi-des-modifications-et-commentaires"
+ ]
+}

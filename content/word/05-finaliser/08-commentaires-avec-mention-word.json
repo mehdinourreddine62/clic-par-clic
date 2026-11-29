@@ -1,0 +1,208 @@
+{
+ "id": "commentaires-avec-mention-word",
+ "titre": "Commentaires avec @mention",
+ "niveau": 2,
+ "resume": "Confier une tâche à un membre du groupe directement dans un commentaire.",
+ "motsCles": "word commentaire mention @ arobase attribuer une tâche travail de groupe notifier résoudre répondre collaboratif",
+ "syntaxe": "Révision › Nouveau commentaire › @nom",
+ "titreSeo": "Commentaire avec @mention dans Word",
+ "arguments": [
+  [
+   "@ suivi d'un nom",
+   "Prévient la personne par courriel"
+  ],
+  [
+   "Attribuer à",
+   "Lui confie la tâche"
+  ],
+  [
+   "Répondre",
+   "Suit la discussion dans la marge"
+  ],
+  [
+   "Résoudre",
+   "Classe le commentaire traité"
+  ]
+ ],
+ "document": {
+  "coauteurs": [
+   {
+    "ini": "LM",
+    "nom": "Léa Martin",
+    "c": "#2f6fb3"
+   },
+   {
+    "ini": "HB",
+    "nom": "Hugo Bernard",
+    "c": "#c2410c"
+   },
+   {
+    "ini": "IM",
+    "nom": "Inès Moreau",
+    "c": "#15803d"
+   }
+  ],
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Dossier : la communication de Lumen"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Léa Martin, Hugo Bernard, Inès Moreau · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Lumen, fabricant lyonnais de luminaires, souhaite se faire connaître des magasins de décoration."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Les réseaux sociaux"
+    },
+    {
+     "id": "p2",
+     "txt": "L'entreprise publie trois publications par semaine sur Instagram et LinkedIn."
+    },
+    {
+     "id": "h3",
+     "s": "titre1",
+     "txt": "Le site internet"
+    },
+    {
+     "id": "p3",
+     "txt": "Le site présente le catalogue et permet de demander un devis."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p2",
+   "voir": "c1",
+   "mot": "trois publications par semaine",
+   "tab": "Révision",
+   "btn": "Nouveau commentaire",
+   "insAjout": [
+    {
+     "bloc": "p2",
+     "t": "com",
+     "id": "c1",
+     "mot": "trois publications par semaine",
+     "auteur": "Léa Martin",
+     "txt": "@Hugo Bernard peux-tu ajouter les chiffres de 2025 ?"
+    }
+   ],
+   "t": "Sélectionnez le passage, Révision › Nouveau commentaire, puis tapez @ et le nom d'un membre du groupe."
+  },
+  {
+   "at": "c1",
+   "voir": "c2",
+   "tab": "Révision",
+   "insSuppr": "c1",
+   "insAjout": [
+    {
+     "bloc": "p2",
+     "t": "com",
+     "id": "c2",
+     "mot": "trois publications par semaine",
+     "auteur": "Léa Martin",
+     "txt": "@Hugo Bernard peux-tu ajouter les chiffres de 2025 ?",
+     "assigne": "Hugo Bernard"
+    }
+   ],
+   "toast": "Hugo Bernard a été prévenu par courriel",
+   "t": "Cochez « Attribuer à Hugo Bernard » : la tâche lui est confiée et il reçoit un courriel."
+  },
+  {
+   "at": "p2",
+   "voir": "c3",
+   "tab": "Révision",
+   "presence": {
+    "p2": "HB"
+   },
+   "texte": {
+    "p2": "L'entreprise publie trois publications par semaine sur Instagram et LinkedIn : 3 400 abonnés fin 2025."
+   },
+   "insAjout": [
+    {
+     "bloc": "p2",
+     "t": "com",
+     "id": "c3",
+     "mot": "Instagram",
+     "auteur": "Hugo Bernard",
+     "txt": "C'est fait, chiffres ajoutés."
+    }
+   ],
+   "t": "Hugo complète le texte et répond dans la marge : tout le groupe suit l'avancement."
+  },
+  {
+   "at": "c2",
+   "voir": "c4",
+   "tab": "Révision",
+   "presence": {
+    "p2": null
+   },
+   "insSuppr": "c2 c3",
+   "insAjout": [
+    {
+     "bloc": "p2",
+     "t": "com",
+     "id": "c4",
+     "mot": "trois publications par semaine",
+     "auteur": "Léa Martin",
+     "txt": "@Hugo Bernard peux-tu ajouter les chiffres de 2025 ?",
+     "resolu": true
+    }
+   ],
+   "t": "Une fois la tâche faite, cliquez sur « Résoudre » : la discussion est classée, le texte reste propre."
+  }
+ ],
+ "guide": {
+  "question": "Comment mentionner quelqu'un dans un commentaire Word ?",
+  "intro": "Dans un document partagé sur OneDrive, tapez @ suivi du nom d'un membre du groupe dans un commentaire : il est prévenu par courriel et peut répondre directement. Vous pouvez aussi lui attribuer la tâche, puis résoudre le commentaire quand elle est faite. Idéal pour répartir le travail d'un dossier de groupe.",
+  "exemple": {
+   "formule": "@Hugo Bernard peux-tu ajouter les chiffres de 2025 ?",
+   "explication": "Hugo reçoit un courriel avec un lien vers le passage commenté."
+  },
+  "erreurs": [
+   [
+    "Mentionner dans un fichier enregistré sur l'ordinateur",
+    "Les @mentions ne préviennent personne si le document n'est pas sur OneDrive ou SharePoint."
+   ],
+   [
+    "Supprimer les commentaires au lieu de les résoudre",
+    "Un commentaire résolu garde la trace de la discussion ; supprimé, elle est perdue."
+   ]
+  ],
+  "faq": [
+   [
+    "La personne doit-elle avoir accès au document ?",
+    "Oui. Si ce n'est pas le cas, Word propose de lui partager le document."
+   ],
+   [
+    "Comment voir toutes mes tâches ?",
+    "Révision › Afficher les commentaires liste tous les commentaires, résolus ou non."
+   ],
+   [
+    "Faut-il supprimer les commentaires avant de rendre le dossier ?",
+    "Oui : Révision › Supprimer › Supprimer tous les commentaires du document, juste avant l'export en PDF."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "rediger-a-plusieurs-word",
+  "suivi-des-modifications-et-commentaires",
+  "restaurer-une-version-word"
+ ]
+}

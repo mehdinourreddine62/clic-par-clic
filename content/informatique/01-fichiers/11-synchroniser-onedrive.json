@@ -1,0 +1,151 @@
+{
+ "id": "synchroniser-onedrive",
+ "titre": "Synchroniser OneDrive sur l'ordinateur",
+ "niveau": 2,
+ "resume": "Comprendre le dossier OneDrive de l'explorateur, ses icônes, et garder un fichier hors connexion.",
+ "motsCles": "onedrive synchroniser synchronisation explorateur icône nuage coche verte hors connexion toujours conserver sur cet appareil libérer de l'espace fichiers à la demande",
+ "syntaxe": "Clic droit › Toujours conserver sur cet appareil",
+ "titreSeo": "OneDrive : synchroniser et icônes de l'explorateur",
+ "arguments": [
+  [
+   "☁ Nuage",
+   "Fichier en ligne seulement"
+  ],
+  [
+   "✓ Coche verte",
+   "Fichier aussi sur l'ordinateur"
+  ],
+  [
+   "Toujours conserver sur cet appareil",
+   "Disponible hors connexion"
+  ],
+  [
+   "Libérer de l'espace",
+   "Retire la copie de l'ordinateur, garde le fichier en ligne"
+  ]
+ ],
+ "document": {
+  "app": "explorateur",
+  "onedrive": true,
+  "chemin": [
+   "OneDrive - Personnel",
+   "Documents"
+  ],
+  "fichiers": [
+   {
+    "id": "o1",
+    "nom": "Rapport de stage - Lea Martin.docx",
+    "t": "docx",
+    "date": "29/11/2026",
+    "type": "Document Word",
+    "sync": "local"
+   },
+   {
+    "id": "o2",
+    "nom": "Convention de stage.pdf",
+    "t": "pdf",
+    "date": "29/11/2026",
+    "type": "Document PDF",
+    "sync": "nuage"
+   },
+   {
+    "id": "o3",
+    "nom": "Photos du salon.zip",
+    "t": "zip",
+    "date": "12/11/2026",
+    "type": "Dossier compressé",
+    "sync": "local"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "nav-OneDrive - Personnel",
+   "t": "Avec OneDrive, un dossier OneDrive apparaît dans l'explorateur : il est le même que sur le site."
+  },
+  {
+   "sel": "o2",
+   "t": "Le nuage signale un fichier en ligne seulement : il s'ouvre quand l'ordinateur est connecté à internet."
+  },
+  {
+   "sel": "o1",
+   "t": "La coche verte signale un fichier présent aussi sur l'ordinateur : il s'ouvre même sans internet."
+  },
+  {
+   "at": "o2",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Partager",
+     "Afficher en ligne",
+     "Toujours conserver sur cet appareil",
+     "Libérer de l'espace"
+    ],
+    "hot": 3
+   },
+   "sync": {
+    "o2": "toujours"
+   },
+   "t": "Clic droit › Toujours conserver sur cet appareil : le fichier reste disponible hors connexion."
+  },
+  {
+   "at": "o3",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Partager",
+     "Afficher en ligne",
+     "Toujours conserver sur cet appareil",
+     "Libérer de l'espace"
+    ],
+    "hot": 4
+   },
+   "sync": {
+    "o3": "nuage"
+   },
+   "t": "Libérer de l'espace fait l'inverse : le fichier reste en ligne mais ne prend plus de place sur le disque."
+  },
+  {
+   "at": "tache-onedrive",
+   "toast": "OneDrive · Vos fichiers sont à jour",
+   "t": "Le nuage de la barre des tâches indique l'état de la synchronisation : cliquez dessus pour le vérifier."
+  }
+ ],
+ "guide": {
+  "question": "Que signifient les icônes OneDrive dans l'explorateur ?",
+  "intro": "Quand OneDrive est installé sur l'ordinateur, il ajoute un dossier OneDrive dans l'explorateur de fichiers. Tout ce que vous y rangez est copié en ligne, et inversement. Une petite icône à côté de chaque fichier indique où il se trouve : seulement en ligne, ou aussi sur l'ordinateur.",
+  "exemple": {
+   "formule": "Clic droit › Toujours conserver sur cet appareil",
+   "explication": "Le fichier est téléchargé et reste disponible sans internet (pastille verte pleine)."
+  },
+  "erreurs": [
+   [
+    "Supprimer un fichier du dossier OneDrive pour faire de la place",
+    "Il est supprimé partout, y compris en ligne. Pour gagner de la place, utilisez « Libérer de l'espace »."
+   ],
+   [
+    "Partir sans internet avec des fichiers en nuage",
+    "Avant un trajet, gardez sur l'appareil les fichiers dont vous aurez besoin."
+   ]
+  ],
+  "faq": [
+   [
+    "Que veut dire la croix rouge ?",
+    "La synchronisation a échoué : cliquez sur le nuage de la barre des tâches pour voir le problème."
+   ],
+   [
+    "Les flèches bleues ?",
+    "Le fichier est en cours de synchronisation : attendez qu'elles disparaissent avant d'éteindre l'ordinateur."
+   ],
+   [
+    "Comment installer OneDrive ?",
+    "Il est déjà présent dans Windows 10 et 11 : connectez-vous avec votre compte Microsoft ou celui de l'établissement."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "enregistrer-sur-onedrive",
+  "retrouver-un-fichier",
+  "partager-un-lien-onedrive"
+ ]
+}

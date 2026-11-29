@@ -1,0 +1,220 @@
+{
+ "id": "restaurer-une-version-word",
+ "titre": "Restaurer une version précédente",
+ "niveau": 2,
+ "resume": "Retrouver un texte effacé par erreur grâce à l'historique des versions.",
+ "motsCles": "word historique des versions restaurer version précédente texte effacé supprimé par erreur revenir en arrière onedrive récupérer",
+ "syntaxe": "Fichier › Historique des versions › Restaurer",
+ "titreSeo": "Restaurer une version précédente dans Word",
+ "arguments": [
+  [
+   "Historique des versions",
+   "La liste des versions enregistrées"
+  ],
+  [
+   "Ouvrir la version",
+   "L'affiche à côté pour la vérifier"
+  ],
+  [
+   "Restaurer",
+   "Elle redevient la version actuelle"
+  ]
+ ],
+ "document": {
+  "coauteurs": [
+   {
+    "ini": "LM",
+    "nom": "Léa Martin",
+    "c": "#2f6fb3"
+   },
+   {
+    "ini": "HB",
+    "nom": "Hugo Bernard",
+    "c": "#c2410c"
+   },
+   {
+    "ini": "IM",
+    "nom": "Inès Moreau",
+    "c": "#15803d"
+   }
+  ],
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Dossier : la communication de Lumen"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Léa Martin, Hugo Bernard, Inès Moreau · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Lumen, fabricant lyonnais de luminaires, souhaite se faire connaître des magasins de décoration."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Les réseaux sociaux"
+    },
+    {
+     "id": "p2",
+     "txt": "L'entreprise publie trois publications par semaine sur Instagram et LinkedIn."
+    },
+    {
+     "id": "h3",
+     "s": "titre1",
+     "txt": "Le site internet"
+    },
+    {
+     "id": "p3",
+     "txt": "Le site présente le catalogue et permet de demander un devis."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p2",
+   "remove": "h3 p3",
+   "t": "Un membre du groupe a supprimé par erreur toute la partie « Le site internet »."
+  },
+  {
+   "tab": "Fichier",
+   "btn": "Historique des versions",
+   "versions": {
+    "liste": [
+     [
+      "Aujourd'hui, 16:42",
+      "Hugo Bernard"
+     ],
+     [
+      "Aujourd'hui, 11:05",
+      "Inès Moreau"
+     ],
+     [
+      "Hier, 18:20",
+      "Léa Martin"
+     ]
+    ],
+    "hot": 0
+   },
+   "t": "Fichier › Historique des versions : les versions enregistrées s'affichent à droite, avec leur auteur."
+  },
+  {
+   "at": "ver-1",
+   "versions": {
+    "liste": [
+     [
+      "Aujourd'hui, 16:42",
+      "Hugo Bernard"
+     ],
+     [
+      "Aujourd'hui, 11:05",
+      "Inès Moreau"
+     ],
+     [
+      "Hier, 18:20",
+      "Léa Martin"
+     ]
+    ],
+    "hot": 1,
+    "restaurer": true
+   },
+   "t": "Ouvrez la version de ce matin : elle s'affiche à côté pour vérifier qu'elle contient le texte perdu."
+  },
+  {
+   "at": "ver-restaurer",
+   "versions": {
+    "liste": [
+     [
+      "À l'instant",
+      "Léa Martin (restaurée)"
+     ],
+     [
+      "Aujourd'hui, 16:42",
+      "Hugo Bernard"
+     ],
+     [
+      "Aujourd'hui, 11:05",
+      "Inès Moreau"
+     ],
+     [
+      "Hier, 18:20",
+      "Léa Martin"
+     ]
+    ],
+    "hot": 0
+   },
+   "add": [
+    {
+     "after": "p2",
+     "block": {
+      "id": "h3",
+      "s": "titre1",
+      "txt": "Le site internet"
+     }
+    },
+    {
+     "after": "h3",
+     "block": {
+      "id": "p3",
+      "txt": "Le site présente le catalogue et permet de demander un devis."
+     }
+    }
+   ],
+   "t": "Cliquez sur Restaurer : la partie effacée revient, et les autres versions restent dans l'historique."
+  },
+  {
+   "at": "p3",
+   "versions": null,
+   "t": "Rien n'est jamais perdu dans un fichier OneDrive : l'historique garde les versions précédentes."
+  }
+ ],
+ "guide": {
+  "question": "Comment restaurer une version précédente d'un document Word ?",
+  "intro": "Un document enregistré sur OneDrive garde automatiquement ses versions précédentes. Si un passage a été effacé par erreur, par vous ou par un membre du groupe, ouvrez l'historique des versions, vérifiez la bonne version, puis restaurez-la. La version actuelle n'est pas perdue : elle reste dans l'historique.",
+  "exemple": {
+   "formule": "Fichier › Historique des versions › Ouvrir la version › Restaurer",
+   "explication": "La version choisie redevient le document actuel, pour tout le groupe."
+  },
+  "erreurs": [
+   [
+    "Chercher l'historique sur un fichier de l'ordinateur",
+    "Pour un fichier enregistré seulement sur le disque, il n'y a pas d'historique : utilisez plutôt la récupération des documents non enregistrés."
+   ],
+   [
+    "Restaurer sans vérifier",
+    "Ouvrez d'abord la version : vous pouvez aussi simplement y copier le paragraphe perdu, sans tout remplacer."
+   ]
+  ],
+  "faq": [
+   [
+    "Combien de temps les versions sont-elles gardées ?",
+    "Cela dépend du compte et des réglages de l'établissement ; en général plusieurs semaines ou plusieurs dizaines de versions."
+   ],
+   [
+    "Peut-on récupérer seulement un paragraphe ?",
+    "Oui : ouvrez l'ancienne version, copiez le passage, puis collez-le dans le document actuel."
+   ],
+   [
+    "Ça marche aussi pour Excel et PowerPoint ?",
+    "Oui, l'historique des versions fonctionne de la même façon pour tous les fichiers OneDrive."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "recuperer-un-document-non-enregistre",
+  "rediger-a-plusieurs-word",
+  "commentaires-avec-mention-word"
+ ]
+}

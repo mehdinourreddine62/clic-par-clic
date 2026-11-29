@@ -1,0 +1,185 @@
+{
+ "id": "enregistrer-sur-onedrive",
+ "titre": "Enregistrer sur OneDrive et retrouver ses fichiers",
+ "niveau": 1,
+ "resume": "Ranger ses documents dans OneDrive pour les retrouver sur n'importe quel ordinateur.",
+ "motsCles": "onedrive enregistrer en ligne cloud microsoft 365 compte étudiant retrouver fichiers autre ordinateur sauvegarde onedrive.live.com",
+ "syntaxe": "Fichier › Enregistrer sous › OneDrive",
+ "titreSeo": "Enregistrer sur OneDrive et retrouver ses fichiers",
+ "arguments": [
+  [
+   "Enregistrer sous › OneDrive",
+   "Range le fichier dans votre espace en ligne"
+  ],
+  [
+   "Enregistrement automatique",
+   "Sauvegarde chaque modification"
+  ],
+  [
+   "onedrive.live.com",
+   "Retrouve vos fichiers depuis un navigateur"
+  ],
+  [
+   "Ajouter nouveau › Charger",
+   "Envoie un fichier de l'ordinateur"
+  ]
+ ],
+ "document": {
+  "app": "word",
+  "titre": "Rapport de stage - Lea Martin",
+  "texte": [
+   "Rapport de stage",
+   "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen.",
+   "Lumen conçoit des luminaires pour les bureaux."
+  ],
+  "fichiers": [
+   {
+    "id": "o0",
+    "nom": "Documents",
+    "t": "dossier",
+    "date": "02/09/2026",
+    "type": "Privé"
+   },
+   {
+    "id": "o1",
+    "nom": "Rapport de stage - Lea Martin.docx",
+    "t": "docx",
+    "date": "29/11/2026",
+    "type": "Privé"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "tab": "Fichier",
+   "btn": "Enregistrer sous",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Emplacement",
+      "OneDrive - Personnel",
+      "Ce PC"
+     ],
+     [
+      "Dossier",
+      "Documents"
+     ],
+     [
+      "Nom du fichier",
+      "Rapport de stage - Lea Martin.docx"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Enregistrer"
+   },
+   "t": "Fichier › Enregistrer sous, puis choisissez OneDrive : le fichier est rangé dans votre espace en ligne."
+  },
+  {
+   "spot": "pv:titre",
+   "toast": "Enregistrement automatique : activé",
+   "t": "Dans un fichier OneDrive, l'enregistrement automatique s'active : chaque modification est sauvegardée."
+  },
+  {
+   "app": "onedrive",
+   "spot": "pv:liste",
+   "t": "Sur un autre ordinateur, ouvrez onedrive.live.com et connectez-vous : votre rapport est là."
+  },
+  {
+   "app": "onedrive",
+   "at": "o1",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Ouvrir dans l'application",
+     "Partager",
+     "Télécharger",
+     "Renommer",
+     "Supprimer"
+    ],
+    "hot": 1
+   },
+   "t": "Clic droit › Ouvrir dans l'application : le document s'ouvre dans Word, prêt à être modifié."
+  },
+  {
+   "app": "onedrive",
+   "at": "o-nouveau",
+   "ctx": {
+    "items": [
+     "Dossier",
+     "Charger un fichier",
+     "Charger un dossier",
+     "Document Word",
+     "Classeur Excel"
+    ],
+    "hot": 1
+   },
+   "dialog": {
+    "titre": "Ouvrir",
+    "lignes": [
+     [
+      "Dossier",
+      "Ce PC › Documents › Stage"
+     ],
+     [
+      "Nom du fichier",
+      "Convention de stage.pdf"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Ouvrir"
+   },
+   "fichierAjout": [
+    {
+     "id": "o2",
+     "nom": "Convention de stage.pdf",
+     "t": "pdf",
+     "date": "29/11/2026",
+     "type": "Privé"
+    }
+   ],
+   "toast": "1 élément chargé",
+   "t": "Ajouter nouveau › Charger un fichier : envoyez dans OneDrive un fichier déjà présent sur l'ordinateur."
+  }
+ ],
+ "guide": {
+  "question": "Comment enregistrer un fichier sur OneDrive ?",
+  "intro": "OneDrive est l'espace de stockage en ligne de Microsoft. Avec le compte Microsoft 365 de votre établissement, vous disposez en général d'un grand espace gratuit. Un document enregistré sur OneDrive se retrouve sur tout ordinateur ou téléphone, et il est sauvegardé automatiquement à chaque modification.",
+  "exemple": {
+   "formule": "Fichier › Enregistrer sous › OneDrive",
+   "explication": "Choisissez OneDrive comme emplacement : le fichier est envoyé en ligne et l'enregistrement automatique s'active."
+  },
+  "erreurs": [
+   [
+    "Se connecter avec le mauvais compte",
+    "Un compte personnel et le compte de l'établissement ont deux OneDrive différents : vérifiez l'adresse en haut à droite."
+   ],
+   [
+    "Enregistrer sur « Ce PC » en pensant être en ligne",
+    "Seul l'emplacement OneDrive est sauvegardé en ligne. Regardez l'emplacement indiqué dans la fenêtre."
+   ]
+  ],
+  "faq": [
+   [
+    "OneDrive est-il gratuit ?",
+    "Oui : 5 Go avec un compte Microsoft personnel, et souvent bien plus avec le compte Microsoft 365 de l'établissement."
+   ],
+   [
+    "Peut-on travailler sans internet ?",
+    "Oui, si le fichier est synchronisé sur l'ordinateur. Les modifications partent en ligne au retour de la connexion."
+   ],
+   [
+    "OneDrive ou Google Drive ?",
+    "Les deux font la même chose. OneDrive est mieux intégré à Word, Excel et PowerPoint."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "partager-un-lien-onedrive",
+  "synchroniser-onedrive",
+  "sauvegarder-sur-google-drive"
+ ]
+}
