@@ -597,5 +597,259 @@
    "excel/mettre-sous-forme-de-tableau",
    "powerpoint/tableau-et-graphique-powerpoint"
   ]
+ },
+ {
+  "id": "envoyer-un-fichier-trop-lourd-par-mail",
+  "logiciel": "informatique",
+  "question": "Comment envoyer un fichier trop lourd par mail ?",
+  "titreSeo": "Envoyer un fichier trop lourd par mail : 3 solutions",
+  "reponse": "Gmail accepte jusqu'à 25 Mo de pièces jointes par message. Au-delà, il remplace automatiquement le fichier par un lien Google Drive. Vous pouvez aussi alléger le fichier, ou le partager vous-même depuis Google Drive.",
+  "blocs": [
+   {
+    "h": "Trois solutions",
+    "etapes": [
+     [
+      "Laisser Gmail passer par Google Drive",
+      "Joignez le fichier comme d'habitude : au-delà de 25 Mo, Gmail l'importe dans votre Drive et insère un lien dans le message.",
+      "informatique/joindre-un-fichier-gmail"
+     ],
+     [
+      "Partager depuis Google Drive",
+      "Importez le fichier dans Drive, puis clic droit › Partager avec l'adresse du destinataire : il reçoit un lien.",
+      "informatique/sauvegarder-sur-google-drive"
+     ],
+     [
+      "Alléger le fichier",
+      "Un PDF exporté depuis Word avec l'option Taille minimale pèse beaucoup moins ; plusieurs fichiers se regroupent dans un .zip.",
+      "word/exporter-en-pdf"
+     ]
+    ]
+   },
+   {
+    "h": "Ce qui alourdit un fichier",
+    "liste": [
+     "Les photos en pleine résolution insérées dans un document.",
+     "Les vidéos, presque toujours trop lourdes pour un mail.",
+     "Un PowerPoint avec beaucoup d'images : exportez-le en PDF pour l'envoyer."
+    ]
+   }
+  ],
+  "conseil": "Vérifiez la taille avant d'envoyer : dans l'explorateur de fichiers, la colonne Taille l'indique, ou clic droit › Propriétés.",
+  "lecons": [
+   "informatique/sauvegarder-sur-google-drive",
+   "informatique/compresser-un-dossier-zip",
+   "informatique/joindre-un-fichier-gmail",
+   "word/exporter-en-pdf"
+  ],
+  "parcours": "informatique/bien-demarrer-sur-ordinateur"
+ },
+ {
+  "id": "recuperer-un-fichier-supprime",
+  "logiciel": "informatique",
+  "question": "Comment récupérer un fichier supprimé ?",
+  "titreSeo": "Récupérer un fichier supprimé sur Windows ou Google Drive",
+  "reponse": "Un fichier supprimé sur l'ordinateur part d'abord dans la Corbeille : ouvrez-la, faites un clic droit sur le fichier, puis Restaurer, et il revient dans son dossier d'origine. Juste après la suppression, Ctrl + Z suffit aussi.",
+  "blocs": [
+   {
+    "h": "Selon l'endroit où était le fichier",
+    "etapes": [
+     [
+      "Sur l'ordinateur",
+      "Corbeille, sur le bureau ou dans l'explorateur : clic droit sur le fichier › Restaurer.",
+      "informatique/renommer-copier-deplacer-supprimer"
+     ],
+     [
+      "Juste après l'erreur",
+      "Dans l'explorateur de fichiers, Ctrl + Z annule la suppression.",
+      "informatique/raccourcis-windows"
+     ],
+     [
+      "Sur Google Drive",
+      "Ouvrez Corbeille dans la colonne de gauche, clic droit › Restaurer ; les fichiers y restent 30 jours.",
+      "informatique/sauvegarder-sur-google-drive"
+     ],
+     [
+      "Un document Word jamais enregistré",
+      "Fichier › Informations › Gérer le document › Récupérer les documents non enregistrés.",
+      "informatique/enregistrer-un-fichier"
+     ]
+    ]
+   },
+   {
+    "h": "Les cas sans retour",
+    "liste": [
+     "Un fichier supprimé d'une clé USB ne passe pas par la Corbeille.",
+     "Une Corbeille vidée, ou Maj + Suppr, supprime définitivement."
+    ]
+   }
+  ],
+  "conseil": "La meilleure protection reste une deuxième copie : vos fichiers importants aussi sur Google Drive ou sur une clé USB.",
+  "lecons": [
+   "informatique/renommer-copier-deplacer-supprimer",
+   "informatique/sauvegarder-sur-google-drive",
+   "informatique/retrouver-un-fichier"
+  ],
+  "parcours": "informatique/bien-demarrer-sur-ordinateur"
+ },
+ {
+  "id": "transformer-une-photo-en-pdf",
+  "logiciel": "informatique",
+  "question": "Comment transformer une photo en PDF ?",
+  "titreSeo": "Transformer une photo en PDF, sur ordinateur ou téléphone",
+  "reponse": "Sur ordinateur, ouvrez la photo, appuyez sur Ctrl + P et choisissez l'imprimante Microsoft Print to PDF : Windows enregistre un PDF au lieu d'imprimer. Sur téléphone, l'application Google Drive numérise directement un document en PDF.",
+  "blocs": [
+   {
+    "h": "Sur ordinateur",
+    "etapes": [
+     [
+      "Une seule photo",
+      "Ouvrez-la, Ctrl + P, imprimante Microsoft Print to PDF, puis Imprimer : choisissez le dossier et le nom du PDF.",
+      "informatique/faire-un-pdf"
+     ],
+     [
+      "Plusieurs photos en un seul PDF",
+      "Sélectionnez-les dans l'explorateur, clic droit › Imprimer (dans Afficher plus d'options sur Windows 11), puis Microsoft Print to PDF.",
+      "informatique/renommer-copier-deplacer-supprimer"
+     ]
+    ]
+   },
+   {
+    "h": "Sur téléphone",
+    "etapes": [
+     [
+      "Numériser avec Google Drive",
+      "Dans l'application Drive, bouton ＋ › Numériser : photographiez la feuille, Drive la recadre et l'enregistre en PDF.",
+      "informatique/sauvegarder-sur-google-drive"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Pour un document officiel (attestation, justificatif), photographiez-le à plat, en pleine lumière, et vérifiez qu'il est lisible avant de l'envoyer.",
+  "lecons": [
+   "informatique/faire-un-pdf",
+   "informatique/sauvegarder-sur-google-drive",
+   "informatique/joindre-un-fichier-gmail"
+  ],
+  "parcours": "informatique/bien-demarrer-sur-ordinateur"
+ },
+ {
+  "id": "bien-nommer-ses-fichiers",
+  "logiciel": "informatique",
+  "question": "Comment bien nommer ses fichiers ?",
+  "titreSeo": "Bien nommer ses fichiers : la méthode simple",
+  "reponse": "Un bon nom dit ce que contient le fichier et à qui il appartient : le sujet, une précision, puis votre nom, par exemple « TD3 Gestion - Lea Martin ». Évitez Document1, « final » ou « nouveau », et les caractères spéciaux.",
+  "blocs": [
+   {
+    "h": "Les règles",
+    "liste": [
+     "Le sujet d'abord, puis la précision, puis votre nom : Rapport de stage - Lea Martin.",
+     "Pour classer par date, commencez par l'année, le mois et le jour : 2026-11-27 Compte rendu réunion.",
+     "Une version se note v1, v2, v3 ; jamais « final », puis « final2 ».",
+     "Pas de caractères / \\ : * ? \" < > | ; évitez aussi les accents si le fichier doit être déposé sur une plateforme."
+    ]
+   },
+   {
+    "h": "Les mettre en pratique",
+    "etapes": [
+     [
+      "À la première sauvegarde",
+      "Fichier › Enregistrer sous : choisissez le dossier et tapez le nom tout de suite.",
+      "informatique/enregistrer-un-fichier"
+     ],
+     [
+      "Pour corriger un mauvais nom",
+      "Sélectionnez le fichier et appuyez sur F2, sans toucher à l'extension.",
+      "informatique/renommer-copier-deplacer-supprimer"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Pensez à la personne qui reçoit le fichier : parmi trente copies, la vôtre doit se reconnaître sans l'ouvrir.",
+  "lecons": [
+   "informatique/enregistrer-un-fichier",
+   "informatique/renommer-copier-deplacer-supprimer",
+   "informatique/creer-des-dossiers"
+  ],
+  "parcours": "informatique/bien-demarrer-sur-ordinateur"
+ },
+ {
+  "id": "envoyer-un-mail-en-cci-gmail",
+  "logiciel": "informatique",
+  "question": "Comment écrire à plusieurs personnes sans montrer leurs adresses (Cci) ?",
+  "titreSeo": "Envoyer un mail en Cci dans Gmail (copie cachée)",
+  "reponse": "Dans Gmail, cliquez sur Cci, à droite du champ À, et placez-y les adresses : chaque destinataire reçoit le message sans voir les autres adresses. C'est la règle pour écrire à un groupe de personnes qui ne se connaissent pas.",
+  "blocs": [
+   {
+    "h": "Dans Gmail",
+    "etapes": [
+     [
+      "Ouvrir le champ Cci",
+      "Dans Nouveau message, cliquez sur Cci, à droite de la ligne À.",
+      "informatique/ecrire-un-mail-professionnel"
+     ],
+     [
+      "Placer les adresses",
+      "Les destinataires en Cci ; votre propre adresse dans À si le champ ne doit pas rester vide.",
+      null
+     ]
+    ]
+   },
+   {
+    "h": "À, Cc ou Cci ?",
+    "liste": [
+     "À : les personnes à qui le message s'adresse.",
+     "Cc : les personnes informées ; tout le monde voit leurs adresses.",
+     "Cci : les personnes informées sans que les autres voient leurs adresses."
+    ]
+   }
+  ],
+  "conseil": "Une personne en Cci qui clique sur Répondre à tous répond à tout le monde et révèle qu'elle était en copie : prévenez-la si besoin.",
+  "lecons": [
+   "informatique/ecrire-un-mail-professionnel",
+   "informatique/repondre-et-transferer-gmail",
+   "informatique/joindre-un-fichier-gmail"
+  ],
+  "parcours": "informatique/bien-demarrer-sur-ordinateur"
+ },
+ {
+  "id": "capture-d-une-page-web-entiere",
+  "logiciel": "informatique",
+  "question": "Comment faire une capture d'une page web entière ?",
+  "titreSeo": "Capturer une page web entière : la solution simple",
+  "reponse": "Le plus simple : appuyez sur Ctrl + P dans le navigateur et choisissez Enregistrer au format PDF, qui garde toute la page, même la partie invisible à l'écran. Dans Microsoft Edge, Ctrl + Maj + S propose aussi « Capturer la page entière ».",
+  "blocs": [
+   {
+    "h": "Deux méthodes",
+    "etapes": [
+     [
+      "Ctrl + P › Enregistrer au format PDF",
+      "Dans Chrome comme dans Edge : toute la page devient un PDF de plusieurs pages, avec le texte sélectionnable.",
+      "informatique/faire-un-pdf"
+     ],
+     [
+      "La capture web de Microsoft Edge",
+      "Ctrl + Maj + S, puis Capturer la page entière : une seule image de toute la page, à enregistrer ou à copier.",
+      null
+     ]
+    ]
+   },
+   {
+    "h": "Pour une partie seulement",
+    "etapes": [
+     [
+      "Windows + Maj + S",
+      "Tracez un rectangle autour de la zone utile : la capture se colle avec Ctrl + V.",
+      "informatique/faire-une-capture-d-ecran"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Pour garder une preuve (inscription, paiement, résultat), le PDF est préférable : il conserve l'adresse de la page et la date en marge.",
+  "lecons": [
+   "informatique/faire-une-capture-d-ecran",
+   "informatique/faire-un-pdf",
+   "informatique/raccourcis-windows"
+  ],
+  "parcours": "informatique/bien-demarrer-sur-ordinateur"
  }
 ]

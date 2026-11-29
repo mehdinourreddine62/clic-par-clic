@@ -203,7 +203,7 @@ ${softs}
     </div></section>
     <div id="feats">
     ${feat}
-    ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["word","excel","powerpoint","multi"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
+    ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
     </div>
     <section id="results" hidden><div class="cards">
@@ -446,7 +446,7 @@ const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date
 const QUESTIONS=qList();
 const findL=k=>{const[s,id]=k.split("/"),x=ALL.find(y=>y.sw.id===s&&y.id===id);if(!x)throw new Error(`questions : leçon « ${k} » introuvable`);return x;};
 const findP=k=>{const[s,id]=k.split("/"),c=CTX.find(c=>c.sw.id===s),p=c&&c.parcours.find(p=>p.id===id);if(!p)throw new Error(`questions : parcours « ${k} » introuvable`);return{sw:c.sw,p};};
-const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",multi:"Excel et Word"};
+const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",informatique:"Bases de l'informatique",multi:"Excel et Word"};
 function questionPage(q){
   const url=`${SITE.url}questions/${q.id}/`,desc=cutDesc(q.reponse);
   const ld={"@context":"https://schema.org","@type":"Article",headline:q.question,description:desc,inLanguage:"fr",url,isAccessibleForFree:true,author:{"@type":"Organization",name:SITE.nom,url:SITE.url},publisher:{"@type":"Organization",name:SITE.nom,url:SITE.url}};
@@ -474,7 +474,7 @@ ${cards.length?`    <section class="also"><h2>Les leçons animées</h2><div clas
 `;}
 function questionsIndex(){
   const url=`${SITE.url}questions/`;
-  const groups=["word","excel","powerpoint","multi"].map(s=>[s,QUESTIONS.filter(q=>q.logiciel===s)]).filter(([,l])=>l.length);
+  const groups=["informatique","word","excel","powerpoint","multi"].map(s=>[s,QUESTIONS.filter(q=>q.logiciel===s)]).filter(([,l])=>l.length);
   return head({title:`Questions fréquentes sur Word, Excel et PowerPoint | ${SITE.nom}`,desc:cutDesc("Les questions que se posent les étudiants sur Word, Excel et PowerPoint : rapport de stage, page de garde, pourcentages, moyenne, soutenance… Réponse courte et leçons animées."),url,root:"../",ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Questions fréquentes",url,inLanguage:"fr"}})+`  <main class="qpage">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>Questions fréquentes</span></nav>
     <div class="lhead"><h1>Questions fréquentes</h1><p>Une réponse courte à chaque question, puis les leçons animées pour voir le geste.</p></div>

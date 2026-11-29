@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "id": "bien-demarrer-sur-ordinateur",
+  "titre": "Bien démarrer sur ordinateur",
+  "pour": "Étudiant peu à l'aise avec l'ordinateur",
+  "couleur": "r5",
+  "resume": "Les gestes de base dans l'ordre : enregistrer et ranger ses fichiers, faire un PDF, utiliser Windows sans perdre de temps, puis écrire des mails professionnels avec Gmail.",
+  "lecons": [
+   "enregistrer-un-fichier",
+   "creer-des-dossiers",
+   "retrouver-un-fichier",
+   "renommer-copier-deplacer-supprimer",
+   "copier-sur-une-cle-usb",
+   "compresser-un-dossier-zip",
+   "sauvegarder-sur-google-drive",
+   "faire-un-pdf",
+   "faire-une-capture-d-ecran",
+   "raccourcis-windows",
+   "afficher-deux-fenetres-cote-a-cote",
+   "ecrire-un-mail-professionnel",
+   "joindre-un-fichier-gmail",
+   "repondre-et-transferer-gmail",
+   "creer-une-signature-gmail"
+  ]
+ }
+]

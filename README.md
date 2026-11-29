@@ -206,7 +206,7 @@ Lecteur `src/player-pc.js` (même moteur que PowerPoint : ruban, menus `ctx`, fe
 
 ## Questions fréquentes
 
-`content/questions.json` : une page par question, publiée à `/questions/<id>/`, plus la page `/questions/` qui les regroupe par logiciel ; quatre questions sont mises en avant sur l'accueil (la première de chaque logiciel). Champs : `id`, `logiciel` (`word`, `excel`, `powerpoint` ou `multi`), `question` (titre), `titreSeo`, `reponse` (encadré « En bref », sert aussi de description pour Google), `blocs` (intertitre `h`, puis `p`, `liste` et/ou `etapes` : `[titre, texte, "logiciel/id-de-leçon" ou null]`), `conseil`, `parcours` (`"word/rediger-un-rapport"`), `lecons` (cartes en bas de page). Une leçon ou un parcours introuvable arrête la génération. Viser des questions qu'aucune leçon ne traite seule : sinon, la page ferait double emploi avec le `guide` de la leçon.
+`content/questions.json` : une page par question, publiée à `/questions/<id>/`, plus la page `/questions/` qui les regroupe par logiciel ; quatre questions sont mises en avant sur l'accueil (la première de chaque logiciel). Champs : `id`, `logiciel` (`informatique`, `word`, `excel`, `powerpoint` ou `multi`), `question` (titre), `titreSeo`, `reponse` (encadré « En bref », sert aussi de description pour Google), `blocs` (intertitre `h`, puis `p`, `liste` et/ou `etapes` : `[titre, texte, "logiciel/id-de-leçon" ou null]`), `conseil`, `parcours` (`"word/rediger-un-rapport"`), `lecons` (cartes en bas de page). Une leçon ou un parcours introuvable arrête la génération. Viser des questions qu'aucune leçon ne traite seule : sinon, la page ferait double emploi avec le `guide` de la leçon.
 
 ## Liens entre logiciels
 
