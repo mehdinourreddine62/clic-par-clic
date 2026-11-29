@@ -1,0 +1,232 @@
+{
+ "id": "enregistrer-un-fichier",
+ "titre": "Enregistrer un fichier au bon endroit",
+ "niveau": 1,
+ "resume": "Choisir le dossier et un nom clair à la première sauvegarde, puis enregistrer avec Ctrl + S.",
+ "motsCles": "enregistrer un fichier enregistrer sous sauvegarder document dossier nom du fichier ctrl s où est mon fichier débutant ordinateur windows",
+ "syntaxe": "Fichier › Enregistrer sous · Ctrl + S",
+ "titreSeo": "Enregistrer un fichier au bon endroit (Enregistrer sous)",
+ "arguments": [
+  [
+   "Enregistrer sous",
+   "Choisir le dossier et le nom, la première fois"
+  ],
+  [
+   "Ctrl + S",
+   "Enregistrer les modifications ensuite"
+  ],
+  [
+   "Nom clair",
+   "Le sujet, puis votre nom"
+  ],
+  [
+   "Un dossier par matière",
+   "Pour tout retrouver"
+  ]
+ ],
+ "document": {
+  "app": "word",
+  "titre": "Document1",
+  "texte": [
+   "Compte rendu du TD 3",
+   "Gestion de projet · Léa Martin",
+   "1. Objectif : planifier un événement en équipe.",
+   "2. Travail réalisé : répartition des tâches et calendrier."
+  ]
+ },
+ "etapes": [
+  {
+   "tab": "Accueil",
+   "spot": "pv:titre",
+   "t": "Le document s'appelle encore Document1 : il n'est enregistré nulle part sur l'ordinateur."
+  },
+  {
+   "tab": "Fichier",
+   "btn": "Enregistrer sous",
+   "ctx": {
+    "items": [
+     "OneDrive",
+     "Ce PC",
+     "Parcourir"
+    ],
+    "hot": 2
+   },
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents"
+     ],
+     [
+      "Nom du fichier",
+      "Document1"
+     ],
+     [
+      "Type",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [],
+    "okLabel": "Enregistrer"
+   },
+   "t": "Fichier › Enregistrer sous › Parcourir : une fenêtre s'ouvre pour choisir le dossier et le nom."
+  },
+  {
+   "tab": "Fichier",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Cours › Gestion",
+      "Documents"
+     ],
+     [
+      "Nom du fichier",
+      "Document1"
+     ],
+     [
+      "Type",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "okLabel": "Enregistrer"
+   },
+   "t": "Choisissez le dossier : Documents, puis Cours, puis Gestion. Un dossier par matière."
+  },
+  {
+   "tab": "Fichier",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Cours › Gestion"
+     ],
+     [
+      "Nom du fichier",
+      "TD3 Gestion - Lea Martin",
+      "Document1"
+     ],
+     [
+      "Type",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "okLabel": "Enregistrer"
+   },
+   "t": "Donnez un nom clair : le sujet, puis votre nom. Jamais Document1 ou Sans titre."
+  },
+  {
+   "tab": "Fichier",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Cours › Gestion"
+     ],
+     [
+      "Nom du fichier",
+      "TD3 Gestion - Lea Martin"
+     ],
+     [
+      "Type",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [],
+    "okLabel": "Enregistrer",
+    "ok": true
+   },
+   "titre": "TD3 Gestion - Lea Martin",
+   "t": "Cliquez sur Enregistrer : le nom du fichier s'affiche maintenant en haut de la fenêtre."
+  },
+  {
+   "tab": "Accueil",
+   "keys": "Ctrl + S",
+   "toast": "Enregistré",
+   "t": "Ensuite, Ctrl + S enregistre vos modifications au même endroit, sans rien redemander."
+  },
+  {
+   "at": "tache-explorateur",
+   "app": "explorateur",
+   "tab": "Explorateur de fichiers",
+   "chemin": [
+    "Ce PC",
+    "Documents",
+    "Cours",
+    "Gestion"
+   ],
+   "fichiers": [
+    {
+     "id": "f1",
+     "nom": "TD1 Gestion - Lea Martin.docx",
+     "t": "docx",
+     "date": "06/11/2026",
+     "type": "Document Word"
+    },
+    {
+     "id": "f2",
+     "nom": "TD2 Gestion - Lea Martin.docx",
+     "t": "docx",
+     "date": "20/11/2026",
+     "type": "Document Word"
+    },
+    {
+     "id": "f3",
+     "nom": "TD3 Gestion - Lea Martin.docx",
+     "t": "docx",
+     "date": "27/11/2026",
+     "type": "Document Word"
+    }
+   ],
+   "sel": "f3",
+   "t": "Dans l'explorateur de fichiers, le document est rangé avec les autres TD de la matière."
+  }
+ ],
+ "guide": {
+  "question": "Comment enregistrer un fichier sur son ordinateur ?",
+  "intro": "La première fois, utilisez Fichier › Enregistrer sous › Parcourir : une fenêtre permet de choisir le dossier où ranger le fichier et de lui donner un nom. Ensuite, Ctrl + S enregistre les modifications au même endroit. Un fichier jamais enregistré s'appelle Document1, Classeur1 ou Présentation1 : il disparaît si le logiciel se ferme.",
+  "exemple": {
+   "titre": "Un bon nom de fichier",
+   "formule": "TD3 Gestion - Lea Martin",
+   "explication": "Le sujet, puis votre nom : le professeur qui reçoit trente fichiers sait tout de suite lequel est le vôtre."
+  },
+  "erreurs": [
+   [
+    "Impossible de retrouver le fichier",
+    "Il a été enregistré dans le dossier proposé par défaut : regardez Fichier › Ouvrir › Récents, qui indique le dossier."
+   ],
+   [
+    "Le fichier est sur OneDrive au lieu de l'ordinateur",
+    "Dans la fenêtre, choisissez Ce PC, puis Documents."
+   ]
+  ],
+  "faq": [
+   [
+    "Quelle différence entre Enregistrer et Enregistrer sous ?",
+    "Enregistrer garde le même nom au même endroit ; Enregistrer sous crée une copie avec un autre nom ou ailleurs."
+   ],
+   [
+    "Faut-il mettre des accents dans le nom ?",
+    "C'est possible, mais un nom sans accents ni caractères spéciaux s'envoie plus facilement par mail et sur les plateformes."
+   ],
+   [
+    "Combien de fois enregistrer ?",
+    "Dès le début, puis toutes les dix minutes avec Ctrl + S."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "faire-un-pdf",
+  "joindre-un-fichier-gmail"
+ ]
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "fichiers",
+  "nom": "Fichiers, dossiers et PDF",
+  "couleur": "r5",
+  "famille": "Débuter",
+  "icone": "<path d=\"M3 7h6l2 2h10v10H3z\"/>"
+ },
+ {
+  "id": "messagerie",
+  "nom": "Messagerie Gmail",
+  "couleur": "r1",
+  "famille": "Débuter",
+  "icone": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"
+ }
+]

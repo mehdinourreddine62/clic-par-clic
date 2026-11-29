@@ -1,0 +1,268 @@
+{
+ "id": "faire-un-pdf",
+ "titre": "Transformer n'importe quel document en PDF",
+ "niveau": 1,
+ "resume": "Enregistrer une page web, un document ou un mail en PDF avec Imprimer, ou directement depuis Word.",
+ "motsCles": "faire un pdf créer un pdf convertir en pdf enregistrer en pdf imprimer en pdf microsoft print to pdf page web chrome word gratuit",
+ "syntaxe": "Ctrl + P › Enregistrer au format PDF",
+ "titreSeo": "Faire un PDF à partir de n'importe quel document",
+ "arguments": [
+  [
+   "Ctrl + P",
+   "Ouvre la fenêtre d'impression"
+  ],
+  [
+   "Enregistrer au format PDF",
+   "Dans Chrome, à la place d'une imprimante"
+  ],
+  [
+   "Microsoft Print to PDF",
+   "La même chose dans les autres logiciels"
+  ],
+  [
+   "Enregistrer sous › PDF",
+   "Directement dans Word, Excel et PowerPoint"
+  ]
+ ],
+ "document": {
+  "app": "navigateur",
+  "web": {
+   "onglet": "Attestation – Lumen",
+   "url": "lumen-exemple.fr/espace-stagiaire/attestation",
+   "html": "<h2>Attestation de stage</h2><p>La société Lumen atteste que Léa Martin a effectué un stage au sein de son service marketing du 2 juin au 8 août 2026.</p><p>Fait à Lyon, le 8 août 2026.</p>"
+  }
+ },
+ "etapes": [
+  {
+   "spot": "pv:page",
+   "t": "Une page web, un mail, un document : tout ce qui s'imprime peut devenir un PDF."
+  },
+  {
+   "keys": "Ctrl + P",
+   "dialog": {
+    "titre": "Imprimer",
+    "lignes": [
+     [
+      "Destination",
+      "Imprimante du bureau"
+     ],
+     [
+      "Pages",
+      "Toutes"
+     ],
+     [
+      "Mise en page",
+      "Portrait"
+     ]
+    ],
+    "okLabel": "Imprimer"
+   },
+   "t": "Ctrl + P ouvre la fenêtre d'impression, quel que soit le logiciel."
+  },
+  {
+   "dialog": {
+    "titre": "Imprimer",
+    "lignes": [
+     [
+      "Destination",
+      "Enregistrer au format PDF",
+      "Imprimante du bureau"
+     ],
+     [
+      "Pages",
+      "Toutes"
+     ],
+     [
+      "Mise en page",
+      "Portrait"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "okLabel": "Enregistrer"
+   },
+   "t": "Dans Destination, choisissez Enregistrer au format PDF : rien ne sortira sur papier."
+  },
+  {
+   "dialog": {
+    "titre": "Imprimer",
+    "lignes": [
+     [
+      "Destination",
+      "Enregistrer au format PDF"
+     ],
+     [
+      "Pages",
+      "Toutes"
+     ],
+     [
+      "Mise en page",
+      "Portrait"
+     ]
+    ],
+    "hot": [],
+    "ok": true,
+    "okLabel": "Enregistrer"
+   },
+   "t": "Cliquez sur Enregistrer."
+  },
+  {
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage",
+      "Téléchargements"
+     ],
+     [
+      "Nom du fichier",
+      "Attestation de stage - Lea Martin",
+      "Attestation – Lumen"
+     ],
+     [
+      "Type",
+      "Document PDF (*.pdf)"
+     ]
+    ],
+    "hot": [
+     0,
+     1
+    ],
+    "okLabel": "Enregistrer"
+   },
+   "t": "Windows demande où ranger le PDF et sous quel nom : choisissez un dossier et un nom clair."
+  },
+  {
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ],
+     [
+      "Nom du fichier",
+      "Attestation de stage - Lea Martin"
+     ],
+     [
+      "Type",
+      "Document PDF (*.pdf)"
+     ]
+    ],
+    "hot": [],
+    "ok": true,
+    "okLabel": "Enregistrer"
+   },
+   "t": "Cliquez sur Enregistrer : le PDF est créé."
+  },
+  {
+   "at": "tache-explorateur",
+   "app": "explorateur",
+   "tab": "Explorateur de fichiers",
+   "chemin": [
+    "Ce PC",
+    "Documents",
+    "Stage"
+   ],
+   "fichiers": [
+    {
+     "id": "e1",
+     "nom": "Rapport de stage - Lea Martin.docx",
+     "t": "docx",
+     "date": "20/11/2026",
+     "type": "Document Word"
+    },
+    {
+     "id": "e2",
+     "nom": "Attestation de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    }
+   ],
+   "sel": "e2",
+   "t": "Le voici dans le dossier Stage : un PDF s'ouvre partout, sur ordinateur comme sur téléphone."
+  },
+  {
+   "at": "tache-word",
+   "app": "word",
+   "tab": "Accueil",
+   "titre": "Rapport de stage - Lea Martin",
+   "texte": [
+    "Rapport de stage",
+    "Léa Martin · BTS Communication",
+    "Introduction",
+    "Ce rapport présente les dix semaines de stage effectuées chez Lumen."
+   ],
+   "t": "Dans Word, Excel ou PowerPoint, c'est encore plus simple, sans passer par l'impression."
+  },
+  {
+   "tab": "Fichier",
+   "btn": "Enregistrer sous",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ],
+     [
+      "Nom du fichier",
+      "Rapport de stage - Lea Martin"
+     ],
+     [
+      "Type",
+      "PDF (*.pdf)",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [
+     2
+    ],
+    "ok": true,
+    "okLabel": "Enregistrer"
+   },
+   "toast": "PDF enregistré dans Documents › Stage",
+   "t": "Fichier › Enregistrer sous : dans la liste Type, choisissez PDF, puis Enregistrer."
+  }
+ ],
+ "guide": {
+  "question": "Comment transformer un document en PDF ?",
+  "intro": "Dans n'importe quel logiciel qui sait imprimer, Ctrl + P ouvre la fenêtre d'impression : choisissez Enregistrer au format PDF dans Chrome, ou l'imprimante Microsoft Print to PDF dans les autres logiciels, puis indiquez le dossier et le nom du fichier. Dans Word, Excel et PowerPoint, Fichier › Enregistrer sous propose directement le type PDF.",
+  "exemple": {
+   "titre": "Le plus rapide",
+   "formule": "Ctrl + P › Enregistrer au format PDF",
+   "explication": "Aucun site de conversion n'est nécessaire : Windows et Chrome savent faire un PDF tout seuls."
+  },
+  "erreurs": [
+   [
+    "Microsoft Print to PDF n'apparaît pas",
+    "Elle est désactivée : Paramètres › Imprimantes et scanners › Ajouter une imprimante, ou utilisez Chrome."
+   ],
+   [
+    "Le PDF est introuvable",
+    "Il a été enregistré dans Téléchargements : regardez-y, et choisissez le dossier vous-même la prochaine fois."
+   ]
+  ],
+  "faq": [
+   [
+    "Faut-il utiliser un site de conversion en ligne ?",
+    "Non, et c'est risqué pour un document personnel : vous l'envoyez à un inconnu."
+   ],
+   [
+    "Le PDF peut-il être modifié ?",
+    "Pas facilement : c'est son intérêt. Gardez le fichier d'origine pour le modifier."
+   ],
+   [
+    "Comment réunir plusieurs PDF en un seul ?",
+    "Avec un logiciel de PDF ; dans Word, vous pouvez aussi assembler les documents avant d'exporter."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "enregistrer-un-fichier",
+  "joindre-un-fichier-gmail"
+ ]
+}

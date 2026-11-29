@@ -41,5 +41,19 @@
   "titreSeo": "Apprendre PowerPoint gratuitement, en animation",
   "descSeo": "Cours PowerPoint gratuit pour étudiants, en leçons animées : soutenance de stage, thèmes, masque, animations, mode Présentateur, export PDF.",
   "exemplesRecherche": "thème, diapositive, animation…"
+ },
+ {
+  "id": "informatique",
+  "nom": "Bases de l'informatique",
+  "disponible": "apercu",
+  "couleur": "r5",
+  "lecteur": "player-pc.js",
+  "icone": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>",
+  "accroche": "Enregistrer, ranger, faire un PDF, envoyer un mail : les gestes de base sur ordinateur.",
+  "titreHero": "L'ordinateur, <em>étape par étape.</em>",
+  "intro": "Des leçons animées pour les gestes de tous les jours : enregistrer et retrouver un fichier, faire un PDF, envoyer un mail avec Gmail, utiliser Windows sans perdre de temps.",
+  "titreSeo": "Bases de l'informatique : leçons animées gratuites",
+  "descSeo": "Cours gratuit de bases de l'informatique pour étudiants, en leçons animées : enregistrer un fichier, ranger ses dossiers, faire un PDF, envoyer un mail avec Gmail.",
+  "exemplesRecherche": "enregistrer, PDF, pièce jointe…"
  }
 ]

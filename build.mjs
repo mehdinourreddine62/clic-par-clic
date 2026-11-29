@@ -262,7 +262,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       <p>${esc(l.resume)}</p>
       ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a></p>`:""}
     </div>
-    ${isWord?`<div class="win wword${isPpt?" wppt":""}">
+    ${isWord?`<div class="win wword${isPpt?" wppt":sw.lecteur==="player-pc.js"?" wpc":""}">
       <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="wstage"><aside class="wnav" id="wnav" tabindex="0" aria-label="Volet de gauche" hidden></aside><div class="wdoc" id="wdoc" tabindex="0" aria-label="Document"></div><div class="keys" id="keys" hidden></div></div>
       <div class="wstatus" id="wstatus"></div><div class="cursor" id="wcursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.6-4.2 3 7 2.9-1.2-3-6.9h6.3z"/></svg></div>`:`<div class="win${l.etapes.some(e=>e.pivot)?" haspv":""}">

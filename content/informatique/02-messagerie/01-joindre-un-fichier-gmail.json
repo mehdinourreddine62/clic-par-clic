@@ -1,0 +1,169 @@
+{
+ "id": "joindre-un-fichier-gmail",
+ "titre": "Joindre un fichier à un mail dans Gmail",
+ "niveau": 1,
+ "resume": "Écrire un mail, y ajouter une pièce jointe avec le trombone, vérifier et envoyer.",
+ "motsCles": "gmail pièce jointe joindre un fichier envoyer un fichier par mail trombone envoyer un pdf par mail courriel rapport de stage",
+ "syntaxe": "Nouveau message › trombone › Ouvrir › Envoyer",
+ "titreSeo": "Joindre un fichier à un mail dans Gmail",
+ "arguments": [
+  [
+   "Nouveau message",
+   "Ouvre la fenêtre de rédaction"
+  ],
+  [
+   "Le trombone",
+   "Ajoute un fichier de l'ordinateur"
+  ],
+  [
+   "La pièce jointe",
+   "S'affiche sous le texte, avec sa taille"
+  ],
+  [
+   "Envoyer",
+   "Après avoir vérifié la pièce jointe"
+  ]
+ ],
+ "document": {
+  "app": "gmail",
+  "mails": [
+   {
+    "de": "Secrétariat BTS",
+    "objet": "Dépôt des rapports de stage : avant le 5 décembre",
+    "date": "26 nov.",
+    "lu": false
+   },
+   {
+    "de": "Hugo Petit",
+    "objet": "Notes du TD de gestion",
+    "date": "25 nov.",
+    "lu": true
+   },
+   {
+    "de": "Lumen – S. Durand",
+    "objet": "Votre attestation de stage",
+    "date": "20 nov.",
+    "lu": true
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "g-nouveau",
+   "mail": {
+    "a": "",
+    "objet": "",
+    "corps": "",
+    "pj": []
+   },
+   "t": "Dans Gmail, cliquez sur Nouveau message : une fenêtre de rédaction s'ouvre en bas à droite."
+  },
+  {
+   "at": "g-a",
+   "mail": {
+    "a": "s.durand@lumen-exemple.fr",
+    "objet": "Rapport de stage - Léa Martin"
+   },
+   "t": "Indiquez le destinataire, puis un objet clair : ce que contient le mail, et votre nom."
+  },
+  {
+   "at": "g-corps",
+   "mail": {
+    "corps": "Bonjour Madame Durand,\n\nVeuillez trouver ci-joint mon rapport de stage.\n\nBien cordialement,\nLéa Martin"
+   },
+   "t": "Écrivez quelques lignes : bonjour, la pièce jointe annoncée, une formule de politesse et votre nom."
+  },
+  {
+   "at": "g-pj",
+   "dialog": {
+    "titre": "Ouvrir",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ],
+     [
+      "Nom du fichier",
+      "Rapport de stage - Lea Martin.pdf"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "okLabel": "Ouvrir"
+   },
+   "t": "Cliquez sur le trombone, en bas : choisissez le fichier dans vos dossiers."
+  },
+  {
+   "dialog": {
+    "titre": "Ouvrir",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ],
+     [
+      "Nom du fichier",
+      "Rapport de stage - Lea Martin.pdf"
+     ]
+    ],
+    "hot": [],
+    "okLabel": "Ouvrir",
+    "ok": true
+   },
+   "mail": {
+    "pj": [
+     "Rapport de stage - Lea Martin.pdf (1,2 Mo)"
+    ]
+   },
+   "t": "Cliquez sur Ouvrir : le fichier apparaît sous le message, avec sa taille."
+  },
+  {
+   "at": "g-fichier",
+   "t": "Vérifiez que c'est le bon fichier, dans sa dernière version : un clic dessus l'ouvre."
+  },
+  {
+   "at": "g-envoyer",
+   "envoye": true,
+   "toast": "Message envoyé",
+   "t": "Cliquez sur Envoyer : le message part, avec sa pièce jointe, dans Messages envoyés."
+  }
+ ],
+ "guide": {
+  "question": "Comment envoyer un fichier en pièce jointe avec Gmail ?",
+  "intro": "Dans Gmail, cliquez sur Nouveau message, remplissez le destinataire, l'objet et le texte, puis cliquez sur le trombone en bas de la fenêtre : choisissez le fichier sur l'ordinateur et cliquez sur Ouvrir. La pièce jointe s'affiche sous le texte avec sa taille ; vérifiez-la avant de cliquer sur Envoyer.",
+  "exemple": {
+   "titre": "Un objet clair",
+   "formule": "Rapport de stage - Léa Martin",
+   "explication": "Le destinataire sait avant d'ouvrir ce qu'il reçoit, et de qui."
+  },
+  "erreurs": [
+   [
+    "Gmail affiche « Avez-vous oublié la pièce jointe ? »",
+    "Le texte parle de « ci-joint » mais aucun fichier n'est joint : ajoutez-le avant d'envoyer."
+   ],
+   [
+    "Le fichier est trop lourd",
+    "Au-delà de 25 Mo, Gmail propose un lien Google Drive à la place : c'est normal."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on joindre plusieurs fichiers ?",
+    "Oui : maintenez Ctrl en cliquant sur les fichiers dans la fenêtre Ouvrir."
+   ],
+   [
+    "Peut-on glisser le fichier directement ?",
+    "Oui : faites-le glisser depuis l'explorateur jusque dans la fenêtre du message."
+   ],
+   [
+    "Faut-il envoyer un Word ou un PDF ?",
+    "Un PDF, sauf si on vous demande de pouvoir modifier le document."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "faire-un-pdf",
+  "enregistrer-un-fichier"
+ ]
+}
