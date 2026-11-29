@@ -5,24 +5,24 @@
   "fichier": "rapport-de-stage.docx",
   "titre": "Modèle de rapport de stage Word",
   "titreSeo": "Modèle de rapport de stage Word gratuit (.docx)",
-  "resume": "Un rapport de stage prêt à remplir : page de garde, sommaire automatique, parties numérotées I. 1) a), numéros de page à partir de l'introduction.",
+  "resume": "Un rapport de stage prêt à remplir, aux règles les plus courantes : page de garde, sommaire automatique, parties numérotées I. 1) a), pages numérotées dès l'introduction.",
   "apercus": [
    [
     "rapport-1.webp",
     "Page de garde"
    ],
    [
-    "rapport-6.webp",
+    "rapport-8.webp",
     "Partie I : titres numérotés I. 1) a) et légende de figure"
    ],
    [
-    "rapport-7.webp",
-    "Partie II, avec en-tête et numéro de page"
+    "rapport-9.webp",
+    "Partie II, avec tableau légendé, en-tête et numéro de page"
    ]
   ],
   "contenu": [
    [
-    "Page de garde avec les informations à compléter (établissement, entreprise, dates, tuteur)",
+    "Page de garde complète (établissement, formation, entreprise, dates, tuteur, enseignant référent), remerciements, sommaire, listes des figures et des tableaux",
     null
    ],
    [
@@ -50,8 +50,16 @@
     "word/en-tetes-et-pieds-de-page"
    ],
    [
-    "Légende de figure et table des figures automatique",
+    "Légendes de figure (au-dessous) et de tableau (au-dessus), listes automatiques",
     "word/legendes-et-table-des-figures"
+   ],
+   [
+    "Page sigles et glossaire, et page résumé à garder si votre formation la demande",
+    "word/inserer-un-tableau"
+   ],
+   [
+    "Notes de bas de page déjà réglées (taille 10, interligne simple), avec un exemple, et style Citation pour les citations longues",
+    "word/notes-de-bas-de-page"
    ],
    [
     "Bibliographie avec deux exemples de présentation",
@@ -91,7 +99,7 @@
   "faq": [
    [
     "Le modèle respecte-t-il les normes de mon école ?",
-    "Il suit les usages les plus courants (Calibri 12, interligne 1,5, marges de 2,5 cm, texte justifié). Si votre école impose d'autres règles, modifiez le style Normal : tout le texte suit."
+    "Il suit les règles les plus courantes des guides de rapport de stage (IUT, BTS, licence, master) : texte en 12, interligne 1,5, justifié, marges de 2,5 cm, 20 à 30 pages hors annexes. Si votre formation impose autre chose (police, marges, longueur), modifiez le style Normal ou les marges : tout le document suit."
    ],
    [
     "Pourquoi le sommaire affiche-t-il une consigne au lieu des titres ?",

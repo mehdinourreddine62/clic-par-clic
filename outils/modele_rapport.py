@@ -1,7 +1,9 @@
 """Génère src/modeles/rapport-de-stage.docx (modèle vide avec consignes en gris).
 Lancer : python3 outils/modele_rapport.py  (python-docx requis).
 Structure : section 1 sans numéro (page de garde, remerciements, sommaire, table des figures),
-section 2 numérotée à partir de 1 dès l'introduction ; titres I. 1) a) liés aux styles Titre 1 à 3."""
+section 2 numérotée à partir de 1 dès l'introduction ; titres I. 1) a) liés aux styles Titre 1 à 3.
+Vérifié le 29/11/2026 face à des guides de rapport de stage (IUT, BTS, licence, master) : 12 pt, interligne 1,5, justifié,
+marges 2,5 cm ; sigles et glossaire, résumé facultatif, notes en 10, légende des tableaux au-dessus, 20 à 30 pages hors annexes."""
 import sys, copy
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
@@ -133,6 +135,62 @@ def champ(p, instr, texte_aide):
 def saut_page():
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
+# ---------- notes de bas de page, citations, tableaux (comme le mémoire) ----------
+from docx.opc.part import Part
+from docx.opc.packuri import PackURI
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.oxml.parser import parse_xml
+def style_para(nom, sid):
+    try: return st[nom]
+    except KeyError:
+        s = st.add_style(nom, WD_STYLE_TYPE.PARAGRAPH); s.element.set(qn("w:styleId"), sid); s.base_style = normal; return s
+fn = style_para("footnote text", "FootnoteText")
+fn.font.size = Pt(10); fn.paragraph_format.line_spacing = 1.0; fn.paragraph_format.space_after = Pt(0)
+fn.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+try: fr = st["footnote reference"]
+except KeyError:
+    fr = st.add_style("footnote reference", WD_STYLE_TYPE.CHARACTER); fr.element.set(qn("w:styleId"), "FootnoteReference")
+fr.font.superscript = True
+for s_ in (fn, fr):  # styles intégrés de Word : pas « personnalisés », sinon Word en crée un doublon
+    if s_.element.get(qn("w:customStyle")) is not None: del s_.element.attrib[qn("w:customStyle")]
+q = st["Quote"]; q.font.size = Pt(11); q.font.italic = False; q.font.color.rgb = RGBColor(0x1F, 0x1F, 0x1F)
+qp = q.paragraph_format; qp.left_indent = qp.right_indent = Cm(1.5); qp.line_spacing = 1.0
+qp.space_before = Pt(6); qp.space_after = Pt(12); qp.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+
+# partie « notes de bas de page » (séparateurs + une note d'exemple)
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+foot_xml = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes {W}>
+<w:footnote w:type="separator" w:id="-1"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:separator/></w:r></w:p></w:footnote>
+<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>
+<w:footnote w:id="1"><w:p><w:pPr><w:pStyle w:val="FootnoteText"/></w:pPr><w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteRef/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:rStyle w:val="Consigne"/></w:rPr><w:t>Exemple de note : NOM, Prénom. Titre de l'ouvrage. Ville : Éditeur, année, p. 12. Supprimez cette note.</w:t></w:r></w:p></w:footnote>
+</w:footnotes>"""
+fpart = Part(PackURI("/word/footnotes.xml"), "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml",
+             foot_xml.encode("utf-8"), doc.part.package)
+doc.part.relate_to(fpart, RT.FOOTNOTES)
+sett = doc.settings.element
+fpr = parse_xml(f'<w:footnotePr {W}><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr>')
+sett.insert_element_before(fpr, "w:endnotePr", "w:compat", "w:docVars", "w:rsids", "m:mathPr", "w:attachedSchema",
+    "w:themeFontLang", "w:clrSchemeMapping", "w:doNotIncludeSubdocsInStats", "w:doNotAutoCompressPictures",
+    "w:forceUpgrade", "w:captions", "w:readModeInkLockDown", "w:smartTagType", "sl:schemaLibrary",
+    "w:shapeDefaults", "w:doNotEmbedSmartTags", "w:decimalSymbol", "w:listSeparator")
+def note(p):
+    r = p.add_run(); r.style = fr
+    r._r.append(el("w:footnoteReference", **{"w:id": 1}))
+
+def tableau_simple(lignes, entetes, largeurs):
+    t = doc.add_table(rows=1 + len(lignes), cols=len(entetes)); t.style = st["Table Grid"]
+    for j, e in enumerate(entetes):
+        c = t.cell(0, j); c.text = ""; r = c.paragraphs[0].add_run(e); r.bold = True
+    for i, l in enumerate(lignes, 1):
+        for j, v in enumerate(l):
+            c = t.cell(i, j); c.text = ""; consigne(c.paragraphs[0], v)
+    for row in t.rows:
+        for j, c in enumerate(row.cells):
+            c.width = Cm(largeurs[j])
+            for p in c.paragraphs: p.paragraph_format.line_spacing = 1.0; p.paragraph_format.space_after = Pt(2); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    return t
+
 # ---------- mise en page ----------
 s1 = doc.sections[0]
 s1.page_height, s1.page_width = Cm(29.7), Cm(21)
@@ -154,7 +212,7 @@ for lab, val in (("Présenté par : ", "[Prénom NOM]"), ("Tuteur en entreprise 
                  ("Enseignant référent : ", "[Prénom NOM]"), ("Année universitaire : ", "[2026-2027]")):
     p = para(align=WD_ALIGN_PARAGRAPH.LEFT); p.paragraph_format.space_after = Pt(0)
     r = p.add_run(lab); r.bold = True; consigne(p, val)
-para(); para(aide="Remplacez les textes gris entre crochets par vos informations. Supprimez chaque consigne grise une fois la partie rédigée.",
+para(); para(aide="Remplacez les textes gris entre crochets par vos informations et supprimez chaque consigne grise une fois la partie rédigée. Longueur habituelle : 20 à 30 pages hors annexes ; suivez le guide de votre formation s'il en fixe une autre.",
              align=WD_ALIGN_PARAGRAPH.LEFT)
 saut_page()
 
@@ -169,9 +227,23 @@ para("Sommaire", style="Titre de page")
 p = para(); champ(p, 'TOC \\o "1-3" \\h \\z \\u',
                   "Faites un clic droit ici puis « Mettre à jour les champs » : le sommaire se remplit avec vos titres et leurs numéros de page.")
 saut_page()
-para("Table des figures", style="Titre de page")
+para("Liste des figures", style="Titre de page")
 p = para(); champ(p, 'TOC \\h \\z \\c "Figure"',
                   "Faites un clic droit ici puis « Mettre à jour les champs » : la liste de vos figures légendées apparaît. Supprimez cette page si votre rapport n'a pas de figure.")
+para()
+para("Liste des tableaux", style="Titre de page")
+p = para(); champ(p, 'TOC \\h \\z \\c "Tableau"', "Clic droit ici puis « Mettre à jour les champs ». Supprimez cette liste si votre rapport n'a pas de tableau.")
+
+saut_page()
+para("Sigles et glossaire", style="Titre de page")
+para(aide="Sigles : classez-les par ordre alphabétique et écrivez-les en entier la première fois dans le texte. "
+          "Glossaire : définissez les mots techniques du métier. Supprimez cette page si vous n'en avez pas besoin.")
+tableau_simple([["[Sigle ou terme]", "[Signification ou définition]"], ["[Sigle ou terme]", "[Signification ou définition]"]],
+               ["Sigle ou terme", "Signification"], [4, 12])
+saut_page()
+para("Résumé", style="Titre de page")
+para(aide="Seulement si votre formation le demande (sinon supprimez cette page) : en 10 à 20 lignes, l'entreprise, la mission, "
+          "les résultats et ce que vous retenez. Certaines formations demandent aussi sa traduction en anglais (abstract).")
 
 # ---------- section 2 : numérotée à partir de 1 ----------
 s2 = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -190,6 +262,9 @@ h(1, "Introduction", sans_numero=True,
   aide="Présentez en une page : l'entreprise en une phrase, la période et le service du stage, votre mission principale, "
        "la question à laquelle votre rapport répond (problématique), puis annoncez le plan en trois parties.")
 
+note(doc.paragraphs[-1])
+p = doc.add_paragraph(style="Quote"); consigne(p, "Citation longue (plus de trois lignes, par exemple un extrait de la charte de l'entreprise) : "
+    "en retrait, sans guillemets, suivie de sa source. Style Citation dans Accueil › Styles. Supprimez ce paragraphe si inutile.")
 h(1, "Présentation de l'entreprise")
 h(2, "Historique et activité", aide="Date de création, secteur, produits ou services, chiffres clés (effectif, chiffre d'affaires). Citez vos sources.")
 h(2, "Organisation et service d'accueil")
@@ -203,6 +278,9 @@ h(1, "Missions réalisées")
 h(2, "Mission principale", aide="Objectif, étapes, outils utilisés, résultat obtenu (chiffré si possible).")
 h(2, "Missions secondaires", aide="Deux ou trois missions plus courtes, avec ce que chacune vous a appris.")
 h(2, "Outils et méthodes", aide="Logiciels, méthodes de travail, réunions. Un tableau peut résumer : outil, usage, niveau atteint.")
+p = doc.add_paragraph(style="Caption"); p.add_run("Tableau "); champ(p, "SEQ Tableau \\* ARABIC", "1"); p.add_run(" : Outils utilisés pendant le stage")
+tableau_simple([["[Logiciel ou outil]", "[À quoi il m'a servi]", "[Débutant, à l'aise…]"]], ["Outil", "Usage", "Niveau atteint"], [5, 7, 4])
+para(aide="La légende d'un tableau se place au-dessus, celle d'une figure au-dessous ; indiquez la source si le tableau ne vient pas de vous.")
 
 h(1, "Analyse et bilan")
 h(2, "Difficultés rencontrées et solutions", aide="Une difficulté concrète, ce que vous avez essayé, ce qui a fonctionné.")

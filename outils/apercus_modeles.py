@@ -18,7 +18,7 @@ shutil.copy("src/modeles/rapport-de-stage.docx", f"{tmp}/r.docx")
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, f"{tmp}/r.docx"], check=True, capture_output=True)
 subprocess.run(["pdftoppm", "-r", "110", "-png", f"{tmp}/r.pdf", f"{tmp}/p"], check=True)
 pages = sorted(glob.glob(f"{tmp}/p-*.png"))
-for i, n in ((1, "rapport-1.webp"), (6, "rapport-6.webp"), (7, "rapport-7.webp")):
+for i, n in ((1, "rapport-1.webp"), (8, "rapport-8.webp"), (9, "rapport-9.webp")):
     webp(pages[i - 1], n, 640)
 
 shutil.copy("src/modeles/memoire.docx", f"{tmp}/m.docx")
