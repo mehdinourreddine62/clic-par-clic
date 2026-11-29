@@ -119,3 +119,11 @@ window.cpcSayText=function(html){
 
 /* accessibilité : le lien « version texte » ouvre et atteint le résumé écrit des étapes */
 document.addEventListener("click",e=>{const a=e.target.closest("[data-open-text]");if(!a)return;const d=document.getElementById("etapes-texte");if(!d)return;e.preventDefault();d.open=true;const s=d.querySelector("summary");s.focus();d.scrollIntoView({block:"start"});});
+
+/* accessibilité : texte plus grand et plus espacé, mémorisé dans le navigateur */
+(function(){const b=document.getElementById("lisible");if(!b)return;
+  const set=()=>{const on=root.dataset.lisible==="1";b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);};
+  b.onclick=()=>{const on=root.dataset.lisible!=="1";if(on)root.dataset.lisible="1";else delete root.dataset.lisible;
+    try{localStorage.setItem("cpc-lisible",on?"1":"0");}catch(e){}set();
+    try{if(on&&window.goatcounter&&goatcounter.count)goatcounter.count({path:"lisible-oui",title:"Texte agrandi",event:true});}catch(e){}};
+  set();})();

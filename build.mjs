@@ -70,7 +70,7 @@ const PICO='<path d="M5 19c3 0 3-6 7-6s4-6 7-6"/><circle cx="5" cy="19" r="2"/><
 
 /* ---------- gabarits ---------- */
 const FONTS="";
-const THEME=`<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>`;
+const THEME=`<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>`;
 /* Titre de 60 caractères au plus : au-delà, Google le coupe. On raccourcit pas à pas, sans changer l'adresse. */
 function fitTitle(full){const sfx=` | ${SITE.nom}`,ok=x=>x.length<=60;let b=full.endsWith(sfx)?full.slice(0,-sfx.length):full;
   const steps=[x=>x,x=>x.replace(/ – (\S+) en animation$/," dans $1"),x=>x.replace(/ en \d+ leçons animées$/,""),
@@ -110,7 +110,7 @@ ${SITE.goatcounter?`<script data-goatcounter="https://${SITE.goatcounter}.goatco
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
+  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
 `;}
 
 /* ---------- accueil ---------- */

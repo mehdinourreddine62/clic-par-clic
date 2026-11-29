@@ -196,7 +196,9 @@ Vérifiée le 29 novembre 2026 avec axe-core (normes WCAG 2 A et AA), sans défa
 - lien « Lire cette leçon en version texte » (`[data-open-text]`, visible au clavier seulement), qui ouvre `#etapes-texte` (toutes les étapes en texte) ;
 - couleur de rubrique en texte : `var(--kt)` (assombrie en mode clair pour le contraste), jamais `var(--k)` seule pour du texte ;
 - zones qui défilent (`#ribpanel`, `#wdoc`, `#wnav`) avec `tabindex="0"` et `aria-label` ;
-- texte masqué pour les lecteurs d'écran : classe `.sr-only`.
+- texte masqué pour les lecteurs d'écran : classe `.sr-only` ;
+- bouton « Texte agrandi » (`#lisible`, `src/app.js`) : `data-lisible="1"` sur la racine, texte de base à 115 %, lettres et mots plus espacés, interlignes plus hauts ; mémorisé (`cpc-lisible`, lu dès l'en-tête de la page) ; activations comptées dans GoatCounter (`lisible-oui`) ;
+- le sens ne repose jamais sur la seule couleur : ✓ et ✗ dans les cellules et les messages des exercices, coche sur les exercices réussis.
 
 ## Liens entre logiciels
 
