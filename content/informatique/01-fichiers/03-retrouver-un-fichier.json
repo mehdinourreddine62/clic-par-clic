@@ -195,6 +195,14 @@
   {
    "at": "tache-word",
    "app": "word",
+   "tab": "Accueil",
+   "titre": "Document1",
+   "texte": [
+    "Bienvenue dans Word"
+   ],
+   "t": "Dans Word, Excel ou PowerPoint, les documents récents sont aussi à portée de clic."
+  },
+  {
    "tab": "Fichier",
    "btn": "Ouvrir",
    "ctx": {
@@ -212,7 +220,7 @@
     "Introduction",
     "Ce rapport présente les dix semaines de stage effectuées chez Lumen."
    ],
-   "t": "Dans Word, Excel ou PowerPoint, Fichier › Ouvrir liste aussi les documents récents."
+   "t": "Fichier › Ouvrir liste les derniers documents : un clic suffit pour rouvrir le bon."
   }
  ],
  "guide": {
