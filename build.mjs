@@ -208,10 +208,10 @@ function rootHome(racine=false){
 ${softs}
     </div></section>
     <div id="feats">
+    ${fs.existsSync("content/modeles.json")?`<a class="xhub" href="modeles/"><span class="xlk-i" aria-hidden="true">⤓</span><span><small>Gratuit, sans inscription</small><b>Modèles à télécharger : rapport de stage Word, suivi des candidatures Excel</b></span><span aria-hidden="true">→</span></a>`:""}
     ${feat}
     ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
-    ${fs.existsSync("content/modeles.json")?`<a class="xhub" href="modeles/"><span class="xlk-i" aria-hidden="true">⤓</span><span><small>Gratuit, sans inscription</small><b>Modèles à télécharger : rapport de stage Word, suivi des candidatures Excel</b></span><span aria-hidden="true">→</span></a>`:""}
     </div>
     <section id="results" hidden><div class="cards">
 ${results}
