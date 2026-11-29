@@ -109,6 +109,119 @@
   "court": "Rapport de stage"
  },
  {
+  "id": "memoire-word",
+  "logiciel": "word",
+  "fichier": "memoire.docx",
+  "titre": "Modèle de mémoire Word",
+  "court": "Mémoire",
+  "titreSeo": "Modèle de mémoire Word gratuit (.docx), normes universitaires",
+  "resume": "Un mémoire de master prêt à remplir, aux normes les plus courantes : Times New Roman 12, interligne 1,5, résumé et abstract, sommaire, notes de bas de page, bibliographie APA ou ISO 690.",
+  "apercus": [
+   [
+    "memoire-1.webp",
+    "Page de titre"
+   ],
+   [
+    "memoire-4.webp",
+    "Résumé, mots-clés et abstract"
+   ],
+   [
+    "memoire-8.webp",
+    "Introduction avec citation longue et note de bas de page"
+   ],
+   [
+    "memoire-10.webp",
+    "Méthodologie : tableau avec légende au-dessus et source"
+   ]
+  ],
+  "contenu": [
+   [
+    "Pages dans l'ordre habituel : titre, engagement de non-plagiat, remerciements, résumé et abstract, sommaire, sigles, listes des figures et des tableaux",
+    null
+   ],
+   [
+    "Times New Roman 12, interligne 1,5, texte justifié, marges de 2,5 cm, langue française pour la correction",
+    "word/marges-et-orientation"
+   ],
+   [
+    "Plan type d'un mémoire de recherche : cadre théorique, méthodologie, résultats, discussion, avec titres numérotés I. 1) a)",
+    "word/numeroter-les-titres"
+   ],
+   [
+    "Sommaire automatique",
+    "word/sommaire-automatique"
+   ],
+   [
+    "Pages liminaires sans numéro, puis numérotation à partir de 1 dès l'introduction",
+    "word/numeroter-a-partir-de-la-page-3"
+   ],
+   [
+    "Notes de bas de page déjà réglées (taille 10, interligne simple), avec un exemple",
+    "word/notes-de-bas-de-page"
+   ],
+   [
+    "Style Citation pour les citations longues : retrait, taille 11, interligne simple",
+    "word/modifier-un-style"
+   ],
+   [
+    "Légendes de tableau (au-dessus) et de figure (au-dessous), listes des tableaux et des figures automatiques",
+    "word/legendes-et-table-des-figures"
+   ],
+   [
+    "Bibliographie avec des exemples en APA 7 et en ISO 690",
+    "word/bibliographie"
+   ],
+   [
+    "Liste des sigles en tableau",
+    "word/inserer-un-tableau"
+   ]
+  ],
+  "etapes": [
+   [
+    "Vérifiez le guide de votre université",
+    "Les règles varient d'un établissement à l'autre : adaptez la page de titre, les marges ou la norme bibliographique si votre guide le demande."
+   ],
+   [
+    "Remplacez les textes gris",
+    "Cliquez sur chaque texte gris entre crochets et tapez le vôtre ; supprimez les consignes une fois la partie rédigée."
+   ],
+   [
+    "Gardez les styles",
+    "Titres en Titre 1, 2 ou 3, citations longues en Citation, notes par Références › Insérer une note de bas de page : la mise en forme suit seule."
+   ],
+   [
+    "Mettez les tables à jour",
+    "À la fin, clic droit sur le sommaire, la liste des figures et celle des tableaux › « Mettre à jour les champs »."
+   ],
+   [
+    "Exportez en PDF",
+    "Fichier › Exporter › Créer un document PDF : c'est le format généralement demandé pour le dépôt."
+   ]
+  ],
+  "lien": [
+   "word/parcours/rediger-un-rapport",
+   "Le parcours « Rédiger un rapport ou un mémoire » montre chaque réglage en animation."
+  ],
+  "faq": [
+   [
+    "Quelles sont les normes de présentation d'un mémoire ?",
+    "Elles dépendent de chaque université, mais les plus courantes sont : Times New Roman 12, interligne 1,5, texte justifié, marges de 2,5 cm, notes de bas de page en 10. Le modèle les applique ; votre guide de master a toujours le dernier mot."
+   ],
+   [
+    "Faut-il une marge plus large pour la reliure ?",
+    "Certains guides demandent 3 à 3,5 cm à gauche pour un mémoire relié. Changez-la dans Mise en page › Marges › Marges personnalisées."
+   ],
+   [
+    "APA ou ISO 690 pour la bibliographie ?",
+    "APA 7 est très utilisée en sciences humaines et sociales, ISO 690 dans de nombreuses universités françaises. Demandez la norme à votre directeur ou directrice, puis appliquez-la à toutes les références."
+   ],
+   [
+    "Les annexes comptent-elles dans le nombre de pages ?",
+    "En général non : le nombre de pages demandé porte sur le corps du mémoire, de l'introduction à la conclusion. Vérifiez-le dans votre guide."
+   ]
+  ]
+ },
+ {
   "id": "soutenance-de-stage-powerpoint",
   "logiciel": "powerpoint",
   "fichier": "soutenance-de-stage.pptx",

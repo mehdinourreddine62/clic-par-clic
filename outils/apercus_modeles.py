@@ -21,6 +21,13 @@ pages = sorted(glob.glob(f"{tmp}/p-*.png"))
 for i, n in ((1, "rapport-1.webp"), (6, "rapport-6.webp"), (7, "rapport-7.webp")):
     webp(pages[i - 1], n, 640)
 
+shutil.copy("src/modeles/memoire.docx", f"{tmp}/m.docx")
+subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, f"{tmp}/m.docx"], check=True, capture_output=True)
+subprocess.run(["pdftoppm", "-r", "110", "-png", f"{tmp}/m.pdf", f"{tmp}/mm"], check=True)
+mp = sorted(glob.glob(f"{tmp}/mm-*.png"))
+for i in (1, 4, 8, 10):
+    webp(mp[i - 1], f"memoire-{i}.webp", 640)
+
 # ---------- PowerPoint ----------
 shutil.copy("src/modeles/soutenance-de-stage.pptx", f"{tmp}/s.pptx")
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, f"{tmp}/s.pptx"], check=True, capture_output=True)
