@@ -912,3 +912,8 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .pcassist p{margin:0;font-size:13px}.pcassist>div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .pcassist span{width:120px;height:76px;background:#fff;color:#1f1f1f;border-radius:6px;display:flex;align-items:flex-end;padding:6px;font-size:11px}
 @media (max-width:640px){.pcnav{display:block!important;width:86px;padding:4px 2px;font-size:10px}.pcnav li{padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pclist{padding:2px}}
+/* stabilité visuelle : place de la grille réservée avant le dessin par le script */
+.sheetwrap{min-height:calc(30px + 32px * var(--rows-d,0))}
+@media (max-width:640px){.sheetwrap{min-height:calc(30px + 32px * var(--rows-m,0))}}
+@media (max-width:480px){.tbtns .tl{display:none}.tbtns .theme{padding:6px 10px}}
+@media (max-width:640px){.crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}.crumbs>*{flex:none}.crumbs>span:last-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}

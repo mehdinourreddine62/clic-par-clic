@@ -208,6 +208,16 @@ Lecteur `src/player-pc.js` (même moteur que PowerPoint : ruban, menus `ctx`, fe
 
 `content/questions.json` : une page par question, publiée à `/questions/<id>/`, plus la page `/questions/` qui les regroupe par logiciel ; quatre questions sont mises en avant sur l'accueil (la première de chaque logiciel). Champs : `id`, `logiciel` (`informatique`, `word`, `excel`, `powerpoint` ou `multi`), `question` (titre), `titreSeo`, `reponse` (encadré « En bref », sert aussi de description pour Google), `blocs` (intertitre `h`, puis `p`, `liste` et/ou `etapes` : `[titre, texte, "logiciel/id-de-leçon" ou null]`), `conseil`, `parcours` (`"word/rediger-un-rapport"`), `lecons` (cartes en bas de page). Une leçon ou un parcours introuvable arrête la génération. Viser des questions qu'aucune leçon ne traite seule : sinon, la page ferait double emploi avec le `guide` de la leçon.
 
+## Vitesse et stabilité de l'affichage
+
+Vérifiées le 29 novembre 2026 : la stabilité visuelle (CLS, ce qui « saute » au chargement) est sous 0,1 sur 53 pages types, sur ordinateur et téléphone. À conserver :
+- le bouton « Mode sombre » est écrit dans la page (pas seulement par le script) ;
+- la grille Excel réserve sa hauteur (`sheetRows` dans build.mjs, variables `--rows-d` et `--rows-m`) ; le ruban aussi (`#ribwrap` : 103 px s'il est affiché, 35 sinon) ;
+- sur téléphone, le fil d'Ariane tient sur une ligne et les boutons du haut n'affichent que leur icône ;
+- les deux polices principales sont préchargées (`<link rel="preload">` dans `head()`) ;
+- `assets/app.css` est publié sans commentaires ni retours à la ligne (la source reste `src/style.css`).
+Tout nouvel élément dessiné par un script après le chargement doit avoir sa place réservée.
+
 ## Liens entre logiciels
 
 `content/liens-logiciels.json` liste des paires de leçons de logiciels différents (`["word/exporter-en-pdf", "powerpoint/exporter-en-pdf-powerpoint"]`). Chaque leçon de la paire affiche l'autre dans « Voir aussi », avec la mention « Dans Word », « Dans PowerPoint »… Une leçon d'un logiciel non publié n'est pas affichée ; un identifiant introuvable arrête la génération.

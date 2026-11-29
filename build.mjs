@@ -105,12 +105,14 @@ ${FONTS}
 <link rel="icon" href="${root}assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="${root}assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<link rel="preload" href="${root}assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/app.css">
 ${SITE.goatcounter?`<script data-goatcounter="https://${SITE.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n`:""}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="wrap">
-  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
+  <header class="topbar"><a class="brand" href="${root||"./"}"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>${esc(SITE.nom)}</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
 `;}
 
 /* ---------- accueil ---------- */
@@ -220,6 +222,11 @@ ${results}
 
 /* ---------- page d'une leçon ---------- */
 function cutDesc(t){if(t.length<=158)return t;const c=t.slice(0,158),i=Math.max(c.lastIndexOf(". "),c.lastIndexOf(" : "));return i>80?t.slice(0,i+1).replace(/ :$/,"."):c.slice(0,c.lastIndexOf(" "))+"…";}
+/* hauteur réservée pour la grille Excel (évite que la page saute au chargement) : même règle que dims() de player.js, en estimation */
+function sheetRows(l){if(!l.grille)return"";const s=JSON.stringify((l.etapes||[]).map(({t,...x})=>x))+JSON.stringify(l.graphique||"");
+  let R=l.grille.length;for(const m of s.matchAll(/\$?\b[A-Z]{1,2}\$?(\d{1,3})\b/g))R=Math.max(R,+m[1]);
+  const d=Math.max(R+1,7),m=l.graphique?Math.max(l.grille.length+9,d):d;
+  return ` style="--rows-d:${d};--rows-m:${m}"`;}
 function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
   const c=l.cat,prev=lessons[i-1],next=lessons[i+1],url=`${SITE.url}${sw.id}/${l.id}/`,hub=`${SITE.url}${sw.id}/`;
   const title=l.titreSeo?`${l.titreSeo} | ${SITE.nom}`:`${l.titre} – ${sw.nom} en animation | ${SITE.nom}`;
@@ -263,12 +270,12 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a></p>`:""}
     </div>
     ${isWord?`<div class="win wword${isPpt?" wppt":sw.lecteur==="player-pc.js"?" wpc":""}">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="wstage"><aside class="wnav" id="wnav" tabindex="0" aria-label="Volet de gauche" hidden></aside><div class="wdoc" id="wdoc" tabindex="0" aria-label="Document"></div><div class="keys" id="keys" hidden></div></div>
       <div class="wstatus" id="wstatus"></div><div class="cursor" id="wcursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.6-4.2 3 7 2.9-1.2-3-6.9h6.3z"/></svg></div>`:`<div class="win${l.etapes.some(e=>e.pivot)?" haspv":""}">
-      <div id="ribwrap"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div id="ribwrap" style="min-height:${l.ruban?103:35}px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap"${sheetRows(l)}><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>`}
       <p class="cap" id="text" aria-live="polite">${l.etapes[0].t}</p>
       <div class="bar">
@@ -434,7 +441,8 @@ for(const ctx of CTX){const{sw,lessons,parcours}=ctx;
   if(live)lessons.forEach(l=>urls.push(`${SITE.url}${sw.id}/${l.id}/`));
   lessons.filter(l=>l.hasFile).forEach(l=>{const wb=lessonWorkbook(l,`${SITE.url}${sw.id}/${l.id}/`);fs.mkdirSync(`fichiers/${sw.id}`,{recursive:true});fs.writeFileSync(`fichiers/${sw.id}/${l.id}.xlsx`,buildXlsx({sheets:wb.sheets}));nFiles++;});
 }
-write("assets/app.css",fs.readFileSync("src/style.css","utf8"));
+/* feuille de style allégée : sans commentaires ni retours à la ligne */
+write("assets/app.css",fs.readFileSync("src/style.css","utf8").replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s*\n\s*/g," ").replace(/\s*([{};,])\s*(?![^"]*"\))/g,"$1"));
 for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-icon.png"])fs.copyFileSync(`src/${f}`,`assets/${f}`);
 for(const f of fs.readdirSync("src/og"))fs.copyFileSync(`src/og/${f}`,`assets/${f}`);
 fs.mkdirSync("assets/fonts",{recursive:true});for(const f of fs.readdirSync("src/fonts"))fs.copyFileSync(`src/fonts/${f}`,`assets/fonts/${f}`);
