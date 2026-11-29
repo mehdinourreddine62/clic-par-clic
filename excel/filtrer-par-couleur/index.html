@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/app.css?v=e484146d">
+<link rel="stylesheet" href="../../assets/app.css?v=5a6247d1">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
     <div class="win">
       <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
       <p class="cap" id="text" aria-live="polite">Certaines lignes ont été colorées à la main : ce sont les clients à relancer.</p>
       <div class="bar">
@@ -76,6 +76,7 @@
       <h3>Questions fréquentes</h3>
       <h4>Peut-on compter les lignes colorées ?</h4><p>Après le filtre, =SOUS.TOTAL(3;A2:A100) compte les lignes visibles.</p><h4>Et les couleurs de mise en forme conditionnelle ?</h4><p>Elles sont aussi proposées dans Filtrer par couleur.</p><h4>Mieux qu'une couleur ?</h4><p>Une colonne Statut (À relancer) se filtre et se compte plus facilement.</p>
     </section>
+    <p class="glink">Glossaire : <a href="../../glossaire/filtre/">Filtre</a></p>
     <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../trier-et-filtrer/"><b>Trier et filtrer</b><small>Classer une liste et n'afficher que certaines lignes.</small></a><a href="../filtres-numeriques/"><b>Filtres numériques</b><small>Filtrer au-dessus d'un seuil, entre deux valeurs ou les meilleurs résultats.</small></a><a href="../combiner-plusieurs-filtres/"><b>Combiner plusieurs filtres</b><small>Filtrer sur deux colonnes à la fois.</small></a><a href="../tri-personnalise/"><b>Trier dans un ordre personnalisé</b><small>Classer selon un ordre logique, et non alphabétique.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../tri-personnalise/"><small>← Précédente</small>Trier dans un ordre personnalisé</a><a class="nx" id="nextLesson" href="../filtres-numeriques/"><small>Suivante →</small>Filtres numériques</a></nav>
   </main>

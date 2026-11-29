@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/app.css?v=e484146d">
+<link rel="stylesheet" href="../../assets/app.css?v=5a6247d1">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
     <div class="win">
       <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
       <p class="cap" id="text" aria-live="polite">Au lieu de taper les choix, désignez une plage qui les contient.</p>
       <div class="bar">
@@ -76,6 +76,7 @@
       <h3>Questions fréquentes</h3>
       <h4>La plage peut-elle être sur une autre feuille ?</h4><p>Oui : tapez =Listes!$A$2:$A$4, ou donnez un nom à la plage et tapez =NomDeLaPlage.</p><h4>Comment ajouter un choix automatiquement ?</h4><p>Mettez les choix dans un tableau Excel et nommez la colonne : la liste suit.</p><h4>Comment supprimer une liste déroulante ?</h4><p>Validation des données › Effacer tout.</p>
     </section>
+    <p class="glink">Glossaire : <a href="../../glossaire/liste-deroulante/">Liste déroulante (validation des données)</a></p>
     <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../liste-deroulante/"><b>Créer une liste déroulante</b><small>Faire choisir une valeur dans une liste, sans faute de frappe.</small></a><a href="../liste-deroulante-message-d-erreur/"><b>Liste déroulante : messages</b><small>Bloquer les mauvaises saisies et guider la personne qui remplit.</small></a><a href="../nommer-une-plage/"><b>Nommer une plage</b><small>Remplacer une référence par un nom lisible.</small></a><a href="../mettre-sous-forme-de-tableau/"><b>Mettre sous forme de tableau</b><small>Un vrai tableau : mise en forme, filtres et total automatiques.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../liste-deroulante/"><small>← Précédente</small>Créer une liste déroulante</a><a class="nx" id="nextLesson" href="../liste-deroulante-message-d-erreur/"><small>Suivante →</small>Liste déroulante : messages</a></nav>
   </main>

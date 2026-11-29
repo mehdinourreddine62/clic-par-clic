@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/app.css?v=e484146d">
+<link rel="stylesheet" href="../../assets/app.css?v=5a6247d1">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
     <div class="win">
       <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:10;--rows-m:10"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:10;--rows-m:10" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
       <p class="cap" id="text" aria-live="polite">Excel cherche P03 dans la première colonne, puis lit la 3e colonne de la même ligne.</p>
       <div class="bar">
@@ -76,6 +76,7 @@
       <h3>Questions fréquentes</h3>
       <h4>Quelle différence entre RECHERCHEV et RECHERCHEX ?</h4><p>RECHERCHEX est la version moderne : elle cherche dans n'importe quelle colonne, peut renvoyer une colonne située à gauche, et gère l'absence de résultat sans SIERREUR. Elle n'existe que dans Excel 2021 et Microsoft 365.</p><h4>Pourquoi RECHERCHEV ne trouve pas une valeur qui existe ?</h4><p>Le plus souvent à cause d'un espace invisible, ou d'un nombre enregistré comme texte. Nettoyez la valeur avec SUPPRESPACE, ou retapez-la.</p><h4>Comment chercher vers la gauche ?</h4><p>RECHERCHEV ne le permet pas. Utilisez RECHERCHEX, ou INDEX + EQUIV qui fonctionne dans toutes les versions.</p>
     </section>
+    <p class="glink">Glossaire : <a href="../../glossaire/argument/">Argument d'une fonction</a></p>
     <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../recherchex/"><b>RECHERCHEX</b><small>La version moderne de RECHERCHEV, plus simple et plus souple.</small></a><a href="../index-equiv/"><b>INDEX + EQUIV</b><small>Lire une valeur à l'intersection d'une ligne et d'une colonne.</small></a><a href="../sierreur/"><b>SIERREUR</b><small>Remplacer un message d'erreur par la valeur de son choix.</small></a><a href="../erreur-na/"><b>Corriger #N/A</b><small>Comprendre pourquoi une recherche ne trouve rien.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../sierreur/"><small>← Précédente</small>SIERREUR</a><a class="nx" id="nextLesson" href="../recherchex/"><small>Suivante →</small>RECHERCHEX</a></nav>
   </main>

@@ -257,3 +257,7 @@ Les fichiers sont produits par des scripts Python, à relancer après une modifi
 Les modèles sont vides, avec des consignes en gris (choix du propriétaire).
 
 Accueil général : sous la tuile des modèles, une section « Outils gratuits » (fonction `toolsTile` de build.mjs) relie le traducteur de formules, la page des fonctions en français et en anglais et les exercices Excel. Pour un nouvel outil, ajoute-le dans cette fonction.
+
+## Glossaire
+
+`content/glossaire.json` : une entrée par mot (`id`, `mot`, `logiciel` parmi excel, word, powerpoint, informatique, `court` (une phrase, sert de description et dans la recherche), `definition`, `exemple`, `lies` (ids d'autres mots), `lecons` (`logiciel/idLeçon`, au moins une), `motsCles` (synonymes pour la recherche)). Le générateur produit `/glossaire/<id>/` et l'index `/glossaire/` (avec un filtre), ajoute les mots en tête des résultats de la recherche de l'accueil, une carte dans « Outils gratuits », et une ligne « Glossaire : … » sous le guide de chaque leçon citée dans `lecons`. Un mot lié ou une leçon introuvable arrête la génération.

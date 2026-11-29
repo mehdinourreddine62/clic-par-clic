@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/app.css?v=e484146d">
+<link rel="stylesheet" href="../../assets/app.css?v=5a6247d1">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
     <div class="win">
       <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
       <p class="cap" id="text" aria-live="polite">Le taux de TVA est écrit une seule fois, en E2.</p>
       <div class="bar">
@@ -76,6 +76,7 @@
       <h3>Questions fréquentes</h3>
       <h4>Comment mettre les $ rapidement ?</h4><p>Placez le curseur sur la référence et appuyez sur F4. Chaque appui passe à la forme suivante.</p><h4>Que veut dire $A1 ?</h4><p>C'est une référence mixte : la colonne A est figée, la ligne reste libre.</p><h4>Existe-t-il une alternative au $ ?</h4><p>Oui : nommer la cellule, par exemple TauxTVA, puis utiliser ce nom dans la formule.</p>
     </section>
+    <p class="glink">Glossaire : <a href="../../glossaire/reference-relative/">Référence relative</a> · <a href="../../glossaire/reference-absolue/">Référence absolue ($)</a></p>
     <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../nommer-une-cellule/"><b>Nommer une cellule</b><small>Donner un nom à un taux pour ne plus penser aux $.</small></a><a href="../ecrire-une-formule/"><b>Écrire une formule</b><small>Faire un calcul entre deux cellules.</small></a><a href="../pourcentages/"><b>Pourcentages</b><small>Calculer une évolution et une part du total.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../ecrire-une-formule/"><small>← Précédente</small>Écrire une formule</a><a class="nx" id="nextLesson" href="../pourcentages/"><small>Suivante →</small>Pourcentages</a></nav>
   </main>

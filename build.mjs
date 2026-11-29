@@ -23,6 +23,9 @@ const ico=c=>`<svg viewBox="0 0 24 24">${c.icone}</svg>`;
 
 /* ---------- lecture du contenu ---------- */
 const SOFTS=readJson("content/logiciels.json");
+
+const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",informatique:"Bases de l'informatique",multi:"Excel et Word"};
+const GLOSSAIRE=fs.existsSync("content/glossaire.json")?readJson("content/glossaire.json"):[];
 const TRAD_ID="traduire-une-formule-anglais-francais";
 const RESERVED=new Set(["assets","fichiers","parcours","index","exercices","fonctions-francais-anglais",TRAD_ID]);
 function loadSoft(sw){
@@ -184,6 +187,7 @@ function toolsTile(){
   const ex=CTX.find(c=>c.sw.id==="excel");if(!ex||ex.sw.disponible!==true)return"";
   const T=[[`excel/${TRAD_ID}/`,"⇄","Traduire une formule","Collez une formule anglaise (VLOOKUP, IF…) : elle est traduite en français, séparateurs compris."]];
   if((ex.fonctions||[]).length)T.push(["excel/fonctions-francais-anglais/","Aa","Fonctions en français et en anglais",`Les ${ex.fonctions.length} fonctions Excel les plus utilisées dans les deux langues.`]);
+  if(GLOSSAIRE.length)T.push(["glossaire/","?","Glossaire",`${GLOSSAIRE.length} mots d'Excel, Word, PowerPoint et de l'ordinateur, expliqués simplement.`]);
   if((ex.exercices||[]).length)T.push(["excel/exercices/","✎","Exercices Excel interactifs","Tapez la formule, le site corrige aussitôt."]);
   return`<section class="otile" aria-labelledby="outils-t"><h2 class="lbl" id="outils-t">Outils gratuits</h2><div class="ogrid">${T.map(([h,i,t,d])=>`<a class="ocard" href="${h}"><span class="oi" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="og" aria-hidden="true">→</span></a>`).join("")}</div></section>`;}
 function rootHome(racine=false){
@@ -199,6 +203,7 @@ function rootHome(racine=false){
     const inner=`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sw.icone}</svg></span><span class="sb"><b>${esc(sw.nom)}</b><span class="sd">${esc(sw.accroche)}</span><small>${c?`${c.lessons.length} leçons${c.parcours.length?` · ${c.parcours.length} parcours guidé${c.parcours.length>1?"s":""}`:""}`:"Bientôt disponible"}</small></span>`;
     return c?`<a class="soft" href="${sw.id}/" data-sw="${sw.id}" data-ids="${c.lessons.map(l=>l.id).join(" ")}" style="--k:var(--${sw.couleur})">${inner}<span class="tp" aria-hidden="true"><i></i></span></a>`
             :`<div class="soft soon" aria-disabled="true" style="--k:var(--${sw.couleur})">${inner}</div>`;}).join("\n");
+  const gcards=GLOSSAIRE.map(g=>`<a class="card" hidden href="glossaire/${g.id}/" data-id="glossaire-${g.id}" data-sw="glossaire" data-s="${esc(norm(`${g.mot} ${g.court} ${g.motsCles} glossaire définition`))}"><span class="cn">${esc(g.mot)}</span><span class="cd">${esc(g.court)}</span><span class="cf"><span class="swt">Glossaire · ${esc(SWN[g.logiciel])}</span><span>Définition</span></span></a>`).join("\n");
   const results=LIVE.map(({sw,lessons})=>lessons.map(l=>`<a class="card" hidden href="${sw.id}/${l.id}/" data-id="${l.id}" data-sw="${sw.id}" data-s="${esc(norm(`${sw.nom} ${l.titre} ${l.resume} ${l.motsCles||""} ${l.cat.nom} ${(l.en||[]).map(f=>f.en).join(" ")}`))}"><span class="cn">${esc(l.titre)}</span><span class="cd">${esc(l.resume)}</span><span class="cf"><span class="swt" style="--k:var(--${sw.couleur})">${esc(sw.nom)} · ${esc(l.cat.nom)}</span><span>${l.etapes.length} étapes</span></span></a>`).join("\n")).join("\n");
   const A=fs.existsSync("content/accueil.json")?readJson("content/accueil.json"):{};
   const findL=id=>{const l=ALL.find(x=>x.id===id);if(!l)throw new Error(`accueil.json : leçon « ${id} » introuvable`);return l;};
@@ -230,6 +235,7 @@ ${softs}
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
     </div>
     <section id="results" hidden><div class="cards">
+${gcards}
 ${results}
     </div><p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche.</p></section>
   </main>
@@ -273,6 +279,9 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       <h3>Questions fréquentes</h3>
       ${gd.faq.map(([q,r])=>`<h4>${esc(q)}</h4><p>${esc(r)}</p>`).join("")}
     </section>`:"";
+  const gl=GLOSSAIRE.filter(g=>g.lecons.includes(`${sw.id}/${l.id}`));
+  const glos=gl.length?`
+    <p class="glink">Glossaire : ${gl.map(g=>`<a href="../../glossaire/${g.id}/">${esc(g.mot)}</a>`).join(" · ")}</p>`:"";
   const also=voir.length?`
     <section class="also"><h2>Voir aussi</h2><div class="also-l">${voir.map(x=>`<a href="../${x.id}/"><b>${esc(x.titre)}</b><small>${esc(x.resume)}</small></a>`).join("")}${ail.map(x=>`<a href="../../${x.sw.id}/${x.id}/"><b>${esc(x.titre)}</b><small>Dans ${esc(x.sw.nom)} · ${esc(x.resume)}</small></a>`).join("")}</div></section>`:"";
   const ld={"@context":"https://schema.org","@type":"LearningResource",name:`${l.titre} dans ${sw.nom}`,description:l.resume,inLanguage:"fr",isAccessibleForFree:true,educationalLevel:LV[l.niveau],learningResourceType:"Leçon animée",url,isPartOf:{"@type":"Course",name:`${SITE.nom} : apprendre ${sw.nom} en animation`,url:hub}};
@@ -296,7 +305,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       <div class="wstatus" id="wstatus"></div><div class="cursor" id="wcursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.6-4.2 3 7 2.9-1.2-3-6.9h6.3z"/></svg></div>`:`<div class="win${l.etapes.some(e=>e.pivot)?" haspv":""}">
       <div id="ribwrap" style="min-height:${l.ruban?103:35}px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap"${sheetRows(l)}><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap"${sheetRows(l)} tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>`}
       <p class="cap" id="text" aria-live="polite">${l.etapes[0].t}</p>
       <div class="bar">
@@ -314,7 +323,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
     <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
     ${l.hasFile?`<a class="dl" href="../../fichiers/${sw.id}/${l.id}.xlsx" download="${l.id}.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a>`:""}<div class="pband" id="pband" hidden></div>
     <details class="sx"><summary>Syntaxe <code>${esc(l.syntaxe)}</code></summary><dl>${l.arguments.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></details>
-    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps">${l.etapes.map(s=>`<li>${s.t}</li>`).join("")}</ol></details>${guide}${also}
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps">${l.etapes.map(s=>`<li>${s.t}</li>`).join("")}</ol></details>${guide}${glos}${also}
     <nav class="lnav" aria-label="Leçons voisines">${prev?`<a href="../${prev.id}/"><small>← Précédente</small>${esc(prev.titre)}</a>`:""}${next?`<a class="nx" id="nextLesson" href="../${next.id}/"><small>Suivante →</small>${esc(next.titre)}</a>`:""}</nav>
   </main>
 </div>
@@ -540,7 +549,6 @@ const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date
 const QUESTIONS=qList();
 const findL=k=>{const[s,id]=k.split("/"),x=ALL.find(y=>y.sw.id===s&&y.id===id);if(!x)throw new Error(`questions : leçon « ${k} » introuvable`);return x;};
 const findP=k=>{const[s,id]=k.split("/"),c=CTX.find(c=>c.sw.id===s),p=c&&c.parcours.find(p=>p.id===id);if(!p)throw new Error(`questions : parcours « ${k} » introuvable`);return{sw:c.sw,p};};
-const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",informatique:"Bases de l'informatique",multi:"Excel et Word"};
 function questionPage(q){
   const url=`${SITE.url}questions/${q.id}/`,desc=cutDesc(q.reponse);
   const ld={"@context":"https://schema.org","@type":"Article",headline:q.question,description:desc,inLanguage:"fr",url,isAccessibleForFree:true,author:{"@type":"Organization",name:SITE.nom,url:SITE.url},publisher:{"@type":"Organization",name:SITE.nom,url:SITE.url}};
@@ -581,6 +589,52 @@ ${groups.map(([s,l])=>`    <section class="also"><h2>${esc(SWN[s])}</h2><div cla
 `;}
 if(QUESTIONS.length){write("questions/index.html",questionsIndex());urls.push(`${SITE.url}questions/`);
   QUESTIONS.forEach(q=>{write(`questions/${q.id}/index.html`,questionPage(q));urls.push(`${SITE.url}questions/${q.id}/`);});}
+/* ---------- glossaire : /glossaire/<id>/ et /glossaire/ ---------- */
+const GSW=["excel","word","powerpoint","informatique"];
+function glossTerm(g){
+  const url=`${SITE.url}glossaire/${g.id}/`,sw=SWN[g.logiciel];
+  const lecons=g.lecons.map(findL),lies=g.lies.map(id=>{const x=GLOSSAIRE.find(y=>y.id===id);if(!x)throw new Error(`glossaire : mot lié « ${id} » introuvable`);return x;});
+  const ld={"@context":"https://schema.org","@graph":[
+    {"@type":"DefinedTerm",name:g.mot,description:g.definition,url,inDefinedTermSet:`${SITE.url}glossaire/`},
+    {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Accueil",item:SITE.url},{"@type":"ListItem",position:2,name:"Glossaire",item:`${SITE.url}glossaire/`},{"@type":"ListItem",position:3,name:g.mot,item:url}]}]};
+  return head({title:`${g.mot} : définition simple (${g.logiciel==="informatique"?"informatique":sw}) | ${SITE.nom}`,desc:cutDesc(`${g.mot} : ${g.court} Définition simple, exemple et leçon animée gratuite.`),url,root:"../../",ld})+`  <main class="qpage">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Glossaire</a><span aria-hidden="true">›</span><span>${esc(sw)}</span></nav>
+    <div class="lhead"><div class="meta"><span>Glossaire · ${esc(sw)}</span></div><h1>${esc(g.mot)}</h1></div>
+    <p class="qrep"><b>En bref :</b> ${esc(g.court)}</p>
+    <section class="guide qguide">
+      <h2 class="qh">Définition</h2><p>${esc(g.definition)}</p>
+      <h2 class="qh">Exemple</h2><p class="gex">${esc(g.exemple)}</p>
+    </section>
+    <section class="also"><h2>Voir le geste en animation</h2><div class="also-l">${lecons.map(x=>`<a href="../../${x.sw.id}/${x.id}/"><b>${esc(x.titre)}</b><small>${esc(x.sw.nom)} · ${esc(x.resume)}</small></a>`).join("")}</div></section>
+${lies.length?`    <p class="glink">Mots liés : ${lies.map(x=>`<a href="../${x.id}/">${esc(x.mot)}</a>`).join(" · ")}</p>`:""}
+    <p class="qback"><a href="../">← Tout le glossaire</a></p>
+  </main>
+</div>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
+`;}
+function glossIndex(){
+  const url=`${SITE.url}glossaire/`;
+  const ld={"@context":"https://schema.org","@type":"DefinedTermSet",name:"Glossaire Clic par clic",url,inLanguage:"fr",hasDefinedTerm:GLOSSAIRE.map(g=>({"@type":"DefinedTerm",name:g.mot,description:g.court,url:`${url}${g.id}/`}))};
+  return head({title:`Glossaire Excel, Word, PowerPoint : définitions simples | ${SITE.nom}`,desc:cutDesc("Les mots d'Excel, de Word, de PowerPoint et de l'ordinateur expliqués simplement : référence absolue, saut de section, masque, PDF, Cci… Avec exemple et leçon animée."),url,root:"../",ld})+`  <main class="qpage">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>Glossaire</span></nav>
+    <div class="lhead"><h1>Glossaire</h1><p>Un mot vous bloque ? Une définition courte, un exemple, puis la leçon animée pour voir le geste.</p></div>
+    <div class="tools"><input id="gq" type="search" placeholder="Chercher un mot : cellule, saut de section, PDF…" aria-label="Chercher un mot"></div>
+${GSW.map(s=>[s,GLOSSAIRE.filter(g=>g.logiciel===s).sort((a,b)=>a.mot.localeCompare(b.mot,"fr"))]).filter(([,l])=>l.length).map(([s,l])=>`    <section class="also gsec"><h2>${esc(SWN[s])}</h2><div class="also-l">${l.map(g=>`<a href="${g.id}/" data-s="${esc(norm(g.mot+" "+g.court+" "+g.motsCles))}"><b>${esc(g.mot)}</b><small>${esc(g.court)}</small></a>`).join("")}</div></section>`).join("\n")}
+    <p class="gnone" id="gnone" hidden>Aucun mot ne correspond. Essayez la recherche de l'<a href="../">accueil</a>.</p>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+<script>(function(){const q=document.getElementById("gq"),n=s=>s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+q.addEventListener("input",()=>{const v=n(q.value.trim());let any=0;document.querySelectorAll(".gsec").forEach(sec=>{let k=0;sec.querySelectorAll("a[data-s]").forEach(a=>{const ok=!v||a.dataset.s.includes(v);a.hidden=!ok;if(ok)k++;});sec.hidden=!k;any+=k;});document.getElementById("gnone").hidden=!!any;});})();</script>
+</body>
+</html>
+`;}
+if(GLOSSAIRE.length){const vus=new Set();
+  for(const g of GLOSSAIRE){if(!/^[a-z0-9-]+$/.test(g.id)||vus.has(g.id))throw new Error(`glossaire : id invalide ou en double « ${g.id} »`);vus.add(g.id);
+    write(`glossaire/${g.id}/index.html`,glossTerm(g));urls.push(`${SITE.url}glossaire/${g.id}/`);}
+  write("glossaire/index.html",glossIndex());urls.push(`${SITE.url}glossaire/`);}
 /* ---------- modèles à télécharger : /modeles/<id>/ et /modeles/ ---------- */
 const MODELES=fs.existsSync("content/modeles.json")?readJson("content/modeles.json"):[];
 const EXT={docx:["Word","application/vnd.openxmlformats-officedocument.wordprocessingml.document"],xlsx:["Excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],pptx:["PowerPoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"]};

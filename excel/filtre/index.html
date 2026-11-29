@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/app.css?v=e484146d">
+<link rel="stylesheet" href="../../assets/app.css?v=5a6247d1">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
     <div class="win">
       <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
       <p class="cap" id="text" aria-live="polite">Une seule formule en E3 : le résultat se propage dans les cellules voisines.</p>
       <div class="bar">
@@ -76,6 +76,7 @@
       <h3>Questions fréquentes</h3>
       <h4>Comment combiner deux conditions ?</h4><p>Multipliez-les pour ET : (B2:B20=&quot;Ventes&quot;)*(C2:C20&gt;3000) ; additionnez-les pour OU.</p><h4>Comment trier le résultat ?</h4><p>Entourez avec TRIER : =TRIER(FILTRE(…)).</p><h4>Dans quelle version d'Excel ?</h4><p>Microsoft 365 et Excel 2021 ou plus récent.</p>
     </section>
+    <p class="glink">Glossaire : <a href="../../glossaire/matrice-dynamique/">Matrice dynamique (#PROPAGATION!)</a></p>
     <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../unique-trier/"><b>UNIQUE et TRIER</b><small>Obtenir une liste sans doublons, classée automatiquement.</small></a><a href="../trier-et-filtrer/"><b>Trier et filtrer</b><small>Classer une liste et n'afficher que certaines lignes.</small></a><a href="../erreur-propagation/"><b>Corriger #PROPAGATION!</b><small>Libérer la place dont une formule dynamique a besoin.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../tcd-trier/"><small>← Précédente</small>Trier un tableau croisé</a><a class="nx" id="nextLesson" href="../unique-trier/"><small>Suivante →</small>UNIQUE et TRIER</a></nav>
   </main>

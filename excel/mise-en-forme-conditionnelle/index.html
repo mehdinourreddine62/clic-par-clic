@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/app.css?v=e484146d">
+<link rel="stylesheet" href="../../assets/app.css?v=5a6247d1">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
     <div class="win">
       <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
-      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
       <div class="tabs" id="tabs"></div>
       <p class="cap" id="text" aria-live="polite">Sélectionnez d'abord les cellules à surveiller.</p>
       <div class="bar">
@@ -76,6 +76,7 @@
       <h3>Questions fréquentes</h3>
       <h4>Comment colorer une ligne entière ?</h4><p>Sélectionnez tout le tableau, puis Nouvelle règle › Utiliser une formule, et écrivez la condition pour la première ligne avec un $ devant la colonne.</p><h4>Comment supprimer une mise en forme conditionnelle ?</h4><p>Mise en forme conditionnelle › Effacer les règles.</p><h4>Comment repérer les doublons ?</h4><p>Règles de mise en surbrillance des cellules › Valeurs en double.</p>
     </section>
+    <p class="glink">Glossaire : <a href="../../glossaire/mise-en-forme-conditionnelle/">Mise en forme conditionnelle</a></p>
     <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../mfc-doublons/"><b>Repérer les doublons</b><small>Colorer automatiquement les valeurs saisies deux fois.</small></a><a href="../mfc-barres-de-donnees/"><b>Barres de données</b><small>Une barre dans chaque cellule, proportionnelle à sa valeur.</small></a><a href="../mfc-jeux-d-icones/"><b>Jeux d'icônes</b><small>Une flèche ou un feu tricolore à côté de chaque valeur.</small></a></div></section>
     <nav class="lnav" aria-label="Leçons voisines"><a href="../figer-les-volets/"><small>← Précédente</small>Figer lignes et colonnes</a><a class="nx" id="nextLesson" href="../mfc-barres-de-donnees/"><small>Suivante →</small>Barres de données</a></nav>
   </main>

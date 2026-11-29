@@ -1,0 +1,698 @@
+[
+ {
+  "id": "cellule",
+  "mot": "Cellule",
+  "logiciel": "excel",
+  "court": "La case d'une feuille Excel, à l'intersection d'une colonne et d'une ligne.",
+  "definition": "Une cellule est une case de la feuille, repérée par la lettre de sa colonne puis le numéro de sa ligne : B3 est la cellule de la colonne B, ligne 3. Elle contient une valeur (texte, nombre, date) ou une formule. La cellule sélectionnée est entourée d'un cadre vert et son nom s'affiche dans la zone Nom, à gauche de la barre de formule.",
+  "exemple": "Tapez 25 dans B3, puis =B3*2 dans C3 : C3 affiche 50.",
+  "lies": [
+   "plage-de-cellules",
+   "reference-relative",
+   "poignee-de-recopie"
+  ],
+  "lecons": [
+   "excel/ecran-excel",
+   "excel/saisir-des-donnees"
+  ],
+  "motsCles": "case adresse B3"
+ },
+ {
+  "id": "plage-de-cellules",
+  "mot": "Plage de cellules",
+  "logiciel": "excel",
+  "court": "Un groupe de cellules voisines, désigné par sa première et sa dernière cellule : B2:B10.",
+  "definition": "Une plage est un ensemble de cellules qui forment un rectangle. On l'écrit avec la première cellule, deux-points, puis la dernière : B2:B10 désigne les cellules de B2 à B10. Les fonctions comme SOMME ou MOYENNE travaillent sur des plages. On peut aussi lui donner un nom pour l'utiliser plus facilement dans les formules.",
+  "exemple": "=SOMME(B2:B10) additionne les neuf cellules de B2 à B10.",
+  "lies": [
+   "cellule",
+   "argument",
+   "tableau-excel"
+  ],
+  "lecons": [
+   "excel/selectionner",
+   "excel/somme",
+   "excel/nommer-une-plage"
+  ],
+  "motsCles": "zone sélection deux-points B2:B10"
+ },
+ {
+  "id": "reference-relative",
+  "mot": "Référence relative",
+  "logiciel": "excel",
+  "court": "Une référence de cellule (comme B2) qui se décale quand on recopie la formule.",
+  "definition": "Par défaut, les références d'une formule sont relatives : si vous recopiez =B2*C2 une ligne plus bas, elle devient =B3*C3. Excel garde la même position relative par rapport à la cellule de la formule. C'est ce qui permet d'écrire une formule une seule fois puis de la recopier sur toute une colonne.",
+  "exemple": "En D2 : =B2*C2. Recopiée en D3, la formule devient =B3*C3.",
+  "lies": [
+   "reference-absolue",
+   "poignee-de-recopie",
+   "cellule"
+  ],
+  "lecons": [
+   "excel/ecrire-une-formule",
+   "excel/references-absolues"
+  ],
+  "motsCles": "recopie décalage"
+ },
+ {
+  "id": "reference-absolue",
+  "mot": "Référence absolue ($)",
+  "logiciel": "excel",
+  "court": "Une référence bloquée par des $ (comme $E$1), qui ne bouge pas quand on recopie la formule.",
+  "definition": "Une référence absolue s'écrit avec des $ devant la lettre et le numéro : $E$1. Quand vous recopiez la formule, elle pointe toujours vers la même cellule. On l'utilise pour une valeur unique dont toutes les lignes ont besoin : un taux de TVA, un taux de change, un objectif. La touche F4 ajoute ou retire les $ sur la référence où se trouve le curseur.",
+  "exemple": "=B2*$E$1 : recopiée vers le bas, elle devient =B3*$E$1, =B4*$E$1… E1 reste fixe.",
+  "lies": [
+   "reference-relative",
+   "poignee-de-recopie",
+   "cellule"
+  ],
+  "lecons": [
+   "excel/references-absolues",
+   "excel/tva-ht-et-ttc"
+  ],
+  "motsCles": "dollar $ F4 figer bloquer référence mixte"
+ },
+ {
+  "id": "poignee-de-recopie",
+  "mot": "Poignée de recopie",
+  "logiciel": "excel",
+  "court": "Le petit carré en bas à droite de la cellule sélectionnée, qu'on tire pour recopier une formule ou une série.",
+  "definition": "La poignée de recopie est le petit carré vert en bas à droite de la cellule active. En la tirant vers le bas ou sur le côté, vous recopiez la formule (ses références relatives s'adaptent) ou vous prolongez une série : jours, mois, numéros. Un double-clic sur la poignée recopie la formule jusqu'au bas des données voisines.",
+  "exemple": "Tapez janvier en A1, tirez la poignée jusqu'à A12 : Excel écrit les douze mois.",
+  "lies": [
+   "reference-relative",
+   "reference-absolue",
+   "cellule"
+  ],
+  "lecons": [
+   "excel/recopier-une-serie",
+   "excel/options-de-recopie"
+  ],
+  "motsCles": "recopier tirer remplir série double-clic"
+ },
+ {
+  "id": "argument",
+  "mot": "Argument d'une fonction",
+  "logiciel": "excel",
+  "court": "Une information que l'on donne à une fonction entre ses parenthèses, séparée des autres par un point-virgule.",
+  "definition": "Les arguments sont les éléments placés entre les parenthèses d'une fonction : ce qu'elle doit chercher, où, et comment. Ils sont séparés par des points-virgules dans Excel en français. Certains sont obligatoires, d'autres facultatifs (entre crochets dans l'info-bulle d'Excel). Leur ordre compte.",
+  "exemple": "=SI(B2>=10;\"Admis\";\"Ajourné\") a trois arguments : le test, la valeur si vrai, la valeur si faux.",
+  "lies": [
+   "separateur-point-virgule",
+   "plage-de-cellules",
+   "valeur-d-erreur"
+  ],
+  "lecons": [
+   "excel/ecrire-une-formule",
+   "excel/si",
+   "excel/recherchev"
+  ],
+  "motsCles": "paramètre parenthèses syntaxe"
+ },
+ {
+  "id": "separateur-point-virgule",
+  "mot": "Séparateur ; (point-virgule)",
+  "logiciel": "excel",
+  "court": "Dans Excel en français, le point-virgule sépare les arguments d'une fonction, car la virgule sert aux décimales.",
+  "definition": "En français, la virgule est le séparateur décimal (12,5). Excel utilise donc le point-virgule pour séparer les arguments : =SOMME(A1;B1). Les tutoriels en anglais utilisent la virgule (=SUM(A1,B1)) : en les recopiant tels quels dans un Excel français, la formule est refusée. Le séparateur dépend des paramètres régionaux de Windows.",
+  "exemple": "Anglais : =IF(A1>10,\"Oui\",\"Non\") ; français : =SI(A1>10;\"Oui\";\"Non\").",
+  "lies": [
+   "argument",
+   "valeur-d-erreur"
+  ],
+  "lecons": [
+   "excel/ecrire-une-formule"
+  ],
+  "motsCles": "virgule point-virgule anglais traduction formule refusée"
+ },
+ {
+  "id": "tableau-excel",
+  "mot": "Tableau (mis sous forme de tableau)",
+  "logiciel": "excel",
+  "court": "Une plage de données transformée en objet Tableau : couleurs, filtres et formules qui s'étendent seules.",
+  "definition": "Mettre une plage sous forme de tableau (Accueil › Mettre sous forme de tableau, ou Ctrl + L) la transforme en objet Tableau. Il s'agrandit tout seul quand on tape sous la dernière ligne, recopie automatiquement les formules, ajoute des filtres sur chaque titre et garde les lignes alternées colorées. Les graphiques et tableaux croisés qui s'appuient dessus suivent ses nouvelles lignes.",
+  "exemple": "Une liste de ventes mise sous forme de tableau : ajoutez une vente en dessous, le total et le graphique l'intègrent seuls.",
+  "lies": [
+   "filtre",
+   "tableau-croise-dynamique",
+   "plage-de-cellules"
+  ],
+  "lecons": [
+   "excel/mettre-sous-forme-de-tableau",
+   "excel/graphique-qui-s-agrandit"
+  ],
+  "motsCles": "Ctrl+L tableau structuré"
+ },
+ {
+  "id": "filtre",
+  "mot": "Filtre",
+  "logiciel": "excel",
+  "court": "Les flèches sur les titres de colonnes qui permettent de n'afficher que certaines lignes.",
+  "definition": "Un filtre masque temporairement les lignes qui ne correspondent pas à vos critères, sans les supprimer. On l'active avec Données › Filtrer (ou Ctrl + Maj + L) : une flèche apparaît sur chaque titre de colonne. On peut filtrer par valeur, par couleur, par condition sur les nombres ou les dates, et combiner plusieurs colonnes.",
+  "exemple": "Filtrer la colonne Ville sur « Lille » : seules les lignes de Lille restent visibles.",
+  "lies": [
+   "tableau-excel",
+   "tableau-croise-dynamique"
+  ],
+  "lecons": [
+   "excel/trier-et-filtrer",
+   "excel/combiner-plusieurs-filtres",
+   "excel/filtrer-par-couleur"
+  ],
+  "motsCles": "filtrer trier Ctrl+Maj+L masquer lignes"
+ },
+ {
+  "id": "tableau-croise-dynamique",
+  "mot": "Tableau croisé dynamique (TCD)",
+  "logiciel": "excel",
+  "court": "Un tableau qui résume une grande liste en quelques clics : totaux par catégorie, par mois, par personne.",
+  "definition": "Un tableau croisé dynamique résume une liste de données sans formule : vous glissez des champs dans les zones Lignes, Colonnes et Valeurs, et Excel calcule les sommes, nombres ou moyennes par catégorie. On le crée avec Insertion › Tableau croisé dynamique. Quand les données changent, il faut l'actualiser.",
+  "exemple": "À partir de 2 000 lignes de ventes : le chiffre d'affaires par vendeur et par mois, en un tableau de 5 lignes.",
+  "lies": [
+   "tableau-excel",
+   "filtre"
+  ],
+  "lecons": [
+   "excel/creer-un-tableau-croise-dynamique",
+   "excel/tcd-actualiser",
+   "excel/tcd-grouper-par-mois"
+  ],
+  "motsCles": "TCD pivot synthèse résumé"
+ },
+ {
+  "id": "mise-en-forme-conditionnelle",
+  "mot": "Mise en forme conditionnelle",
+  "logiciel": "excel",
+  "court": "Une couleur ou une icône qui s'applique toute seule aux cellules qui remplissent une condition.",
+  "definition": "La mise en forme conditionnelle change l'apparence d'une cellule selon sa valeur : fond rouge sous la moyenne, vert au-dessus d'un objectif, barres de données, jeux d'icônes. On la trouve dans Accueil › Mise en forme conditionnelle. Si la valeur change, la couleur suit.",
+  "exemple": "Les notes inférieures à 10 se colorent en rouge automatiquement.",
+  "lies": [
+   "filtre",
+   "tableau-excel"
+  ],
+  "lecons": [
+   "excel/mise-en-forme-conditionnelle",
+   "excel/mfc-barres-de-donnees",
+   "excel/mfc-doublons"
+  ],
+  "motsCles": "MFC couleur automatique règle"
+ },
+ {
+  "id": "matrice-dynamique",
+  "mot": "Matrice dynamique (#PROPAGATION!)",
+  "logiciel": "excel",
+  "court": "Une formule dont le résultat se répand sur plusieurs cellules, comme FILTRE, UNIQUE ou TRIER.",
+  "definition": "Dans Excel Microsoft 365, certaines formules renvoient plusieurs valeurs : le résultat se répand (propage) automatiquement dans les cellules voisines. FILTRE, UNIQUE, TRIER ou SEQUENCE fonctionnent ainsi. Si une cellule de la zone n'est pas vide, Excel affiche #PROPAGATION! : il suffit de libérer la place.",
+  "exemple": "=UNIQUE(A2:A100) écrit la liste des valeurs sans doublon, une par cellule, vers le bas.",
+  "lies": [
+   "valeur-d-erreur",
+   "plage-de-cellules"
+  ],
+  "lecons": [
+   "excel/filtre",
+   "excel/unique-trier",
+   "excel/erreur-propagation"
+  ],
+  "motsCles": "propagation spill FILTRE UNIQUE TRIER"
+ },
+ {
+  "id": "valeur-d-erreur",
+  "mot": "Valeur d'erreur (#N/A, #VALEUR!, #DIV/0!…)",
+  "logiciel": "excel",
+  "court": "Un message commençant par # qu'Excel affiche quand une formule ne peut pas calculer.",
+  "definition": "Une valeur d'erreur indique pourquoi la formule échoue : #DIV/0! (division par zéro ou par une cellule vide), #N/A (valeur introuvable dans une recherche), #VALEUR! (texte là où un nombre est attendu), #NOM? (fonction mal écrite), #REF! (cellule supprimée), #PROPAGATION! (place occupée). SIERREUR permet d'afficher autre chose à la place.",
+  "exemple": "=RECHERCHEV(\"Zoé\";A2:B20;2;FAUX) renvoie #N/A si Zoé n'est pas dans la liste.",
+  "lies": [
+   "matrice-dynamique",
+   "argument",
+   "separateur-point-virgule"
+  ],
+  "lecons": [
+   "excel/erreur-div-0",
+   "excel/erreur-na",
+   "excel/erreur-valeur",
+   "excel/sierreur"
+  ],
+  "motsCles": "#N/A #VALEUR! #DIV/0! #NOM? #REF! erreur formule"
+ },
+ {
+  "id": "liste-deroulante",
+  "mot": "Liste déroulante (validation des données)",
+  "logiciel": "excel",
+  "court": "Une cellule où l'on choisit une valeur dans une liste au lieu de la taper.",
+  "definition": "Une liste déroulante limite la saisie à des choix prévus : une flèche apparaît dans la cellule et l'on choisit dans la liste. On la crée avec Données › Validation des données › Autoriser : Liste, en tapant les choix séparés par des points-virgules ou en désignant une plage. Elle évite les fautes de frappe qui faussent les calculs et les filtres.",
+  "exemple": "Une colonne Statut limitée à : En cours ; Terminé ; Annulé.",
+  "lies": [
+   "tableau-excel",
+   "filtre"
+  ],
+  "lecons": [
+   "excel/liste-deroulante",
+   "excel/liste-deroulante-depuis-une-plage",
+   "excel/liste-deroulante-message-d-erreur"
+  ],
+  "motsCles": "validation des données menu choix"
+ },
+ {
+  "id": "style",
+  "mot": "Style",
+  "logiciel": "word",
+  "court": "Un ensemble de réglages (police, taille, couleur, espacement) que l'on applique d'un clic à un paragraphe.",
+  "definition": "Un style regroupe toute une mise en forme sous un nom : Normal pour le texte, Titre 1, Titre 2… pour les titres. On les applique dans Accueil › Styles. Modifier un style change d'un coup tous les paragraphes qui l'utilisent. Les styles de titres servent aussi à construire le sommaire automatique et le volet de navigation.",
+  "exemple": "Clic droit sur Titre 1 › Modifier, couleur bleue : tous les grands titres deviennent bleus.",
+  "lies": [
+   "sommaire",
+   "champ",
+   "saut-de-page"
+  ],
+  "lecons": [
+   "word/styles-de-titres",
+   "word/modifier-un-style",
+   "word/numeroter-les-titres"
+  ],
+  "motsCles": "Titre 1 Normal mise en forme"
+ },
+ {
+  "id": "saut-de-page",
+  "mot": "Saut de page",
+  "logiciel": "word",
+  "court": "Une marque qui force le texte suivant à commencer en haut de la page d'après.",
+  "definition": "Un saut de page envoie la suite du texte sur une nouvelle page, quelle que soit la place restante. On l'insère avec Ctrl + Entrée ou Insertion › Saut de page. C'est plus fiable que d'appuyer plusieurs fois sur Entrée : si vous ajoutez du texte au-dessus, la page suivante commence toujours au bon endroit.",
+  "exemple": "Après la page de garde, un saut de page fait commencer les remerciements en haut de la page 2.",
+  "lies": [
+   "saut-de-section",
+   "marques-de-mise-en-forme"
+  ],
+  "lecons": [
+   "word/sauts-de-page-et-de-section"
+  ],
+  "motsCles": "Ctrl+Entrée nouvelle page"
+ },
+ {
+  "id": "saut-de-section",
+  "mot": "Saut de section",
+  "logiciel": "word",
+  "court": "Une coupure qui divise le document en parties pouvant avoir leurs propres numéros de page, en-têtes ou orientation.",
+  "definition": "Un saut de section découpe le document en sections indépendantes. Chaque section peut avoir sa numérotation, son en-tête et pied de page, ses marges ou son orientation (portrait ou paysage). On l'insère avec Mise en page › Sauts de page › Page suivante. C'est indispensable pour numéroter un rapport à partir de l'introduction ou mettre une seule page en paysage.",
+  "exemple": "Section 1 : page de garde et sommaire sans numéro ; section 2 : à partir de l'introduction, numérotée 1, 2, 3…",
+  "lies": [
+   "saut-de-page",
+   "en-tete-et-pied-de-page",
+   "marques-de-mise-en-forme"
+  ],
+  "lecons": [
+   "word/sauts-de-page-et-de-section",
+   "word/numeroter-a-partir-de-la-page-3",
+   "word/marges-et-orientation"
+  ],
+  "motsCles": "section paysage numérotation"
+ },
+ {
+  "id": "en-tete-et-pied-de-page",
+  "mot": "En-tête et pied de page",
+  "logiciel": "word",
+  "court": "Les zones en haut et en bas de chaque page, qui se répètent : titre, nom, numéro de page.",
+  "definition": "L'en-tête (en haut) et le pied de page (en bas) contiennent ce qui doit apparaître sur chaque page : numéro de page, titre du document, nom de l'auteur. On y accède par un double-clic en haut ou en bas de la page, ou par Insertion › En-tête. Avec des sections, l'option « Lier au précédent » permet d'avoir un contenu différent selon les parties.",
+  "exemple": "Pied de page : le numéro centré ; en-tête : « Rapport de stage – Léa Martin » aligné à droite.",
+  "lies": [
+   "saut-de-section",
+   "champ"
+  ],
+  "lecons": [
+   "word/en-tetes-et-pieds-de-page",
+   "word/numeroter-les-pages"
+  ],
+  "motsCles": "numéro de page haut bas lier au précédent"
+ },
+ {
+  "id": "champ",
+  "mot": "Champ",
+  "logiciel": "word",
+  "court": "Un élément calculé par Word (numéro de page, sommaire, date, légende) qu'il faut parfois mettre à jour.",
+  "definition": "Un champ est un contenu que Word calcule au lieu de l'écrire en dur : numéro de page, sommaire, table des figures, numéro de légende, date. Il apparaît souvent sur fond gris quand on clique dessus. Après des modifications, on le met à jour par un clic droit › Mettre à jour les champs.",
+  "exemple": "Après avoir ajouté une partie, clic droit sur le sommaire › Mettre à jour les champs › Mettre à jour toute la table.",
+  "lies": [
+   "sommaire",
+   "legende",
+   "en-tete-et-pied-de-page"
+  ],
+  "lecons": [
+   "word/sommaire-automatique",
+   "word/legendes-et-table-des-figures"
+  ],
+  "motsCles": "mettre à jour les champs fond gris"
+ },
+ {
+  "id": "sommaire",
+  "mot": "Sommaire (table des matières)",
+  "logiciel": "word",
+  "court": "La liste des titres du document avec leurs numéros de page, que Word construit automatiquement.",
+  "definition": "Le sommaire automatique reprend tous les paragraphes en Titre 1, Titre 2 et Titre 3, avec leur numéro de page et un lien cliquable. On l'insère avec Références › Table des matières. Il ne se met pas à jour tout seul : après une modification, clic droit › Mettre à jour les champs. Dans un rapport, on l'appelle souvent sommaire ; une table des matières détaillée se place parfois en fin de document.",
+  "exemple": "Un rapport de 30 pages : le sommaire liste les parties I, II, III et leurs sous-parties avec les pages.",
+  "lies": [
+   "style",
+   "champ",
+   "legende"
+  ],
+  "lecons": [
+   "word/sommaire-automatique",
+   "word/styles-de-titres"
+  ],
+  "motsCles": "table des matières TDM"
+ },
+ {
+  "id": "legende",
+  "mot": "Légende",
+  "logiciel": "word",
+  "court": "Le texte numéroté sous une image ou au-dessus d'un tableau : « Figure 1 : … », « Tableau 2 : … ».",
+  "definition": "Une légende identifie une figure ou un tableau avec un numéro automatique : Figure 1, Figure 2… On l'ajoute avec Références › Insérer une légende. Les numéros se recalculent si l'on ajoute ou déplace une image. Les légendes permettent de créer une table des figures automatique. L'usage : légende sous les figures, au-dessus des tableaux.",
+  "exemple": "Figure 3 : Organigramme de l'entreprise (sous l'image).",
+  "lies": [
+   "champ",
+   "sommaire",
+   "habillage"
+  ],
+  "lecons": [
+   "word/legendes-et-table-des-figures",
+   "word/inserer-une-image"
+  ],
+  "motsCles": "table des figures numérotation figure tableau"
+ },
+ {
+  "id": "note-de-bas-de-page",
+  "mot": "Note de bas de page",
+  "logiciel": "word",
+  "court": "Un petit chiffre dans le texte qui renvoie à une explication ou à une source en bas de la page.",
+  "definition": "Une note de bas de page ajoute une précision ou une référence sans alourdir le texte : un numéro en exposant apparaît dans la phrase, et la note s'écrit en bas de la même page. On l'insère avec Références › Insérer une note de bas de page. Word numérote et place les notes automatiquement.",
+  "exemple": "« …selon l'INSEE¹ » et en bas de page : ¹ INSEE, Tableaux de l'économie française, 2025.",
+  "lies": [
+   "legende",
+   "sommaire"
+  ],
+  "lecons": [
+   "word/notes-de-bas-de-page",
+   "word/bibliographie"
+  ],
+  "motsCles": "note exposant source référence"
+ },
+ {
+  "id": "habillage",
+  "mot": "Habillage du texte",
+  "logiciel": "word",
+  "court": "La façon dont le texte se place autour d'une image : aligné, carré, derrière, devant…",
+  "definition": "L'habillage règle la relation entre une image et le texte. « Aligné sur le texte » traite l'image comme une grosse lettre ; « Carré » fait couler le texte autour ; « Derrière » ou « Devant le texte » superpose l'image. On le choisit avec le bouton Options de disposition qui apparaît à côté de l'image sélectionnée.",
+  "exemple": "Une photo à droite d'un paragraphe, habillage Carré : le texte l'entoure sur la gauche.",
+  "lies": [
+   "legende"
+  ],
+  "lecons": [
+   "word/inserer-une-image"
+  ],
+  "motsCles": "image disposition texte autour carré aligné"
+ },
+ {
+  "id": "marques-de-mise-en-forme",
+  "mot": "Marques de mise en forme (¶)",
+  "logiciel": "word",
+  "court": "Les symboles cachés qui montrent les espaces, les paragraphes et les sauts dans un document.",
+  "definition": "Le bouton Afficher tout (¶), dans Accueil, rend visibles les marques normalement cachées : ¶ en fin de paragraphe, points pour les espaces, flèches pour les tabulations, et les sauts de page et de section. Elles ne s'impriment pas. Elles aident à comprendre une mise en page qui « bouge » ou à supprimer un saut gênant.",
+  "exemple": "Une page blanche en trop : en affichant ¶, on voit le saut de page à supprimer.",
+  "lies": [
+   "saut-de-page",
+   "saut-de-section"
+  ],
+  "lecons": [
+   "word/sauts-de-page-et-de-section",
+   "word/numeroter-a-partir-de-la-page-3"
+  ],
+  "motsCles": "pied de mouche afficher tout caractères non imprimables"
+ },
+ {
+  "id": "suivi-des-modifications",
+  "mot": "Suivi des modifications",
+  "logiciel": "word",
+  "court": "Un mode où Word garde la trace de chaque ajout et suppression, pour qu'une autre personne les accepte ou les refuse.",
+  "definition": "Quand le suivi des modifications est activé (Révision › Suivi des modifications), chaque changement est marqué en couleur au lieu d'être appliqué discrètement. Le relecteur peut ainsi proposer des corrections, et l'auteur les accepte ou les refuse une par une. Les commentaires, dans la marge, permettent de poser une question sans modifier le texte.",
+  "exemple": "Votre tuteur corrige le rapport : ses suppressions apparaissent barrées en rouge, vous les acceptez d'un clic.",
+  "lies": [
+   "style"
+  ],
+  "lecons": [
+   "word/suivi-des-modifications-et-commentaires"
+  ],
+  "motsCles": "révision relecture commentaires accepter refuser"
+ },
+ {
+  "id": "diapositive",
+  "mot": "Diapositive",
+  "logiciel": "powerpoint",
+  "court": "Une page d'une présentation PowerPoint.",
+  "definition": "Une diapositive est une page de la présentation, affichée en plein écran pendant le diaporama. Chacune repose sur une disposition (titre seul, titre et contenu…) et hérite du masque. On en ajoute avec Accueil › Nouvelle diapositive, et on les réorganise en les faisant glisser dans le volet de gauche.",
+  "exemple": "Une soutenance de 10 minutes compte en général une dizaine de diapositives.",
+  "lies": [
+   "disposition",
+   "masque-des-diapositives",
+   "transition"
+  ],
+  "lecons": [
+   "powerpoint/ajouter-des-diapositives",
+   "powerpoint/creer-une-presentation"
+  ],
+  "motsCles": "slide page présentation"
+ },
+ {
+  "id": "masque-des-diapositives",
+  "mot": "Masque des diapositives",
+  "logiciel": "powerpoint",
+  "court": "Le modèle caché qui définit la police, les couleurs et le logo de toutes les diapositives.",
+  "definition": "Le masque contient la mise en forme commune à toute la présentation : polices, couleurs, position des titres, logo, pied de page. On l'ouvre avec Affichage › Masque des diapositives. Une modification du masque s'applique à toutes les diapositives d'un coup, ce qui garantit une présentation homogène.",
+  "exemple": "Ajouter le logo de l'entreprise sur le masque : il apparaît sur toutes les diapositives, au même endroit.",
+  "lies": [
+   "disposition",
+   "diapositive"
+  ],
+  "lecons": [
+   "powerpoint/masque-des-diapositives"
+  ],
+  "motsCles": "master modèle logo thème"
+ },
+ {
+  "id": "disposition",
+  "mot": "Disposition",
+  "logiciel": "powerpoint",
+  "court": "L'organisation des zones d'une diapositive : titre seul, titre et contenu, deux contenus…",
+  "definition": "Une disposition est un plan de diapositive prévu dans le masque : elle place les zones de titre, de texte, d'image ou de graphique. On la choisit en créant la diapositive (flèche de Nouvelle diapositive) ou plus tard avec Accueil › Disposition. Changer de disposition réorganise la diapositive sans perdre son contenu.",
+  "exemple": "Disposition « Comparaison » : deux colonnes avec chacune son titre, pour un avant/après.",
+  "lies": [
+   "masque-des-diapositives",
+   "diapositive"
+  ],
+  "lecons": [
+   "powerpoint/ajouter-des-diapositives",
+   "powerpoint/masque-des-diapositives"
+  ],
+  "motsCles": "layout mise en page diapositive"
+ },
+ {
+  "id": "transition",
+  "mot": "Transition",
+  "logiciel": "powerpoint",
+  "court": "L'effet visuel au passage d'une diapositive à la suivante.",
+  "definition": "Une transition anime le changement de diapositive pendant le diaporama : fondu, poussée, balayage… On la choisit dans l'onglet Transitions, avec sa durée, puis « Appliquer partout » pour toute la présentation. Pour une soutenance, une transition discrète et identique partout fait plus professionnel.",
+  "exemple": "Transition Fondu de 1 seconde, appliquée à toutes les diapositives.",
+  "lies": [
+   "animation",
+   "diapositive"
+  ],
+  "lecons": [
+   "powerpoint/transitions-powerpoint"
+  ],
+  "motsCles": "effet passage fondu"
+ },
+ {
+  "id": "animation",
+  "mot": "Animation",
+  "logiciel": "powerpoint",
+  "court": "Un effet qui fait apparaître, bouger ou disparaître un élément à l'intérieur d'une diapositive.",
+  "definition": "Une animation agit sur un objet d'une diapositive : une puce qui apparaît au clic, un graphique qui se dessine. On l'ajoute dans l'onglet Animations et on règle son déclenchement (au clic, avec la précédente, après la précédente). Bien utilisées, elles font apparaître les idées au rythme de l'oral.",
+  "exemple": "Les trois puces d'un bilan apparaissent une par une, à chaque clic.",
+  "lies": [
+   "transition",
+   "diapositive"
+  ],
+  "lecons": [
+   "powerpoint/animations-powerpoint"
+  ],
+  "motsCles": "effet apparition au clic"
+ },
+ {
+  "id": "mode-presentateur",
+  "mot": "Mode Présentateur",
+  "logiciel": "powerpoint",
+  "court": "L'affichage où vous voyez vos notes et la diapositive suivante, pendant que le public ne voit que la diapositive en cours.",
+  "definition": "Le mode Présentateur s'utilise avec deux écrans, par exemple un ordinateur relié à un vidéoprojecteur. Sur votre écran : la diapositive actuelle, la suivante, vos notes et un chronomètre. Sur l'écran projeté : seulement la diapositive. On le lance avec Diaporama › Utiliser le mode Présentateur, ou Alt + F5.",
+  "exemple": "Pendant la soutenance, vos notes vous rappellent les chiffres clés sans que le jury les voie.",
+  "lies": [
+   "diapositive",
+   "animation"
+  ],
+  "lecons": [
+   "powerpoint/mode-presentateur",
+   "powerpoint/lancer-le-diaporama"
+  ],
+  "motsCles": "notes orateur deux écrans Alt+F5 vidéoprojecteur"
+ },
+ {
+  "id": "smartart",
+  "mot": "SmartArt",
+  "logiciel": "powerpoint",
+  "court": "Un schéma tout prêt (processus, cycle, hiérarchie) que l'on remplit avec du texte.",
+  "definition": "Un SmartArt transforme une liste en schéma : étapes d'un processus, organigramme, cycle, comparaison. On l'insère avec Insertion › SmartArt, ou en convertissant une liste à puces (clic droit › Convertir en SmartArt). Les formes s'ajustent seules quand on ajoute ou retire un élément. Il existe aussi dans Word.",
+  "exemple": "Les quatre étapes d'une mission, en flèches qui se suivent (Processus de base).",
+  "lies": [
+   "diapositive",
+   "disposition"
+  ],
+  "lecons": [
+   "powerpoint/smartart-powerpoint"
+  ],
+  "motsCles": "schéma organigramme processus diagramme"
+ },
+ {
+  "id": "fichier-et-dossier",
+  "mot": "Fichier et dossier",
+  "logiciel": "informatique",
+  "court": "Un fichier est un document (texte, photo, tableau) ; un dossier est une boîte qui range des fichiers.",
+  "definition": "Un fichier contient un document : rapport Word, tableau Excel, photo, PDF. Un dossier sert à ranger les fichiers, et peut contenir d'autres dossiers (sous-dossiers). On les gère dans l'Explorateur de fichiers de Windows. Un bon rangement, par exemple un dossier par matière puis par année, évite de perdre ses documents.",
+  "exemple": "Documents › BTS › Stage › Rapport de stage.docx",
+  "lies": [
+   "extension-de-fichier",
+   "cloud",
+   "pdf"
+  ],
+  "lecons": [
+   "informatique/creer-des-dossiers",
+   "informatique/renommer-copier-deplacer-supprimer",
+   "informatique/retrouver-un-fichier"
+  ],
+  "motsCles": "répertoire explorateur ranger"
+ },
+ {
+  "id": "extension-de-fichier",
+  "mot": "Extension de fichier",
+  "logiciel": "informatique",
+  "court": "Les lettres après le point dans le nom d'un fichier (.docx, .xlsx, .pdf), qui indiquent son type.",
+  "definition": "L'extension indique le type de fichier et le logiciel qui l'ouvre : .docx pour Word, .xlsx pour Excel, .pptx pour PowerPoint, .pdf pour un PDF, .jpg ou .png pour une image, .zip pour un dossier compressé. Windows les cache par défaut ; on les affiche dans l'Explorateur avec Affichage › Afficher › Extensions de noms de fichiers. Ne la modifiez pas en renommant un fichier.",
+  "exemple": "Rapport.docx s'ouvre dans Word ; Rapport.pdf s'ouvre dans un lecteur PDF.",
+  "lies": [
+   "fichier-et-dossier",
+   "pdf"
+  ],
+  "lecons": [
+   "informatique/renommer-copier-deplacer-supprimer",
+   "informatique/enregistrer-un-fichier"
+  ],
+  "motsCles": ".docx .xlsx .pptx .pdf type de fichier"
+ },
+ {
+  "id": "pdf",
+  "mot": "PDF",
+  "logiciel": "informatique",
+  "court": "Un format de fichier figé, qui s'affiche pareil sur tous les ordinateurs et téléphones.",
+  "definition": "Un PDF conserve exactement la mise en page du document : polices, images et pages ne bougent pas, quel que soit l'appareil. C'est le format à envoyer pour un CV, une lettre de motivation ou un rapport à rendre. Word, Excel et PowerPoint créent un PDF avec Fichier › Exporter › Créer un document PDF.",
+  "exemple": "Exporter le rapport en PDF avant de l'envoyer : le correcteur voit les mêmes pages que vous.",
+  "lies": [
+   "extension-de-fichier",
+   "piece-jointe"
+  ],
+  "lecons": [
+   "informatique/faire-un-pdf",
+   "word/exporter-en-pdf",
+   "powerpoint/exporter-en-pdf-powerpoint"
+  ],
+  "motsCles": "Portable Document Format exporter"
+ },
+ {
+  "id": "piece-jointe",
+  "mot": "Pièce jointe",
+  "logiciel": "informatique",
+  "court": "Un fichier envoyé avec un mail.",
+  "definition": "Une pièce jointe est un fichier ajouté à un mail : CV, rapport, photo. Dans Gmail, on la joint avec le trombone en bas de la fenêtre d'écriture. Pensez à la mentionner dans le texte du mail, à la nommer clairement et à l'envoyer en PDF quand c'est un document à lire. Un fichier très lourd passe plutôt par un lien Google Drive.",
+  "exemple": "Mail de candidature avec deux pièces jointes : CV_DURAND_Lea.pdf et Lettre_DURAND_Lea.pdf.",
+  "lies": [
+   "pdf",
+   "cc-et-cci",
+   "cloud"
+  ],
+  "lecons": [
+   "informatique/joindre-un-fichier-gmail",
+   "informatique/ecrire-un-mail-professionnel"
+  ],
+  "motsCles": "joindre fichier mail trombone"
+ },
+ {
+  "id": "cc-et-cci",
+  "mot": "Cc et Cci",
+  "logiciel": "informatique",
+  "court": "Cc envoie une copie visible du mail ; Cci envoie une copie cachée aux autres destinataires.",
+  "definition": "Dans un mail, « À » désigne le destinataire principal. « Cc » (copie carbone) ajoute des personnes en copie : tout le monde voit leur adresse. « Cci » (copie carbone invisible) ajoute des destinataires que les autres ne voient pas, utile pour écrire à un groupe sans dévoiler les adresses de chacun.",
+  "exemple": "Écrire à votre tuteur et mettre votre enseignant en Cc pour qu'il suive l'échange.",
+  "lies": [
+   "piece-jointe"
+  ],
+  "lecons": [
+   "informatique/ecrire-un-mail-professionnel",
+   "informatique/repondre-et-transferer-gmail"
+  ],
+  "motsCles": "copie carbone invisible Bcc mail destinataires"
+ },
+ {
+  "id": "capture-d-ecran",
+  "mot": "Capture d'écran",
+  "logiciel": "informatique",
+  "court": "Une image de ce qui est affiché à l'écran, entière ou en partie.",
+  "definition": "Une capture d'écran enregistre l'image de l'écran pour la coller dans un document ou un mail. Sous Windows, Windows + Maj + S permet de sélectionner une zone ; l'image est copiée et peut être collée avec Ctrl + V. Elle sert à illustrer un rapport ou à montrer un problème à quelqu'un.",
+  "exemple": "Capturer un message d'erreur et le coller dans un mail au support informatique.",
+  "lies": [
+   "raccourci-clavier"
+  ],
+  "lecons": [
+   "informatique/faire-une-capture-d-ecran"
+  ],
+  "motsCles": "screenshot Windows+Maj+S impr écran outil capture"
+ },
+ {
+  "id": "cloud",
+  "mot": "Cloud (Google Drive, OneDrive)",
+  "logiciel": "informatique",
+  "court": "Un espace de stockage sur internet, où l'on retrouve ses fichiers depuis n'importe quel appareil.",
+  "definition": "Le cloud (« nuage ») désigne des fichiers stockés sur des serveurs en ligne plutôt que sur votre ordinateur : Google Drive, OneDrive, iCloud. Ils restent disponibles si l'ordinateur tombe en panne, et on peut les ouvrir depuis un téléphone ou les partager avec un lien. C'est la meilleure sauvegarde pour un mémoire ou un rapport en cours.",
+  "exemple": "Enregistrer son mémoire dans Google Drive : il est sauvegardé et accessible depuis la bibliothèque universitaire.",
+  "lies": [
+   "fichier-et-dossier",
+   "piece-jointe"
+  ],
+  "lecons": [
+   "informatique/sauvegarder-sur-google-drive",
+   "excel/travailler-a-plusieurs"
+  ],
+  "motsCles": "nuage Google Drive OneDrive sauvegarde en ligne"
+ },
+ {
+  "id": "raccourci-clavier",
+  "mot": "Raccourci clavier",
+  "logiciel": "informatique",
+  "court": "Une combinaison de touches qui remplace un clic de menu : Ctrl + C pour copier, Ctrl + V pour coller.",
+  "definition": "Un raccourci clavier lance une commande sans passer par les menus. Les plus utiles fonctionnent dans presque tous les logiciels : Ctrl + C (copier), Ctrl + V (coller), Ctrl + X (couper), Ctrl + Z (annuler), Ctrl + S (enregistrer), Ctrl + F (rechercher). On maintient la première touche enfoncée, puis on appuie sur la seconde.",
+  "exemple": "Ctrl + Z annule la dernière action : le texte supprimé par erreur revient.",
+  "lies": [
+   "capture-d-ecran"
+  ],
+  "lecons": [
+   "informatique/raccourcis-windows",
+   "word/raccourcis-clavier-word",
+   "excel/raccourcis-se-deplacer"
+  ],
+  "motsCles": "Ctrl+C Ctrl+V Ctrl+Z touches"
+ }
+]
