@@ -1,0 +1,78 @@
+[
+ {"id": "compter", "titre": "Compter", "items": [
+  ["Compter les cellules qui contiennent un nombre", "NB", "=NB(B2:B20)", "Compte les nombres et ignore le texte et les cellules vides.", "nb-nbval-nb-vide", "nombre de valeurs combien"],
+  ["Compter les cellules remplies (texte ou nombre)", "NBVAL", "=NBVAL(A2:A20)", "Compte toutes les cellules non vides : pratique pour un nombre de réponses.", "nb-nbval-nb-vide", "non vides réponses inscrits"],
+  ["Compter les cellules vides", "NB.VIDE", "=NB.VIDE(C2:C20)", "Repère les réponses manquantes.", "nb-nbval-nb-vide", "manquantes oubliées"],
+  ["Compter avec une condition", "NB.SI", "=NB.SI(C2:C20;\"Oui\")", "Compte les cellules égales à « Oui ». Accepte aussi \">=10\".", "nb-si", "combien de fois occurrences critère"],
+  ["Compter avec plusieurs conditions", "NB.SI.ENS", "=NB.SI.ENS(B2:B20;\"Licence\";C2:C20;\">=10\")", "Compte les lignes qui respectent toutes les conditions à la fois.", "nb-si-ens", "deux critères et"],
+  ["Compter les valeurs sans doublons", "UNIQUE", "=NB(UNIQUE(A2:A20))", "UNIQUE garde chaque valeur une seule fois ; NB les compte (NBVAL pour du texte).", "unique-trier", "valeurs distinctes différentes"]
+ ]},
+ {"id": "additionner", "titre": "Additionner et faire une moyenne", "items": [
+  ["Additionner une colonne", "SOMME", "=SOMME(B2:B20)", "Le total d'une plage. Raccourci : Alt + =.", "somme", "total addition"],
+  ["Additionner avec une condition", "SOMME.SI", "=SOMME.SI(A2:A20;\"Loyer\";B2:B20)", "Additionne B seulement sur les lignes où A vaut « Loyer ».", "somme-si", "total par catégorie"],
+  ["Additionner avec plusieurs conditions", "SOMME.SI.ENS", "=SOMME.SI.ENS(C2:C20;A2:A20;\"Nord\";B2:B20;\"Stylos\")", "La plage à additionner vient en premier, puis les paires plage et condition.", "somme-si-ens", "total deux critères"],
+  ["Faire une moyenne", "MOYENNE", "=MOYENNE(B2:B20)", "Les cellules vides sont ignorées, un 0 compte.", "moyenne-min-max", "moyenne simple"],
+  ["Faire une moyenne avec coefficients", "SOMMEPROD", "=SOMMEPROD(B2:B6;C2:C6)/SOMME(C2:C6)", "Multiplie chaque note par son coefficient, puis divise par la somme des coefficients.", "moyenne-ponderee", "pondérée coefficient notes"],
+  ["Faire une moyenne avec une condition", "MOYENNE.SI", "=MOYENNE.SI(A2:A20;\"BTS\";B2:B20)", "La moyenne des notes des seuls étudiants de BTS.", "moyenne-si", "moyenne par groupe"],
+  ["Faire un total cumulé", "SOMME", "=SOMME($B$2:B2)", "Le premier $ fige le début : en recopiant, la plage s'allonge.", "somme-cumulee", "cumul progressif"]
+ ]},
+ {"id": "chercher", "titre": "Chercher une valeur dans un tableau", "items": [
+  ["Retrouver une information à partir d'un code", "RECHERCHEX", "=RECHERCHEX(E2;A2:A50;C2:C50)", "Cherche E2 dans A et renvoie la valeur de C sur la même ligne.", "recherchex", "rechercher référence prix code"],
+  ["Chercher dans une ancienne version d'Excel", "RECHERCHEV", "=RECHERCHEV(E2;A2:C50;3;FAUX)", "Le 3 désigne la 3e colonne de la plage ; FAUX demande une correspondance exacte.", "recherchev", "vlookup"],
+  ["Chercher vers la gauche ou à une position", "INDEX + EQUIV", "=INDEX(A2:A50;EQUIV(E2;C2:C50;0))", "EQUIV trouve la ligne, INDEX lit la valeur dans une autre colonne.", "index-equiv", "gauche position ligne"],
+  ["Remplacer un résultat introuvable par un texte", "SIERREUR", "=SIERREUR(RECHERCHEV(E2;A2:C50;3;FAUX);\"Inconnu\")", "Affiche « Inconnu » au lieu de #N/A.", "sierreur", "#N/A erreur introuvable"]
+ ]},
+ {"id": "condition", "titre": "Afficher un résultat selon une condition", "items": [
+  ["Afficher « Admis » ou « Ajourné »", "SI", "=SI(B2>=10;\"Admis\";\"Ajourné\")", "Si la condition est vraie, le premier résultat ; sinon, le second.", "si", "si alors sinon condition"],
+  ["Choisir parmi plusieurs tranches", "SI.CONDITIONS", "=SI.CONDITIONS(B2>=16;\"Très bien\";B2>=14;\"Bien\";B2>=10;\"Passable\";VRAI;\"Insuffisant\")", "Teste les conditions dans l'ordre et s'arrête à la première vraie.", "si-conditions", "mention tranches plusieurs si imbriqués"],
+  ["Exiger deux conditions à la fois", "ET", "=SI(ET(B2>=10;C2>=10);\"Validé\";\"Non validé\")", "ET est vrai seulement si toutes les conditions le sont. OU suffit d'une seule.", "et-ou", "et ou deux conditions"],
+  ["Transformer des réponses en codes", "RECHERCHEX", "=RECHERCHEX(B2;$E$2:$E$5;$F$2:$F$5)", "Une petite table de correspondance donne un code à chaque réponse.", "coder-les-reponses-questionnaire", "questionnaire likert coder"]
+ ]},
+ {"id": "dates", "titre": "Dates et heures", "items": [
+  ["Afficher la date du jour", "AUJOURDHUI", "=AUJOURDHUI()", "Se met à jour chaque jour à l'ouverture du fichier.", "aujourdhui-datedif", "aujourd'hui date du jour"],
+  ["Calculer un âge", "DATEDIF", "=DATEDIF(B2;AUJOURDHUI();\"a\")", "\"a\" donne le nombre d'années entières entre deux dates.", "aujourdhui-datedif", "âge années ancienneté"],
+  ["Calculer le nombre de jours entre deux dates", "Soustraction", "=C2-B2", "Une date est un nombre de jours : une simple soustraction suffit.", "ecart-entre-deux-dates", "durée écart jours"],
+  ["Compter les jours ouvrés", "NB.JOURS.OUVRES", "=NB.JOURS.OUVRES(B2;C2)", "Compte les jours du lundi au vendredi ; un 3e argument retire les jours fériés.", "nb-jours-ouvres", "jours travaillés ouvrables"],
+  ["Trouver la fin du mois", "FIN.MOIS", "=FIN.MOIS(B2;0)", "0 pour le mois en cours, 1 pour le mois suivant.", "fin-mois", "dernier jour échéance"],
+  ["Afficher le jour de la semaine", "TEXTE", "=TEXTE(B2;\"jjjj\")", "\"jjjj\" donne « lundi », \"jjj\" donne « lun. ».", "texte", "nom du jour lundi"]
+ ]},
+ {"id": "texte", "titre": "Texte", "items": [
+  ["Assembler prénom et nom", "Esperluette &", "=A2&\" \"&B2", "Le & colle les textes ; \" \" ajoute l'espace.", "assembler-texte", "concaténer fusionner"],
+  ["Extraire les premiers caractères", "GAUCHE", "=GAUCHE(A2;3)", "Garde les 3 premiers caractères. DROITE part de la fin, STXT du milieu.", "gauche-droite-stxt", "extraire début code"],
+  ["Couper un texte avant ou après un caractère", "TEXTE.AVANT", "=TEXTE.AVANT(A2;\"@\")", "Garde ce qui précède le @ d'une adresse mail. TEXTE.APRES garde la suite.", "texte-avant-texte-apres", "séparer découper"],
+  ["Supprimer les espaces en trop", "SUPPRESPACE", "=SUPPRESPACE(A2)", "Retire les espaces au début, à la fin et en double.", "supprespace", "nettoyer espaces"],
+  ["Mettre en majuscules ou en nom propre", "NOMPROPRE", "=NOMPROPRE(A2)", "« léa MARTIN » devient « Léa Martin ». MAJUSCULE met tout en capitales.", "majuscule-minuscule-nompropre", "casse capitales"],
+  ["Compter le nombre de caractères", "NBCAR", "=NBCAR(A2)", "Pratique pour vérifier une longueur maximale.", "nbcar", "longueur caractères"]
+ ]},
+ {"id": "calculer", "titre": "Arrondir et calculer un pourcentage", "items": [
+  ["Arrondir à 2 décimales", "ARRONDI", "=ARRONDI(B2;2)", "Arrondit vraiment la valeur, et pas seulement son affichage.", "arrondi", "décimales arrondir"],
+  ["Arrondir toujours au-dessus", "ARRONDI.SUP", "=ARRONDI.SUP(B2;0)", "4,1 devient 5 : utile pour un nombre de cars ou de boîtes.", "arrondi-sup-inf", "supérieur plafond"],
+  ["Calculer un pourcentage d'évolution", "Formule", "=(C2-B2)/B2", "Nouvelle valeur moins ancienne, divisée par l'ancienne ; format %.", "pourcentages", "évolution hausse baisse variation taux"],
+  ["Calculer un prix TTC", "Formule", "=B2*(1+20%)", "Multiplie le prix HT par 1,2 pour une TVA à 20 %.", "tva-ht-et-ttc", "tva ht ttc taxe"],
+  ["Appliquer une remise", "Formule", "=B2*(1-C2)", "Avec la remise en % dans C2.", "calculer-une-remise", "réduction promotion soldes"]
+ ]},
+ {"id": "classer", "titre": "Classer et repérer", "items": [
+  ["Donner un rang à chaque valeur", "RANG", "=RANG(B2;$B$2:$B$20)", "1 pour la plus grande valeur ; ajoutez 1 en 3e argument pour l'ordre croissant.", "rang", "classement position"],
+  ["Trouver la 2e ou 3e plus grande valeur", "GRANDE.VALEUR", "=GRANDE.VALEUR(B2:B20;2)", "PETITE.VALEUR fait l'inverse.", "grande-valeur-petite-valeur", "top 3 meilleurs"],
+  ["Trouver le maximum avec une condition", "MAX.SI.ENS", "=MAX.SI.ENS(C2:C20;A2:A20;\"BTS\")", "La meilleure note des seuls étudiants de BTS. MIN.SI.ENS pour le minimum.", "max-si-ens-min-si-ens", "maximum par groupe"],
+  ["Trouver la valeur du milieu", "MEDIANE", "=MEDIANE(B2:B20)", "Moins sensible que la moyenne aux valeurs extrêmes.", "mediane", "médiane milieu"]
+ ]},
+ {"id": "extraire", "titre": "Extraire et trier automatiquement", "items": [
+  ["Lister les valeurs sans doublons", "UNIQUE", "=UNIQUE(A2:A50)", "La liste se propage toute seule vers le bas.", "unique-trier", "dédoublonner liste distincte"],
+  ["Filtrer un tableau par formule", "FILTRE", "=FILTRE(A2:C50;C2:C50>=10)", "Renvoie toutes les lignes qui respectent la condition, mises à jour en direct.", "filtre", "filtrer extraire lignes"],
+  ["Trier un tableau par formule", "TRIER", "=TRIER(A2:C50;3;-1)", "Trie selon la 3e colonne, -1 pour l'ordre décroissant.", "unique-trier", "tri classement"]
+ ]},
+ {"id": "erreurs", "titre": "Gérer les erreurs", "items": [
+  ["Remplacer une erreur par un texte ou 0", "SIERREUR", "=SIERREUR(B2/C2;0)", "Affiche 0 au lieu de #DIV/0! quand C2 est vide.", "sierreur", "#DIV/0! erreur masquer"],
+  ["Comprendre #N/A", "SI.NON.DISP", "=SI.NON.DISP(RECHERCHEX(E2;A2:A50;C2:C50);\"Absent\")", "#N/A veut dire « valeur introuvable » : vérifiez l'orthographe et les espaces.", "erreur-na", "#N/A non disponible"],
+  ["Comprendre #NOM?", "Vérifier le nom", "=RECHERCHEV(…)", "Un nom de fonction mal écrit ou en anglais : traduisez-le en français.", "erreur-nom", "#NOM? anglais vlookup"]
+ ]},
+ {"id": "statistiques", "titre": "Statistiques pour le mémoire", "items": [
+  ["Mesurer la dispersion", "ECARTYPE.STANDARD", "=ECARTYPE.STANDARD(B2:B40)", "L'écart habituel à la moyenne, à présenter avec elle.", "ecart-type-et-variance", "écart-type dispersion"],
+  ["Calculer les quartiles", "QUARTILE.INCLUS", "=QUARTILE.INCLUS(B2:B40;1)", "1 pour Q1, 2 pour la médiane, 3 pour Q3.", "quartiles-et-boite-a-moustaches", "quartile boîte à moustaches"],
+  ["Mesurer le lien entre deux séries", "COEFFICIENT.CORRELATION", "=COEFFICIENT.CORRELATION(B2:B40;C2:C40)", "De -1 à 1 : proche de 0, pas de lien linéaire.", "coefficient-de-correlation", "corrélation lien"],
+  ["Comparer les moyennes de deux groupes", "T.TEST", "=T.TEST(A2:A20;B2:B20;2;3)", "Renvoie la valeur p : sous 0,05, l'écart est significatif.", "test-t-de-student", "test t student significatif"],
+  ["Vérifier si deux questions sont liées", "CHISQ.TEST", "=CHISQ.TEST(B2:C3;B7:C8)", "Compare un tableau croisé observé au tableau attendu.", "test-du-khi-deux", "khi-deux khi2 indépendance"],
+  ["Encadrer une moyenne", "INTERVALLE.CONFIANCE.STUDENT", "=INTERVALLE.CONFIANCE.STUDENT(0,05;E2;E3)", "Donne la marge d'erreur à 95 %.", "intervalle-de-confiance", "intervalle de confiance marge"]
+ ]}
+]

@@ -27,7 +27,8 @@ const SOFTS=readJson("content/logiciels.json");
 const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",informatique:"Bases de l'informatique",multi:"Excel et Word"};
 const GLOSSAIRE=fs.existsSync("content/glossaire.json")?readJson("content/glossaire.json"):[];
 const TRAD_ID="traduire-une-formule-anglais-francais";
-const RESERVED=new Set(["assets","fichiers","parcours","index","exercices","fonctions-francais-anglais",TRAD_ID]);
+const BESOIN_ID="quelle-fonction-utiliser";
+const RESERVED=new Set(["assets","fichiers","parcours","index","exercices","fonctions-francais-anglais",TRAD_ID,BESOIN_ID]);
 function loadSoft(sw){
   const base=`content/${sw.id}`;
   const cats=readJson(`${base}/categories.json`);
@@ -66,7 +67,10 @@ function loadSoft(sw){
     const toks=t=>(t.match(/[A-Z][A-Z0-9.]*[A-Z0-9]|[A-Z]{2,}/g)||[]).filter(x=>byFr.has(x));
     lessons.forEach(l=>{let fs_=toks(l.titre);if(!fs_.length&&/^=/.test(l.syntaxe)&&!["erreurs","feuilles"].includes(l.cat.id)&&l.id!=="somme-cumulee")fs_=toks(l.syntaxe);l.en=[...new Set(fs_)].map(x=>byFr.get(x));});
     fonctions.forEach(f=>{f.l=lessons.find(l=>toks(l.titre).includes(f.fr))||lessons.find(l=>/^=/.test(l.syntaxe)&&toks(l.syntaxe).includes(f.fr));});}
-  return{sw,cats,lessons,parcours,exercices,fonctions};
+  /* « Quelle fonction utiliser ? » (facultatif) */
+  const besoins=fs.existsSync(`${base}/besoins.json`)?readJson(`${base}/besoins.json`):[];
+  besoins.forEach(g=>g.items.forEach(it=>{const l=lessons.find(x=>x.id===it[4]);if(!l)throw new Error(`besoins.json : leçon « ${it[4]} » introuvable`);it.l=l;}));
+  return{sw,cats,lessons,parcours,exercices,fonctions,besoins};
 }
 const ALL=[];
 const LIENS=fs.existsSync("content/liens-logiciels.json")?readJson("content/liens-logiciels.json"):[]; /* paires de leçons liées entre logiciels, dans les deux sens */
@@ -122,7 +126,7 @@ ${SITE.goatcounter?`<script data-goatcounter="https://${SITE.goatcounter}.goatco
 `;}
 
 /* ---------- accueil ---------- */
-function softHome({sw,cats,lessons,parcours:PARCOURS}){
+function softHome(ctx){const{sw,cats,lessons,parcours:PARCOURS}=ctx;
   const url=`${SITE.url}${sw.id}/`;
   const title=`${sw.titreSeo} | ${SITE.nom}`;
   const desc=cutDesc(sw.descSeo);
@@ -154,6 +158,7 @@ ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=
 ${PARCOURS.map(p=>`<a class="route" href="parcours/${p.id}/" data-ids="${p.lecons.join(" ")}" style="--k:var(--${p.couleur})"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${PICO}</svg></span><span><b>${esc(p.titre)}</b><small>${esc(p.pour)}</small></span></span><span class="rd">${esc(p.resume)}</span><span class="rf"><span class="rn">${p.items.length} leçons</span><span class="tp"><i></i></span></span></a>`).join("\n")}
 </div></section>`:""}
     ${modTile("../",sw.id)}
+    ${(ctx.besoins||[]).length?`<a class="xhub" href="${BESOIN_ID}/"><span class="xlk-i" aria-hidden="true">ƒ</span><span><small>Outil gratuit</small><b>Quelle fonction utiliser ? Trouvez la bonne formule selon votre besoin</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule anglaise en français (et inversement)</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="fonctions-francais-anglais/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Traduction</small><b>Les fonctions ${esc(sw.nom)} en français et en anglais</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(EXOS[sw.id]||[]).length?`<a class="xhub" href="exercices/"><span class="xlk-i" aria-hidden="true">✎</span><span><small>Exercices interactifs</small><b>S'entraîner : tapez la formule, le site corrige</b></span><span aria-hidden="true">→</span></a>`:""}
@@ -187,7 +192,8 @@ function modTile(root,swId){
 /* tuile « Outils gratuits » de l'accueil général : traducteur, fonctions en anglais, exercices */
 function toolsTile(){
   const ex=CTX.find(c=>c.sw.id==="excel");if(!ex||ex.sw.disponible!==true)return"";
-  const T=[[`excel/${TRAD_ID}/`,"⇄","Traduire une formule","Collez une formule anglaise (VLOOKUP, IF…) : elle est traduite en français, séparateurs compris."]];
+  const T=[];if((ex.besoins||[]).length)T.push([`excel/${BESOIN_ID}/`,"ƒ","Quelle fonction utiliser ?","Choisissez votre besoin (compter, chercher, calculer un âge…) : la bonne fonction et un exemple."]);
+  T.push([`excel/${TRAD_ID}/`,"⇄","Traduire une formule","Collez une formule anglaise (VLOOKUP, IF…) : elle est traduite en français, séparateurs compris."]);
   if((ex.fonctions||[]).length)T.push(["excel/fonctions-francais-anglais/","Aa","Fonctions en français et en anglais",`Les ${ex.fonctions.length} fonctions Excel les plus utilisées dans les deux langues.`]);
   if(GLOSSAIRE.length)T.push(["glossaire/","?","Glossaire",`${GLOSSAIRE.length} mots d'Excel, Word, PowerPoint et de l'ordinateur, expliqués simplement.`]);
   if((ex.exercices||[]).length)T.push(["excel/exercices/","✎","Exercices Excel interactifs","Tapez la formule, le site corrige aussitôt."]);
@@ -489,6 +495,35 @@ ${faq.map(([q,a])=>`<h3 class="tq">${esc(q)}</h3><p class="tsub">${esc(a)}</p>`)
 </body>
 </html>
 `;}
+function besoinPage(ctx){const{sw,besoins}=ctx;
+  const url=`${SITE.url}${sw.id}/${BESOIN_ID}/`,n=besoins.reduce((a,g)=>a+g.items.length,0);
+  const title=`Quelle fonction Excel utiliser ? Trouvez la bonne formule | ${SITE.nom}`;
+  const desc=`Compter avec une condition, chercher une valeur, calculer un âge, gérer #N/A… Choisissez votre besoin : la fonction Excel, un exemple et la leçon animée.`;
+  const faq=[["Comment trouver la fonction Excel dont j'ai besoin ?","Partez de ce que vous voulez obtenir (compter, additionner, chercher, comparer…), puis choisissez la phrase la plus proche dans la liste : la fonction, un exemple de formule et la leçon s'affichent."],
+    ["Les formules sont-elles en français ?","Oui, comme dans Excel en français : noms de fonctions en français et point-virgule entre les arguments. Pour une formule trouvée en anglais, utilisez le traducteur de formules."],
+    ["RECHERCHEX ou RECHERCHEV ?","RECHERCHEX est plus simple et plus souple, disponible dans Microsoft 365 et Excel 2021. RECHERCHEV reste utile pour les anciennes versions."]];
+  const ld={"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication",name:"Quelle fonction Excel utiliser ?",url,applicationCategory:"EducationalApplication",operatingSystem:"Tous",inLanguage:"fr",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"EUR"},description:desc},
+    {"@type":"FAQPage",mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}]};
+  const card=it=>{const[b,f,fx,ex,,mc]=it;return`<li class="qfc" data-s="${esc(norm(b+" "+f+" "+ex+" "+(mc||"")+" "+it.l.titre))}"><h3>${esc(b)}</h3><p class="qff">${esc(f)}</p><code class="qfx">${esc(fx)}</code><p class="qfe">${esc(ex)}</p><a href="../${it.l.id}/">Voir la leçon : ${esc(it.l.titre)} <span aria-hidden="true">→</span></a></li>`;};
+  return head({title,desc,url,root:"../../",ld,noindex:sw.disponible!==true})+`  <main class="glos qf">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">${esc(sw.nom)}</a><span aria-hidden="true">›</span><span>Quelle fonction utiliser ?</span></nav>
+    <div class="lhead"><h1>Quelle fonction ${esc(sw.nom)} utiliser ?</h1><p>Choisissez ce que vous voulez obtenir : la fonction, un exemple de formule à adapter et la leçon animée.</p></div>
+    <div class="qfs"><label class="sr-only" for="qfq">Décrire votre besoin</label><input id="qfq" type="search" autocomplete="off" placeholder="Ex. : compter les oui, calculer un âge, #N/A…"></div>
+    <nav class="chips qfn" aria-label="Thèmes">${besoins.map(g=>`<a class="chip" href="#${g.id}">${esc(g.titre)}</a>`).join("")}</nav>
+    <p class="qfnone" id="qfnone" hidden>Aucun besoin ne correspond. Essayez un autre mot, ou parcourez les thèmes.</p>
+${besoins.map(g=>`    <section class="gsec qfg" id="${g.id}"><h2>${esc(g.titre)}</h2><ul class="qfl">${g.items.map(card).join("")}</ul></section>`).join("\n")}
+    <section class="gsec"><h2>Questions fréquentes</h2>
+${faq.map(([q,a])=>`<h3 class="tq">${esc(q)}</h3><p class="tsub">${esc(a)}</p>`).join("\n")}
+    </section>
+    <a class="xhub" href="../${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule anglaise en français</b></span><span aria-hidden="true">→</span></a>
+  </main>
+</div>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/besoins.js"></script>
+</body>
+</html>
+`;}
 function routePage(p,{sw}){
   const url=`${SITE.url}${sw.id}/parcours/${p.id}/`;
   const title=`${p.titre} : parcours ${sw.nom} en ${p.items.length} leçons animées | ${SITE.nom}`;
@@ -543,6 +578,7 @@ for(const ctx of CTX){const{sw,lessons,parcours}=ctx;
   lessons.forEach((l,i)=>write(`${sw.id}/${l.id}/index.html`,lessonPage(l,i,ctx)));
   if((ctx.fonctions||[]).length){write(`${sw.id}/fonctions-francais-anglais/index.html`,glossaryPage(ctx.fonctions,ctx));if(live)urls.push(`${SITE.url}${sw.id}/fonctions-francais-anglais/`);
     write(`${sw.id}/${TRAD_ID}/index.html`,tradPage(ctx));if(live)urls.push(`${SITE.url}${sw.id}/${TRAD_ID}/`);}
+  if((ctx.besoins||[]).length){write(`${sw.id}/${BESOIN_ID}/index.html`,besoinPage(ctx));if(live)urls.push(`${SITE.url}${sw.id}/${BESOIN_ID}/`);}
   const exos=ctx.exercices||[];
   if(exos.length){write(`${sw.id}/exercices/index.html`,exercisesIndex(exos,ctx));if(live)urls.push(`${SITE.url}${sw.id}/exercices/`);
     exos.forEach((x,i)=>{write(`${sw.id}/${x.id}/index.html`,exercisePage(x,i,exos,ctx));if(live)urls.push(`${SITE.url}${sw.id}/${x.id}/`);});}
@@ -556,7 +592,7 @@ for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-ic
 for(const f of fs.readdirSync("src/og"))fs.copyFileSync(`src/og/${f}`,`assets/${f}`);
 fs.mkdirSync("assets/fonts",{recursive:true});for(const f of fs.readdirSync("src/fonts"))fs.copyFileSync(`src/fonts/${f}`,`assets/fonts/${f}`);
 fs.copyFileSync("src/favicon-48.png","favicon.ico");
-for(const f of new Set(["app.js","home.js","root.js","exercices.js","traducteur.js",...CTX.map(c=>c.sw.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
+for(const f of new Set(["app.js","home.js","root.js","exercices.js","traducteur.js","besoins.js",...CTX.map(c=>c.sw.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
 /* Date de dernière modification de chaque page : empreinte du HTML gardée dans dates.json (fichier généré) */
 const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date().toISOString().slice(0,10),NEWD={};
 /* ---------- questions fréquentes : /questions/<id>/ et /questions/ ---------- */
