@@ -62,14 +62,23 @@ document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",
 /* ---------- avis sur la leçon : compté dans GoatCounter, sans cookie ---------- */
 (function(){const a=document.getElementById("avis");if(!a)return;
   const c=document.querySelector('link[rel="canonical"]'),path=c?new URL(c.href).pathname:location.pathname;
+  const titre=document.title.replace(/ \| [^|]+$/,"");
+  const count=(ev,lib)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:ev+path,title:lib+" : "+titre,event:true});}catch(e){}};
   const msg={oui:"Merci ! Partagez-la avec vos camarades.",non:"Merci, elle sera améliorée."};
+  const raisons={"trop-rapide":"Trop rapide","pas-clair":"Pas clair","pas-ce-que-je-cherchais":"Pas ce que je cherchais"};
   let st={};try{st=JSON.parse(localStorage.getItem("cpc-avis")||"{}");}catch(e){}
-  const done=v=>{a.innerHTML=`<span class="aq">${msg[v]}</span>`;a.classList.add("fait");};
+  const save=v=>{try{st[path]=v;localStorage.setItem("cpc-avis",JSON.stringify(st));}catch(e){}};
+  const done=(v,extra)=>{a.innerHTML=`<span class="aq">${msg[v]}</span>`+(extra||"");a.classList.add("fait");};
+  const ask=()=>{a.innerHTML=`<span class="aq">Qu’est-ce qui n’allait pas ?</span>`+Object.entries(raisons).map(([k,t])=>`<button type="button" data-raison="${k}">${t}</button>`).join("");
+    a.querySelectorAll("[data-raison]").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.raison;
+      count("avis-raison-"+r,"Raison du non ("+raisons[r]+")");
+      const vit=r==="trop-rapide"&&(sp=>sp?`<span class="aastuce">Astuce : cliquez sur « ${sp.textContent} » dans la barre pour ralentir l’animation.</span>`:"")(document.getElementById("speed"));
+      done("non",vit);}));
+    const f=a.querySelector("button");if(f)f.focus();};
   if(st[path])done(st[path]);
   a.querySelectorAll("[data-avis]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.avis;
-    try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:`avis-${v}${path}`,title:`Avis ${v} : ${document.title.replace(/ \| [^|]+$/,"")}`,event:true});}catch(e){}
-    try{st[path]=v;localStorage.setItem("cpc-avis",JSON.stringify(st));}catch(e){}
-    done(v);}));
+    count("avis-"+v,"Avis "+v);save(v);
+    if(v==="non")ask();else done(v);}));
 })();
 
 /* ---------- lecture à voix haute des étapes (voix de l'appareil, sans service extérieur) ---------- */

@@ -232,6 +232,8 @@ Champs d'étape propres à PowerPoint : `at` (id d'un élément ou d'une diaposi
 
 `site.json` peut contenir `"goatcounter": "<code>"`, le code du compte GoatCounter (gratuit, sans cookies, donc sans bandeau de consentement). Chaque page générée charge alors le compteur. Sans ce champ, aucun compteur. Les statistiques se consultent sur `https://<code>.goatcounter.com`.
 
+Avis sous chaque leçon (`#avis`, `src/app.js`) : « Oui » compte `avis-oui/<page>` ; « Non » compte `avis-non/<page>` puis demande la raison (Trop rapide, Pas clair, Pas ce que je cherchais), comptée `avis-raison-<raison>/<page>`. « Trop rapide » rappelle le bouton de vitesse. La réponse est mémorisée dans le navigateur (`cpc-avis`).
+
 ## Exercices interactifs
 
 `content/<logiciel>/exercices.json` liste les exercices, dans l'ordre. Chaque exercice génère `/<logiciel>/<id>/` (l'id commence par `exercice-`), et la page `/<logiciel>/exercices/` les regroupe. Champs : `id`, `titre`, `resume`, `lecon` (leçon liée, qui affiche « Entraînez-vous »), `consigne`, `grille`, `cible` (cellule où taper la formule), `recopie` (cellules où la formule est recopiée pour vérification), `solution` (formule de référence : les résultats attendus sont calculés à partir d'elle), `format` (`€`, `%`, `0,00` ou rien), `indice`, `bravo`, `explication` (corrigé visible), `fonction`, `dollar` (conseiller les $ si la recopie échoue), `exige` et `exigeMsg` (motif obligatoire dans la formule, par exemple `F\\$2`).
