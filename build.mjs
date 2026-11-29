@@ -613,7 +613,7 @@ ${autres.length?`    <section class="also"><h2>Autres modèles gratuits</h2><div
 `;}
 function modelesIndex(){
   const url=`${SITE.url}modeles/`;
-  return head({title:`Modèles Word et Excel gratuits pour étudiants | ${SITE.nom}`,desc:cutDesc("Modèles gratuits à télécharger pour les étudiants : rapport de stage Word, suivi des candidatures de stage Excel. Prêts à remplir, avec les leçons animées pour chaque réglage."),url,root:"../",
+  return head({title:`Modèles Word, Excel et PowerPoint gratuits pour étudiants | ${SITE.nom}`,desc:cutDesc("Modèles gratuits à télécharger pour les étudiants : rapport de stage Word, soutenance PowerPoint, suivi des candidatures Excel. Prêts à remplir, avec les leçons animées pour chaque réglage."),url,root:"../",
     ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Modèles gratuits",url,inLanguage:"fr",hasPart:MODELES.map(m=>({"@type":"DigitalDocument",name:m.titre,url:`${url}${m.id}/`}))}})+`  <main class="qpage mod">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>Modèles gratuits</span></nav>
     <div class="lhead"><h1>Modèles gratuits à télécharger</h1><p>Des fichiers prêts à remplir, réglés comme le montrent les leçons animées. Gratuits, sans inscription.</p></div>

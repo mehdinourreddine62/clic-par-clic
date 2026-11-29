@@ -249,6 +249,7 @@ Pages `/modeles/` (liste) et `/modeles/<id>/`, décrites dans `content/modeles.j
 
 Les fichiers sont produits par des scripts Python, à relancer après une modification puis à publier (ils ne tournent pas dans le workflow) :
 - `python3 outils/modele_rapport.py` → `src/modeles/rapport-de-stage.docx` (python-docx) : section 1 sans numéro (page de garde, remerciements, sommaire, table des figures), section 2 numérotée à partir de 1, titres I. 1) a) liés aux styles Titre 1 à 3, consignes en style de caractère « Consigne » (gris italique). Attention à l'ordre des éléments XML : Word refuse un fichier où il n'est pas respecté.
+- `python3 outils/modele_soutenance.py` → `src/modeles/soutenance-de-stage.pptx` (python-pptx) : 10 diapositives 16:9, masque réglé (thème « Clic par clic », bandeau, titres verts), pied de page et numéro copiés des espaces réservés de la disposition, conseils d'oral dans les notes.
 - `python3 outils/modele_candidatures.py` → `src/modeles/suivi-candidatures-stage.xlsx` (openpyxl) : tableau `Candidatures`, liste déroulante, mise en forme conditionnelle, nom `DelaiRelance` (Bilan!B12), formules écrites en anglais.
-- `python3 outils/apercus_modeles.py` → images d'aperçu (LibreOffice pour le Word ; feuille dessinée en HTML avec un exemple pour l'Excel).
+- `python3 outils/apercus_modeles.py` → images d'aperçu (LibreOffice pour le Word et le PowerPoint ; feuille dessinée en HTML avec un exemple pour l'Excel).
 Les modèles sont vides, avec des consignes en gris (choix du propriétaire).

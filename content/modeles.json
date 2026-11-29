@@ -109,6 +109,111 @@
   "court": "Rapport de stage"
  },
  {
+  "id": "soutenance-de-stage-powerpoint",
+  "logiciel": "powerpoint",
+  "fichier": "soutenance-de-stage.pptx",
+  "titre": "Modèle de soutenance de stage PowerPoint",
+  "court": "Soutenance de stage",
+  "titreSeo": "Modèle PowerPoint de soutenance de stage gratuit (.pptx)",
+  "resume": "Une soutenance de stage prête à remplir en 10 diapositives : plan, entreprise, missions, résultats avec graphique, bilan, et des conseils dans les notes.",
+  "apercus": [
+   [
+    "soutenance-1.webp",
+    "Diapositive de titre"
+   ],
+   [
+    "soutenance-2.webp",
+    "Plan en cinq parties"
+   ],
+   [
+    "soutenance-5.webp",
+    "Mission principale : objectif, étapes, résultat"
+   ],
+   [
+    "soutenance-7.webp",
+    "Résultats : graphique à modifier et message à retenir"
+   ]
+  ],
+  "contenu": [
+   [
+    "10 diapositives au format 16:9 : titre, plan, entreprise, service, mission principale, missions secondaires, résultats, difficultés, bilan, questions",
+    null
+   ],
+   [
+    "Masque réglé : couleurs, police Calibri, bandeau vert et titres sur toutes les diapositives",
+    "powerpoint/masque-des-diapositives"
+   ],
+   [
+    "Pied de page et numéro sur chaque diapositive, sauf la première",
+    "powerpoint/numeros-et-pied-de-page-powerpoint"
+   ],
+   [
+    "Graphique PowerPoint à remplir avec vos chiffres, et tableau des difficultés",
+    "powerpoint/tableau-et-graphique-powerpoint"
+   ],
+   [
+    "Organigramme simple du service, à remplacer par un SmartArt si besoin",
+    "powerpoint/smartart-powerpoint"
+   ],
+   [
+    "Emplacement pour le logo de l'entreprise",
+    "powerpoint/inserer-une-image-powerpoint"
+   ],
+   [
+    "Un conseil d'oral dans les notes de chaque diapositive, visible en mode Présentateur",
+    "powerpoint/mode-presentateur"
+   ],
+   [
+    "Textes en gris entre crochets à remplacer, puces déjà mises en forme",
+    "powerpoint/mise-en-forme-texte-et-puces"
+   ]
+  ],
+  "etapes": [
+   [
+    "Remplacez les textes gris",
+    "Cliquez sur chaque texte gris entre crochets et tapez le vôtre ; supprimez les cadres inutiles."
+   ],
+   [
+    "Mettez votre nom en pied de page",
+    "Insertion › En-tête/pied de page : remplacez [Prénom NOM], puis « Appliquer partout »."
+   ],
+   [
+    "Mettez vos chiffres",
+    "Clic droit sur le graphique › Modifier les données : tapez vos valeurs dans la petite feuille Excel."
+   ],
+   [
+    "Lisez les notes",
+    "Sous chaque diapositive, la zone de notes donne un conseil pour l'oral et le temps à y passer."
+   ],
+   [
+    "Répétez avec le Coach",
+    "Diaporama › Répéter avec le Coach : il signale les silences, les mots de remplissage et la lecture des diapositives."
+   ]
+  ],
+  "lien": [
+   "powerpoint/parcours/preparer-sa-soutenance",
+   "Le parcours « Préparer sa soutenance » montre chaque réglage en animation."
+  ],
+  "faq": [
+   [
+    "Combien de diapositives pour une soutenance de stage ?",
+    "Comptez environ une diapositive par minute : 10 diapositives pour 10 à 15 minutes. Supprimez celles qui ne servent pas plutôt que de les charger."
+   ],
+   [
+    "Comment changer les couleurs de toutes les diapositives ?",
+    "Affichage › Masque des diapositives : modifiez le bandeau et les titres sur le masque, toutes les diapositives suivent. Ou Création › Variantes › Couleurs."
+   ],
+   [
+    "À quoi servent les notes sous les diapositives ?",
+    "Elles contiennent des conseils pour l'oral. En mode Présentateur, vous les voyez sur votre écran pendant que le jury ne voit que la diapositive. Remplacez-les par vos propres notes."
+   ],
+   [
+    "Le modèle fonctionne-t-il avec Google Slides ?",
+    "Il s'ouvre dans Google Slides, mais il a été conçu pour PowerPoint (Microsoft 365) : le graphique et certaines mises en forme peuvent y changer."
+   ]
+  ]
+ },
+ {
   "id": "suivi-candidatures-stage-excel",
   "logiciel": "excel",
   "fichier": "suivi-candidatures-stage.xlsx",

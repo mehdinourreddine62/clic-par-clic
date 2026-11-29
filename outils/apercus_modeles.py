@@ -21,6 +21,14 @@ pages = sorted(glob.glob(f"{tmp}/p-*.png"))
 for i, n in ((1, "rapport-1.webp"), (6, "rapport-6.webp"), (7, "rapport-7.webp")):
     webp(pages[i - 1], n, 640)
 
+# ---------- PowerPoint ----------
+shutil.copy("src/modeles/soutenance-de-stage.pptx", f"{tmp}/s.pptx")
+subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, f"{tmp}/s.pptx"], check=True, capture_output=True)
+subprocess.run(["pdftoppm", "-r", "60", "-png", f"{tmp}/s.pdf", f"{tmp}/s"], check=True)
+diapos = sorted(glob.glob(f"{tmp}/s-*.png"))
+for i in (1, 2, 5, 7):
+    webp(diapos[i - 1], f"soutenance-{i}.webp", 640)
+
 # ---------- Excel : exemple rempli (fictif) ----------
 lignes = [
     ("Lumen", "Assistante communication", "Lille", "24/11/2026", "04/12/2026", "Envoyée", "", ""),
