@@ -982,3 +982,4 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .mt-img img+img{margin-left:-28px;transform:translateY(10px) rotate(3deg)}
 .mt-img img:first-child{transform:rotate(-3deg)}
 @media (max-width:640px){.mtile{flex-direction:column;align-items:stretch;padding:18px}.mt-img{justify-content:center}.mt-img img{width:130px;height:98px}}
+.mshots figure:only-child{max-width:420px}

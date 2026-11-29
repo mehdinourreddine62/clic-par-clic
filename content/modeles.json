@@ -230,6 +230,88 @@
   ]
  },
  {
+  "id": "lettre-de-motivation-stage-word",
+  "logiciel": "word",
+  "fichier": "lettre-de-motivation-stage.docx",
+  "titre": "Modèle de lettre de motivation pour un stage (Word)",
+  "court": "Lettre de motivation",
+  "titreSeo": "Modèle de lettre de motivation de stage Word gratuit",
+  "resume": "Une lettre de motivation pour un stage, à la mise en page classique et sur une seule page : coordonnées, objet, paragraphes guidés vous, moi, nous, formule de politesse.",
+  "apercus": [
+   [
+    "lettre-1.webp",
+    "La lettre complète, avec les consignes en gris"
+   ]
+  ],
+  "contenu": [
+   [
+    "Une seule page, Calibri 11, texte justifié, marges de 2,5 cm",
+    null
+   ],
+   [
+    "Disposition classique : vos coordonnées en haut à gauche, le destinataire décalé à droite, puis le lieu et la date",
+    "word/mettre-en-forme-le-texte"
+   ],
+   [
+    "Objet et référence de l'offre en évidence",
+    null
+   ],
+   [
+    "Quatre paragraphes guidés : vous (l'entreprise), moi (vos compétences), nous (ce que vous apporterez), conclusion",
+    null
+   ],
+   [
+    "Formule de politesse, signature et mention de la pièce jointe",
+    null
+   ],
+   [
+    "Rappel pour l'envoi en PDF, avec un nom de fichier clair",
+    "word/exporter-en-pdf"
+   ]
+  ],
+  "etapes": [
+   [
+    "Renseignez-vous sur l'entreprise",
+    "Notez deux ou trois faits précis (projet, produit, valeur) : ils nourrissent le premier paragraphe."
+   ],
+   [
+    "Remplacez les textes gris",
+    "Vos coordonnées, celles du destinataire, la date et l'objet, puis rédigez chaque paragraphe en suivant sa consigne."
+   ],
+   [
+    "Adressez-vous à une personne",
+    "Si vous connaissez le nom du responsable, remplacez « Madame, Monsieur, » par « Madame Dupont, » ou « Monsieur Martin, »."
+   ],
+   [
+    "Restez sur une page",
+    "Supprimez toutes les consignes grises, relisez-vous, et vérifiez que la lettre tient sur une seule page."
+   ],
+   [
+    "Envoyez en PDF",
+    "Fichier › Exporter › Créer un document PDF, sous le nom « Lettre de motivation NOM Prénom »."
+   ]
+  ],
+  "lien": null,
+  "faq": [
+   [
+    "Quelle longueur pour une lettre de motivation de stage ?",
+    "Une page au maximum, en trois ou quatre paragraphes. Le recruteur la lit en moins d'une minute : chaque phrase doit apporter une information."
+   ],
+   [
+    "Faut-il écrire « Madame, Monsieur » ?",
+    "Oui si vous ne connaissez pas le destinataire. Si vous connaissez son nom, écrivez « Madame Dupont, » ou « Monsieur Martin, » et reprenez la même formule dans la formule de politesse."
+   ],
+   [
+    "Lettre en PDF ou en Word ?",
+    "En PDF : la mise en page ne bouge pas, quel que soit l'ordinateur du recruteur. Nommez le fichier avec votre nom, par exemple « Lettre de motivation DURAND Léa »."
+   ],
+   [
+    "Puis-je utiliser la même lettre pour toutes les entreprises ?",
+    "Gardez la structure, mais réécrivez au moins le premier paragraphe pour chaque entreprise : une lettre générique se repère tout de suite."
+   ]
+  ]
+ },
+ {
   "id": "soutenance-de-stage-powerpoint",
   "logiciel": "powerpoint",
   "fichier": "soutenance-de-stage.pptx",
