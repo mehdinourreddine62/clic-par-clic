@@ -1,0 +1,132 @@
+{
+ "id": "raccourcis-windows",
+ "titre": "Les raccourcis indispensables de Windows",
+ "niveau": 1,
+ "resume": "Passer d'une fenêtre à l'autre, afficher le bureau, ouvrir l'explorateur et verrouiller l'ordinateur.",
+ "motsCles": "raccourcis clavier windows alt tab windows d windows e windows l verrouiller passer d'une fenêtre à l'autre",
+ "syntaxe": "Alt + Tab · Windows + D · Windows + E · Windows + L",
+ "titreSeo": "Les raccourcis clavier indispensables de Windows",
+ "arguments": [
+  [
+   "Windows + E",
+   "Ouvre l'explorateur de fichiers"
+  ],
+  [
+   "Alt + Tab",
+   "Passe d'une fenêtre à l'autre"
+  ],
+  [
+   "Windows + D",
+   "Affiche le bureau, puis fait revenir les fenêtres"
+  ],
+  [
+   "Windows + L",
+   "Verrouille l'ordinateur"
+  ]
+ ],
+ "document": {
+  "app": "word",
+  "titre": "Rapport de stage - Lea Martin",
+  "texte": [
+   "Rapport de stage",
+   "Léa Martin · BTS Communication",
+   "Introduction",
+   "Ce rapport présente les dix semaines de stage effectuées chez Lumen."
+  ]
+ },
+ "etapes": [
+  {
+   "keys": "Windows + E",
+   "app": "explorateur",
+   "tab": "Explorateur de fichiers",
+   "chemin": [
+    "Accueil"
+   ],
+   "fichiers": [
+    {
+     "id": "r2",
+     "nom": "Rapport de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    },
+    {
+     "id": "r3",
+     "nom": "Attestation de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    }
+   ],
+   "t": "Windows + E ouvre l'explorateur de fichiers, d'où que vous soyez."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "keys": "Alt + Tab",
+   "alttab": true,
+   "t": "Alt + Tab affiche les fenêtres ouvertes ; gardez Alt enfoncé et appuyez sur Tab pour choisir."
+  },
+  {
+   "app": "word",
+   "tab": "Accueil",
+   "t": "Relâchez les touches : la fenêtre choisie, ici Word, passe au premier plan."
+  },
+  {
+   "tab": "Accueil",
+   "keys": "Windows + D",
+   "cache": true,
+   "t": "Windows + D affiche le bureau en réduisant toutes les fenêtres."
+  },
+  {
+   "tab": "Accueil",
+   "keys": "Windows + D",
+   "cache": false,
+   "t": "Appuyez de nouveau sur Windows + D : les fenêtres reviennent comme avant."
+  },
+  {
+   "tab": "Accueil",
+   "keys": "Windows + L",
+   "cache": true,
+   "toast": "Session verrouillée : mot de passe demandé",
+   "t": "Windows + L verrouille l'ordinateur quand vous vous absentez, indispensable en salle informatique."
+  }
+ ],
+ "guide": {
+  "question": "Quels sont les raccourcis clavier indispensables de Windows ?",
+  "intro": "Quatre raccourcis servent tous les jours : Windows + E ouvre l'explorateur de fichiers, Alt + Tab passe d'une fenêtre à l'autre, Windows + D affiche le bureau (et fait revenir les fenêtres), Windows + L verrouille l'ordinateur. Ajoutez Ctrl + C, Ctrl + V et Ctrl + Z, qui fonctionnent dans presque tous les logiciels.",
+  "exemple": {
+   "titre": "Le plus utile en cours",
+   "formule": "Alt + Tab",
+   "explication": "Passer du document à la page web sans chercher la fenêtre avec la souris."
+  },
+  "erreurs": [
+   [
+    "Rien ne se passe avec la touche Windows",
+    "Certains claviers ont une touche Fn qui la bloque, ou un mode jeu qui la désactive."
+   ],
+   [
+    "Alt + Tab ne montre pas la bonne fenêtre",
+    "Appuyez plusieurs fois sur Tab en gardant Alt enfoncé."
+   ]
+  ],
+  "faq": [
+   [
+    "Où est la touche Windows ?",
+    "En bas à gauche du clavier, entre Ctrl et Alt, avec le logo de Windows."
+   ],
+   [
+    "Comment fermer une fenêtre au clavier ?",
+    "Alt + F4."
+   ],
+   [
+    "Comment voir tous les raccourcis d'un logiciel ?",
+    "Dans Word, Excel ou PowerPoint, appuyez sur Alt : des lettres apparaissent sur le ruban."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "afficher-deux-fenetres-cote-a-cote",
+  "faire-une-capture-d-ecran",
+  "retrouver-un-fichier"
+ ]
+}

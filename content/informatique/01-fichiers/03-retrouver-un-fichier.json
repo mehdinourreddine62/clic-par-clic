@@ -1,0 +1,256 @@
+{
+ "id": "retrouver-un-fichier",
+ "titre": "Retrouver un fichier sur l'ordinateur",
+ "niveau": 1,
+ "resume": "Les fichiers récents, le bon dossier, la recherche par nom et l'emplacement d'un fichier trouvé.",
+ "motsCles": "retrouver un fichier perdu où est mon fichier rechercher un fichier explorateur de fichiers récents téléchargements windows",
+ "syntaxe": "Explorateur de fichiers › Rechercher",
+ "titreSeo": "Retrouver un fichier perdu sur son ordinateur (Windows)",
+ "arguments": [
+  [
+   "Accueil › Récent",
+   "Les derniers fichiers ouverts"
+  ],
+  [
+   "Rechercher",
+   "Un mot du nom, en haut à droite"
+  ],
+  [
+   "Ouvrir l'emplacement du fichier",
+   "Voir dans quel dossier il est rangé"
+  ],
+  [
+   "Téléchargements",
+   "Les fichiers reçus par mail ou sur Internet"
+  ]
+ ],
+ "document": {
+  "app": "word",
+  "titre": "Document1",
+  "texte": [
+   "Bienvenue dans Word"
+  ]
+ },
+ "etapes": [
+  {
+   "at": "tache-explorateur",
+   "app": "explorateur",
+   "tab": "Explorateur de fichiers",
+   "chemin": [
+    "Accueil"
+   ],
+   "fichiers": [
+    {
+     "id": "r2",
+     "nom": "Rapport de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    },
+    {
+     "id": "r3",
+     "nom": "Attestation de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    },
+    {
+     "id": "r4",
+     "nom": "TD3 Gestion - Lea Martin.docx",
+     "t": "docx",
+     "date": "27/11/2026",
+     "type": "Document Word"
+    }
+   ],
+   "t": "L'explorateur de fichiers s'ouvre sur Accueil : la liste Récent montre les derniers fichiers ouverts."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Documents",
+   "chemin": [
+    "Ce PC",
+    "Documents"
+   ],
+   "fichiers": [
+    {
+     "id": "d1",
+     "nom": "Administratif",
+     "t": "dossier",
+     "date": "10/11/2026",
+     "type": "Dossier de fichiers"
+    },
+    {
+     "id": "d2",
+     "nom": "Cours",
+     "t": "dossier",
+     "date": "27/11/2026",
+     "type": "Dossier de fichiers"
+    },
+    {
+     "id": "d3",
+     "nom": "Perso",
+     "t": "dossier",
+     "date": "15/11/2026",
+     "type": "Dossier de fichiers"
+    },
+    {
+     "id": "d4",
+     "nom": "Stage",
+     "t": "dossier",
+     "date": "27/11/2026",
+     "type": "Dossier de fichiers"
+    }
+   ],
+   "t": "Sinon, cherchez là où vous l'avez rangé : Documents, puis le bon dossier."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "x-recherche",
+   "recherche": "budget",
+   "chemin": [
+    "Documents",
+    "Résultats de la recherche"
+   ],
+   "fichiers": [
+    {
+     "id": "b1",
+     "nom": "Budget mensuel - novembre.xlsx",
+     "t": "xlsx",
+     "date": "12/11/2026",
+     "type": "Feuille Excel"
+    },
+    {
+     "id": "b2",
+     "nom": "Budget voyage.xlsx",
+     "t": "xlsx",
+     "date": "02/10/2026",
+     "type": "Feuille Excel"
+    }
+   ],
+   "t": "Vous ne savez plus où il est ? Tapez un mot de son nom dans Rechercher, en haut à droite."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "b1",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Ouvrir l'emplacement du fichier",
+     "Copier",
+     "Renommer",
+     "Supprimer"
+    ],
+    "hot": 1
+   },
+   "recherche": "",
+   "chemin": [
+    "Ce PC",
+    "Documents",
+    "Perso"
+   ],
+   "fichiers": [
+    {
+     "id": "b1",
+     "nom": "Budget mensuel - novembre.xlsx",
+     "t": "xlsx",
+     "date": "12/11/2026",
+     "type": "Feuille Excel"
+    },
+    {
+     "id": "b3",
+     "nom": "Liste de courses.docx",
+     "t": "docx",
+     "date": "03/11/2026",
+     "type": "Document Word"
+    }
+   ],
+   "sel": "b1",
+   "t": "Clic droit › Ouvrir l'emplacement du fichier : vous voyez dans quel dossier il se trouve."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Téléchargements",
+   "chemin": [
+    "Ce PC",
+    "Téléchargements"
+   ],
+   "fichiers": [
+    {
+     "id": "t1",
+     "nom": "Planning des examens.pdf",
+     "t": "pdf",
+     "date": "25/11/2026",
+     "type": "Document PDF"
+    },
+    {
+     "id": "t2",
+     "nom": "Photos du salon.zip",
+     "t": "zip",
+     "date": "21/11/2026",
+     "type": "Dossier compressé"
+    }
+   ],
+   "t": "Un fichier reçu par mail ou sur Internet arrive en général dans Téléchargements."
+  },
+  {
+   "at": "tache-word",
+   "app": "word",
+   "tab": "Fichier",
+   "btn": "Ouvrir",
+   "ctx": {
+    "items": [
+     "Rapport de stage - Lea Martin.docx",
+     "TD3 Gestion - Lea Martin.docx",
+     "Compte rendu réunion.docx"
+    ],
+    "hot": 0
+   },
+   "titre": "Rapport de stage - Lea Martin",
+   "texte": [
+    "Rapport de stage",
+    "Léa Martin · BTS Communication",
+    "Introduction",
+    "Ce rapport présente les dix semaines de stage effectuées chez Lumen."
+   ],
+   "t": "Dans Word, Excel ou PowerPoint, Fichier › Ouvrir liste aussi les documents récents."
+  }
+ ],
+ "guide": {
+  "question": "Comment retrouver un fichier perdu sur son ordinateur ?",
+  "intro": "Ouvrez l'explorateur de fichiers (Windows + E) : la page Accueil montre les fichiers ouverts récemment. Sinon, tapez un mot du nom dans la zone Rechercher, en haut à droite, depuis Documents ou Ce PC. Un clic droit sur le résultat › Ouvrir l'emplacement du fichier montre le dossier où il est rangé. Les fichiers reçus par mail ou téléchargés sont en général dans Téléchargements.",
+  "exemple": {
+   "titre": "Le réflexe",
+   "formule": "Windows + E, puis Rechercher",
+   "explication": "Lancez la recherche depuis Ce PC pour chercher partout, ou depuis Documents pour aller plus vite."
+  },
+  "erreurs": [
+   [
+    "La recherche ne trouve rien",
+    "Elle cherche dans le dossier affiché : remontez à Ce PC et recommencez."
+   ],
+   [
+    "Le fichier a disparu après un téléchargement",
+    "Regardez dans Téléchargements, ou dans la barre de téléchargements du navigateur."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment éviter de perdre ses fichiers ?",
+    "Enregistrez-les toujours dans un dossier choisi, avec un nom clair."
+   ],
+   [
+    "Peut-on chercher dans le contenu des documents ?",
+    "Oui, Windows cherche aussi dans le texte des documents rangés dans les dossiers habituels."
+   ],
+   [
+    "Un fichier supprimé peut-il être récupéré ?",
+    "Oui, s'il est encore dans la Corbeille : clic droit › Restaurer."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "enregistrer-un-fichier",
+  "creer-des-dossiers",
+  "renommer-copier-deplacer-supprimer"
+ ]
+}

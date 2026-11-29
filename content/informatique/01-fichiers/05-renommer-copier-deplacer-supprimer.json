@@ -1,0 +1,265 @@
+{
+ "id": "renommer-copier-deplacer-supprimer",
+ "titre": "Renommer, copier, déplacer et supprimer un fichier",
+ "niveau": 1,
+ "resume": "Les gestes de base sur les fichiers, et la Corbeille pour rattraper une erreur.",
+ "motsCles": "renommer un fichier copier coller déplacer un fichier couper supprimer corbeille restaurer f2 ctrl c ctrl v ctrl x windows",
+ "syntaxe": "F2 · Ctrl + C · Ctrl + X · Ctrl + V · Suppr",
+ "titreSeo": "Renommer, copier, déplacer, supprimer un fichier",
+ "arguments": [
+  [
+   "Renommer (F2)",
+   "Changer le nom, sans toucher à l'extension"
+  ],
+  [
+   "Copier puis Coller",
+   "Le fichier existe aux deux endroits"
+  ],
+  [
+   "Couper puis Coller",
+   "Le fichier change de dossier"
+  ],
+  [
+   "Supprimer",
+   "Envoie à la Corbeille, d'où l'on peut restaurer"
+  ]
+ ],
+ "document": {
+  "app": "explorateur",
+  "chemin": [
+   "Ce PC",
+   "Documents",
+   "Stage"
+  ],
+  "fichiers": [
+   {
+    "id": "s1",
+    "nom": "Document1.docx",
+    "t": "docx",
+    "date": "26/11/2026",
+    "type": "Document Word"
+   },
+   {
+    "id": "r3",
+    "nom": "Attestation de stage - Lea Martin.pdf",
+    "t": "pdf",
+    "date": "27/11/2026",
+    "type": "Document PDF"
+   },
+   {
+    "id": "s3",
+    "nom": "IMG_2034.jpg",
+    "t": "jpg",
+    "date": "21/11/2026",
+    "type": "Image JPEG"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "s1",
+   "btn": "Renommer",
+   "edit": "s1",
+   "sel": "s1",
+   "t": "Sélectionnez le fichier, puis Renommer, ou la touche F2 : le nom devient modifiable."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "keys": "Entrée",
+   "renomme": {
+    "s1": "Fiche d'évaluation - Lea Martin.docx"
+   },
+   "edit": "",
+   "sel": "s1",
+   "t": "Tapez le nouveau nom sans toucher à l'extension .docx, puis appuyez sur Entrée."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "s3",
+   "btn": "Copier",
+   "sel": "s3",
+   "t": "Pour copier : sélectionnez le fichier, puis Copier, ou Ctrl + C."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Images",
+   "chemin": [
+    "Ce PC",
+    "Images"
+   ],
+   "fichiers": [
+    {
+     "id": "i1",
+     "nom": "Vacances.jpg",
+     "t": "jpg",
+     "date": "12/08/2026",
+     "type": "Image JPEG"
+    }
+   ],
+   "t": "Ouvrez le dossier de destination, ici Images."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "keys": "Ctrl + V",
+   "fichierAjout": [
+    {
+     "id": "i2",
+     "nom": "IMG_2034.jpg",
+     "t": "jpg",
+     "date": "21/11/2026",
+     "type": "Image JPEG"
+    }
+   ],
+   "sel": "i2",
+   "t": "Ctrl + V colle la copie : le fichier existe maintenant aux deux endroits."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Documents",
+   "chemin": [
+    "Ce PC",
+    "Documents",
+    "Stage"
+   ],
+   "fichiers": [
+    {
+     "id": "s1",
+     "nom": "Fiche d'évaluation - Lea Martin.docx",
+     "t": "docx",
+     "date": "26/11/2026",
+     "type": "Document Word"
+    },
+    {
+     "id": "r3",
+     "nom": "Attestation de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    },
+    {
+     "id": "s3",
+     "nom": "IMG_2034.jpg",
+     "t": "jpg",
+     "date": "21/11/2026",
+     "type": "Image JPEG"
+    }
+   ],
+   "sel": "r3",
+   "t": "Pour déplacer, c'est Couper au lieu de Copier : revenons dans Stage, sur l'attestation."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "r3",
+   "btn": "Couper",
+   "sel": "r3",
+   "t": "Couper, ou Ctrl + X : le fichier partira de ce dossier au moment de coller."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "keys": "Ctrl + V",
+   "chemin": [
+    "Ce PC",
+    "Documents",
+    "Administratif"
+   ],
+   "fichiers": [
+    {
+     "id": "a1",
+     "nom": "Ancien CV.docx",
+     "t": "docx",
+     "date": "02/09/2025",
+     "type": "Document Word"
+    },
+    {
+     "id": "r3",
+     "nom": "Attestation de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    }
+   ],
+   "sel": "r3",
+   "t": "Dans le dossier Administratif, Ctrl + V : l'attestation y est rangée, elle n'est plus dans Stage."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "a1",
+   "btn": "Supprimer",
+   "fichierSuppr": "a1",
+   "t": "Supprimer, ou la touche Suppr, envoie le fichier à la Corbeille."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Corbeille",
+   "chemin": [
+    "Corbeille"
+   ],
+   "fichiers": [
+    {
+     "id": "a1",
+     "nom": "Ancien CV.docx",
+     "t": "docx",
+     "date": "27/11/2026",
+     "type": "Document Word"
+    }
+   ],
+   "sel": "a1",
+   "t": "Une erreur ? Le fichier attend dans la Corbeille, avec la date de suppression."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "a1",
+   "ctx": {
+    "items": [
+     "Restaurer",
+     "Couper",
+     "Supprimer définitivement",
+     "Propriétés"
+    ],
+    "hot": 0
+   },
+   "fichierSuppr": "a1",
+   "toast": "Ancien CV.docx est revenu dans Administratif",
+   "t": "Clic droit › Restaurer : il retourne dans son dossier d'origine."
+  }
+ ],
+ "guide": {
+  "question": "Comment copier, déplacer ou supprimer un fichier sur Windows ?",
+  "intro": "Dans l'explorateur de fichiers, sélectionnez le fichier. Copier (Ctrl + C) puis Coller (Ctrl + V) dans un autre dossier crée un double ; Couper (Ctrl + X) puis Coller le déplace. F2 permet de le renommer, et Supprimer l'envoie à la Corbeille, d'où un clic droit › Restaurer le fait revenir.",
+  "exemple": {
+   "titre": "Copier ou déplacer ?",
+   "formule": "Ctrl + C ou Ctrl + X, puis Ctrl + V",
+   "explication": "Copier garde l'original ; couper le retire de son ancien dossier."
+  },
+  "erreurs": [
+   [
+    "« Le fichier pourrait devenir inutilisable »",
+    "Vous avez modifié l'extension (.docx, .pdf) en renommant : remettez-la."
+   ],
+   [
+    "Impossible de supprimer, fichier ouvert",
+    "Fermez le fichier dans Word ou Excel, puis recommencez."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on faire glisser un fichier ?",
+    "Oui : glisser vers un dossier du même disque le déplace ; vers une clé USB, il le copie."
+   ],
+   [
+    "La Corbeille garde-t-elle les fichiers pour toujours ?",
+    "Jusqu'à ce qu'elle soit vidée ; les fichiers d'une clé USB n'y passent pas."
+   ],
+   [
+    "Comment sélectionner plusieurs fichiers ?",
+    "Ctrl + clic sur chacun, ou Ctrl + A pour tout le dossier."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "creer-des-dossiers",
+  "copier-sur-une-cle-usb",
+  "retrouver-un-fichier"
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "creer-une-signature-gmail",
+ "titre": "Créer une signature dans Gmail",
+ "niveau": 1,
+ "resume": "Créer une signature automatique avec votre nom, votre formation et votre téléphone.",
+ "motsCles": "signature gmail créer une signature mail automatique paramètres gmail signature professionnelle",
+ "syntaxe": "Paramètres › Voir tous les paramètres › Signature",
+ "titreSeo": "Créer une signature automatique dans Gmail",
+ "arguments": [
+  [
+   "Roue dentée",
+   "Voir tous les paramètres"
+  ],
+  [
+   "Général › Signature",
+   "Créer une nouvelle signature"
+  ],
+  [
+   "Enregistrer les modifications",
+   "Tout en bas de la page"
+  ],
+  [
+   "Nouveaux e-mails",
+   "La signature s'ajoute toute seule"
+  ]
+ ],
+ "document": {
+  "app": "gmail",
+  "mails": [
+   {
+    "de": "Secrétariat BTS",
+    "adr": "secretariat.bts@lycee-exemple.fr",
+    "objet": "Dépôt des rapports de stage : avant le 5 décembre",
+    "date": "26 nov.",
+    "lu": false,
+    "corps": "Bonjour à tous,\nMerci de déposer votre rapport de stage avant le 5 décembre, sur la plateforme habituelle.\nCordialement,\nLe secrétariat"
+   },
+   {
+    "de": "Hugo Petit",
+    "adr": "hugo.petit@exemple.fr",
+    "objet": "Notes du TD de gestion",
+    "date": "25 nov.",
+    "lu": true,
+    "corps": "Salut, voici mes notes du TD.",
+    "pj": "Notes TD gestion.pdf"
+   },
+   {
+    "de": "Lumen – S. Durand",
+    "adr": "s.durand@lumen-exemple.fr",
+    "objet": "Votre attestation de stage",
+    "date": "20 nov.",
+    "lu": true,
+    "corps": "Bonjour Léa,\nVous trouverez ci-joint votre attestation.\nBien cordialement,\nSophie Durand"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "g-param",
+   "ctx": {
+    "items": [
+     "Voir tous les paramètres",
+     "Densité",
+     "Thème",
+     "Boîte de réception"
+    ],
+    "hot": 0
+   },
+   "gvue": "parametres",
+   "t": "Cliquez sur la roue dentée, en haut à droite, puis Voir tous les paramètres."
+  },
+  {
+   "at": "g-sig-creer",
+   "dialog": {
+    "titre": "Nommer la nouvelle signature",
+    "lignes": [
+     [
+      "Nom",
+      "Ma signature",
+      ""
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Créer"
+   },
+   "t": "Dans l'onglet Général, descendez jusqu'à Signature et cliquez sur Créer, puis donnez-lui un nom."
+  },
+  {
+   "at": "g-sig",
+   "sig": "Léa Martin\nÉtudiante en BTS Communication\n06 12 34 56 78",
+   "t": "Tapez votre signature : nom, formation ou poste, numéro de téléphone."
+  },
+  {
+   "at": "g-sig-ok",
+   "gvue": "boite",
+   "toast": "Vos préférences ont été enregistrées",
+   "t": "Tout en bas de la page, cliquez sur Enregistrer les modifications."
+  },
+  {
+   "at": "g-nouveau",
+   "mail": {
+    "nouveau": true,
+    "a": "",
+    "objet": "",
+    "corps": "",
+    "pj": []
+   },
+   "t": "Chaque nouveau message contient maintenant votre signature, sans rien retaper."
+  }
+ ],
+ "guide": {
+  "question": "Comment créer une signature dans Gmail ?",
+  "intro": "Cliquez sur la roue dentée en haut à droite, puis Voir tous les paramètres. Dans l'onglet Général, descendez jusqu'à Signature, cliquez sur Créer, donnez-lui un nom et tapez votre texte. Vérifiez qu'elle est choisie pour les nouveaux e-mails, puis cliquez sur Enregistrer les modifications tout en bas de la page.",
+  "exemple": {
+   "titre": "Une signature sobre",
+   "formule": "Nom · Formation · Téléphone",
+   "explication": "Trois lignes suffisent ; évitez les citations, les couleurs vives et les grandes images."
+  },
+  "erreurs": [
+   [
+    "La signature n'apparaît pas",
+    "Elle n'est pas choisie dans « Pour les nouveaux e-mails », ou les modifications n'ont pas été enregistrées."
+   ],
+   [
+    "La signature n'apparaît pas sur téléphone",
+    "L'application Gmail a sa propre signature : Paramètres › votre compte › Signature mobile."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on avoir plusieurs signatures ?",
+    "Oui : créez-en plusieurs et choisissez-la dans la fenêtre du message."
+   ],
+   [
+    "Faut-il mettre son adresse postale ?",
+    "Non, ce n'est pas nécessaire pour un étudiant."
+   ],
+   [
+    "Peut-on ajouter un lien LinkedIn ?",
+    "Oui, avec le bouton de lien dans l'éditeur de signature."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "ecrire-un-mail-professionnel",
+  "repondre-et-transferer-gmail",
+  "joindre-un-fichier-gmail"
+ ]
+}

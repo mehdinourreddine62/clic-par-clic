@@ -7,8 +7,11 @@ const APPS={
    "Insertion":[["Illustrations",["Images","Formes"]],["Texte",["Zone de texte"]]],
    "Mise en page":[["Mise en page",["Marges","Orientation"]]]}},
  explorateur:{nom:"Explorateur de fichiers",tabs:["Explorateur de fichiers"],rib:{
-   "Explorateur de fichiers":[["Créer",["Nouveau dossier"]],["Presse-papiers",["Couper","Copier","Coller"]],["Organiser",["Renommer","Supprimer"]],["Affichage",["Trier","Afficher"]]]}},
+   "Explorateur de fichiers":[["Créer",["Nouveau"]],["Presse-papiers",["Couper","Copier","Coller"]],["Organiser",["Renommer","Supprimer"]],["Compressé",["Extraire tout"]],["Affichage",["Trier","Afficher"]]]}},
  navigateur:{nom:"Chrome"},
+ drive:{nom:"Google Drive"},
+ bureau:{nom:"Bureau"},
+ assist:{nom:"Ancrage"},
  gmail:{nom:"Gmail"}
 };
 let W_TABS=[],W_RIB={},W_DEF="Accueil";
@@ -20,17 +23,29 @@ const clone=clone0;
 /* ---------- état de l'écran après l'étape i ---------- */
 function stateAt(i){
   const d=cur.doc,st={app:d.app||"word",titre:d.titre||"Document1",texte:clone(d.texte||[]),chemin:clone(d.chemin||["Ce PC","Documents"]),fichiers:clone(d.fichiers||[]),
-    web:clone(d.web||null),mails:clone(d.mails||[]),compose:d.compose?clone(d.compose):null,envoyes:0};
+    web:clone(d.web||null),mails:clone(d.mails||[]),compose:d.compose?clone(d.compose):null,envoyes:0,
+    recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
   for(let n=0;n<=i;n++){const s=cur.s[n];
     if(s.app)st.app=s.app;
     if(s.titre)st.titre=s.titre;
     if(s.texte)st.texte=clone(s.texte);
+    if(s.web)st.web=clone(s.web);
     if(s.chemin)st.chemin=clone(s.chemin);
     if(s.fichiers)st.fichiers=clone(s.fichiers);
     (s.fichierAjout||[]).forEach(f=>st.fichiers.push(clone(f)));
     if(s.mail===null)st.compose=null;
-    else if(s.mail)st.compose={...(st.compose||{a:"",objet:"",corps:"",pj:[]}),...clone(s.mail)};
+    else if(s.mail)st.compose=s.mail.nouveau?{a:"",objet:"",corps:"",pj:[],...clone(s.mail)}:{...(st.compose||{a:"",objet:"",corps:"",pj:[]}),...clone(s.mail)};
     if(s.envoye){st.compose=null;st.envoyes++;}
+    if(s.recherche!==undefined)st.recherche=s.recherche;
+    if(s.lecture!==undefined)st.lecture=s.lecture;
+    if(s.gvue)st.gvue=s.gvue;
+    if(s.sig!==undefined)st.sig=s.sig;
+    (s.renomme?Object.entries(s.renomme):[]).forEach(([id,nom])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.nom=nom;});
+    ls(s.fichierSuppr).forEach(id=>{st.fichiers=st.fichiers.filter(x=>x.id!==id);});
+    if(s.edit!==undefined)st.edit=s.edit;
+    st.capture=s.capture||"";st.alttab=!!s.alttab;
+    if(s.split!==undefined)st.split=s.split;
+    if(s.cache!==undefined)st.cache=!!s.cache;
   }
   return st;
 }
@@ -39,29 +54,44 @@ function stateAt(i){
 const FICO={dossier:"📁",docx:"W",pdf:"PDF",xlsx:"X",pptx:"P",zip:"ZIP",jpg:"IMG"};
 const fico=t=>`<span class="pcfi pcfi-${t}" aria-hidden="true">${FICO[t]||"•"}</span>`;
 const BAR=[["explorateur","📁","Explorateur de fichiers"],["navigateur","🌐","Chrome"],["word","W","Word"]];
-function winHtml(st,s){
-  const sel=new Set(ls(s.sel)),A=APPS[st.app]||{};
-  if(st.app==="word")return`<div class="pcwin pc-word"><div class="pctitle" data-pv="titre"><span class="pcapp pcapp-w">W</span><b>${esc(st.titre)} – Word</b></div><div class="pcwbody"><div class="pcpage" data-pv="page">${st.texte.map((p,k)=>`<p class="${k?"":"pch"}">${esc(p)}</p>`).join("")}</div></div></div>`;
-  if(st.app==="explorateur"){
-    const places=["Accueil","Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)"];
+function listHtml(st,sel){return st.fichiers.map(f=>`<div class="pcrow${sel.has(f.id)?" psel":""}" data-e="${f.id}">${fico(f.t)}<span class="pcn${st.edit===f.id?" pcedit":""}">${esc(f.nom)}</span><span>${esc(f.date||"")}</span><span>${esc(f.type||"")}</span></div>`).join("")||`<p class="pcvide">Ce dossier est vide.</p>`;}
+function winOf(st,s,app){
+  const sel=new Set(ls(s.sel));
+  if(app==="word")return`<div class="pcwin pc-word"><div class="pctitle" data-pv="titre"><span class="pcapp pcapp-w">W</span><b>${esc(st.titre)} – Word</b></div><div class="pcwbody"><div class="pcpage" data-pv="page">${st.texte.map((p,k)=>typeof p==="object"?`<div class="pccap" data-e="img-capture"><span>Capture d'écran</span></div>`:`<p class="${k?"":"pch"}">${esc(p)}</p>`).join("")}</div></div></div>`;
+  if(app==="explorateur"){
+    const places=["Accueil","Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)","Corbeille"];
     return`<div class="pcwin pc-explo"><div class="pctitle"><span class="pcapp">📁</span><b>${esc(st.chemin[st.chemin.length-1])}</b></div>
-    <div class="pcaddr" data-pv="chemin">${st.chemin.map(esc).join(" › ")}</div>
+    <div class="pcaddr"><span data-pv="chemin">${st.chemin.map(esc).join(" › ")}</span><span class="pcxs" data-e="x-recherche">🔍 ${st.recherche?esc(st.recherche):"Rechercher"}</span></div>
     <div class="pcxbody"><ul class="pcnav">${places.map(p=>`<li data-b="nav-${p}"${st.chemin.includes(p)?' class="on"':""}>${esc(p)}</li>`).join("")}</ul>
-    <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Type</span></div>${st.fichiers.map(f=>`<div class="pcrow${sel.has(f.id)?" psel":""}" data-e="${f.id}">${fico(f.t)}<span class="pcn">${esc(f.nom)}</span><span>${esc(f.date||"")}</span><span>${esc(f.type||"")}</span></div>`).join("")||`<p class="pcvide">Ce dossier est vide.</p>`}</div></div></div>`;}
-  if(st.app==="navigateur"){const w=st.web||{};
+    <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Type</span></div>${listHtml(st,sel)}</div></div></div>`;}
+  if(app==="navigateur"){const w=st.web||{};
     return`<div class="pcwin pc-web"><div class="pcbrowser"><span class="pctab">${esc(w.onglet||"Nouvel onglet")}</span><div class="pcurl" data-pv="url">${esc(w.url||"")}</div></div><div class="pcwebpage" data-pv="page">${w.html||""}</div></div>`;}
-  if(st.app==="gmail"){const c=st.compose;
-    return`<div class="pcwin pc-web pc-gmail"><div class="pcbrowser"><span class="pctab">Boîte de réception – Gmail</span><div class="pcurl">mail.google.com</div></div>
-    <div class="pcg"><div class="pcgside"><span class="pcgnew" data-e="g-nouveau">✎ Nouveau message</span><ul><li class="on">Boîte de réception</li><li>Messages envoyés${st.envoyes?` <b>${st.envoyes}</b>`:""}</li><li>Brouillons</li><li>Corbeille</li></ul></div>
-    <div class="pcglist" data-pv="liste">${st.mails.map(m=>`<div class="pcgm${m.lu?"":" nonlu"}"><b>${esc(m.de)}</b><span>${esc(m.objet)}</span><small>${esc(m.date||"")}</small></div>`).join("")}</div></div>
-    ${c?`<div class="pcgcomp" data-pv="compose"><div class="pcgct">Nouveau message</div><div class="pcgf" data-e="g-a"><small>À</small>${esc(c.a||"")}</div><div class="pcgf" data-e="g-objet"><small>Objet</small>${esc(c.objet||"")}</div><div class="pcgbody" data-e="g-corps">${esc(c.corps||"").replace(/\n/g,"<br>")}</div>${(c.pj||[]).map(p=>`<div class="pcgpj" data-e="g-fichier">📎 ${esc(p)}</div>`).join("")}<div class="pcgbar"><span class="pcgsend" data-e="g-envoyer">Envoyer</span><span class="pcgclip" data-e="g-pj" title="Joindre des fichiers">📎</span></div></div>`:""}</div>`;}
+  if(app==="drive")return`<div class="pcwin pc-web pc-gmail"><div class="pcbrowser"><span class="pctab">Mon Drive – Google Drive</span><div class="pcurl">drive.google.com</div></div>
+    <div class="pcg"><div class="pcgside"><span class="pcgnew" data-e="d-nouveau">＋ Nouveau</span><ul><li class="on">Mon Drive</li><li>Partagés avec moi</li><li>Récents</li><li>Corbeille</li></ul></div>
+    <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Taille</span></div>${listHtml(st,sel)}</div></div></div>`;
+  if(app==="gmail"){const c=st.compose,L=st.lecture!==null&&st.lecture!==undefined?st.mails[st.lecture]:null;
+    let main;
+    if(st.gvue==="parametres")main=`<div class="pcgset" data-pv="parametres"><div class="pcgtabs"><b>Général</b><span>Libellés</span><span>Boîte de réception</span><span>Comptes</span></div><div class="pcgsig"><small>Signature</small><span class="pcgbtn" data-e="g-sig-creer">＋ Créer</span><div class="pcgsigt" data-e="g-sig">${esc(st.sig||"Aucune signature").replace(/\n/g,"<br>")}</div><small>Pour les nouveaux e-mails : ${st.sig?"Ma signature":"Aucune signature"}</small></div><span class="pcgsend pcgsave" data-e="g-sig-ok">Enregistrer les modifications</span></div>`;
+    else if(L)main=`<div class="pcgread" data-pv="lecture"><h3>${esc(L.objet)}</h3><p class="pcgfrom"><b>${esc(L.de)}</b> <small>${esc(L.adr||"")} · ${esc(L.date||"")}</small></p><p>${esc(L.corps||"").replace(/\n/g,"<br>")}</p>${L.pj?`<div class="pcgpj">📎 ${esc(L.pj)}</div>`:""}<div class="pcgacts"><span data-e="g-repondre">↩ Répondre</span><span data-e="g-tous">↩↩ Répondre à tous</span><span data-e="g-transferer">↪ Transférer</span></div></div>`;
+    else main=`<div class="pcglist" data-pv="liste">${st.mails.map((m,k)=>`<div class="pcgm${m.lu?"":" nonlu"}" data-e="mail-${k}"><b>${esc(m.de)}</b><span>${esc(m.objet)}</span><small>${esc(m.date||"")}</small></div>`).join("")}</div>`;
+    return`<div class="pcwin pc-web pc-gmail"><div class="pcbrowser"><span class="pctab">Gmail</span><div class="pcurl">mail.google.com</div><span class="pcgear" data-e="g-param" title="Paramètres">⚙</span></div>
+    <div class="pcg"><div class="pcgside"><span class="pcgnew" data-e="g-nouveau">✎ Nouveau message</span><ul><li class="on">Boîte de réception</li><li>Messages envoyés${st.envoyes?` <b>${st.envoyes}</b>`:""}</li><li>Brouillons</li><li>Corbeille</li></ul></div>${main}</div>
+    ${c?`<div class="pcgcomp" data-pv="compose"><div class="pcgct">${esc(c.titre||"Nouveau message")}</div><div class="pcgf" data-e="g-a"><small>À</small>${esc(c.a||"")}</div>${c.cc!==undefined?`<div class="pcgf" data-e="g-cc"><small>Cc</small>${esc(c.cc)}</div>`:""}<div class="pcgf" data-e="g-objet"><small>Objet</small>${esc(c.objet||"")}</div><div class="pcgbody" data-e="g-corps">${esc(c.corps||"").replace(/\n/g,"<br>")}${st.sig&&c.sig!==false?`<div class="pcgsigc">--<br>${esc(st.sig).replace(/\n/g,"<br>")}</div>`:""}${c.cite?`<div class="pcgcite">${esc(c.cite).replace(/\n/g,"<br>")}</div>`:""}</div>${(c.pj||[]).map(p=>`<div class="pcgpj" data-e="g-fichier">📎 ${esc(p)}</div>`).join("")}<div class="pcgbar"><span class="pcgsend" data-e="g-envoyer">Envoyer</span><span class="pcgclip" data-e="g-pj" title="Joindre des fichiers">📎</span></div></div>`:""}</div>`;}
+  if(app==="assist")return`<div class="pcwin pcassist" data-pv="assist"><p>Choisissez la fenêtre à placer ici</p><div>${["navigateur","explorateur"].map(a=>`<span data-e="assist-${a}"><b>${esc(APPS[a].nom)}</b></span>`).join("")}</div></div>`;
+  if(app==="bureau")return`<div class="pcbureau" data-pv="bureau">${["Corbeille","Documents","Rapport de stage - Lea Martin.docx"].map(n=>`<span class="pcbi">${n==="Corbeille"?"🗑":n==="Documents"?"📁":"📄"}<small>${esc(n)}</small></span>`).join("")}</div>`;
   return"";
 }
+function winHtml(st,s){
+  let h=st.split?`<div class="pcsplit">${st.split.map(a=>winOf(st,s,a)).join("")}</div>`:st.cache?winOf(st,s,"bureau"):winOf(st,s,st.app);
+  if(st.alttab){const apps=st.split||[st.app,...["word","navigateur","explorateur"].filter(a=>a!==st.app)];h+=`<div class="pcalt" data-pv="alttab">${[...new Set(apps)].map((a,k)=>`<span class="${k===1?"on":""}"><b>${esc(APPS[a].nom)}</b></span>`).join("")}</div>`;}
+  if(st.capture)h+=`<div class="pcshot" data-pv="capture"><div class="pcshotbar">▭ Rectangle · ⛶ Fenêtre · 🖵 Plein écran</div>${st.capture==="zone"?`<div class="pcshotsel"></div>`:""}</div>`;
+  return h;
+}
 function renderDoc(st,s,prev){
-  const A=APPS[st.app]||{},doc=$("#wdoc"),nav=$("#wnav");
+  const A=APPS[st.split?st.split[0]:st.app]||{},doc=$("#wdoc"),nav=$("#wnav");
   if(A.tabs){if(W_TABS!==A.tabs){W_TABS=A.tabs;W_RIB=A.rib;W_DEF=A.tabs.includes("Accueil")?"Accueil":A.tabs[0];$("#ribpanel").dataset.tab="";}}
   nav.hidden=true;
-  const full=!A.tabs,stg=$(".wstage"),rw=$("#ribwrap");rw.style.visibility=full?"hidden":"";stg.style.marginTop="";stg.style.height="";
+  const full=!A.tabs||!!st.split||st.cache,stg=$(".wstage"),rw=$("#ribwrap");rw.style.visibility=full?"hidden":"";stg.style.marginTop="";stg.style.height="";
   if(full){const h=rw.offsetHeight,b0=stg.offsetHeight;stg.style.marginTop=-h+"px";stg.style.height=b0+h+"px";}
   doc.className="wdoc pcdesk";
   doc.innerHTML=winHtml(st,s);
@@ -72,7 +102,7 @@ function renderDoc(st,s,prev){
     if(JSON.stringify(prev.chemin)!==JSON.stringify(st.chemin)){const t=doc.querySelector('[data-pv="chemin"]');if(t)t.classList.add("pop");}
     if(prev.compose&&st.compose){["a","objet","corps"].forEach(k=>{if(prev.compose[k]!==st.compose[k]){const t=doc.querySelector(`[data-e="g-${k==="corps"?"corps":k}"]`);if(t)t.classList.add("pop");}});}
   }
-  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${BAR.map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&st.app==="gmail")?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}<span class="pcclock">14:35</span>`;
+  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${BAR.map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}<span class="pcclock">14:35</span>`;
   const ts=$(".wstage");let to=document.getElementById("wtoast");if(s.toast){if(!to){to=document.createElement("div");to.id="wtoast";to.className="wtoast";ts.appendChild(to);}to.textContent=s.toast;to.hidden=false;to.classList.remove("in");void to.offsetWidth;to.classList.add("in");}else if(to)to.hidden=true;
 }
 

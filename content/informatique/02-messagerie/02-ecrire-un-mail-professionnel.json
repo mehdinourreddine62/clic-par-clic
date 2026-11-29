@@ -1,0 +1,159 @@
+{
+ "id": "ecrire-un-mail-professionnel",
+ "titre": "Écrire un mail professionnel dans Gmail",
+ "niveau": 1,
+ "resume": "Objet, formule d'appel, message court, formule de politesse et coordonnées : un mail qui donne envie de répondre.",
+ "motsCles": "écrire un mail professionnel gmail objet formule de politesse bien cordialement madame monsieur candidature stage mail",
+ "syntaxe": "Objet clair · Formule d'appel · 3 phrases · Politesse · Coordonnées",
+ "titreSeo": "Écrire un mail professionnel (Gmail) : la méthode",
+ "arguments": [
+  [
+   "Objet",
+   "La raison du mail et votre nom"
+  ],
+  [
+   "Formule d'appel",
+   "Madame, Monsieur, ou Bonjour Madame Durand"
+  ],
+  [
+   "Corps",
+   "Qui vous êtes, ce que vous demandez, ce que vous joignez"
+  ],
+  [
+   "Fin",
+   "Politesse, nom, formation, téléphone"
+  ]
+ ],
+ "document": {
+  "app": "gmail",
+  "mails": [
+   {
+    "de": "Secrétariat BTS",
+    "adr": "secretariat.bts@lycee-exemple.fr",
+    "objet": "Dépôt des rapports de stage : avant le 5 décembre",
+    "date": "26 nov.",
+    "lu": false,
+    "corps": "Bonjour à tous,\nMerci de déposer votre rapport de stage avant le 5 décembre, sur la plateforme habituelle.\nCordialement,\nLe secrétariat"
+   },
+   {
+    "de": "Hugo Petit",
+    "adr": "hugo.petit@exemple.fr",
+    "objet": "Notes du TD de gestion",
+    "date": "25 nov.",
+    "lu": true,
+    "corps": "Salut, voici mes notes du TD.",
+    "pj": "Notes TD gestion.pdf"
+   },
+   {
+    "de": "Lumen – S. Durand",
+    "adr": "s.durand@lumen-exemple.fr",
+    "objet": "Votre attestation de stage",
+    "date": "20 nov.",
+    "lu": true,
+    "corps": "Bonjour Léa,\nVous trouverez ci-joint votre attestation.\nBien cordialement,\nSophie Durand"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "g-nouveau",
+   "mail": {
+    "nouveau": true,
+    "a": "",
+    "objet": "",
+    "corps": "",
+    "pj": []
+   },
+   "t": "Nouveau message : chaque partie compte, de l'objet à la signature."
+  },
+  {
+   "at": "g-a",
+   "mail": {
+    "a": "recrutement@agence-exemple.fr"
+   },
+   "t": "À : l'adresse exacte du destinataire ; une lettre de travers, et le mail se perd."
+  },
+  {
+   "at": "g-objet",
+   "mail": {
+    "objet": "Candidature – Stage en communication – Léa Martin"
+   },
+   "t": "Un objet précis : la raison du mail et votre nom, en quelques mots."
+  },
+  {
+   "at": "g-corps",
+   "mail": {
+    "corps": "Madame, Monsieur,"
+   },
+   "t": "Une formule d'appel : Madame, Monsieur, ou Bonjour Madame Durand si vous connaissez son nom."
+  },
+  {
+   "at": "g-corps",
+   "mail": {
+    "corps": "Madame, Monsieur,\n\nÉtudiante en BTS Communication, je souhaite effectuer mon stage de deuxième année dans votre agence, du 2 juin au 8 août 2027.\nVous trouverez ci-joint mon CV et ma lettre de motivation."
+   },
+   "t": "En deux ou trois phrases : qui vous êtes, ce que vous demandez, ce que vous joignez."
+  },
+  {
+   "at": "g-corps",
+   "mail": {
+    "corps": "Madame, Monsieur,\n\nÉtudiante en BTS Communication, je souhaite effectuer mon stage de deuxième année dans votre agence, du 2 juin au 8 août 2027.\nVous trouverez ci-joint mon CV et ma lettre de motivation.\n\nJe vous remercie de votre attention et reste disponible pour un entretien.\n\nBien cordialement,\nLéa Martin\nBTS Communication\n06 12 34 56 78"
+   },
+   "t": "Une formule de politesse, puis votre nom, votre formation et votre numéro de téléphone."
+  },
+  {
+   "at": "g-pj",
+   "mail": {
+    "pj": [
+     "CV - Lea Martin.pdf (240 Ko)",
+     "Lettre de motivation - Lea Martin.pdf (180 Ko)"
+    ]
+   },
+   "t": "Joignez les documents annoncés, en PDF, avec des noms clairs."
+  },
+  {
+   "at": "g-envoyer",
+   "envoye": true,
+   "toast": "Message envoyé",
+   "t": "Relisez une dernière fois, l'orthographe surtout, puis cliquez sur Envoyer."
+  }
+ ],
+ "guide": {
+  "question": "Comment écrire un mail professionnel ?",
+  "intro": "Un mail professionnel tient en quelques lignes : un objet précis, une formule d'appel (Madame, Monsieur, ou Bonjour suivi du nom), deux ou trois phrases pour dire qui vous êtes et ce que vous demandez, une formule de politesse comme Bien cordialement, puis votre nom, votre formation et votre téléphone. Les pièces jointes annoncées sont jointes en PDF.",
+  "exemple": {
+   "titre": "Une fin qui marche partout",
+   "formule": "Bien cordialement,",
+   "explication": "Plus sobre que « Cordialement » seul, moins formel que « Veuillez agréer… », réservé aux lettres."
+  },
+  "erreurs": [
+   [
+    "Pas d'objet",
+    "Le mail risque de passer pour un spam ou d'être oublié."
+   ],
+   [
+    "Un ton trop familier",
+    "Pas de « Salut », d'abréviations ni d'émoticônes avec un professeur ou une entreprise."
+   ]
+  ],
+  "faq": [
+   [
+    "Faut-il écrire « Madame, Monsieur » ?",
+    "Quand vous ne connaissez pas le nom ; sinon, « Bonjour Madame Durand » est plus chaleureux."
+   ],
+   [
+    "Quelle adresse mail utiliser ?",
+    "Une adresse sobre, prénom.nom : évitez les surnoms."
+   ],
+   [
+    "Quand relancer sans réponse ?",
+    "Après une semaine environ, en répondant à votre propre message."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "joindre-un-fichier-gmail",
+  "creer-une-signature-gmail",
+  "repondre-et-transferer-gmail"
+ ]
+}

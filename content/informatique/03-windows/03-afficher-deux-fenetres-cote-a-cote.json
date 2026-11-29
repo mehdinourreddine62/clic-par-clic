@@ -1,0 +1,111 @@
+{
+ "id": "afficher-deux-fenetres-cote-a-cote",
+ "titre": "Afficher deux fenêtres côte à côte",
+ "niveau": 1,
+ "resume": "Partager l'écran entre deux fenêtres avec Windows + flèche, pour travailler sur les deux à la fois.",
+ "motsCles": "deux fenêtres côte à côte écran partagé windows flèche ancrer une fenêtre snap diviser l'écran en deux",
+ "syntaxe": "Windows + ← · Windows + → · Windows + ↑",
+ "titreSeo": "Afficher deux fenêtres côte à côte sur Windows",
+ "arguments": [
+  [
+   "Windows + ←",
+   "La fenêtre occupe la moitié gauche"
+  ],
+  [
+   "Windows + →",
+   "La moitié droite"
+  ],
+  [
+   "Choisir l'autre fenêtre",
+   "Windows propose les fenêtres ouvertes"
+  ],
+  [
+   "Windows + ↑",
+   "Agrandir de nouveau"
+  ]
+ ],
+ "document": {
+  "app": "word",
+  "titre": "Rapport de stage - Lea Martin",
+  "texte": [
+   "Rapport de stage",
+   "Léa Martin · BTS Communication",
+   "Introduction",
+   "Ce rapport présente les dix semaines de stage effectuées chez Lumen."
+  ]
+ },
+ "etapes": [
+  {
+   "spot": "pv:page",
+   "t": "Pour recopier des informations d'une fenêtre à l'autre, mieux vaut les voir toutes les deux."
+  },
+  {
+   "keys": "Windows + ←",
+   "split": [
+    "word",
+    "assist"
+   ],
+   "t": "Windows + flèche gauche : la fenêtre de Word occupe la moitié gauche de l'écran."
+  },
+  {
+   "at": "assist-navigateur",
+   "split": [
+    "word",
+    "navigateur"
+   ],
+   "web": {
+    "onglet": "Résultats – Espace étudiant",
+    "url": "ent-exemple.fr/resultats",
+    "html": "<h2>Résultats du semestre 3</h2><p>Gestion de projet : 14,5</p><p>Marketing : 13</p><p>Anglais : 15</p><p>Moyenne générale : 14,2</p>"
+   },
+   "t": "Sur l'autre moitié, Windows propose les fenêtres ouvertes : cliquez sur celle à placer à droite."
+  },
+  {
+   "spot": "pv:url",
+   "t": "Les deux fenêtres partagent l'écran : vous lisez d'un côté et vous écrivez de l'autre."
+  },
+  {
+   "keys": "Windows + ↑",
+   "split": null,
+   "t": "Windows + flèche haut agrandit de nouveau la fenêtre en plein écran."
+  }
+ ],
+ "guide": {
+  "question": "Comment afficher deux fenêtres côte à côte sur Windows ?",
+  "intro": "Cliquez dans la première fenêtre et appuyez sur Windows + flèche gauche : elle occupe la moitié gauche de l'écran. Windows propose alors les autres fenêtres ouvertes pour la moitié droite : cliquez sur celle voulue. Windows + flèche haut agrandit de nouveau une fenêtre. Vous pouvez aussi faire glisser une fenêtre par sa barre de titre contre le bord de l'écran.",
+  "exemple": {
+   "titre": "Pour un devoir",
+   "formule": "Consigne à gauche, document à droite",
+   "explication": "Fini les allers-retours entre deux fenêtres pour recopier une consigne ou des chiffres."
+  },
+  "erreurs": [
+   [
+    "La fenêtre ne se colle pas au bord",
+    "L'option est désactivée : Paramètres › Système › Multitâche › Ancrer les fenêtres."
+   ],
+   [
+    "Les fenêtres sont trop étroites",
+    "Faites glisser la limite entre les deux pour agrandir l'une ou l'autre."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on afficher quatre fenêtres ?",
+    "Oui : Windows + flèche gauche, puis Windows + flèche haut place la fenêtre dans un quart de l'écran."
+   ],
+   [
+    "Existe-t-il d'autres dispositions ?",
+    "Survolez le bouton Agrandir, en haut à droite d'une fenêtre : Windows 11 propose plusieurs dispositions."
+   ],
+   [
+    "Et avec deux écrans ?",
+    "Windows + Maj + flèche envoie la fenêtre sur l'autre écran."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "raccourcis-windows",
+  "faire-une-capture-d-ecran",
+  "retrouver-un-fichier"
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "id": "copier-sur-une-cle-usb",
+ "titre": "Copier un fichier sur une clé USB et l'éjecter",
+ "niveau": 1,
+ "resume": "Brancher la clé, y copier un fichier, puis l'éjecter correctement avant de la retirer.",
+ "motsCles": "clé usb copier un fichier sur une clé usb éjecter retirer en toute sécurité transférer explorateur windows",
+ "syntaxe": "Ctrl + C · Clé USB (E:) · Ctrl + V · Éjecter",
+ "titreSeo": "Copier un fichier sur une clé USB et l'éjecter",
+ "arguments": [
+  [
+   "Clé USB (E:)",
+   "Apparaît dans la colonne de gauche"
+  ],
+  [
+   "Ctrl + C puis Ctrl + V",
+   "Copie le fichier sur la clé"
+  ],
+  [
+   "Éjecter",
+   "Avant de retirer la clé"
+  ],
+  [
+   "Le PDF",
+   "Le format qui s'ouvre partout"
+  ]
+ ],
+ "document": {
+  "app": "explorateur",
+  "chemin": [
+   "Ce PC",
+   "Documents",
+   "Stage"
+  ],
+  "fichiers": [
+   {
+    "id": "r1",
+    "nom": "Rapport de stage - Lea Martin.docx",
+    "t": "docx",
+    "date": "20/11/2026",
+    "type": "Document Word"
+   },
+   {
+    "id": "r2",
+    "nom": "Rapport de stage - Lea Martin.pdf",
+    "t": "pdf",
+    "date": "27/11/2026",
+    "type": "Document PDF"
+   },
+   {
+    "id": "r3",
+    "nom": "Attestation de stage - Lea Martin.pdf",
+    "t": "pdf",
+    "date": "27/11/2026",
+    "type": "Document PDF"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "tab": "Explorateur de fichiers",
+   "toast": "Clé USB (E:) connectée",
+   "spot": "pv:liste",
+   "t": "Branchez la clé : Windows la reconnaît et l'ajoute dans l'explorateur, sous le nom Clé USB (E:)."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "r2",
+   "keys": "Ctrl + C",
+   "sel": "r2",
+   "t": "Sélectionnez le fichier à emporter, puis Ctrl + C pour le copier."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Clé USB (E:)",
+   "chemin": [
+    "Ce PC",
+    "Clé USB (E:)"
+   ],
+   "fichiers": [],
+   "t": "Cliquez sur Clé USB (E:), dans la colonne de gauche : la clé s'ouvre."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "keys": "Ctrl + V",
+   "fichierAjout": [
+    {
+     "id": "r2",
+     "nom": "Rapport de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "Document PDF"
+    }
+   ],
+   "sel": "r2",
+   "t": "Ctrl + V colle la copie sur la clé ; l'original reste sur l'ordinateur."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Clé USB (E:)",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Éjecter",
+     "Formater…",
+     "Propriétés"
+    ],
+    "hot": 1
+   },
+   "toast": "Le matériel peut être retiré en toute sécurité",
+   "t": "Avant de la retirer : clic droit sur la clé › Éjecter, puis attendez le message de confirmation."
+  }
+ ],
+ "guide": {
+  "question": "Comment copier un fichier sur une clé USB ?",
+  "intro": "Branchez la clé : elle apparaît dans l'explorateur de fichiers sous un nom comme Clé USB (E:). Copiez le fichier (Ctrl + C), ouvrez la clé dans la colonne de gauche et collez (Ctrl + V). Avant de la retirer, faites un clic droit sur la clé › Éjecter et attendez le message qui indique qu'elle peut être retirée.",
+  "exemple": {
+   "titre": "Pour un oral",
+   "formule": "Une copie en PDF sur la clé",
+   "explication": "Le PDF s'ouvre sur n'importe quel ordinateur, même sans Word ou PowerPoint."
+  },
+  "erreurs": [
+   [
+    "La clé n'apparaît pas",
+    "Essayez un autre port USB, ou regardez dans Ce PC ; une clé très ancienne peut être défectueuse."
+   ],
+   [
+    "« Ce périphérique est en cours d'utilisation »",
+    "Un fichier de la clé est encore ouvert : fermez-le, puis éjectez de nouveau."
+   ]
+  ],
+  "faq": [
+   [
+    "Pourquoi éjecter la clé ?",
+    "Pour être sûr que la copie est terminée : retirer trop tôt peut abîmer le fichier."
+   ],
+   [
+    "Glisser un fichier sur la clé, c'est copier ou déplacer ?",
+    "Copier : l'original reste sur l'ordinateur."
+   ],
+   [
+    "La clé est pleine",
+    "Supprimez des fichiers inutiles, ou compressez le dossier en .zip."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "renommer-copier-deplacer-supprimer",
+  "compresser-un-dossier-zip",
+  "faire-un-pdf"
+ ]
+}

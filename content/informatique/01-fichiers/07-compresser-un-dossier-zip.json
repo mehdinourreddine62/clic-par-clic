@@ -1,0 +1,203 @@
+{
+ "id": "compresser-un-dossier-zip",
+ "titre": "Compresser un dossier en .zip et l'ouvrir",
+ "niveau": 1,
+ "resume": "Réunir un dossier en un seul fichier .zip pour l'envoyer, et extraire un .zip reçu.",
+ "motsCles": "zip compresser un dossier dézipper extraire tout fichier compressé envoyer plusieurs fichiers par mail windows",
+ "syntaxe": "Clic droit › Compresser · Extraire tout",
+ "titreSeo": "Compresser un dossier en ZIP et l'extraire (Windows)",
+ "arguments": [
+  [
+   "Compresser dans un fichier ZIP",
+   "Un seul fichier, plus léger"
+  ],
+  [
+   "Extraire tout",
+   "Recrée un dossier normal"
+  ],
+  [
+   "Pour envoyer",
+   "Plusieurs fichiers en une pièce jointe"
+  ],
+  [
+   "Travailler",
+   "Toujours sur les fichiers extraits"
+  ]
+ ],
+ "document": {
+  "app": "explorateur",
+  "chemin": [
+   "Ce PC",
+   "Documents"
+  ],
+  "fichiers": [
+   {
+    "id": "z1",
+    "nom": "Cours",
+    "t": "dossier",
+    "date": "27/11/2026",
+    "type": "Dossier de fichiers"
+   },
+   {
+    "id": "z2",
+    "nom": "Stage",
+    "t": "dossier",
+    "date": "27/11/2026",
+    "type": "Dossier de fichiers"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "z2",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Compresser dans un fichier ZIP",
+     "Copier",
+     "Renommer",
+     "Supprimer"
+    ],
+    "hot": 1
+   },
+   "fichierAjout": [
+    {
+     "id": "z3",
+     "nom": "Stage.zip",
+     "t": "zip",
+     "date": "27/11/2026",
+     "type": "Dossier compressé"
+    }
+   ],
+   "sel": "z3",
+   "t": "Clic droit sur le dossier › Compresser dans un fichier ZIP : un fichier .zip apparaît à côté."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "spot": "pv:liste",
+   "sel": "z3",
+   "t": "Un seul fichier, plus léger, qui contient tout le dossier : pratique pour l'envoyer par mail."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "nav-Téléchargements",
+   "chemin": [
+    "Ce PC",
+    "Téléchargements"
+   ],
+   "fichiers": [
+    {
+     "id": "t2",
+     "nom": "Photos du salon.zip",
+     "t": "zip",
+     "date": "21/11/2026",
+     "type": "Dossier compressé"
+    }
+   ],
+   "t": "Dans l'autre sens : vous avez reçu un fichier .zip, ici dans Téléchargements."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "t2",
+   "btn": "Extraire tout",
+   "dialog": {
+    "titre": "Extraire les dossiers compressés (zippés)",
+    "lignes": [
+     [
+      "Destination",
+      "Téléchargements › Photos du salon"
+     ],
+     [
+      "Afficher les fichiers extraits",
+      "☑"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Extraire"
+   },
+   "fichierAjout": [
+    {
+     "id": "t3",
+     "nom": "Photos du salon",
+     "t": "dossier",
+     "date": "27/11/2026",
+     "type": "Dossier de fichiers"
+    }
+   ],
+   "sel": "t3",
+   "t": "Sélectionnez-le, puis Extraire tout : vérifiez la destination et cliquez sur Extraire."
+  },
+  {
+   "tab": "Explorateur de fichiers",
+   "at": "t3",
+   "chemin": [
+    "Ce PC",
+    "Téléchargements",
+    "Photos du salon"
+   ],
+   "fichiers": [
+    {
+     "id": "p1",
+     "nom": "Stand - vue d'ensemble.jpg",
+     "t": "jpg",
+     "date": "20/11/2026",
+     "type": "Image JPEG"
+    },
+    {
+     "id": "p2",
+     "nom": "Atelier démonstration.jpg",
+     "t": "jpg",
+     "date": "20/11/2026",
+     "type": "Image JPEG"
+    },
+    {
+     "id": "p3",
+     "nom": "Équipe Lumen.jpg",
+     "t": "jpg",
+     "date": "20/11/2026",
+     "type": "Image JPEG"
+    }
+   ],
+   "t": "Un dossier normal apparaît : travaillez toujours sur les fichiers extraits, pas dans le .zip."
+  }
+ ],
+ "guide": {
+  "question": "Comment compresser un dossier en ZIP sur Windows ?",
+  "intro": "Faites un clic droit sur le dossier › Compresser dans un fichier ZIP (dans les versions récentes de Windows 11 : Compresser vers › Fichier ZIP). Un fichier .zip apparaît à côté : il contient tout le dossier en un seul fichier, plus léger. Pour ouvrir un .zip reçu, sélectionnez-le puis Extraire tout : un dossier normal est créé.",
+  "exemple": {
+   "titre": "Pour envoyer un dossier par mail",
+   "formule": "Clic droit › Compresser dans un fichier ZIP",
+   "explication": "Une seule pièce jointe au lieu de dix, et le destinataire retrouve le dossier complet."
+  },
+  "erreurs": [
+   [
+    "Les modifications ne sont pas enregistrées",
+    "Vous avez ouvert le fichier directement dans le .zip : extrayez d'abord, puis travaillez sur la copie."
+   ],
+   [
+    "Le .zip est encore trop lourd pour Gmail",
+    "Au-delà de 25 Mo, partagez le dossier avec Google Drive."
+   ]
+  ],
+  "faq": [
+   [
+    "Faut-il un logiciel pour les .zip ?",
+    "Non, Windows sait les créer et les ouvrir."
+   ],
+   [
+    "Et les fichiers .rar ?",
+    "Les versions récentes de Windows 11 les ouvrent aussi ; sinon, un logiciel comme 7-Zip est nécessaire."
+   ],
+   [
+    "Un .zip réduit-il la taille des photos et des PDF ?",
+    "Peu : ils sont déjà compressés. Le gain est surtout de n'avoir qu'un fichier."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "joindre-un-fichier-gmail",
+  "sauvegarder-sur-google-drive",
+  "copier-sur-une-cle-usb"
+ ]
+}

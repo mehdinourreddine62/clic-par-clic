@@ -1,0 +1,210 @@
+{
+ "id": "sauvegarder-sur-google-drive",
+ "titre": "Sauvegarder ses fichiers sur Google Drive",
+ "niveau": 1,
+ "resume": "Importer un fichier ou un dossier dans Google Drive, le partager et le récupérer sur un autre ordinateur.",
+ "motsCles": "google drive sauvegarder ses fichiers importer un fichier partager un fichier cloud télécharger drive.google.com",
+ "syntaxe": "Nouveau › Importer un fichier · Partager",
+ "titreSeo": "Sauvegarder ses fichiers sur Google Drive",
+ "arguments": [
+  [
+   "Nouveau › Importer un fichier",
+   "Envoie un fichier de l'ordinateur"
+  ],
+  [
+   "Importer un dossier",
+   "Tout un dossier d'un coup"
+  ],
+  [
+   "Partager",
+   "Donner accès à une personne"
+  ],
+  [
+   "Télécharger",
+   "Récupérer le fichier sur un autre ordinateur"
+  ]
+ ],
+ "document": {
+  "app": "drive",
+  "fichiers": [
+   {
+    "id": "g0",
+    "nom": "Cours",
+    "t": "dossier",
+    "date": "15/10/2026",
+    "type": "Dossier de fichiers"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "spot": "pv:liste",
+   "t": "Google Drive garde vos fichiers en ligne : vous les retrouvez sur tout ordinateur ou téléphone."
+  },
+  {
+   "at": "d-nouveau",
+   "ctx": {
+    "items": [
+     "Nouveau dossier",
+     "Importer un fichier",
+     "Importer un dossier",
+     "Google Docs",
+     "Google Sheets"
+    ],
+    "hot": 1
+   },
+   "dialog": {
+    "titre": "Ouvrir",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ],
+     [
+      "Nom du fichier",
+      "Rapport de stage - Lea Martin.pdf"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Ouvrir"
+   },
+   "fichierAjout": [
+    {
+     "id": "g1",
+     "nom": "Rapport de stage - Lea Martin.pdf",
+     "t": "pdf",
+     "date": "27/11/2026",
+     "type": "1,2 Mo"
+    }
+   ],
+   "toast": "1 importation terminée",
+   "t": "Nouveau › Importer un fichier : choisissez-le sur l'ordinateur, puis Ouvrir."
+  },
+  {
+   "at": "d-nouveau",
+   "ctx": {
+    "items": [
+     "Nouveau dossier",
+     "Importer un fichier",
+     "Importer un dossier",
+     "Google Docs",
+     "Google Sheets"
+    ],
+    "hot": 2
+   },
+   "dialog": {
+    "titre": "Importer un dossier",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Importer"
+   },
+   "fichierAjout": [
+    {
+     "id": "g2",
+     "nom": "Stage",
+     "t": "dossier",
+     "date": "27/11/2026",
+     "type": "Dossier de fichiers"
+    }
+   ],
+   "toast": "3 importations terminées",
+   "t": "Importer un dossier envoie tout le dossier d'un coup, avec son contenu."
+  },
+  {
+   "at": "g1",
+   "ctx": {
+    "items": [
+     "Ouvrir avec",
+     "Télécharger",
+     "Renommer",
+     "Partager",
+     "Supprimer"
+    ],
+    "hot": 3
+   },
+   "dialog": {
+    "titre": "Partager « Rapport de stage - Lea Martin.pdf »",
+    "lignes": [
+     [
+      "Ajouter des personnes",
+      "s.durand@lumen-exemple.fr",
+      ""
+     ],
+     [
+      "Rôle",
+      "Lecteur"
+     ],
+     [
+      "Accès général",
+      "Limité"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Envoyer"
+   },
+   "toast": "Fichier partagé",
+   "t": "Clic droit › Partager : indiquez l'adresse de la personne, qui reçoit un lien par mail."
+  },
+  {
+   "at": "g1",
+   "ctx": {
+    "items": [
+     "Ouvrir avec",
+     "Télécharger",
+     "Renommer",
+     "Partager",
+     "Supprimer"
+    ],
+    "hot": 1
+   },
+   "toast": "Téléchargé dans Téléchargements",
+   "t": "Sur un autre ordinateur, clic droit › Télécharger récupère une copie du fichier."
+  }
+ ],
+ "guide": {
+  "question": "Comment sauvegarder ses fichiers sur Google Drive ?",
+  "intro": "Ouvrez drive.google.com avec votre compte Google, cliquez sur Nouveau, puis Importer un fichier ou Importer un dossier, et choisissez les fichiers sur l'ordinateur. Ils sont alors accessibles depuis n'importe quel ordinateur ou téléphone. Un clic droit sur un fichier permet de le partager avec une personne ou de le télécharger.",
+  "exemple": {
+   "titre": "La règle de sécurité",
+   "formule": "Deux copies au moins",
+   "explication": "Gardez vos fichiers importants sur l'ordinateur et sur Drive : une panne ou un vol ne vous fera rien perdre."
+  },
+  "erreurs": [
+   [
+    "L'importation n'avance pas",
+    "La connexion est lente ou le fichier très lourd : laissez la page ouverte jusqu'à la fin."
+   ],
+   [
+    "La personne n'arrive pas à ouvrir le fichier",
+    "Elle utilise une autre adresse que celle partagée : ajoutez la bonne, ou passez l'accès général à « Tous les utilisateurs qui ont le lien »."
+   ]
+  ],
+  "faq": [
+   [
+    "Combien d'espace est gratuit ?",
+    "15 Go par compte Google, partagés avec Gmail et Google Photos."
+   ],
+   [
+    "Peut-on synchroniser un dossier automatiquement ?",
+    "Oui, avec l'application Google Drive pour ordinateur : le dossier se met à jour tout seul."
+   ],
+   [
+    "Lecteur, Commentateur, Éditeur ?",
+    "Lecteur peut seulement voir ; Commentateur peut annoter ; Éditeur peut modifier."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "joindre-un-fichier-gmail",
+  "compresser-un-dossier-zip",
+  "enregistrer-un-fichier"
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "id": "repondre-et-transferer-gmail",
+ "titre": "Répondre, répondre à tous, transférer",
+ "niveau": 1,
+ "resume": "Choisir le bon bouton pour répondre à l'expéditeur, à tout le monde, ou faire suivre un message.",
+ "motsCles": "gmail répondre répondre à tous transférer un mail faire suivre re tr cc courriel",
+ "syntaxe": "Répondre · Répondre à tous · Transférer",
+ "titreSeo": "Répondre, répondre à tous ou transférer dans Gmail",
+ "arguments": [
+  [
+   "Répondre",
+   "Seulement à l'expéditeur"
+  ],
+  [
+   "Répondre à tous",
+   "À l'expéditeur et à tous les destinataires"
+  ],
+  [
+   "Transférer",
+   "À une nouvelle personne, avec les pièces jointes"
+  ],
+  [
+   "Re: et Tr:",
+   "Ajoutés devant l'objet"
+  ]
+ ],
+ "document": {
+  "app": "gmail",
+  "mails": [
+   {
+    "de": "Secrétariat BTS",
+    "adr": "secretariat.bts@lycee-exemple.fr",
+    "objet": "Dépôt des rapports de stage : avant le 5 décembre",
+    "date": "26 nov.",
+    "lu": false,
+    "corps": "Bonjour à tous,\nMerci de déposer votre rapport de stage avant le 5 décembre, sur la plateforme habituelle.\nCordialement,\nLe secrétariat"
+   },
+   {
+    "de": "Hugo Petit",
+    "adr": "hugo.petit@exemple.fr",
+    "objet": "Notes du TD de gestion",
+    "date": "25 nov.",
+    "lu": true,
+    "corps": "Salut, voici mes notes du TD.",
+    "pj": "Notes TD gestion.pdf"
+   },
+   {
+    "de": "Lumen – S. Durand",
+    "adr": "s.durand@lumen-exemple.fr",
+    "objet": "Votre attestation de stage",
+    "date": "20 nov.",
+    "lu": true,
+    "corps": "Bonjour Léa,\nVous trouverez ci-joint votre attestation.\nBien cordialement,\nSophie Durand"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "mail-0",
+   "lecture": 0,
+   "t": "Cliquez sur un message pour l'ouvrir : les boutons de réponse sont en bas."
+  },
+  {
+   "at": "g-repondre",
+   "mail": {
+    "nouveau": true,
+    "titre": "Répondre",
+    "a": "secretariat.bts@lycee-exemple.fr",
+    "objet": "Re: Dépôt des rapports de stage",
+    "cite": "Le 26 nov., Secrétariat BTS a écrit :\nMerci de déposer votre rapport de stage avant le 5 décembre…"
+   },
+   "t": "Répondre : votre réponse part seulement à l'expéditeur, avec Re: devant l'objet."
+  },
+  {
+   "at": "g-corps",
+   "mail": {
+    "corps": "Bonjour,\nLe dépôt doit-il se faire en PDF ?\nBien cordialement,\nLéa Martin"
+   },
+   "t": "Écrivez votre réponse au-dessus du message d'origine, qui reste cité en dessous."
+  },
+  {
+   "at": "g-envoyer",
+   "envoye": true,
+   "toast": "Message envoyé",
+   "t": "Envoyer : seul le secrétariat reçoit votre question."
+  },
+  {
+   "at": "g-tous",
+   "mail": {
+    "nouveau": true,
+    "titre": "Répondre à tous",
+    "a": "secretariat.bts@lycee-exemple.fr",
+    "cc": "bts-com-2e-annee@lycee-exemple.fr",
+    "objet": "Re: Dépôt des rapports de stage",
+    "cite": "Le 26 nov., Secrétariat BTS a écrit :\nMerci de déposer votre rapport de stage avant le 5 décembre…"
+   },
+   "t": "Répondre à tous : la réponse part aussi aux autres destinataires, ici toute la classe."
+  },
+  {
+   "at": "g-transferer",
+   "mail": {
+    "nouveau": true,
+    "titre": "Transférer",
+    "objet": "Tr: Dépôt des rapports de stage",
+    "cite": "---------- Message transféré ----------\nDe : Secrétariat BTS\nMerci de déposer votre rapport de stage avant le 5 décembre…"
+   },
+   "t": "Transférer : le message, et ses pièces jointes, partent à une nouvelle personne."
+  },
+  {
+   "at": "g-a",
+   "mail": {
+    "a": "hugo.petit@exemple.fr",
+    "corps": "Hugo, au cas où tu ne l'aurais pas vu."
+   },
+   "t": "Indiquez le destinataire et ajoutez un mot pour dire pourquoi vous lui transférez."
+  },
+  {
+   "at": "g-envoyer",
+   "envoye": true,
+   "toast": "Message envoyé",
+   "t": "Envoyer : Hugo reçoit le message d'origine, précédé de votre mot."
+  }
+ ],
+ "guide": {
+  "question": "Quelle différence entre Répondre, Répondre à tous et Transférer ?",
+  "intro": "Répondre envoie votre réponse seulement à l'expéditeur. Répondre à tous l'envoie aussi à tous les destinataires du message d'origine, y compris ceux en copie. Transférer fait suivre le message, avec ses pièces jointes, à une nouvelle personne de votre choix. Gmail ajoute Re: ou Tr: devant l'objet.",
+  "exemple": {
+   "titre": "Le bon réflexe",
+   "formule": "Répondre, sauf si tous sont concernés",
+   "explication": "Une réponse à toute la classe pour dire « merci » encombre trente boîtes de réception."
+  },
+  "erreurs": [
+   [
+    "Toute la classe a reçu votre réponse",
+    "Vous avez cliqué sur Répondre à tous : vérifiez les destinataires avant d'envoyer."
+   ],
+   [
+    "Les pièces jointes ont disparu",
+    "En répondant, elles ne sont pas renvoyées ; pour les faire suivre, utilisez Transférer."
+   ]
+  ],
+  "faq": [
+   [
+    "Que signifie Cc ?",
+    "Copie : la personne est informée, sans être le destinataire principal."
+   ],
+   [
+    "Et Cci ?",
+    "Copie cachée : les autres destinataires ne voient pas son adresse."
+   ],
+   [
+    "Peut-on annuler un envoi ?",
+    "Oui, quelques secondes après, avec le bouton Annuler qui s'affiche en bas à gauche."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "ecrire-un-mail-professionnel",
+  "joindre-un-fichier-gmail",
+  "creer-une-signature-gmail"
+ ]
+}
