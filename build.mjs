@@ -179,6 +179,13 @@ function modTile(root,swId){
   const one=M.length===1,href=one?`${root}modeles/${M[0].id}/`:`${root}modeles/`;
   const txt=one?`${esc(M[0].resume)}`:`${M.map(m=>esc(m.court||m.titre)+" ("+nom(m.fichier)+")").join(" · ")}. Prêts à remplir, réglés comme dans les leçons.`;
   return`<a class="mtile" href="${href}"><span class="mt-txt"><small>Gratuit, sans inscription</small><b>${one?`Modèle à télécharger : ${esc((M[0].court||M[0].titre).toLowerCase())}`:"Modèles à télécharger"}</b><span>${txt}</span><span class="mt-go">${one?"Voir le modèle":"Voir les modèles"} <span aria-hidden="true">→</span></span></span><span class="mt-img" aria-hidden="true">${(one?M[0].apercus.slice(0,2).map(a=>a[0]):M.slice(0,3).map(m=>m.apercus[0][0])).map(f=>`<img src="${root}fichiers/modeles/${f}" alt="" width="200" height="150" loading="lazy" decoding="async">`).join("")}</span></a>`;}
+/* tuile « Outils gratuits » de l'accueil général : traducteur, fonctions en anglais, exercices */
+function toolsTile(){
+  const ex=CTX.find(c=>c.sw.id==="excel");if(!ex||ex.sw.disponible!==true)return"";
+  const T=[[`excel/${TRAD_ID}/`,"⇄","Traduire une formule","Collez une formule anglaise (VLOOKUP, IF…) : elle est traduite en français, séparateurs compris."]];
+  if((ex.fonctions||[]).length)T.push(["excel/fonctions-francais-anglais/","Aa","Fonctions en français et en anglais",`Les ${ex.fonctions.length} fonctions Excel les plus utilisées dans les deux langues.`]);
+  if((ex.exercices||[]).length)T.push(["excel/exercices/","✎","Exercices Excel interactifs","Tapez la formule, le site corrige aussitôt."]);
+  return`<section class="otile" aria-labelledby="outils-t"><h2 class="lbl" id="outils-t">Outils gratuits</h2><div class="ogrid">${T.map(([h,i,t,d])=>`<a class="ocard" href="${h}"><span class="oi" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="og" aria-hidden="true">→</span></a>`).join("")}</div></section>`;}
 function rootHome(racine=false){
   /* racine : copie de l'accueil publiée à l'adresse principale du compte, pour que Google y lise le nom et l'icône du site */
   const ROOT=new URL(SITE.url).origin+"/",home=racine?ROOT:SITE.url;
@@ -217,6 +224,7 @@ ${softs}
     </div></section>
     <div id="feats">
     ${modTile("",null)}
+    ${toolsTile()}
     ${feat}
     ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}

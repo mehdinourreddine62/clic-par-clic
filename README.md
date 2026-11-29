@@ -255,3 +255,5 @@ Les fichiers sont produits par des scripts Python, à relancer après une modifi
 - `python3 outils/modele_candidatures.py` → `src/modeles/suivi-candidatures-stage.xlsx` (openpyxl) : tableau `Candidatures`, liste déroulante, mise en forme conditionnelle, nom `DelaiRelance` (Bilan!B12), formules écrites en anglais.
 - `python3 outils/apercus_modeles.py` → images d'aperçu (LibreOffice pour le Word et le PowerPoint ; feuille dessinée en HTML avec un exemple pour l'Excel).
 Les modèles sont vides, avec des consignes en gris (choix du propriétaire).
+
+Accueil général : sous la tuile des modèles, une section « Outils gratuits » (fonction `toolsTile` de build.mjs) relie le traducteur de formules, la page des fonctions en français et en anglais et les exercices Excel. Pour un nouvel outil, ajoute-le dans cette fonction.

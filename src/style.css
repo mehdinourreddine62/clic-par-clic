@@ -983,3 +983,14 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .mt-img img:first-child{transform:rotate(-3deg)}
 @media (max-width:640px){.mtile{flex-direction:column;align-items:stretch;padding:18px}.mt-img{justify-content:center}.mt-img img{width:130px;height:98px}}
 .mshots figure:only-child{max-width:420px}
+
+/* ---------- tuile « Outils gratuits » de l'accueil ---------- */
+.otile{margin:22px 0 6px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ocard{display:flex;align-items:flex-start;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none}
+.ocard:hover{border-color:var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.ocard .oi{flex:none;width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:1.15rem}
+.ocard>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:4px}
+.ocard b{font-size:1.02rem}
+.ocard small{color:var(--muted);font-size:.9rem;line-height:1.45}
+.ocard .og{color:var(--accent);align-self:center}
