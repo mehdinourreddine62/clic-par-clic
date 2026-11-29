@@ -1,0 +1,200 @@
+{
+ "id": "correcteur-orthographique",
+ "titre": "Correcteur orthographique et grammatical",
+ "niveau": 1,
+ "resume": "Corriger les fautes soulignées, ajouter un mot au dictionnaire et vérifier la langue.",
+ "motsCles": "word correcteur orthographe grammaire éditeur faute soulignée rouge bleu ajouter au dictionnaire langue de vérification français",
+ "syntaxe": "Révision › Éditeur · Révision › Langue",
+ "titreSeo": "Correcteur d'orthographe Word : l'Éditeur et la langue",
+ "arguments": [
+  [
+   "Soulignement rouge",
+   "Orthographe : mot inconnu du dictionnaire"
+  ],
+  [
+   "Soulignement bleu",
+   "Grammaire, accord ou style"
+  ],
+  [
+   "Langue de vérification",
+   "Doit être Français (France) pour que la correction soit juste"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Bilan du stage"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce stage m'a permis de découvrir la gestion d'un événement de bout en bout, de la commande des suports au bilan.",
+     "ins": [
+      {
+       "t": "fmt",
+       "id": "f1",
+       "mot": "suports",
+       "faute": true
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "txt": "Les resultats ont dépassé les objectifs fixés par mon tuteur.",
+     "ins": [
+      {
+       "t": "fmt",
+       "id": "f2",
+       "mot": "resultats",
+       "faute": true
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "txt": "J'ai aussi utilisé Canva et Hootsuite pour programmer les publications.",
+     "ins": [
+      {
+       "t": "fmt",
+       "id": "f3",
+       "mot": "Hootsuite",
+       "faute": true
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "t": "Word souligne en rouge ondulé les mots qu'il ne reconnaît pas : ici trois mots."
+  },
+  {
+   "at": "p1",
+   "tab": "Révision",
+   "btn": "Éditeur",
+   "ctx": {
+    "items": [
+     "supports",
+     "sports",
+     "Ignorer une fois",
+     "Ajouter au dictionnaire"
+    ],
+    "hot": 0
+   },
+   "texte": {
+    "p1": "Ce stage m'a permis de découvrir la gestion d'un événement de bout en bout, de la commande des supports au bilan."
+   },
+   "insSuppr": "f1",
+   "t": "Révision › Éditeur passe les fautes en revue : choisissez « supports » parmi les suggestions."
+  },
+  {
+   "at": "p2",
+   "tab": "Révision",
+   "btn": "Éditeur",
+   "ctx": {
+    "items": [
+     "résultats",
+     "Ignorer une fois",
+     "Ajouter au dictionnaire"
+    ],
+    "hot": 0
+   },
+   "texte": {
+    "p2": "Les résultats ont dépassé les objectifs fixés par mon tuteur."
+   },
+   "insSuppr": "f2",
+   "t": "Faute suivante : « résultats », avec l'accent."
+  },
+  {
+   "at": "p3",
+   "tab": "Révision",
+   "btn": "Éditeur",
+   "ctx": {
+    "items": [
+     "Hoot suite",
+     "Ignorer une fois",
+     "Ajouter au dictionnaire"
+    ],
+    "hot": 2
+   },
+   "insSuppr": "f3",
+   "t": "« Hootsuite » est un nom juste, inconnu de Word : Ajouter au dictionnaire, il ne sera plus souligné."
+  },
+  {
+   "at": "p1",
+   "tab": "Révision",
+   "btn": "Langue",
+   "ctx": {
+    "items": [
+     "Définir la langue de vérification…",
+     "Préférences linguistiques"
+    ],
+    "hot": 0
+   },
+   "dialog": {
+    "titre": "Langue",
+    "lignes": [
+     [
+      "Langue de vérification",
+      "Français (France)"
+     ],
+     [
+      "Ne pas vérifier l'orthographe ni la grammaire",
+      "Non"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true
+   },
+   "t": "Tout un passage souligné ? Révision › Langue : vérifiez qu'il est bien en Français (France)."
+  }
+ ],
+ "guide": {
+  "question": "Comment corriger les fautes d'orthographe dans Word ?",
+  "intro": "Word souligne en rouge les mots inconnus et en bleu les problèmes de grammaire. Faites un clic droit sur un mot souligné pour choisir une correction, ou lancez Révision › Éditeur (F7) pour passer toutes les fautes en revue. Si tout un texte est souligné, la langue de vérification est mauvaise : Révision › Langue › Définir la langue de vérification › Français (France).",
+  "exemple": {
+   "titre": "Relire en trois passes",
+   "formule": "F7 (Éditeur) · relecture à voix haute · relecture sur papier ou en PDF",
+   "explication": "Le correcteur ne voit pas tout : « Il a commandé les support » passe parfois. Relisez toujours vous-même."
+  },
+  "erreurs": [
+   [
+    "Tout le texte est souligné en rouge",
+    "La langue est en anglais : sélectionnez tout (Ctrl + A), puis Révision › Langue › Français (France)."
+   ],
+   [
+    "Ajouter un mot mal écrit au dictionnaire",
+    "Il ne sera plus jamais signalé : n'ajoutez que les noms propres et termes techniques sûrs."
+   ],
+   [
+    "Le correcteur ne souligne plus rien",
+    "« Ne pas vérifier l'orthographe » est coché dans Révision › Langue, ou la vérification est désactivée dans Fichier › Options › Vérification."
+   ]
+  ],
+  "faq": [
+   [
+    "Le correcteur de Word suffit-il ?",
+    "Il repère l'essentiel, mais pas tout. Pour un mémoire, faites aussi relire par une autre personne."
+   ],
+   [
+    "Comment ignorer un mot dans tout le document ?",
+    "Clic droit sur le mot › Ignorer tout."
+   ],
+   [
+    "Peut-on écouter le texte pour se relire ?",
+    "Oui : Révision › Lecture à voix haute fait lire le document par Word."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "suivi-des-modifications-et-commentaires",
+  "rechercher-remplacer-word",
+  "exporter-en-pdf"
+ ]
+}

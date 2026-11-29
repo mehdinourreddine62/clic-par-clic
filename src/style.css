@@ -1053,3 +1053,8 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .guide .gx,.gx{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
 .hdemo-wrap h1 em{display:block}
 .hdemo-wrap .htxt p{margin-top:14px}
+.wfs{background:#ffe98a}
+.wsp,.wnb{position:relative}
+.wsp::after,.wnb::after{position:absolute;left:50%;transform:translateX(-50%);color:#2b78d0;pointer-events:none}
+.wsp::after{content:"·";top:-.05em}
+.wnb::after{content:"°";top:-.25em;font-size:.85em}

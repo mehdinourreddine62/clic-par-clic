@@ -39,11 +39,11 @@ function richText(st,b,nn,mot){const t=b.txt||"",L=t.length,op=[...Array(L+1)].m
   (b.ins||[]).forEach(x=>{
     if(x.t==="note")at[insPos(b,x)].push(`<sup class="wref" data-n="${x.id}">${nn.get(x.id)}</sup>`);
     else if(x.t==="cit"){const src=st.sources[x.src];at[insPos(b,x)].push(` <span class="wcit" data-n="${x.id}">${esc(src?src.court:"(source)")}</span>`);}
-    else if(x.t==="fmt"){const c=[x.gras?"wfb":"",x.italique?"wfi":"",x.souligne?"wfu":"",x.faute?"wfaute":""].join(" ");range(x.mot,`<span class="${c}" data-n="${x.id}">`,"</span>");}
+    else if(x.t==="fmt"){const c=[x.gras?"wfb":"",x.italique?"wfi":"",x.souligne?"wfu":"",x.faute?"wfaute":"",x.surligne?"wfs":""].join(" ");range(x.mot,`<span class="${c}" data-n="${x.id}">`,"</span>");}
     else if(x.t==="rempl"){range(x.mot,`<del class="wdel" data-n="${x.id}">`,`</del><ins class="wins">${esc(x.par)}</ins>`);}
     else if(x.t==="com"){range(x.mot,`<span class="wcomh" data-n="${x.id}">`,"</span>");}});
   if(mot)range(mot,'<span class="wselm">',"</span>");
-  let o="";for(let i=0;i<=L;i++){o+=cl[i].join("")+at[i].join("")+op[i].join("");if(i<L)o+=esc(t[i]);}return o;}
+  let o="";for(let i=0;i<=L;i++){o+=cl[i].join("")+at[i].join("")+op[i].join("");if(i<L)o+=st.marques&&t[i]===" "?'<span class="wsp"> </span>':st.marques&&t[i]==="\u00a0"?'<span class="wnb">\u00a0</span>':esc(t[i]);}return o;}
 /* ---------- sections : numéros de page, « Lier au précédent », « À partir de » ---------- */
 function secOf(st,p){let k=0;st.secs.forEach((x,j)=>{if(x.page<=p)k=j;});return k;}
 function secNum(st,k){while(k>0&&st.secs[k].lien!==false)k--;return k===0?!!(st.footer&&st.footer.num):!!st.secs[k].num;}
@@ -123,7 +123,7 @@ function blockHtml(st,b,nm,nn){const C=`class="wb w-${b.s||"normal"} %C%" data-b
   if(b.s==="image")return`<div ${C} style="${b.habillage==="carre"?`float:right;width:${b.largeur||50}%;margin:2px 0 4px 10px`:`text-align:center`}"><div class="wimg" style="width:${b.habillage==="carre"?100:(b.largeur||100)}%">${IMG[b.img]||""}</div></div>`;
   if(b.s==="legende"){const f=figures(st).find(x=>x.id===b.id);return`<p ${C}>Figure ${f?f.n:"?"} : ${esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
   const n=nm.get(b.id);
-  return`<p ${C} style="${look(st,b)}">${n?`<span class="wnum">${n}</span>`:""}${b.ins||st.mot&&st.mot[0]===b.id?richText(st,b,nn,st.mot&&st.mot[0]===b.id?st.mot[1]:null):esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
+  return`<p ${C} style="${look(st,b)}">${n?`<span class="wnum">${n}</span>`:""}${b.ins||st.marques||st.mot&&st.mot[0]===b.id?richText(st,b,nn,st.mot&&st.mot[0]===b.id?st.mot[1]:null):esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
 function renderDoc(st,s,prev){
   const sel=new Set(ls(s.sel)),nm=numMap(st),nn=noteNums(st);
   const pm=prev&&numMap(prev),pn=prev&&noteNums(prev);

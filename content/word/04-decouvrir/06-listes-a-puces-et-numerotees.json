@@ -1,0 +1,228 @@
+{
+ "id": "listes-a-puces-et-numerotees",
+ "titre": "Listes à puces et numérotées",
+ "niveau": 1,
+ "resume": "Créer une liste, passer au niveau inférieur avec Tab et laisser Word numéroter.",
+ "motsCles": "word liste à puces numérotée puce numérotation niveau tab sous-liste retrait recommencer à 1 énumération",
+ "syntaxe": "Accueil › Puces ou Numérotation · Tab : niveau inférieur · Maj + Tab : niveau supérieur",
+ "titreSeo": "Listes à puces et numérotées dans Word : tutoriel",
+ "arguments": [
+  [
+   "Puces",
+   "Pour une énumération sans ordre"
+  ],
+  [
+   "Numérotation",
+   "Pour des étapes dans l'ordre ; les numéros se recalculent seuls"
+  ],
+  [
+   "Tab / Maj + Tab",
+   "Descend ou remonte d'un niveau dans la liste"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Le salon Bureau Expo"
+    },
+    {
+     "id": "p1",
+     "txt": "Pendant le salon, j'ai assuré plusieurs missions :"
+    },
+    {
+     "id": "l1",
+     "txt": "Accueillir les visiteurs sur le stand"
+    },
+    {
+     "id": "l2",
+     "txt": "Recueillir les contacts"
+    },
+    {
+     "id": "l3",
+     "txt": "Sur une tablette, avec un formulaire en ligne"
+    },
+    {
+     "id": "l4",
+     "txt": "Envoyer les remerciements après le salon"
+    },
+    {
+     "id": "p2",
+     "txt": "Le bilan s'est fait en trois étapes :"
+    },
+    {
+     "id": "n1",
+     "txt": "Compter les contacts recueillis"
+    },
+    {
+     "id": "n2",
+     "txt": "Classer les contacts par secteur"
+    },
+    {
+     "id": "n3",
+     "txt": "Présenter les résultats à l'équipe"
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "l1",
+   "t": "Ces lignes énumèrent des missions : une liste à puces les rendra plus lisibles."
+  },
+  {
+   "sel": "l1 l2 l3 l4",
+   "tab": "Accueil",
+   "btn": "Puces",
+   "ctx": {
+    "items": [
+     "●  Puce ronde",
+     "○  Cercle",
+     "■  Carré",
+     "✓  Coche"
+    ],
+    "hot": 0
+   },
+   "texte": {
+    "l1": "● Accueillir les visiteurs sur le stand",
+    "l2": "● Recueillir les contacts",
+    "l3": "● Sur une tablette, avec un formulaire en ligne",
+    "l4": "● Envoyer les remerciements après le salon"
+   },
+   "forme": {
+    "l1": {
+     "retraitG": 0.6
+    },
+    "l2": {
+     "retraitG": 0.6
+    },
+    "l3": {
+     "retraitG": 0.6
+    },
+    "l4": {
+     "retraitG": 0.6
+    }
+   },
+   "t": "Sélectionnez les lignes, puis Accueil › Puces : chaque ligne devient une puce, avec un retrait."
+  },
+  {
+   "at": "l3",
+   "keys": "Tab",
+   "texte": {
+    "l3": "○ Sur une tablette, avec un formulaire en ligne"
+   },
+   "forme": {
+    "l3": {
+     "retraitG": 1.3
+    }
+   },
+   "t": "Cliquez au début de « Sur une tablette » et appuyez sur Tab : la ligne passe au niveau 2. Maj + Tab la fait remonter."
+  },
+  {
+   "sel": "n1 n2 n3",
+   "tab": "Accueil",
+   "btn": "Numérotation",
+   "ctx": {
+    "items": [
+     "1.  2.  3.",
+     "1)  2)  3)",
+     "a)  b)  c)",
+     "I.  II.  III."
+    ],
+    "hot": 0
+   },
+   "texte": {
+    "n1": "1. Compter les contacts recueillis",
+    "n2": "2. Classer les contacts par secteur",
+    "n3": "3. Présenter les résultats à l'équipe"
+   },
+   "forme": {
+    "n1": {
+     "retraitG": 0.6
+    },
+    "n2": {
+     "retraitG": 0.6
+    },
+    "n3": {
+     "retraitG": 0.6
+    }
+   },
+   "t": "Pour des étapes dans l'ordre, Accueil › Numérotation : Word numérote 1, 2, 3."
+  },
+  {
+   "at": "n4",
+   "keys": "Entrée",
+   "add": [
+    {
+     "after": "n3",
+     "block": {
+      "id": "n4",
+      "txt": "4. Archiver le fichier des contacts",
+      "forme": {
+       "retraitG": 0.6
+      }
+     }
+    }
+   ],
+   "t": "À la fin d'un élément, Entrée crée le suivant, déjà numéroté 4."
+  },
+  {
+   "at": "p3",
+   "keys": "Entrée",
+   "add": [
+    {
+     "after": "n4",
+     "block": {
+      "id": "p3",
+      "txt": "Ce bilan a été présenté à l'équipe le 28 juin."
+     }
+    }
+   ],
+   "t": "Entrée sur une ligne vide de la liste la termine : vous revenez au texte normal."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire une liste à puces ou numérotée dans Word ?",
+  "intro": "Sélectionnez les lignes, puis cliquez sur Accueil › Puces (énumération sans ordre) ou Accueil › Numérotation (étapes dans l'ordre). Tab fait descendre une ligne d'un niveau, Maj + Tab la fait remonter. Les numéros se recalculent seuls quand vous ajoutez, déplacez ou supprimez un élément.",
+  "exemple": {
+   "titre": "Les raccourcis des listes",
+   "formule": "Tab : niveau inférieur · Maj + Tab : niveau supérieur · Entrée deux fois : fin de liste",
+   "explication": "Pour une liste qui doit repartir de 1, faites un clic droit sur le premier numéro, puis « Recommencer à 1 »."
+  },
+  "erreurs": [
+   [
+    "Des numéros tapés à la main",
+    "Ils ne se recalculent pas : si vous insérez une étape, il faut tout renuméroter. Utilisez le bouton Numérotation."
+   ],
+   [
+    "La liste continue la numérotation de la précédente",
+    "Clic droit sur le premier numéro › Recommencer à 1."
+   ],
+   [
+    "Les titres du rapport numérotés avec Numérotation",
+    "Pour I. 1) a), utilisez une liste à plusieurs niveaux reliée aux styles de titres."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment changer le symbole des puces ?",
+    "Cliquez sur la flèche du bouton Puces et choisissez un autre symbole, ou « Définir une puce »."
+   ],
+   [
+    "Comment réduire l'espace entre la puce et le texte ?",
+    "Clic droit sur la liste › Ajuster les retraits de liste, puis réduisez la position du texte."
+   ],
+   [
+    "Faut-il un point-virgule à la fin des éléments ?",
+    "L'usage en français : minuscule et point-virgule à la fin de chaque élément, point final au dernier. Restez cohérent dans tout le document."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "numeroter-les-titres",
+  "retraits-et-alineas",
+  "mettre-en-forme-le-texte"
+ ]
+}

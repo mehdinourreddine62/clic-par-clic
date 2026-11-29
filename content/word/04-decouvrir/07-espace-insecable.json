@@ -1,0 +1,130 @@
+{
+ "id": "espace-insecable",
+ "titre": "L'espace insécable",
+ "niveau": 2,
+ "resume": "Empêcher « € », « : » ou « % » de se retrouver seuls en début de ligne.",
+ "motsCles": "word espace insécable ctrl maj espace typographie deux-points point d'interrogation pourcentage euro nombre coupure de ligne °",
+ "syntaxe": "Ctrl + Maj + Espace",
+ "titreSeo": "Espace insécable dans Word : Ctrl + Maj + Espace",
+ "arguments": [
+  [
+   "Espace insécable",
+   "Espace où Word ne coupe jamais la ligne ; elle s'affiche ° avec les marques"
+  ],
+  [
+   "Où la mettre",
+   "Avant : ; ! ? % €, entre les chiffres d'un nombre (12 000), entre un nombre et son unité"
+  ],
+  [
+   "Ctrl + Maj + Espace",
+   "Remplace l'espace normale par une espace insécable"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Budget du salon"
+    },
+    {
+     "id": "p1",
+     "txt": "Le budget du salon atteint 12 000 € pour trois jours : stand, supports et déplacements."
+    },
+    {
+     "id": "p2",
+     "txt": "Avez-vous noté le taux de transformation ? Il atteint 18 % sur les contacts du salon."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "t": "En français, une espace précède « : », « ? », « % » et « € » : si la ligne se coupe là, le signe se retrouve seul."
+  },
+  {
+   "at": "p1",
+   "tab": "Accueil",
+   "btn": "Afficher tout",
+   "marques": true,
+   "t": "Affichez les marques : chaque espace normale apparaît comme un point, où Word peut couper la ligne."
+  },
+  {
+   "at": "p1",
+   "mot": "12 000 €",
+   "keys": "Ctrl + Maj + Espace",
+   "texte": {
+    "p1": "Le budget du salon atteint 12 000 € pour trois jours : stand, supports et déplacements."
+   },
+   "t": "Remplacez les espaces de « 12 000 € » avec Ctrl + Maj + Espace : un petit ° marque l'espace insécable."
+  },
+  {
+   "at": "p1",
+   "mot": "jours :",
+   "keys": "Ctrl + Maj + Espace",
+   "texte": {
+    "p1": "Le budget du salon atteint 12 000 € pour trois jours : stand, supports et déplacements."
+   },
+   "t": "Faites de même avant le deux-points : il restera collé au mot « jours »."
+  },
+  {
+   "at": "p2",
+   "keys": "Ctrl + Maj + Espace",
+   "texte": {
+    "p2": "Avez-vous noté le taux de transformation ? Il atteint 18 % sur les contacts du salon."
+   },
+   "t": "Et avant « ? » et « % » : ces signes ne se retrouveront jamais seuls en début de ligne."
+  },
+  {
+   "at": "p2",
+   "tab": "Accueil",
+   "btn": "Afficher tout",
+   "marques": false,
+   "t": "Masquez les marques : rien ne change à l'écran, mais les mots restent ensemble quand le texte bouge."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire une espace insécable dans Word ?",
+  "intro": "Tapez Ctrl + Maj + Espace à la place d'une espace normale. Word ne coupera jamais la ligne à cet endroit : « 12 000 € », « 18 % » ou « jours : » restent sur la même ligne. Avec Accueil › Afficher tout (¶), l'espace insécable apparaît comme un petit °.",
+  "exemple": {
+   "titre": "Les cas les plus courants",
+   "formule": "12 000 € · 18 % · Bonjour ! · Pourquoi ? · Remarque : · M. Dupont",
+   "explication": "Word ajoute souvent tout seul une espace insécable avant « : ; ! ? » quand la langue est le français : vérifiez avec les marques affichées."
+  },
+  "erreurs": [
+   [
+    "Un « € » ou un « : » seul en début de ligne",
+    "Remplacez l'espace qui le précède par une espace insécable."
+   ],
+   [
+    "Mettre une espace avant le point ou la virgule",
+    "En français, ni le point ni la virgule ne sont précédés d'une espace."
+   ],
+   [
+    "Coller du texte depuis le web",
+    "Les espaces insécables peuvent disparaître : vérifiez les nombres et la ponctuation après le collage."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment remplacer toutes les espaces avant « : » d'un coup ?",
+    "Ctrl + H : Rechercher « ^w: » (espace puis deux-points) n'est pas fiable ; recherchez plutôt « espace + : » et remplacez par « ^s: », ^s étant l'espace insécable."
+   ],
+   [
+    "L'espace insécable existe-t-elle sur Mac ?",
+    "Oui : Option + Maj + Espace dans Word pour Mac."
+   ],
+   [
+    "Et dans PowerPoint ou Excel ?",
+    "Le même raccourci fonctionne dans PowerPoint ; dans Excel, les nombres sont mis en forme par le format de cellule."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mettre-en-forme-le-texte",
+  "supprimer-une-page-blanche",
+  "raccourcis-clavier-word"
+ ]
+}

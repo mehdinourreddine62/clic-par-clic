@@ -1,0 +1,189 @@
+{
+ "id": "inserer-un-graphique-excel",
+ "titre": "Insérer un tableau ou un graphique Excel",
+ "niveau": 2,
+ "resume": "Coller un tableau et un graphique Excel dans Word, liés au classeur ou non.",
+ "motsCles": "word coller graphique excel tableau excel dans word lier les données incorporer options de collage mettre à jour actualiser rapport",
+ "syntaxe": "Ctrl + C dans Excel, puis Accueil › Coller › options de collage dans Word",
+ "titreSeo": "Insérer un graphique ou un tableau Excel dans Word",
+ "arguments": [
+  [
+   "Utiliser les styles de destination",
+   "Le tableau prend la police et les couleurs du document Word"
+  ],
+  [
+   "Lier les données",
+   "Le graphique reste relié au classeur : il suit les changements d'Excel"
+  ],
+  [
+   "Image",
+   "Copie figée, impossible à modifier, mais légère"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Résultats du salon"
+    },
+    {
+     "id": "p1",
+     "txt": "Le tableau ci-dessous résume les contacts recueillis pendant les trois jours."
+    },
+    {
+     "id": "p2",
+     "txt": "Le graphique montre la progression des contacts jour après jour."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "keys": "Ctrl + C",
+   "t": "Dans Excel, sélectionnez le tableau des contacts et copiez-le avec Ctrl + C."
+  },
+  {
+   "at": "tb1",
+   "tab": "Accueil",
+   "btn": "Coller",
+   "ctx": {
+    "items": [
+     "Conserver la mise en forme source",
+     "Utiliser les styles de destination",
+     "Lier et conserver la mise en forme source",
+     "Image",
+     "Conserver uniquement le texte"
+    ],
+    "hot": 1
+   },
+   "add": [
+    {
+     "after": "p1",
+     "block": {
+      "id": "tb1",
+      "s": "tableau",
+      "tstyle": "grille",
+      "lignes": [
+       [
+        "Jour",
+        "Contacts",
+        "Rendez-vous"
+       ],
+       [
+        "Jour 1",
+        "28",
+        "4"
+       ],
+       [
+        "Jour 2",
+        "41",
+        "6"
+       ],
+       [
+        "Jour 3",
+        "51",
+        "9"
+       ],
+       [
+        "Total",
+        "120",
+        "19"
+       ]
+      ]
+     }
+    }
+   ],
+   "t": "Dans Word, Accueil › Coller › Utiliser les styles de destination : le tableau prend la police du rapport."
+  },
+  {
+   "at": "p2",
+   "keys": "Ctrl + C",
+   "t": "Faites de même avec le graphique : sélectionnez-le dans Excel et copiez-le."
+  },
+  {
+   "at": "im1",
+   "tab": "Accueil",
+   "btn": "Coller",
+   "ctx": {
+    "items": [
+     "Thème de destination et incorporer le classeur",
+     "Mise en forme source et incorporer le classeur",
+     "Thème de destination et lier les données",
+     "Mise en forme source et lier les données",
+     "Image"
+    ],
+    "hot": 2
+   },
+   "add": [
+    {
+     "after": "p2",
+     "block": {
+      "id": "im1",
+      "s": "image",
+      "img": "graphique",
+      "largeur": 75
+     }
+    },
+    {
+     "after": "im1",
+     "block": {
+      "id": "lg1",
+      "s": "legende",
+      "txt": "Contacts recueillis par jour"
+     }
+    }
+   ],
+   "t": "Coller › Utiliser le thème de destination et lier les données : le graphique reste relié au fichier Excel."
+  },
+  {
+   "at": "im1",
+   "toast": "Données du graphique actualisées",
+   "t": "Si les chiffres changent dans Excel, clic droit sur le graphique › Actualiser les données : Word suit."
+  }
+ ],
+ "guide": {
+  "question": "Comment insérer un graphique Excel dans Word ?",
+  "intro": "Copiez le graphique ou le tableau dans Excel (Ctrl + C), puis dans Word cliquez sur la flèche de Accueil › Coller. « Utiliser les styles (ou le thème) de destination » adapte l'élément à votre document ; « Lier les données » le garde relié au classeur pour qu'il suive les changements ; « Image » le fige.",
+  "exemple": {
+   "titre": "Que choisir pour un rapport ?",
+   "formule": "Tableau : styles de destination · Graphique : thème de destination et lier les données",
+   "explication": "Gardez le classeur Excel dans le même dossier que le rapport : un graphique lié a besoin de son fichier pour être actualisé."
+  },
+  "erreurs": [
+   [
+    "Le tableau déborde de la page",
+    "Disposition › Ajustement automatique › Ajuster à la fenêtre."
+   ],
+   [
+    "« Impossible de mettre à jour le lien »",
+    "Le classeur a été déplacé ou renommé : Fichier › Informations › Modifier les liens d'accès aux fichiers."
+   ],
+   [
+    "Un graphique flou",
+    "Il a été collé comme image d'écran : recollez-le avec une option qui garde le graphique."
+   ]
+  ],
+  "faq": [
+   [
+    "Lier ou incorporer : quelle différence ?",
+    "Lier garde le lien vers le fichier Excel (les données restent dans Excel) ; incorporer copie tout le classeur dans le document Word, qui devient plus lourd."
+   ],
+   [
+    "Faut-il une légende ?",
+    "Oui : Références › Insérer une légende, pour pouvoir y renvoyer et créer la table des figures."
+   ],
+   [
+    "Et vers PowerPoint ?",
+    "Le principe est le même : voyez la leçon PowerPoint sur les tableaux et graphiques."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "inserer-un-tableau",
+  "legendes-et-table-des-figures",
+  "renvois-automatiques"
+ ]
+}

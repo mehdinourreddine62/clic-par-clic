@@ -10,6 +10,7 @@
    "mettre-en-forme-le-texte",
    "interligne-et-espacement",
    "retraits-et-alineas",
+   "listes-a-puces-et-numerotees",
    "styles-de-titres",
    "modifier-un-style",
    "numeroter-les-titres",
@@ -18,8 +19,10 @@
    "sauts-de-page-et-de-section",
    "supprimer-une-page-blanche",
    "inserer-un-tableau",
+   "inserer-un-graphique-excel",
    "inserer-une-image",
    "legendes-et-table-des-figures",
+   "renvois-automatiques",
    "notes-de-bas-de-page",
    "bibliographie",
    "sommaire-automatique",
@@ -27,6 +30,7 @@
    "numeroter-a-partir-de-la-page-3",
    "en-tetes-et-pieds-de-page",
    "suivi-des-modifications-et-commentaires",
+   "correcteur-orthographique",
    "compter-les-mots",
    "exporter-en-pdf"
   ]

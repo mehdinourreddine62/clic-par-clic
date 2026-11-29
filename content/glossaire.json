@@ -339,7 +339,8 @@
   ],
   "lecons": [
    "word/sommaire-automatique",
-   "word/legendes-et-table-des-figures"
+   "word/legendes-et-table-des-figures",
+   "word/renvois-automatiques"
   ],
   "motsCles": "mettre à jour les champs fond gris"
  },
@@ -375,7 +376,8 @@
   ],
   "lecons": [
    "word/legendes-et-table-des-figures",
-   "word/inserer-une-image"
+   "word/inserer-une-image",
+   "word/renvois-automatiques"
   ],
   "motsCles": "table des figures numérotation figure tableau"
  },

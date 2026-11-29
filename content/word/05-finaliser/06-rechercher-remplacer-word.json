@@ -1,0 +1,191 @@
+{
+ "id": "rechercher-remplacer-word",
+ "titre": "Rechercher et remplacer",
+ "niveau": 1,
+ "resume": "Trouver un mot dans tout le document et le corriger partout d'un coup.",
+ "motsCles": "word rechercher remplacer ctrl f ctrl h remplacer tout mot entier respecter la casse corriger partout volet navigation",
+ "syntaxe": "Ctrl + F : rechercher · Ctrl + H : remplacer",
+ "titreSeo": "Rechercher et remplacer dans Word (Ctrl + H)",
+ "arguments": [
+  [
+   "Ctrl + F",
+   "Ouvre la recherche dans le volet Navigation et surligne les résultats"
+  ],
+  [
+   "Ctrl + H",
+   "Ouvre Rechercher et remplacer ; Remplacer tout corrige toutes les occurrences"
+  ],
+  [
+   "Mot entier, Respecter la casse",
+   "Options du bouton Plus pour éviter les remplacements indésirables"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Le salon"
+    },
+    {
+     "id": "p1",
+     "txt": "En juin, Lumen a participé au salon Bureaux Expo, à Lyon."
+    },
+    {
+     "id": "p2",
+     "txt": "J'ai préparé les supports du stand pour Bureaux Expo."
+    },
+    {
+     "id": "p3",
+     "txt": "Bureaux Expo a réuni 8 500 visiteurs en trois jours."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "t": "Le nom du salon est mal écrit dans tout le rapport : « Bureaux Expo » au lieu de « Bureau Expo »."
+  },
+  {
+   "at": "p1",
+   "keys": "Ctrl + F",
+   "nav": true,
+   "insAjout": [
+    {
+     "bloc": "p1",
+     "t": "fmt",
+     "id": "s1",
+     "mot": "Bureaux Expo",
+     "surligne": true
+    },
+    {
+     "bloc": "p2",
+     "t": "fmt",
+     "id": "s2",
+     "mot": "Bureaux Expo",
+     "surligne": true
+    },
+    {
+     "bloc": "p3",
+     "t": "fmt",
+     "id": "s3",
+     "mot": "Bureaux Expo",
+     "surligne": true
+    }
+   ],
+   "t": "Ctrl + F ouvre la recherche : tapez « Bureaux Expo », Word surligne les 3 résultats."
+  },
+  {
+   "at": "p1",
+   "keys": "Ctrl + H",
+   "dialog": {
+    "titre": "Rechercher et remplacer",
+    "lignes": [
+     [
+      "Rechercher",
+      "Bureaux Expo"
+     ],
+     [
+      "Remplacer par",
+      "Bureau Expo",
+      ""
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Remplacer tout"
+   },
+   "texte": {
+    "p1": "En juin, Lumen a participé au salon Bureau Expo, à Lyon.",
+    "p2": "J'ai préparé les supports du stand pour Bureau Expo.",
+    "p3": "Bureau Expo a réuni 8 500 visiteurs en trois jours."
+   },
+   "insSuppr": "s1 s2 s3",
+   "toast": "Word a effectué 3 remplacements.",
+   "t": "Ctrl + H : tapez le nom correct dans Remplacer par, puis Remplacer tout. Word annonce 3 remplacements."
+  },
+  {
+   "at": "p2",
+   "keys": "Ctrl + H",
+   "dialog": {
+    "titre": "Rechercher et remplacer",
+    "lignes": [
+     [
+      "Rechercher",
+      "stand"
+     ],
+     [
+      "Remplacer par",
+      "espace"
+     ],
+     [
+      "Respecter la casse",
+      "Non"
+     ],
+     [
+      "Mot entier",
+      "Oui",
+      "Non"
+     ]
+    ],
+    "plus": 2,
+    "hot": [
+     3
+    ],
+    "ok": false
+   },
+   "t": "Avant de tout remplacer, cliquez sur Plus et cochez « Mot entier » : « stand » ne touchera pas « standard »."
+  },
+  {
+   "at": "p1",
+   "nav": false,
+   "t": "Fermez la fenêtre et le volet : le rapport est corrigé partout, sans en oublier un seul."
+  }
+ ],
+ "guide": {
+  "question": "Comment rechercher et remplacer un mot dans Word ?",
+  "intro": "Ctrl + H ouvre la fenêtre Rechercher et remplacer : tapez le mot à trouver, puis le mot correct, et cliquez sur Remplacer tout. Pour seulement trouver un mot, Ctrl + F l'affiche dans le volet Navigation et surligne chaque résultat. Le bouton Plus donne des options utiles : Mot entier, Respecter la casse.",
+  "exemple": {
+   "titre": "Corriger un nom partout",
+   "formule": "Ctrl + H › Rechercher : Bureaux Expo › Remplacer par : Bureau Expo › Remplacer tout",
+   "explication": "Faites d'abord Rechercher suivant une ou deux fois pour vérifier ce qui sera remplacé, surtout pour un mot court."
+  },
+  "erreurs": [
+   [
+    "Remplacer tout sur un mot court",
+    "« an » remplacé par « année » change aussi « plan » en « plannée » : cochez Mot entier."
+   ],
+   [
+    "Des majuscules perdues",
+    "Cochez Respecter la casse pour ne remplacer que la forme exacte."
+   ],
+   [
+    "Un remplacement raté",
+    "Ctrl + Z annule tous les remplacements d'un coup."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on remplacer une mise en forme ?",
+    "Oui : Plus › Format, par exemple pour remplacer tout le gras par de l'italique."
+   ],
+   [
+    "Comment supprimer un mot partout ?",
+    "Rechercher le mot, laisser Remplacer par vide, puis Remplacer tout."
+   ],
+   [
+    "Comment remplacer les doubles espaces ?",
+    "Rechercher deux espaces, Remplacer par une seule, et cliquer plusieurs fois sur Remplacer tout jusqu'à 0 remplacement."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "correcteur-orthographique",
+  "suivi-des-modifications-et-commentaires",
+  "raccourcis-clavier-word"
+ ]
+}

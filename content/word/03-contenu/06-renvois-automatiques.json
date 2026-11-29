@@ -1,0 +1,216 @@
+{
+ "id": "renvois-automatiques",
+ "titre": "Renvois automatiques",
+ "niveau": 2,
+ "resume": "Écrire « voir Figure 2 » avec un numéro qui se met à jour tout seul.",
+ "motsCles": "word renvoi voir figure voir page référence croisée légende numéro automatique mettre à jour F9 tableau annexe",
+ "syntaxe": "Références › Renvoi · Ctrl + A puis F9 pour mettre à jour",
+ "titreSeo": "Renvoi automatique dans Word (voir figure, voir page)",
+ "arguments": [
+  [
+   "Renvoi",
+   "Champ qui affiche le numéro d'une figure, d'un tableau, d'un titre ou d'une page"
+  ],
+  [
+   "Insérer un renvoi à",
+   "Étiquette et numéro seulement, légende entière ou numéro de page"
+  ],
+  [
+   "F9",
+   "Met à jour les champs sélectionnés (Ctrl + A pour tout le document)"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Le salon Bureau Expo"
+    },
+    {
+     "id": "p1",
+     "txt": "Le stand mesurait 18 m² et pouvait accueillir quatre visiteurs à la fois."
+    },
+    {
+     "id": "im1",
+     "s": "image",
+     "img": "stand",
+     "largeur": 60
+    },
+    {
+     "id": "lg1",
+     "s": "legende",
+     "txt": "Stand de Lumen au salon Bureau Expo"
+    }
+   ],
+   [
+    {
+     "id": "p2",
+     "txt": "Le nombre de contacts a augmenté chaque jour du salon."
+    },
+    {
+     "id": "im2",
+     "s": "image",
+     "img": "graphique",
+     "largeur": 70
+    },
+    {
+     "id": "lg2",
+     "s": "legende",
+     "txt": "Contacts recueillis par jour"
+    },
+    {
+     "id": "p3",
+     "txt": "Le troisième jour a été le plus fréquenté."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p3",
+   "t": "Pour renvoyer au graphique, n'écrivez pas « Figure 2 » à la main : le numéro changerait sans vous prévenir."
+  },
+  {
+   "at": "p3",
+   "tab": "Références",
+   "btn": "Renvoi",
+   "dialog": {
+    "titre": "Renvoi",
+    "lignes": [
+     [
+      "Catégorie",
+      "Figure"
+     ],
+     [
+      "Insérer un renvoi à",
+      "Étiquette et numéro seulement",
+      "Légende entière"
+     ],
+     [
+      "Pour quelle légende",
+      "Figure 2 : Contacts recueillis par jour",
+      "Figure 1 : Stand de Lumen…"
+     ]
+    ],
+    "hot": [
+     1,
+     2
+    ],
+    "ok": true,
+    "okLabel": "Insérer"
+   },
+   "texte": {
+    "p3": "Le troisième jour a été le plus fréquenté (voir Figure 2)."
+   },
+   "t": "Cliquez après la phrase, Références › Renvoi, choisissez la figure, puis Insérer : « Figure 2 » s'ajoute."
+  },
+  {
+   "at": "lg0",
+   "add": [
+    {
+     "after": "p1",
+     "block": {
+      "id": "im0",
+      "s": "image",
+      "img": "plan",
+      "largeur": 55
+     }
+    },
+    {
+     "after": "im0",
+     "block": {
+      "id": "lg0",
+      "s": "legende",
+      "txt": "Plan du stand"
+     }
+    }
+   ],
+   "t": "Ajoutez une figure plus haut : les légendes se renumérotent, mais le renvoi affiche encore « Figure 2 ».",
+   "voir": "p3"
+  },
+  {
+   "at": "p3",
+   "keys": "Ctrl + A",
+   "texte": {
+    "p3": "Le troisième jour a été le plus fréquenté (voir Figure 3)."
+   },
+   "t": "Ctrl + A puis F9 met à jour tous les champs : le renvoi indique maintenant Figure 3."
+  },
+  {
+   "at": "p3",
+   "tab": "Références",
+   "btn": "Renvoi",
+   "dialog": {
+    "titre": "Renvoi",
+    "lignes": [
+     [
+      "Catégorie",
+      "Figure"
+     ],
+     [
+      "Insérer un renvoi à",
+      "Numéro de page",
+      "Étiquette et numéro seulement"
+     ],
+     [
+      "Pour quelle légende",
+      "Figure 3 : Contacts recueillis par jour"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Insérer"
+   },
+   "texte": {
+    "p3": "Le troisième jour a été le plus fréquenté (voir Figure 3, page 2)."
+   },
+   "t": "Le renvoi peut aussi donner la page : choisissez « Numéro de page » dans la même fenêtre."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire un renvoi automatique dans Word ?",
+  "intro": "Cliquez où placer le renvoi, puis Références › Renvoi (ou Insertion › Renvoi). Choisissez la catégorie (Figure, Tableau, Titre…), ce qu'il faut afficher (le numéro, la légende entière ou le numéro de page) et l'élément visé. Le renvoi est un champ : après des modifications, Ctrl + A puis F9 met tous les numéros à jour.",
+  "exemple": {
+   "titre": "Renvois courants dans un rapport",
+   "formule": "(voir Figure 3) · (voir Tableau 2, page 14) · (voir annexe 1)",
+   "explication": "Les figures et tableaux doivent avoir une légende insérée avec Références › Insérer une légende ; les annexes, un titre en style Titre 1 ou 2."
+  },
+  "erreurs": [
+   [
+    "La figure n'apparaît pas dans la liste du renvoi",
+    "Sa légende a été tapée à la main : supprimez-la et insérez-la avec Références › Insérer une légende."
+   ],
+   [
+    "« Erreur ! Source du renvoi introuvable »",
+    "La légende visée a été supprimée : insérez un nouveau renvoi vers la bonne figure."
+   ],
+   [
+    "Des numéros qui ne suivent pas",
+    "Les champs ne se mettent pas à jour seuls : Ctrl + A puis F9 avant d'exporter en PDF."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on cliquer sur le renvoi pour aller à la figure ?",
+    "Oui : cochez « Insérer en tant que lien hypertexte », puis Ctrl + clic sur le renvoi."
+   ],
+   [
+    "Comment renvoyer vers une partie du rapport ?",
+    "Catégorie « Titre » : le renvoi peut afficher le texte du titre, son numéro ou sa page."
+   ],
+   [
+    "Le PDF garde-t-il les renvois ?",
+    "Il garde le texte à jour au moment de l'export ; mettez à jour les champs juste avant."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "legendes-et-table-des-figures",
+  "inserer-une-image",
+  "sommaire-automatique"
+ ]
+}
