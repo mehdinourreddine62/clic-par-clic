@@ -148,7 +148,7 @@ ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=
     ${PARCOURS.length?`<section class="routes" id="routes"><h2>Parcours guidés</h2><div class="rgrid">
 ${PARCOURS.map(p=>`<a class="route" href="parcours/${p.id}/" data-ids="${p.lecons.join(" ")}" style="--k:var(--${p.couleur})"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${PICO}</svg></span><span><b>${esc(p.titre)}</b><small>${esc(p.pour)}</small></span></span><span class="rd">${esc(p.resume)}</span><span class="rf"><span class="rn">${p.items.length} leçons</span><span class="tp"><i></i></span></span></a>`).join("\n")}
 </div></section>`:""}
-    ${(()=>{const M=fs.existsSync("content/modeles.json")?readJson("content/modeles.json").filter(m=>m.logiciel===sw.id):[];return M.map(m=>`<a class="xhub" href="../modeles/${m.id}/"><span class="xlk-i" aria-hidden="true">⤓</span><span><small>Modèle gratuit à télécharger</small><b>${esc(m.titre)}</b></span><span aria-hidden="true">→</span></a>`).join("");})()}
+    ${modTile("../",sw.id)}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule anglaise en français (et inversement)</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="fonctions-francais-anglais/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Traduction</small><b>Les fonctions ${esc(sw.nom)} en français et en anglais</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(EXOS[sw.id]||[]).length?`<a class="xhub" href="exercices/"><span class="xlk-i" aria-hidden="true">✎</span><span><small>Exercices interactifs</small><b>S'entraîner : tapez la formule, le site corrige</b></span><span aria-hidden="true">→</span></a>`:""}
@@ -171,6 +171,14 @@ ${sections}
 /* ---------- accueil général ---------- */
 const jsonld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,"\\u003c")}</script>\n`;
 function qList(){return fs.existsSync("content/questions.json")?readJson("content/questions.json"):[];}
+/* tuile « Modèles à télécharger » : accueil général (tous les modèles) ou accueil d'un logiciel (les siens) */
+function modTile(root,swId){
+  if(!fs.existsSync("content/modeles.json"))return"";
+  const M=readJson("content/modeles.json").filter(m=>!swId||m.logiciel===swId);if(!M.length)return"";
+  const nom=f=>({docx:"Word",xlsx:"Excel",pptx:"PowerPoint"})[f.split(".").pop()];
+  const one=M.length===1,href=one?`${root}modeles/${M[0].id}/`:`${root}modeles/`;
+  const txt=one?`${esc(M[0].resume)}`:`${M.map(m=>esc(m.court||m.titre)+" ("+nom(m.fichier)+")").join(" · ")}. Prêts à remplir, réglés comme dans les leçons.`;
+  return`<a class="mtile" href="${href}"><span class="mt-txt"><small>Gratuit, sans inscription</small><b>${one?`Modèle à télécharger : ${esc((M[0].court||M[0].titre).toLowerCase())}`:"Modèles à télécharger"}</b><span>${txt}</span><span class="mt-go">${one?"Voir le modèle":"Voir les modèles"} <span aria-hidden="true">→</span></span></span><span class="mt-img" aria-hidden="true">${(one?M[0].apercus.slice(0,2).map(a=>a[0]):M.slice(0,3).map(m=>m.apercus[0][0])).map(f=>`<img src="${root}fichiers/modeles/${f}" alt="" width="200" height="150" loading="lazy" decoding="async">`).join("")}</span></a>`;}
 function rootHome(racine=false){
   /* racine : copie de l'accueil publiée à l'adresse principale du compte, pour que Google y lise le nom et l'icône du site */
   const ROOT=new URL(SITE.url).origin+"/",home=racine?ROOT:SITE.url;
@@ -208,9 +216,7 @@ function rootHome(racine=false){
 ${softs}
     </div></section>
     <div id="feats">
-    ${(()=>{if(!fs.existsSync("content/modeles.json"))return"";const M=readJson("content/modeles.json");
-      const nom=f=>({docx:"Word",xlsx:"Excel",pptx:"PowerPoint"})[f.split(".").pop()];
-      return`<a class="mtile" href="modeles/"><span class="mt-txt"><small>Gratuit, sans inscription</small><b>Modèles à télécharger</b><span>${M.map(m=>esc(m.court||m.titre)+" ("+nom(m.fichier)+")").join(" · ")}. Prêts à remplir, réglés comme dans les leçons.</span><span class="mt-go">Voir les modèles <span aria-hidden="true">→</span></span></span><span class="mt-img" aria-hidden="true">${M.slice(0,3).map(m=>`<img src="fichiers/modeles/${m.apercus[0][0]}" alt="" width="200" height="150" loading="lazy" decoding="async">`).join("")}</span></a>`;})()}
+    ${modTile("",null)}
     ${feat}
     ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
