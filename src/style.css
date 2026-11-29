@@ -819,3 +819,11 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .ppn p{font-size:9px;line-height:1.4;margin:8% 0 0;color:#333}
 .pgris{filter:grayscale(1)}
 @media (max-width:640px){.pimpr{flex-direction:column}.pimpr-set{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #d6d6d6;padding:8px;gap:4px;font-size:11px}.pimpr-set label,.pimpr-t,.pimpr-set .pimpr-v:not(.pimpr-c){display:none}.pimpr-go{padding:5px 8px}.ppage{width:min(150px,60%)}.ppage-l{width:min(220px,90%)}}
+/* questions fréquentes */
+.qrep{max-width:72ch;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:8px 0 0;line-height:1.6}
+.qguide{margin-top:18px}
+.qsteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.qsteps li b{display:block}
+.qsteps a{white-space:nowrap}
+.qback{margin-top:22px}
+.qpage .resume{margin-top:20px}

@@ -439,6 +439,51 @@ fs.copyFileSync("src/favicon-48.png","favicon.ico");
 for(const f of new Set(["app.js","home.js","root.js","exercices.js",...CTX.map(c=>c.sw.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
 /* Date de dernière modification de chaque page : empreinte du HTML gardée dans dates.json (fichier généré) */
 const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date().toISOString().slice(0,10),NEWD={};
+/* ---------- questions fréquentes : /questions/<id>/ et /questions/ ---------- */
+const QUESTIONS=fs.existsSync("content/questions.json")?readJson("content/questions.json"):[];
+const findL=k=>{const[s,id]=k.split("/"),x=ALL.find(y=>y.sw.id===s&&y.id===id);if(!x)throw new Error(`questions : leçon « ${k} » introuvable`);return x;};
+const findP=k=>{const[s,id]=k.split("/"),c=CTX.find(c=>c.sw.id===s),p=c&&c.parcours.find(p=>p.id===id);if(!p)throw new Error(`questions : parcours « ${k} » introuvable`);return{sw:c.sw,p};};
+const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",multi:"Excel et Word"};
+function questionPage(q){
+  const url=`${SITE.url}questions/${q.id}/`,desc=cutDesc(q.reponse);
+  const ld={"@context":"https://schema.org","@type":"Article",headline:q.question,description:desc,inLanguage:"fr",url,isAccessibleForFree:true,author:{"@type":"Organization",name:SITE.nom,url:SITE.url},publisher:{"@type":"Organization",name:SITE.nom,url:SITE.url}};
+  const crumbs={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Accueil",item:SITE.url},{"@type":"ListItem",position:2,name:"Questions fréquentes",item:`${SITE.url}questions/`},{"@type":"ListItem",position:3,name:q.question,item:url}]};
+  const link=k=>{const l=findL(k);return`../../${l.sw.id}/${l.id}/`;};
+  const blocs=(q.blocs||[]).map(b=>`<h3>${esc(b.h)}</h3>${b.p?`<p>${esc(b.p)}</p>`:""}${b.etapes?`<ol class="qsteps">${b.etapes.map(([t,x,k])=>`<li><b>${esc(t)}</b>${esc(x)}${k?` <a href="${link(k)}">Voir la leçon animée</a>`:""}</li>`).join("")}</ol>`:""}${b.liste?`<ul>${b.liste.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`).join("\n");
+  const P=q.parcours&&findP(q.parcours);
+  const cards=(q.lecons||[]).map(findL);
+  return head({title:`${q.titreSeo||q.question} | ${SITE.nom}`,desc,url,root:"../../",ld,extra:`<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g,"\\u003c")}</script>\n`})+`  <main class="qpage">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Questions fréquentes</a><span aria-hidden="true">›</span><span>${esc(SWN[q.logiciel]||"")}</span></nav>
+    <div class="lhead"><div class="meta"><span>Question fréquente · ${esc(SWN[q.logiciel]||"")}</span></div><h1>${esc(q.question)}</h1></div>
+    <p class="qrep"><b>En bref :</b> ${esc(q.reponse)}</p>
+    <section class="guide qguide">
+${blocs}
+${q.conseil?`<h3>Le conseil</h3><p>${esc(q.conseil)}</p>`:""}
+    </section>
+${P?`    <a class="resume" href="../../${P.sw.id}/parcours/${P.p.id}/"><span><small>Tout dans l'ordre : parcours guidé ${esc(P.sw.nom)}</small><b>${esc(P.p.titre)}</b></span><span aria-hidden="true">→</span></a>`:""}
+${cards.length?`    <section class="also"><h2>Les leçons animées</h2><div class="also-l">${cards.map(x=>`<a href="../../${x.sw.id}/${x.id}/"><b>${esc(x.titre)}</b><small>${esc(x.sw.nom)} · ${esc(x.resume)}</small></a>`).join("")}</div></section>`:""}
+    <p class="qback"><a href="../">← Toutes les questions fréquentes</a></p>
+  </main>
+</div>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
+`;}
+function questionsIndex(){
+  const url=`${SITE.url}questions/`;
+  const groups=["word","excel","powerpoint","multi"].map(s=>[s,QUESTIONS.filter(q=>q.logiciel===s)]).filter(([,l])=>l.length);
+  return head({title:`Questions fréquentes sur Word, Excel et PowerPoint | ${SITE.nom}`,desc:cutDesc("Les questions que se posent les étudiants sur Word, Excel et PowerPoint : rapport de stage, page de garde, pourcentages, moyenne, soutenance… Réponse courte et leçons animées."),url,root:"../",ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Questions fréquentes",url,inLanguage:"fr"}})+`  <main class="qpage">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>Questions fréquentes</span></nav>
+    <div class="lhead"><h1>Questions fréquentes</h1><p>Une réponse courte à chaque question, puis les leçons animées pour voir le geste.</p></div>
+${groups.map(([s,l])=>`    <section class="also"><h2>${esc(SWN[s])}</h2><div class="also-l">${l.map(q=>`<a href="${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div></section>`).join("\n")}
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
+`;}
+if(QUESTIONS.length){write("questions/index.html",questionsIndex());urls.push(`${SITE.url}questions/`);
+  QUESTIONS.forEach(q=>{write(`questions/${q.id}/index.html`,questionPage(q));urls.push(`${SITE.url}questions/${q.id}/`);});}
 for(const u of urls){const f=u.slice(SITE.url.length)+"index.html",h=fs.existsSync(f)?crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0,16):"";
   NEWD[u]=DATES[u]&&DATES[u].h===h?DATES[u]:{h,d:today};}
 write("dates.json",JSON.stringify(NEWD,null,0).replace(/},/g,"},\n")+"\n");

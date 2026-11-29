@@ -1,0 +1,28 @@
+[
+ {
+  "id": "mettre-en-page-un-rapport-de-stage-word",
+  "logiciel": "word",
+  "question": "Comment mettre en page un rapport de stage sur Word ?",
+  "titreSeo": "Mettre en page un rapport de stage sur Word : la méthode",
+  "reponse": "Commencez par les réglages qui touchent tout le document (marges, styles de titres), écrivez, puis terminez par ce qui se calcule tout seul (sommaire, numéros de page, bibliographie) et l'export en PDF. Dans cet ordre, rien n'est à refaire à la fin.",
+  "blocs": [
+   {"h": "Avant d'écrire : les réglages de base", "etapes": [
+     ["Les marges", "Mise en page › Marges : 2,5 cm sur chaque côté est un réglage courant. Suivez en priorité les consignes de votre établissement.", "word/marges-et-orientation"],
+     ["La police et l'interligne", "Une police lisible (Aptos, Calibri, Arial ou Times New Roman), en 11 ou 12 points, avec un interligne de 1,15 à 1,5 et un texte justifié.", "word/mettre-en-forme-le-texte"],
+     ["Les styles de titres", "Appliquez Titre 1 aux parties et Titre 2 aux sous-parties, puis modifiez leur apparence une seule fois : tout le rapport suit.", "word/styles-de-titres"],
+     ["La numérotation des titres", "I. 1) a) ou 1. 1.1. 1.1.1. : une liste à plusieurs niveaux reliée aux styles se met à jour seule.", "word/numeroter-les-titres"]]},
+   {"h": "Pendant la rédaction", "etapes": [
+     ["Une page par partie", "Insérez un saut de page avant chaque grande partie, jamais une série de retours à la ligne.", "word/sauts-de-page-et-de-section"],
+     ["Tableaux et images", "Insérez-les depuis l'onglet Insertion, puis ajoutez une légende numérotée à chacun.", "word/legendes-et-table-des-figures"],
+     ["Les sources", "Une note de bas de page pour préciser, une citation reliée à la bibliographie pour chaque source.", "word/bibliographie"]]},
+   {"h": "À la fin : ce que Word calcule pour vous", "etapes": [
+     ["Le sommaire", "Références › Table des matières, juste après la page de garde ; mettez-le à jour avant d'exporter.", "word/sommaire-automatique"],
+     ["Les numéros de page", "Sans numéro sur la page de garde ni sur le sommaire : un saut de section et la liaison au précédent désactivée.", "word/numeroter-a-partir-de-la-page-3"],
+     ["L'en-tête et le pied de page", "Le titre du rapport ou votre nom en haut, le numéro en bas, sur toutes les pages à partir de l'introduction.", "word/en-tetes-et-pieds-de-page"],
+     ["La relecture et le PDF", "Faites relire avec le suivi des modifications, puis envoyez le rapport en PDF pour qu'il s'affiche partout à l'identique.", "word/exporter-en-pdf"]]}
+  ],
+  "conseil": "Gardez une copie de votre rapport sous un nouveau nom avant chaque grosse modification, par exemple « Rapport v3 ». Et exportez en PDF à la fin, jamais avant d'avoir mis à jour le sommaire.",
+  "parcours": "word/rediger-un-rapport",
+  "lecons": ["word/styles-de-titres", "word/sommaire-automatique", "word/numeroter-a-partir-de-la-page-3", "word/exporter-en-pdf"]
+ }
+]
