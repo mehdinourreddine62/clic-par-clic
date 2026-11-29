@@ -232,6 +232,8 @@ Champs d'étape propres à PowerPoint : `at` (id d'un élément ou d'une diaposi
 
 `site.json` peut contenir `"goatcounter": "<code>"`, le code du compte GoatCounter (gratuit, sans cookies, donc sans bandeau de consentement). Chaque page générée charge alors le compteur. Sans ce champ, aucun compteur. Les statistiques se consultent sur `https://<code>.goatcounter.com`.
 
+Traducteur de formules anglais ↔ français (`/excel/traduire-une-formule-anglais-francais/`, fonction `tradPage` de build.mjs, moteur `src/traducteur.js`) : traduit dans le navigateur les noms de fonctions, `,` ↔ `;`, le point décimal, VRAI/FAUX, les valeurs d'erreur (#VALEUR!…), `Sheet1!` ↔ `Feuil1!`, `Table1[…]` ↔ `Tableau1[…]` et ses mots-clés (#En-têtes…), les codes de format de TEXTE (aaaa, jj). Le sens est détecté automatiquement (boutons pour le forcer). Les fonctions viennent de `fonctions.json` (avec lien vers la leçon) et de `content/excel/traduction.json` (fonctions en plus, sans leçon ; un doublon arrête la génération). Les exemples de la page sont traduits au moment de la génération par le même moteur. Compté dans GoatCounter : `traduction-formule` (une fois par visite) et `traduction-copiee`. Lien depuis l'accueil Excel, la page des fonctions en anglais et la ligne « En anglais » des leçons.
+
 Avis sous chaque leçon (`#avis`, `src/app.js`) : « Oui » compte `avis-oui/<page>` ; « Non » compte `avis-non/<page>` puis demande la raison (Trop rapide, Pas clair, Pas ce que je cherchais), comptée `avis-raison-<raison>/<page>`. « Trop rapide » rappelle le bouton de vitesse. La réponse est mémorisée dans le navigateur (`cpc-avis`).
 
 ## Exercices interactifs

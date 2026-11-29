@@ -918,3 +918,30 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 @media (max-width:640px){.sheetwrap{min-height:calc(30px + 32px * var(--rows-m,0))}}
 @media (max-width:480px){.tbtns .tl{display:none}.tbtns .theme{padding:6px 10px}}
 @media (max-width:640px){.crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}.crumbs>*{flex:none}.crumbs>span:last-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}
+
+/* ---------- traducteur de formules ---------- */
+.tbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:6px 0 10px;display:flex;flex-direction:column;gap:8px}
+.tl{font-size:.82rem;font-weight:600;color:var(--muted);margin-top:6px}
+#tsrc{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:1rem/1.45 var(--f-mono)}
+#tsrc:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tres{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#tout{flex:1 1 260px;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font:600 1rem/1.45 var(--f-mono);overflow-wrap:anywhere;white-space:pre-wrap}
+#tcopy:disabled{opacity:.45;cursor:default}
+.tinfo ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.tinfo li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tinfo .tpair{font-family:var(--f-mono)}
+.tinfo a{color:var(--accent)}
+.tinfo .tunk{color:var(--str)}
+.tinfo .tnote{color:var(--muted)}
+.tsub{color:var(--muted);margin:0 0 8px;max-width:72ch;line-height:1.55}
+.tq{font-size:1rem;margin:16px 0 4px}
+.texb{all:unset;cursor:pointer;color:var(--accent);font-family:var(--f-mono);overflow-wrap:anywhere}
+.texb:hover{text-decoration:underline}
+.texb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gtab.tex td:nth-child(1),.gtab.tex td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
+.gtab.tdiff td:nth-child(1){font-family:inherit;white-space:normal}
+@media (max-width:640px){.gtab.tex td:nth-child(3){grid-column:1/-1}.gtab.tex tr,.gtab.tdiff tr{grid-template-columns:1fr}.gtab.tdiff td:nth-child(1){font-weight:600}}
+.trad #tsrc,.trad #tout,.trad .gtab,.trad .tpair,.trad .texb{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.gtab.tdiff td:nth-child(2){color:var(--muted);font-weight:400}
+.gtab.tdiff td:nth-child(3){font-family:var(--f-mono);color:var(--accent);font-weight:600}
+@media (max-width:640px){.gtab.tdiff td:nth-child(3){padding-top:0}}

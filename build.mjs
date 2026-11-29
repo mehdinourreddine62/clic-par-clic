@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import {lessonWorkbook,buildXlsx} from "./src/xlsx.mjs";
 
 const SITE=JSON.parse(fs.readFileSync("site.json","utf8"));
@@ -22,7 +23,8 @@ const ico=c=>`<svg viewBox="0 0 24 24">${c.icone}</svg>`;
 
 /* ---------- lecture du contenu ---------- */
 const SOFTS=readJson("content/logiciels.json");
-const RESERVED=new Set(["assets","fichiers","parcours","index","exercices","fonctions-francais-anglais"]);
+const TRAD_ID="traduire-une-formule-anglais-francais";
+const RESERVED=new Set(["assets","fichiers","parcours","index","exercices","fonctions-francais-anglais",TRAD_ID]);
 function loadSoft(sw){
   const base=`content/${sw.id}`;
   const cats=readJson(`${base}/categories.json`);
@@ -146,6 +148,7 @@ ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=
     ${PARCOURS.length?`<section class="routes" id="routes"><h2>Parcours guidés</h2><div class="rgrid">
 ${PARCOURS.map(p=>`<a class="route" href="parcours/${p.id}/" data-ids="${p.lecons.join(" ")}" style="--k:var(--${p.couleur})"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${PICO}</svg></span><span><b>${esc(p.titre)}</b><small>${esc(p.pour)}</small></span></span><span class="rd">${esc(p.resume)}</span><span class="rf"><span class="rn">${p.items.length} leçons</span><span class="tp"><i></i></span></span></a>`).join("\n")}
 </div></section>`:""}
+    ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule anglaise en français (et inversement)</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="fonctions-francais-anglais/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Traduction</small><b>Les fonctions ${esc(sw.nom)} en français et en anglais</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(EXOS[sw.id]||[]).length?`<a class="xhub" href="exercices/"><span class="xlk-i" aria-hidden="true">✎</span><span><small>Exercices interactifs</small><b>S'entraîner : tapez la formule, le site corrige</b></span><span aria-hidden="true">→</span></a>`:""}
     <div id="tiles">
@@ -267,7 +270,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       <div class="meta"><span class="tag" style="--k:var(--${c.couleur})">${ico(c)}${esc(c.nom)}</span><span>${bars(l.niveau)} ${LV[l.niveau]}</span></div>
       <h1>${esc(l.titre)}</h1>
       <p>${esc(l.resume)}</p>
-      ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a></p>`:""}
+      ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a> · <a href="../${TRAD_ID}/">Traduire une formule</a></p>`:""}
     </div>
     ${isWord?`<div class="win wword${isPpt?" wppt":sw.lecteur==="player-pc.js"?" wpc":""}">
       <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
@@ -368,6 +371,7 @@ function glossaryPage(list,{sw}){
   return head({title,desc,url,root:"../../",ld,noindex:sw.disponible!==true})+`  <main class="glos">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">${esc(sw.nom)}</a><span aria-hidden="true">›</span><span>Fonctions en anglais</span></nav>
     <div class="lhead"><h1>Fonctions ${esc(sw.nom)} : français ↔ anglais</h1><p>Un tutoriel en anglais parle de VLOOKUP ou de IF ? Voici le nom de chaque fonction dans les deux langues. Dans ${esc(sw.nom)} en français, tapez toujours le nom français, avec des ; entre les arguments.</p></div>
+    <a class="xhub" href="../${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule entière, séparateurs compris</b></span><span aria-hidden="true">→</span></a>
     <div class="tools"><input id="gq" type="search" placeholder="Chercher en français ou en anglais : vlookup, somme, countif…" aria-label="Chercher une fonction"></div>
 ${groups.map(g=>`    <section class="gsec"><h2>${esc(g)}</h2><table class="gtab"><thead><tr><th>Français</th><th>Anglais</th><th>À quoi ça sert</th></tr></thead><tbody>
 ${list.filter(f=>f.groupe===g).map(f=>`<tr data-s="${esc(norm(f.fr+" "+f.en+" "+f.desc))}"><td><b>${esc(f.fr)}</b></td><td lang="en">${esc(f.en)}</td><td>${esc(f.desc)}${f.l?` <a href="../${f.l.id}/">Voir la leçon</a>`:""}</td></tr>`).join("\n")}
@@ -378,6 +382,69 @@ ${list.filter(f=>f.groupe===g).map(f=>`<tr data-s="${esc(norm(f.fr+" "+f.en+" "+
 <script src="../../assets/app.js"></script>
 <script>(function(){const q=document.getElementById("gq"),n=s=>s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
 q.addEventListener("input",()=>{const v=n(q.value.trim());let any=0;document.querySelectorAll(".gsec").forEach(sec=>{let k=0;sec.querySelectorAll("tbody tr").forEach(tr=>{const ok=!v||tr.dataset.s.includes(v);tr.hidden=!ok;if(ok)k++;});sec.hidden=!k;any+=k;});document.getElementById("gnone").hidden=!!any;});})();</script>
+</body>
+</html>
+`;}
+/* ---------- traducteur de formules anglais ↔ français ---------- */
+function tradPairs(ctx){
+  const extra=readJson(`content/${ctx.sw.id}/traduction.json`).fonctions;
+  const seen=new Set(),out=[];
+  for(const f of ctx.fonctions){if(!seen.has(f.fr)){seen.add(f.fr);out.push([f.fr,f.en,f.l?f.l.id:null]);}}
+  for(const [fr,en] of extra){if(seen.has(fr))throw new Error(`traduction.json : « ${fr} » est déjà dans fonctions.json`);seen.add(fr);out.push([fr,en,null]);}
+  return out;}
+const TRAD_EX=[
+  ["Chercher un prix","=VLOOKUP(A2,Products!A:C,3,FALSE)"],
+  ["Admis ou non","=IF(B2>=10,\"Pass\",\"Fail\")"],
+  ["Somme selon deux critères","=SUMIFS(C:C,A:A,\"North\",B:B,\">100\")"],
+  ["Recherche avec message","=IFERROR(XLOOKUP(E2,A:A,B:B),\"Not found\")"],
+  ["Prix TTC arrondi","=ROUND(B2*1.2,2)"],
+  ["Date en texte","=TEXT(A2,\"dd/mm/yyyy\")"],
+  ["Compter sur une autre feuille","=COUNTIF(Sheet1!B2:B50,\"Yes\")"],
+  ["INDEX et EQUIV","=INDEX(B2:B20,MATCH(E2,A2:A20,0))"]];
+function tradPage(ctx){const{sw}=ctx;
+  const pairs=tradPairs(ctx);
+  const sb={window:{CPC_TRAD:{pairs}},document:{getElementById:()=>null,querySelectorAll:()=>[]}};
+  vm.runInNewContext(fs.readFileSync("src/traducteur.js","utf8"),sb);
+  const tr=sb.window.cpcTraduire;
+  const ex=TRAD_EX.map(([t,en])=>({t,en,fr:tr(en,"en").out}));
+  const url=`${SITE.url}${sw.id}/${TRAD_ID}/`;
+  const title=`Traduire une formule Excel de l'anglais au français | ${SITE.nom}`;
+  const desc=`Collez une formule Excel en anglais : elle est traduite en français (VLOOKUP → RECHERCHEV, virgules → points-virgules, TRUE → VRAI). Et inversement. Gratuit.`;
+  const faq=[
+    ["Pourquoi Excel affiche #NOM? quand je colle une formule anglaise ?","Excel en français ne reconnaît pas les noms anglais comme VLOOKUP ou IF. Traduisez la formule ici, puis collez la version française."],
+    ["Un classeur créé en anglais s'ouvre-t-il correctement en français ?","Oui. Les formules enregistrées dans un fichier sont traduites automatiquement à l'ouverture. Seul le texte copié depuis un tutoriel, un forum ou une IA doit être traduit."],
+    ["Pourquoi le point-virgule à la place de la virgule ?","En français, la virgule sert déjà de séparateur décimal (1,5). Excel utilise donc le point-virgule pour séparer les arguments d'une fonction."],
+    ["Ma formule est-elle envoyée quelque part ?","Non. La traduction se fait entièrement dans votre navigateur ; rien n'est enregistré ni transmis."]];
+  const ld={"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication",name:"Traducteur de formules Excel anglais ↔ français",url,applicationCategory:"UtilitiesApplication",operatingSystem:"Tous",inLanguage:"fr",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"EUR"},description:desc},
+    {"@type":"FAQPage",mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}]};
+  const diffs=[["Nom des fonctions","VLOOKUP, IF, SUMIFS","RECHERCHEV, SI, SOMME.SI.ENS"],["Séparateur des arguments","virgule  ,","point-virgule  ;"],["Nombre décimal","1.5","1,5"],["Valeurs logiques","TRUE, FALSE","VRAI, FAUX"],["Erreurs","#VALUE!  #NAME?  #NUM!","#VALEUR!  #NOM?  #NOMBRE!"],["Feuille par défaut","Sheet1!A1","Feuil1!A1"],["Format de date de TEXT","\"dd/mm/yyyy\"","\"jj/mm/aaaa\""]];
+  return head({title,desc,url,root:"../../",ld,noindex:sw.disponible!==true})+`  <main class="glos trad">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">${esc(sw.nom)}</a><span aria-hidden="true">›</span><span>Traduire une formule</span></nav>
+    <div class="lhead"><h1>Traduire une formule ${esc(sw.nom)} anglais ↔ français</h1><p>Collez la formule trouvée dans un tutoriel : la version à taper dans votre ${esc(sw.nom)} s'affiche aussitôt.</p></div>
+    <section class="tbox" aria-label="Traducteur">
+      <div class="chips" role="group" aria-label="Sens de la traduction"><button class="chip" type="button" data-sens="en" aria-pressed="true">Anglais → français</button><button class="chip" type="button" data-sens="fr" aria-pressed="false">Français → anglais</button></div>
+      <label class="tl" for="tsrc">Formule à traduire</label>
+      <textarea id="tsrc" rows="3" spellcheck="false" autocomplete="off" placeholder="=VLOOKUP(A2,Products!A:C,3,FALSE)"></textarea>
+      <div class="tl" id="tlab">Formule en français</div>
+      <div class="tres"><output id="tout" for="tsrc" aria-live="polite"></output><button type="button" class="share-btn" id="tcopy" disabled>Copier</button></div>
+      <div id="tinfo" class="tinfo"></div>
+    </section>
+    <section class="gsec"><h2>Exemples courants</h2><p class="tsub">Cliquez sur un exemple pour l'essayer.</p><table class="gtab tex"><thead><tr><th>Anglais</th><th>Français</th><th>Usage</th></tr></thead><tbody>
+${ex.map(e=>`<tr><td lang="en"><button type="button" class="texb" data-ex="${esc(e.en)}">${esc(e.en)}</button></td><td>${esc(e.fr)}</td><td>${esc(e.t)}</td></tr>`).join("\n")}
+</tbody></table></section>
+    <section class="gsec"><h2>Ce qui change d'une langue à l'autre</h2><table class="gtab tdiff"><thead><tr><th>Élément</th><th>Anglais</th><th>Français</th></tr></thead><tbody>
+${diffs.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td lang="en">${esc(b)}</td><td>${esc(c)}</td></tr>`).join("\n")}
+</tbody></table></section>
+    <section class="gsec"><h2>Questions fréquentes</h2>
+${faq.map(([q,a])=>`<h3 class="tq">${esc(q)}</h3><p class="tsub">${esc(a)}</p>`).join("\n")}
+    </section>
+    <a class="xhub" href="../fonctions-francais-anglais/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Liste complète</small><b>Toutes les fonctions ${esc(sw.nom)} en français et en anglais</b></span><span aria-hidden="true">→</span></a>
+  </main>
+</div>
+<script src="../../assets/app.js"></script>
+<script>window.CPC_TRAD=${JSON.stringify({pairs}).replace(/</g,"\\u003c")};</script>
+<script src="../../assets/traducteur.js"></script>
 </body>
 </html>
 `;}
@@ -433,7 +500,8 @@ for(const ctx of CTX){const{sw,lessons,parcours}=ctx;
   const live=sw.disponible===true;
   write(`${sw.id}/index.html`,softHome(ctx));if(live)urls.push(`${SITE.url}${sw.id}/`);
   lessons.forEach((l,i)=>write(`${sw.id}/${l.id}/index.html`,lessonPage(l,i,ctx)));
-  if((ctx.fonctions||[]).length){write(`${sw.id}/fonctions-francais-anglais/index.html`,glossaryPage(ctx.fonctions,ctx));if(live)urls.push(`${SITE.url}${sw.id}/fonctions-francais-anglais/`);}
+  if((ctx.fonctions||[]).length){write(`${sw.id}/fonctions-francais-anglais/index.html`,glossaryPage(ctx.fonctions,ctx));if(live)urls.push(`${SITE.url}${sw.id}/fonctions-francais-anglais/`);
+    write(`${sw.id}/${TRAD_ID}/index.html`,tradPage(ctx));if(live)urls.push(`${SITE.url}${sw.id}/${TRAD_ID}/`);}
   const exos=ctx.exercices||[];
   if(exos.length){write(`${sw.id}/exercices/index.html`,exercisesIndex(exos,ctx));if(live)urls.push(`${SITE.url}${sw.id}/exercices/`);
     exos.forEach((x,i)=>{write(`${sw.id}/${x.id}/index.html`,exercisePage(x,i,exos,ctx));if(live)urls.push(`${SITE.url}${sw.id}/${x.id}/`);});}
@@ -447,7 +515,7 @@ for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-ic
 for(const f of fs.readdirSync("src/og"))fs.copyFileSync(`src/og/${f}`,`assets/${f}`);
 fs.mkdirSync("assets/fonts",{recursive:true});for(const f of fs.readdirSync("src/fonts"))fs.copyFileSync(`src/fonts/${f}`,`assets/fonts/${f}`);
 fs.copyFileSync("src/favicon-48.png","favicon.ico");
-for(const f of new Set(["app.js","home.js","root.js","exercices.js",...CTX.map(c=>c.sw.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
+for(const f of new Set(["app.js","home.js","root.js","exercices.js","traducteur.js",...CTX.map(c=>c.sw.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
 /* Date de dernière modification de chaque page : empreinte du HTML gardée dans dates.json (fichier généré) */
 const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date().toISOString().slice(0,10),NEWD={};
 /* ---------- questions fréquentes : /questions/<id>/ et /questions/ ---------- */
