@@ -1,0 +1,200 @@
+{
+ "id": "interligne-et-espacement",
+ "titre": "Interligne et espacement des paragraphes",
+ "niveau": 1,
+ "resume": "Passer en interligne 1,5 et séparer les paragraphes sans ligne vide.",
+ "motsCles": "word interligne 1,5 espacement paragraphe espace avant après lignes serrées aérer texte rapport mémoire options d'interligne",
+ "syntaxe": "Accueil › Interligne › 1,5 · Options d'interligne › Après : 6 pt",
+ "titreSeo": "Interligne 1,5 et espacement dans Word : tutoriel",
+ "arguments": [
+  [
+   "Interligne",
+   "Espace entre les lignes d'un même paragraphe : 1,0 (simple), 1,15, 1,5 ou 2,0"
+  ],
+  [
+   "Espacement Après",
+   "Blanc ajouté sous chaque paragraphe, en points : 6 pt sépare nettement les paragraphes"
+  ],
+  [
+   "Style Normal",
+   "Le réglage enregistré dans le style s'applique à tout le texte courant"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "p2",
+     "txt": "Il décrit d'abord l'entreprise et son service marketing, puis les missions réalisées, avant de dresser un bilan de l'expérience."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Présentation de l'entreprise"
+    },
+    {
+     "id": "p3",
+     "txt": "Lumen conçoit des luminaires pour les bureaux. L'entreprise compte quarante-cinq salariés et vend dans toute l'Europe."
+    },
+    {
+     "id": "p4",
+     "txt": "Le service marketing réunit quatre personnes, chargées de la communication, du site internet et des salons professionnels."
+    },
+    {
+     "id": "h3",
+     "s": "titre1",
+     "txt": "Missions réalisées"
+    },
+    {
+     "id": "p5",
+     "txt": "J'ai préparé la participation de Lumen au salon Bureau Expo : commande des supports, réservation du stand et planning de l'équipe."
+    }
+   ]
+  ],
+  "styles": {
+   "normal": {
+    "interligne": 1,
+    "apres": 0
+   }
+  }
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "t": "Le texte est en interligne simple, sans espace entre les paragraphes : il est serré et difficile à lire."
+  },
+  {
+   "sel": "h1 p1 p2 h2 p3 p4 h3 p5",
+   "keys": "Ctrl + A",
+   "t": "Sélectionnez tout le texte avec Ctrl + A."
+  },
+  {
+   "sel": "h1 p1 p2 h2 p3 p4 h3 p5",
+   "tab": "Accueil",
+   "btn": "Interligne",
+   "ctx": {
+    "items": [
+     "1,0",
+     "1,15",
+     "1,5",
+     "2,0",
+     "Options d'interligne…"
+    ],
+    "hot": 2
+   },
+   "modifStyle": {
+    "normal": {
+     "interligne": 1.5
+    }
+   },
+   "t": "Accueil › Interligne › 1,5 : les lignes de chaque paragraphe respirent."
+  },
+  {
+   "sel": "h1 p1 p2 h2 p3 p4 h3 p5",
+   "tab": "Accueil",
+   "btn": "Interligne",
+   "ctx": {
+    "items": [
+     "1,0",
+     "1,15",
+     "1,5",
+     "2,0",
+     "Options d'interligne…"
+    ],
+    "hot": 4
+   },
+   "dialog": {
+    "titre": "Paragraphe",
+    "lignes": [
+     [
+      "Espacement avant",
+      "0 pt"
+     ],
+     [
+      "Espacement après",
+      "6 pt",
+      "0 pt"
+     ],
+     [
+      "Interligne",
+      "1,5 ligne"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true
+   },
+   "modifStyle": {
+    "normal": {
+     "apres": 6
+    }
+   },
+   "t": "Options d'interligne… : réglez l'espacement Après à 6 pt, puis OK. Les paragraphes se séparent sans ligne vide."
+  },
+  {
+   "at": "p1",
+   "tab": "Accueil",
+   "btn": "Normal",
+   "ctx": {
+    "items": [
+     "Mettre à jour Normal pour correspondre à la sélection",
+     "Modifier…"
+    ],
+    "hot": 0
+   },
+   "t": "Clic droit sur le style Normal › Mettre à jour : les nouveaux paragraphes garderont ce réglage."
+  }
+ ],
+ "guide": {
+  "question": "Comment mettre un interligne 1,5 et espacer les paragraphes dans Word ?",
+  "intro": "Sélectionnez le texte (Ctrl + A pour tout), puis Accueil › Interligne › 1,5. Pour séparer les paragraphes sans appuyer deux fois sur Entrée, ouvrez Options d'interligne et réglez l'espacement Après, par exemple 6 pt. Enregistrez ces réglages dans le style Normal pour qu'ils s'appliquent à tout le document.",
+  "exemple": {
+   "titre": "Les réglages courants d'un rapport",
+   "formule": "Interligne 1,5 · Avant 0 pt · Après 6 pt",
+   "explication": "C'est la présentation demandée par la plupart des guides de rapport et de mémoire. Les titres gardent leurs propres espacements, réglés dans leurs styles."
+  },
+  "erreurs": [
+   [
+    "Des lignes vides pour séparer les paragraphes",
+    "Elles se déplacent quand le texte change et créent des pages blanches : utilisez l'espacement Après."
+   ],
+   [
+    "L'interligne ne change que sur un paragraphe",
+    "Le texte n'était pas sélectionné : Ctrl + A sélectionne tout le document."
+   ],
+   [
+    "Le réglage disparaît dans les nouveaux paragraphes",
+    "Il n'est pas enregistré dans le style Normal : clic droit sur Normal › Mettre à jour pour correspondre à la sélection."
+   ]
+  ],
+  "faq": [
+   [
+    "Quelle différence entre 1,5 et « 1,5 ligne » ?",
+    "C'est le même réglage : Word affiche « 1,5 ligne » dans la fenêtre Paragraphe et « 1,5 » dans le menu Interligne."
+   ],
+   [
+    "Pourquoi un espace apparaît-il entre mes lignes de liste ?",
+    "L'espacement Après s'applique aussi aux puces. Dans la fenêtre Paragraphe, cochez « Ne pas ajouter d'espace entre les paragraphes du même style »."
+   ],
+   [
+    "Interligne double pour une copie ?",
+    "Choisissez 2,0 : c'est parfois demandé pour laisser de la place aux corrections."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mettre-en-forme-le-texte",
+  "modifier-un-style",
+  "marges-et-orientation"
+ ]
+}

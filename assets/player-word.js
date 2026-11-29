@@ -1,13 +1,13 @@
 /* Lecteur animé d'une leçon Word : une page de traitement de texte, le ruban, le volet de navigation */
 const W_TABS=["Fichier","Accueil","Insertion","Conception","Mise en page","Références","Révision","Affichage"];
 const W_RIB={
- "Fichier":[["Fichier",["Enregistrer sous","Exporter","Imprimer"]]],
- "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["Police","Taille","G","I","S","Couleur"]],["Paragraphe",["Puces","Numérotation","Liste à plusieurs niveaux","Aligner à gauche","Centrer","Justifier","Interligne","Afficher tout"]],["Styles",["Normal","Titre","Titre 1","Titre 2","Titre 3"]]],
- "Insertion":[["Pages",["Page de garde","Saut de page"]],["Tableaux",["Tableau"]],["Illustrations",["Images","Formes","Graphique"]],["En-tête et pied de page",["En-tête","Pied de page","Numéro de page"]]],
+ "Fichier":[["Fichier",["Informations","Ouvrir","Enregistrer sous","Exporter","Imprimer","Options"]]],
+ "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["Police","Taille","G","I","S","Couleur"]],["Paragraphe",["Puces","Numérotation","Liste à plusieurs niveaux","Aligner à gauche","Centrer","Justifier","Interligne","Afficher tout"]],["Styles",["Normal","Titre","Titre 1","Titre 2","Titre 3"]],["Édition",["Rechercher","Remplacer"]]],
+ "Insertion":[["Pages",["Page de garde","Saut de page"]],["Tableaux",["Tableau"]],["Illustrations",["Images","Formes","Graphique"]],["Liens",["Lien","Renvoi"]],["En-tête et pied de page",["En-tête","Pied de page","Numéro de page"]],["Texte",["Objet"]]],
  "Conception":[["Mise en forme du document",["Thèmes","Couleurs","Polices"]]],
  "Mise en page":[["Mise en page",["Marges","Orientation","Taille","Sauts de page"]]],
- "Références":[["Table des matières",["Table des matières","Mettre à jour la table"]],["Notes de bas de page",["Insérer une note de bas de page"]],["Citations et bibliographie",["Insérer une citation","Gérer les sources","Style","Bibliographie"]],["Légendes",["Insérer une légende","Table des illustrations","Mettre à jour la table"]]],
- "Révision":[["Vérification",["Grammaire et orthographe"]],["Commentaires",["Nouveau commentaire","Supprimer","Afficher les commentaires"]],["Suivi",["Suivi des modifications","Marques simples"]],["Modifications",["Accepter","Refuser","Précédente","Suivante"]]],
+ "Références":[["Table des matières",["Table des matières","Mettre à jour la table"]],["Notes de bas de page",["Insérer une note de bas de page"]],["Citations et bibliographie",["Insérer une citation","Gérer les sources","Style","Bibliographie"]],["Légendes",["Insérer une légende","Table des illustrations","Mettre à jour la table","Renvoi"]]],
+ "Révision":[["Vérification",["Éditeur","Grammaire et orthographe","Statistiques"]],["Langue",["Langue"]],["Commentaires",["Nouveau commentaire","Supprimer","Afficher les commentaires"]],["Suivi",["Suivi des modifications","Marques simples"]],["Modifications",["Accepter","Refuser","Précédente","Suivante"]]],
  "Affichage":[["Affichage",["Page","Lecture"]],["Afficher",["Volet de navigation","Règle"]],["Zoom",["Zoom","Plusieurs pages"]]],
  "Création de tableau":[["Options de style de tableau",["Ligne d'en-tête","Lignes à bandes","Première colonne"]],["Styles de tableau",["Grille du tableau","Grille 4 - Accentuation 1","Grille 5 Foncé - Accentuation 1"]],["Bordures",["Trame de fond","Bordures"]]],
  "Disposition":[["Lignes et colonnes",["Supprimer","Insérer au-dessus","Insérer en dessous","Insérer à gauche","Insérer à droite"]],["Taille de cellule",["Ajustement automatique"]],["Alignement",["Centrer"]],["Données",["Répéter les lignes d'en-tête","Trier"]]],
@@ -100,9 +100,10 @@ function stateAt(i){
 function foot(st,p){const f=st.footer||{},first=f.first&&p===1;return`<span class="wf-l">${first?"":esc(f.txt||"")}</span><span class="wf-n">${showNum(st,p)?pageNo(st,p):""}</span><span class="wf-r"></span>`;}
 function head(st,p){const h=st.header||{},first=st.footer&&st.footer.first&&p===1;return first?"":`<span class="wf-l">${esc(h.txt||"")}</span><span class="wf-r">${esc(h.droite||"")}</span>`;}
 const PX=.95; /* points de Word → pixels de la page affichée */
-function look(st,b){const f={...(st.defs[b.s]||{}),...(b.forme||{})};let r="";
+function look(st,b){const f={...(st.defs[b.s||"normal"]||{}),...(b.forme||{})};let r="";
   if(f.taille)r+=`font-size:${(f.taille*PX).toFixed(1)}px;`;if(f.couleur)r+=`color:${f.couleur};`;if(f.gras)r+="font-weight:700;";if(f.majuscules)r+="text-transform:uppercase;";
-  if(f.italique)r+="font-style:italic;";if(f.align)r+=`text-align:${f.align};`;if(f.interligne)r+=`line-height:${(1.5*f.interligne/1.15).toFixed(2)};`;if(f.police)r+=`font-family:'${f.police}',serif;`;return r;}
+  if(f.italique)r+="font-style:italic;";if(f.align)r+=`text-align:${f.align};`;if(f.interligne)r+=`line-height:${(1.5*f.interligne/1.15).toFixed(2)};`;if(f.police)r+=`font-family:'${f.police}',serif;`;
+  if(f.apres!=null)r+=`margin-bottom:${(f.apres*PX).toFixed(1)}px;`;if(f.avant!=null)r+=`margin-top:${(f.avant*PX).toFixed(1)}px;`;if(f.retrait)r+=`text-indent:${(f.retrait*19).toFixed(0)}px;`;if(f.retraitG)r+=`padding-left:${(f.retraitG*19).toFixed(0)}px;`;return r;}
 function numMap(st){const m=new Map();headings(st).forEach(h=>{if(h.num)m.set(h.id,h.num);});return m;}
 const IMG={
  stand:'<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#dfe6ee"/><rect y="150" width="320" height="50" fill="#b9c3cc"/><rect x="40" y="40" width="240" height="115" fill="#fff" stroke="#9aa7b3"/><rect x="40" y="40" width="240" height="26" fill="#0f4761"/><text x="160" y="59" fill="#fff" font-size="15" font-family="Arial" text-anchor="middle" font-weight="700">LUMEN</text><g stroke="#3a4650" stroke-width="2"><path d="M90 66v30M160 66v22M230 66v30"/></g><g fill="#f2c14e"><path d="M78 96h24l-6 14h-12z"/><path d="M148 88h24l-6 14h-12z"/><path d="M218 96h24l-6 14h-12z"/></g><rect x="110" y="118" width="100" height="37" fill="#cfd8e0"/><circle cx="70" cy="140" r="9" fill="#8a6d5a"/><rect x="62" y="149" width="16" height="30" rx="5" fill="#2f5d8a"/><circle cx="255" cy="138" r="9" fill="#d1a17c"/><rect x="247" y="147" width="16" height="32" rx="5" fill="#a03d3d"/></svg>',

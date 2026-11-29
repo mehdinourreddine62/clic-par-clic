@@ -8,11 +8,13 @@
   "lecons": [
    "ecran-et-ruban-word",
    "mettre-en-forme-le-texte",
+   "interligne-et-espacement",
    "styles-de-titres",
    "modifier-un-style",
    "numeroter-les-titres",
    "marges-et-orientation",
    "sauts-de-page-et-de-section",
+   "supprimer-une-page-blanche",
    "inserer-un-tableau",
    "inserer-une-image",
    "legendes-et-table-des-figures",

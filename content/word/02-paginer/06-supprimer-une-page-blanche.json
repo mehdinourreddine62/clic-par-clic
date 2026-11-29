@@ -1,0 +1,190 @@
+{
+ "id": "supprimer-une-page-blanche",
+ "titre": "Supprimer une page blanche",
+ "niveau": 1,
+ "resume": "Retrouver ce qui crée la page vide et l'effacer en un geste.",
+ "motsCles": "word supprimer page blanche page vide en trop fin du document impossible effacer saut de page marques afficher tout pied de mouche",
+ "syntaxe": "Accueil › Afficher tout (¶), puis Suppr sur le saut ou les ¶ vides",
+ "titreSeo": "Supprimer une page blanche dans Word : la méthode",
+ "arguments": [
+  [
+   "Afficher tout (¶)",
+   "Montre ce qui occupe la page : lignes vides, sauts de page ou de section"
+  ],
+  [
+   "¶ vide",
+   "Une ligne vide ; plusieurs à la suite peuvent pousser le texte sur une nouvelle page"
+  ],
+  [
+   "Saut de page",
+   "Fait commencer la suite sur une page neuve, même s'il n'y a rien après"
+  ]
+ ],
+ "document": {
+  "numerotation": {
+   "1": "I.",
+   "2": "1)",
+   "3": "a)"
+  },
+  "footer": {
+   "num": true,
+   "first": true
+  },
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Rapport de stage"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Assistante marketing · Société Lumen · juin 2026"
+    },
+    {
+     "id": "aut",
+     "s": "sous",
+     "txt": "Léa Martin · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "p2",
+     "txt": "Il décrit d'abord l'entreprise et son service marketing, puis les missions réalisées, avant de dresser un bilan de l'expérience."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Présentation de l'entreprise"
+    },
+    {
+     "id": "p3",
+     "txt": "Lumen conçoit des luminaires pour les bureaux. L'entreprise compte quarante-cinq salariés et vend dans toute l'Europe."
+    },
+    {
+     "id": "p4",
+     "txt": "Le service marketing réunit quatre personnes, chargées de la communication, du site internet et des salons professionnels."
+    }
+   ],
+   [
+    {
+     "id": "h3",
+     "s": "titre1",
+     "txt": "Conclusion"
+    },
+    {
+     "id": "p5",
+     "txt": "Ce stage m'a permis de découvrir la gestion d'un événement de bout en bout, de la commande des supports au bilan."
+    },
+    {
+     "id": "v1",
+     "s": "vide"
+    },
+    {
+     "id": "v2",
+     "s": "vide"
+    },
+    {
+     "id": "sp",
+     "s": "saut",
+     "txt": "Saut de page"
+    }
+   ],
+   [
+    {
+     "id": "v3",
+     "s": "vide"
+    },
+    {
+     "id": "v4",
+     "s": "vide"
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "v3",
+   "t": "Une page blanche s'est glissée après la Conclusion, et elle partira avec le PDF si vous ne la supprimez pas.",
+   "voir": "p5"
+  },
+  {
+   "at": "v3",
+   "tab": "Accueil",
+   "btn": "Afficher tout",
+   "marques": true,
+   "t": "Accueil › Afficher tout (¶) : un saut de page et des lignes vides occupent cette page.",
+   "voir": "sp"
+  },
+  {
+   "sel": "v1 v2 sp v3 v4",
+   "t": "Sélectionnez depuis la fin de la Conclusion jusqu'au dernier ¶ de la page blanche.",
+   "voir": "p5"
+  },
+  {
+   "sel": "v1 v2 sp v3 v4",
+   "keys": "Suppr",
+   "remove": "v1 v2 sp v3 v4",
+   "t": "Appuyez sur Suppr : le saut et les lignes vides s'effacent, et la page blanche disparaît."
+  },
+  {
+   "at": "p5",
+   "tab": "Accueil",
+   "btn": "Afficher tout",
+   "marques": false,
+   "t": "Masquez les marques : le rapport s'arrête bien à la Conclusion, sur la page 3."
+  }
+ ],
+ "guide": {
+  "question": "Comment supprimer une page blanche dans Word ?",
+  "intro": "Une page blanche n'est jamais vraiment vide : elle contient des lignes vides (¶), un saut de page ou un saut de section que Word cache. Affichez-les avec Accueil › Afficher tout (¶), sélectionnez-les, puis appuyez sur Suppr. La page disparaît dès qu'il ne reste plus rien dessus.",
+  "exemple": {
+   "titre": "Les deux gestes",
+   "formule": "Accueil › Afficher tout (¶), puis sélection des ¶ et du saut › Suppr",
+   "explication": "Ctrl + Maj + 8 affiche aussi les marques. Elles ne s'impriment jamais, même quand elles sont visibles à l'écran."
+  },
+  "erreurs": [
+   [
+    "La page blanche suit un tableau en fin de document",
+    "Word garde toujours un ¶ après un tableau. Sélectionnez ce ¶, mettez-le en taille 1 et sans espacement : il tient alors sur la page précédente."
+   ],
+   [
+    "La page vide revient au milieu du document",
+    "C'est souvent un saut de section « Page suivante » : supprimer ce saut peut changer la mise en page de la suite. Vérifiez les numéros de page après."
+   ],
+   [
+    "Des Entrée répétées pour passer à la page suivante",
+    "Elles créent les pages vides de demain : utilisez plutôt un saut de page (Ctrl + Entrée)."
+   ]
+  ],
+  "faq": [
+   [
+    "Pourquoi Retour arrière ne supprime-t-il pas la page ?",
+    "Le curseur est souvent après le saut de page : il efface le ¶ mais pas le saut. Avec les marques affichées, vous voyez exactement quoi sélectionner."
+   ],
+   [
+    "La page blanche apparaît seulement dans le PDF : pourquoi ?",
+    "Un saut de section « Page impaire » ou « Page paire » ajoute une page vide à l'impression. Remplacez-le par un saut « Page suivante »."
+   ],
+   [
+    "Comment voir toutes les pages pour les repérer ?",
+    "Affichage › Plusieurs pages, ou réduisez le zoom en bas à droite : les pages vides sautent aux yeux."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "sauts-de-page-et-de-section",
+  "numeroter-a-partir-de-la-page-3",
+  "exporter-en-pdf"
+ ]
+}

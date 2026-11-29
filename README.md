@@ -175,7 +175,7 @@ Le lecteur `src/player-word.js` affiche des pages. Une leçon Word remplace `gri
 | `spot` | Met en évidence une zone : `onglets`, `ruban`, `doc`, `statut`, `nav`, `groupe:Police`, `onglet:Fichier` |
 | `mot` | Avec `at`, sélectionne un mot ou une expression dans le paragraphe |
 | `insAjout` (suite) | Aussi `{"t": "fmt", "mot": "…", "gras": true}` (`italique`, `souligne`, `faute`), `{"t": "rempl", "mot": "ancien", "par": "nouveau"}` (suivi des modifications), `{"t": "com", "mot": "…", "auteur": "…", "txt": "…"}` (commentaire dans la marge) |
-| `forme` (suite) | Aussi `police`, `align` (`justify`, `center`), `interligne` (1,5 → `1.5`), `italique` |
+| `forme` (suite) | Aussi `police`, `align` (`justify`, `center`), `interligne` (1,5 → `1.5`), `italique`, `apres` et `avant` (espacement en points), `retrait` (première ligne) et `retraitG` (gauche), en centimètres ; mêmes propriétés dans `modifStyle` et `document.styles`, y compris pour `normal` |
 | `accepter`, `suivi` | Accepte toutes les modifications suivies ; état du bouton Suivi des modifications |
 | `ensuite` | Bloc sur lequel la souris clique après le bouton (pinceau, par exemple) |
 | `pdf`, `toast` | Affiche le document comme un PDF ouvert (`document.pdfNom`) ; petite notification |

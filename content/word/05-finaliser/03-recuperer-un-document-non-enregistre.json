@@ -1,0 +1,209 @@
+{
+ "id": "recuperer-un-document-non-enregistre",
+ "titre": "Récupérer un document non enregistré",
+ "niveau": 1,
+ "resume": "Retrouver un rapport perdu après une fermeture de Word, et ne plus rien perdre.",
+ "motsCles": "word récupérer document non enregistré perdu fermé sans enregistrer plantage récupération automatique asd versions précédentes enregistrement automatique onedrive",
+ "syntaxe": "Fichier › Informations › Gérer le document › Récupérer les documents non enregistrés",
+ "titreSeo": "Récupérer un document Word non enregistré",
+ "arguments": [
+  [
+   "Récupération de document",
+   "Volet affiché à la réouverture de Word après un plantage"
+  ],
+  [
+   "Documents non enregistrés",
+   "Copies automatiques (fichiers .asd) gardées quelques jours par Word"
+  ],
+  [
+   "Enregistrement automatique",
+   "Avec OneDrive, chaque modification est enregistrée aussitôt"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Rapport de stage"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Léa Martin · BTS Communication"
+    },
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "p2",
+     "txt": "Il décrit d'abord l'entreprise et son service marketing, puis les missions réalisées, avant de dresser un bilan de l'expérience."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "ttl",
+   "t": "Word s'est fermé avant que vous enregistriez le rapport. Rouvrez Word sans attendre : il a peut-être gardé une copie."
+  },
+  {
+   "at": "ttl",
+   "dialog": {
+    "titre": "Récupération de document",
+    "lignes": [
+     [
+      "Fichier disponible",
+      "Rapport de stage [Version récupérée automatiquement]"
+     ],
+     [
+      "Date",
+      "Aujourd'hui, 14:32"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Ouvrir"
+   },
+   "t": "Si le volet Récupération de document s'affiche, ouvrez la version récupérée automatiquement."
+  },
+  {
+   "at": "ttl",
+   "tab": "Fichier",
+   "btn": "Informations",
+   "ctx": {
+    "items": [
+     "Récupérer les documents non enregistrés",
+     "Supprimer tous les documents non enregistrés"
+    ],
+    "hot": 0
+   },
+   "dialog": {
+    "titre": "Ouvrir",
+    "lignes": [
+     [
+      "Dossier",
+      "UnsavedFiles"
+     ],
+     [
+      "Fichier",
+      "Rapport de stage((Unsaved-3125)).asd"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Ouvrir"
+   },
+   "t": "Sinon : Fichier › Informations › Gérer le document › Récupérer les documents non enregistrés, puis ouvrez le fichier."
+  },
+  {
+   "at": "ttl",
+   "tab": "Fichier",
+   "btn": "Enregistrer sous",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Nom de fichier",
+      "Rapport de stage - Léa Martin",
+      "Rapport de stage((Unsaved-3125))"
+     ],
+     [
+      "Type",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true,
+    "okLabel": "Enregistrer"
+   },
+   "toast": "Rapport de stage - Léa Martin.docx enregistré",
+   "t": "Enregistrez-le aussitôt avec Enregistrer sous : la copie récupérée n'est gardée que quelques jours."
+  },
+  {
+   "at": "ttl",
+   "tab": "Fichier",
+   "btn": "Options",
+   "dialog": {
+    "titre": "Options Word › Enregistrement",
+    "lignes": [
+     [
+      "Enregistrer les informations de récupération automatique toutes les",
+      "5 minutes",
+      "10 minutes"
+     ],
+     [
+      "Conserver la dernière version récupérée si je ferme sans enregistrer",
+      "Oui"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true
+   },
+   "t": "Pour la suite, Fichier › Options › Enregistrement : réglez la récupération automatique sur 5 minutes."
+  },
+  {
+   "at": "ttl",
+   "tab": "Accueil",
+   "toast": "Enregistrement automatique activé · OneDrive",
+   "t": "Le plus sûr : enregistrez le rapport dans OneDrive et activez Enregistrement automatique, en haut à gauche."
+  }
+ ],
+ "guide": {
+  "question": "Comment récupérer un document Word non enregistré ?",
+  "intro": "Rouvrez Word tout de suite : après une fermeture brutale, le volet Récupération de document propose la dernière copie automatique. S'il n'apparaît pas, allez dans Fichier › Informations › Gérer le document › Récupérer les documents non enregistrés. Enregistrez immédiatement le fichier retrouvé, car ces copies sont supprimées au bout de quelques jours.",
+  "exemple": {
+   "titre": "Où Word garde les copies",
+   "formule": "Fichier › Informations › Gérer le document › Récupérer les documents non enregistrés",
+   "explication": "Les copies sont des fichiers .asd dans le dossier UnsavedFiles. Elles reflètent le document à la dernière sauvegarde automatique (toutes les 10 minutes par défaut)."
+  },
+  "erreurs": [
+   [
+    "Attendre ou redémarrer l'ordinateur avant de rouvrir Word",
+    "Les copies temporaires peuvent être nettoyées : rouvrez Word en premier."
+   ],
+   [
+    "Fermer la version récupérée sans l'enregistrer",
+    "Elle est alors perdue : utilisez Enregistrer sous dès qu'elle est ouverte."
+   ],
+   [
+    "Compter seulement sur la récupération automatique",
+    "Elle peut avoir 10 minutes de retard : enregistrez souvent avec Ctrl + S, ou travaillez sur OneDrive."
+   ]
+  ],
+  "faq": [
+   [
+    "J'ai enregistré par-dessus une bonne version : puis-je revenir en arrière ?",
+    "Oui si le fichier est sur OneDrive : Fichier › Informations › Historique des versions. Sur l'ordinateur, essayez clic droit sur le fichier › Propriétés › Versions précédentes."
+   ],
+   [
+    "La récupération ne trouve rien : que faire ?",
+    "Cherchez *.asd et *.wbk dans l'Explorateur, ou les fichiers temporaires commençant par ~ dans le dossier du document."
+   ],
+   [
+    "Comment ne plus jamais perdre un rapport ?",
+    "Enregistrez-le dans OneDrive ou Google Drive, activez Enregistrement automatique, et faites Ctrl + S régulièrement."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "exporter-en-pdf",
+  "suivi-des-modifications-et-commentaires",
+  "ecran-et-ruban-word"
+ ]
+}

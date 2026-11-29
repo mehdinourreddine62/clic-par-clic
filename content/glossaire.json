@@ -284,7 +284,8 @@
    "marques-de-mise-en-forme"
   ],
   "lecons": [
-   "word/sauts-de-page-et-de-section"
+   "word/sauts-de-page-et-de-section",
+   "word/supprimer-une-page-blanche"
   ],
   "motsCles": "Ctrl+Entrée nouvelle page"
  },
@@ -423,6 +424,7 @@
   ],
   "lecons": [
    "word/sauts-de-page-et-de-section",
+   "word/supprimer-une-page-blanche",
    "word/numeroter-a-partir-de-la-page-3"
   ],
   "motsCles": "pied de mouche afficher tout caractères non imprimables"
