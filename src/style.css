@@ -827,3 +827,5 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .qsteps a{white-space:nowrap}
 .qback{margin-top:22px}
 .qpage .resume{margin-top:20px}
+.qall{margin:10px 0 0;font-size:.95rem}
+.guide h2.qh{font-family:var(--f-display);font-weight:600;font-size:1.08rem;letter-spacing:0;margin:22px 0 8px}

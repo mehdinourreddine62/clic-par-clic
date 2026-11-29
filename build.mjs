@@ -164,6 +164,7 @@ ${sections}
 
 /* ---------- accueil général ---------- */
 const jsonld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,"\\u003c")}</script>\n`;
+function qList(){return fs.existsSync("content/questions.json")?readJson("content/questions.json"):[];}
 function rootHome(racine=false){
   /* racine : copie de l'accueil publiée à l'adresse principale du compte, pour que Google y lise le nom et l'icône du site */
   const ROOT=new URL(SITE.url).origin+"/",home=racine?ROOT:SITE.url;
@@ -202,6 +203,8 @@ ${softs}
     </div></section>
     <div id="feats">
     ${feat}
+    ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["word","excel","powerpoint","multi"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
+      return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
     </div>
     <section id="results" hidden><div class="cards">
 ${results}
@@ -440,7 +443,7 @@ for(const f of new Set(["app.js","home.js","root.js","exercices.js",...CTX.map(c
 /* Date de dernière modification de chaque page : empreinte du HTML gardée dans dates.json (fichier généré) */
 const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date().toISOString().slice(0,10),NEWD={};
 /* ---------- questions fréquentes : /questions/<id>/ et /questions/ ---------- */
-const QUESTIONS=fs.existsSync("content/questions.json")?readJson("content/questions.json"):[];
+const QUESTIONS=qList();
 const findL=k=>{const[s,id]=k.split("/"),x=ALL.find(y=>y.sw.id===s&&y.id===id);if(!x)throw new Error(`questions : leçon « ${k} » introuvable`);return x;};
 const findP=k=>{const[s,id]=k.split("/"),c=CTX.find(c=>c.sw.id===s),p=c&&c.parcours.find(p=>p.id===id);if(!p)throw new Error(`questions : parcours « ${k} » introuvable`);return{sw:c.sw,p};};
 const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",multi:"Excel et Word"};
@@ -449,7 +452,7 @@ function questionPage(q){
   const ld={"@context":"https://schema.org","@type":"Article",headline:q.question,description:desc,inLanguage:"fr",url,isAccessibleForFree:true,author:{"@type":"Organization",name:SITE.nom,url:SITE.url},publisher:{"@type":"Organization",name:SITE.nom,url:SITE.url}};
   const crumbs={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Accueil",item:SITE.url},{"@type":"ListItem",position:2,name:"Questions fréquentes",item:`${SITE.url}questions/`},{"@type":"ListItem",position:3,name:q.question,item:url}]};
   const link=k=>{const l=findL(k);return`../../${l.sw.id}/${l.id}/`;};
-  const blocs=(q.blocs||[]).map(b=>`<h3>${esc(b.h)}</h3>${b.p?`<p>${esc(b.p)}</p>`:""}${b.etapes?`<ol class="qsteps">${b.etapes.map(([t,x,k])=>`<li><b>${esc(t)}</b>${esc(x)}${k?` <a href="${link(k)}">Voir la leçon animée</a>`:""}</li>`).join("")}</ol>`:""}${b.liste?`<ul>${b.liste.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`).join("\n");
+  const blocs=(q.blocs||[]).map(b=>`<h2 class="qh">${esc(b.h)}</h2>${b.p?`<p>${esc(b.p)}</p>`:""}${b.etapes?`<ol class="qsteps">${b.etapes.map(([t,x,k])=>`<li><b>${esc(t)}</b>${esc(x)}${k?` <a href="${link(k)}">Voir la leçon animée</a>`:""}</li>`).join("")}</ol>`:""}${b.liste?`<ul>${b.liste.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`).join("\n");
   const P=q.parcours&&findP(q.parcours);
   const cards=(q.lecons||[]).map(findL);
   return head({title:`${q.titreSeo||q.question} | ${SITE.nom}`,desc,url,root:"../../",ld,extra:`<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g,"\\u003c")}</script>\n`})+`  <main class="qpage">
@@ -458,7 +461,7 @@ function questionPage(q){
     <p class="qrep"><b>En bref :</b> ${esc(q.reponse)}</p>
     <section class="guide qguide">
 ${blocs}
-${q.conseil?`<h3>Le conseil</h3><p>${esc(q.conseil)}</p>`:""}
+${q.conseil?`<h2 class="qh">Le conseil</h2><p>${esc(q.conseil)}</p>`:""}
     </section>
 ${P?`    <a class="resume" href="../../${P.sw.id}/parcours/${P.p.id}/"><span><small>Tout dans l'ordre : parcours guidé ${esc(P.sw.nom)}</small><b>${esc(P.p.titre)}</b></span><span aria-hidden="true">→</span></a>`:""}
 ${cards.length?`    <section class="also"><h2>Les leçons animées</h2><div class="also-l">${cards.map(x=>`<a href="../../${x.sw.id}/${x.id}/"><b>${esc(x.titre)}</b><small>${esc(x.sw.nom)} · ${esc(x.resume)}</small></a>`).join("")}</div></section>`:""}

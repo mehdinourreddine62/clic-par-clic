@@ -6,23 +6,596 @@
   "titreSeo": "Mettre en page un rapport de stage sur Word : la méthode",
   "reponse": "Commencez par les réglages qui touchent tout le document (marges, styles de titres), écrivez, puis terminez par ce qui se calcule tout seul (sommaire, numéros de page, bibliographie) et l'export en PDF. Dans cet ordre, rien n'est à refaire à la fin.",
   "blocs": [
-   {"h": "Avant d'écrire : les réglages de base", "etapes": [
-     ["Les marges", "Mise en page › Marges : 2,5 cm sur chaque côté est un réglage courant. Suivez en priorité les consignes de votre établissement.", "word/marges-et-orientation"],
-     ["La police et l'interligne", "Une police lisible (Aptos, Calibri, Arial ou Times New Roman), en 11 ou 12 points, avec un interligne de 1,15 à 1,5 et un texte justifié.", "word/mettre-en-forme-le-texte"],
-     ["Les styles de titres", "Appliquez Titre 1 aux parties et Titre 2 aux sous-parties, puis modifiez leur apparence une seule fois : tout le rapport suit.", "word/styles-de-titres"],
-     ["La numérotation des titres", "I. 1) a) ou 1. 1.1. 1.1.1. : une liste à plusieurs niveaux reliée aux styles se met à jour seule.", "word/numeroter-les-titres"]]},
-   {"h": "Pendant la rédaction", "etapes": [
-     ["Une page par partie", "Insérez un saut de page avant chaque grande partie, jamais une série de retours à la ligne.", "word/sauts-de-page-et-de-section"],
-     ["Tableaux et images", "Insérez-les depuis l'onglet Insertion, puis ajoutez une légende numérotée à chacun.", "word/legendes-et-table-des-figures"],
-     ["Les sources", "Une note de bas de page pour préciser, une citation reliée à la bibliographie pour chaque source.", "word/bibliographie"]]},
-   {"h": "À la fin : ce que Word calcule pour vous", "etapes": [
-     ["Le sommaire", "Références › Table des matières, juste après la page de garde ; mettez-le à jour avant d'exporter.", "word/sommaire-automatique"],
-     ["Les numéros de page", "Sans numéro sur la page de garde ni sur le sommaire : un saut de section et la liaison au précédent désactivée.", "word/numeroter-a-partir-de-la-page-3"],
-     ["L'en-tête et le pied de page", "Le titre du rapport ou votre nom en haut, le numéro en bas, sur toutes les pages à partir de l'introduction.", "word/en-tetes-et-pieds-de-page"],
-     ["La relecture et le PDF", "Faites relire avec le suivi des modifications, puis envoyez le rapport en PDF pour qu'il s'affiche partout à l'identique.", "word/exporter-en-pdf"]]}
+   {
+    "h": "Avant d'écrire : les réglages de base",
+    "etapes": [
+     [
+      "Les marges",
+      "Mise en page › Marges : 2,5 cm sur chaque côté est un réglage courant. Suivez en priorité les consignes de votre établissement.",
+      "word/marges-et-orientation"
+     ],
+     [
+      "La police et l'interligne",
+      "Une police lisible (Aptos, Calibri, Arial ou Times New Roman), en 11 ou 12 points, avec un interligne de 1,15 à 1,5 et un texte justifié.",
+      "word/mettre-en-forme-le-texte"
+     ],
+     [
+      "Les styles de titres",
+      "Appliquez Titre 1 aux parties et Titre 2 aux sous-parties, puis modifiez leur apparence une seule fois : tout le rapport suit.",
+      "word/styles-de-titres"
+     ],
+     [
+      "La numérotation des titres",
+      "I. 1) a) ou 1. 1.1. 1.1.1. : une liste à plusieurs niveaux reliée aux styles se met à jour seule.",
+      "word/numeroter-les-titres"
+     ]
+    ]
+   },
+   {
+    "h": "Pendant la rédaction",
+    "etapes": [
+     [
+      "Une page par partie",
+      "Insérez un saut de page avant chaque grande partie, jamais une série de retours à la ligne.",
+      "word/sauts-de-page-et-de-section"
+     ],
+     [
+      "Tableaux et images",
+      "Insérez-les depuis l'onglet Insertion, puis ajoutez une légende numérotée à chacun.",
+      "word/legendes-et-table-des-figures"
+     ],
+     [
+      "Les sources",
+      "Une note de bas de page pour préciser, une citation reliée à la bibliographie pour chaque source.",
+      "word/bibliographie"
+     ]
+    ]
+   },
+   {
+    "h": "À la fin : ce que Word calcule pour vous",
+    "etapes": [
+     [
+      "Le sommaire",
+      "Références › Table des matières, juste après la page de garde ; mettez-le à jour avant d'exporter.",
+      "word/sommaire-automatique"
+     ],
+     [
+      "Les numéros de page",
+      "Sans numéro sur la page de garde ni sur le sommaire : un saut de section et la liaison au précédent désactivée.",
+      "word/numeroter-a-partir-de-la-page-3"
+     ],
+     [
+      "L'en-tête et le pied de page",
+      "Le titre du rapport ou votre nom en haut, le numéro en bas, sur toutes les pages à partir de l'introduction.",
+      "word/en-tetes-et-pieds-de-page"
+     ],
+     [
+      "La relecture et le PDF",
+      "Faites relire avec le suivi des modifications, puis envoyez le rapport en PDF pour qu'il s'affiche partout à l'identique.",
+      "word/exporter-en-pdf"
+     ]
+    ]
+   }
   ],
   "conseil": "Gardez une copie de votre rapport sous un nouveau nom avant chaque grosse modification, par exemple « Rapport v3 ». Et exportez en PDF à la fin, jamais avant d'avoir mis à jour le sommaire.",
   "parcours": "word/rediger-un-rapport",
-  "lecons": ["word/styles-de-titres", "word/sommaire-automatique", "word/numeroter-a-partir-de-la-page-3", "word/exporter-en-pdf"]
+  "lecons": [
+   "word/styles-de-titres",
+   "word/sommaire-automatique",
+   "word/numeroter-a-partir-de-la-page-3",
+   "word/exporter-en-pdf"
+  ]
+ },
+ {
+  "id": "page-de-garde-word",
+  "logiciel": "word",
+  "question": "Comment faire une page de garde sur Word ?",
+  "titreSeo": "Faire une page de garde sur Word, sans numéro de page",
+  "reponse": "Insertion › Page de garde propose des modèles prêts à remplir. Vous pouvez aussi créer la vôtre sur la première page, puis la séparer du reste par un saut de page et l'exclure de la numérotation.",
+  "blocs": [
+   {
+    "h": "Créer la page de garde",
+    "etapes": [
+     [
+      "Choisir un modèle ou partir de zéro",
+      "Insertion › Page de garde ajoute un modèle en première page ; sinon, écrivez directement sur la première page.",
+      "word/mettre-en-forme-le-texte"
+     ],
+     [
+      "Les informations à faire figurer",
+      "Le titre du rapport, votre nom, votre formation, l'entreprise et le tuteur, l'année ; le logo de l'école ou de l'entreprise si c'est demandé.",
+      null
+     ],
+     [
+      "Centrer le contenu dans la page",
+      "Mise en page › lanceur du groupe Mise en page › onglet Disposition › Alignement vertical : Centré.",
+      null
+     ]
+    ]
+   },
+   {
+    "h": "La séparer du reste du rapport",
+    "etapes": [
+     [
+      "Un saut de page juste après",
+      "Insertion › Saut de page : le sommaire ou l'introduction commence toujours sur une nouvelle page.",
+      "word/sauts-de-page-et-de-section"
+     ],
+     [
+      "Pas de numéro sur la page de garde",
+      "Double-cliquez dans le pied de page et cochez Première page différente : le numéro disparaît de la première page seulement.",
+      "word/numeroter-les-pages"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Restez sobre : un titre lisible, des informations alignées et beaucoup d'espace valent mieux qu'un fond chargé.",
+  "lecons": [
+   "word/numeroter-les-pages",
+   "word/sauts-de-page-et-de-section",
+   "word/numeroter-a-partir-de-la-page-3",
+   "word/mettre-en-forme-le-texte"
+  ],
+  "parcours": "word/rediger-un-rapport"
+ },
+ {
+  "id": "police-et-taille-rapport-de-stage",
+  "logiciel": "word",
+  "question": "Quelle police et quelle taille de texte pour un rapport de stage ou un mémoire ?",
+  "titreSeo": "Police et taille pour un rapport de stage ou un mémoire",
+  "reponse": "Une police sobre et lisible en 11 ou 12 points pour le texte, un interligne de 1,15 à 1,5 et un texte justifié conviennent dans la plupart des cas. Les consignes de votre établissement passent toujours en premier.",
+  "blocs": [
+   {
+    "h": "Les réglages courants",
+    "liste": [
+     "Texte : Aptos, Calibri ou Arial en 11 points, ou Times New Roman en 12 points.",
+     "Titres : 14 à 16 points pour les parties, un peu moins pour les sous-parties.",
+     "Interligne : 1,15 à 1,5 ; espacement de 6 points après chaque paragraphe.",
+     "Alignement : justifié pour le texte, à gauche pour les titres.",
+     "Marges : 2,5 cm de chaque côté."
+    ]
+   },
+   {
+    "h": "Les appliquer une seule fois pour tout le rapport",
+    "etapes": [
+     [
+      "Le style Normal",
+      "Clic droit sur Normal dans la galerie des styles › Modifier : police, taille et interligne pour tout le texte du document.",
+      "word/modifier-un-style"
+     ],
+     [
+      "Les styles de titres",
+      "Même méthode pour Titre 1 et Titre 2 : chaque titre du rapport change d'un coup.",
+      "word/styles-de-titres"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Une seule police pour tout le rapport, deux au maximum : l'une pour le texte, l'autre pour les titres.",
+  "lecons": [
+   "word/modifier-un-style",
+   "word/styles-de-titres",
+   "word/mettre-en-forme-le-texte",
+   "word/marges-et-orientation"
+  ],
+  "parcours": "word/rediger-un-rapport"
+ },
+ {
+  "id": "table-des-matieres-aucune-entree",
+  "logiciel": "word",
+  "question": "Pourquoi ma table des matières affiche « Aucune entrée de table des matières » ?",
+  "titreSeo": "« Aucune entrée de table des matières » dans Word : solution",
+  "reponse": "Word construit la table des matières à partir des styles de titres. Si vos titres ont été mis en gras ou agrandis à la main, sans le style Titre 1 ou Titre 2, Word ne trouve rien. Appliquez les styles, puis mettez la table à jour.",
+  "blocs": [
+   {
+    "h": "Corriger en trois étapes",
+    "etapes": [
+     [
+      "Appliquer les styles de titres",
+      "Cliquez dans chaque titre, puis Accueil › Styles › Titre 1 pour une partie, Titre 2 pour une sous-partie.",
+      "word/styles-de-titres"
+     ],
+     [
+      "Vérifier avec le volet de navigation",
+      "Affichage › Volet de navigation : chaque titre reconnu par Word y apparaît. Un titre absent n'a pas de style de titre.",
+      "word/ecran-et-ruban-word"
+     ],
+     [
+      "Mettre à jour la table",
+      "Clic droit dans la table des matières › Mettre à jour les champs › Mettre à jour toute la table.",
+      "word/sommaire-automatique"
+     ]
+    ]
+   },
+   {
+    "h": "Autres causes possibles",
+    "liste": [
+     "Un style personnel a été créé pour les titres : dans Paragraphe › Niveau hiérarchique, choisissez Niveau 1 ou Niveau 2.",
+     "La table a été insérée avant d'écrire les titres : il suffit de la mettre à jour.",
+     "Les titres sont dans des zones de texte : Word ne les lit pas ; remettez-les dans le texte."
+    ]
+   }
+  ],
+  "conseil": "Mettez la table à jour juste avant chaque impression ou export en PDF : les numéros de page bougent à chaque modification.",
+  "lecons": [
+   "word/styles-de-titres",
+   "word/sommaire-automatique",
+   "word/modifier-un-style"
+  ],
+  "parcours": "word/rediger-un-rapport"
+ },
+ {
+  "id": "pourcentage-d-evolution-excel",
+  "logiciel": "excel",
+  "question": "Comment calculer un pourcentage d'évolution (hausse ou baisse) sur Excel ?",
+  "titreSeo": "Calculer un pourcentage d'évolution sur Excel",
+  "reponse": "Soustrayez l'ancienne valeur de la nouvelle, divisez par l'ancienne, puis appliquez le format Pourcentage : =(B2-A2)/A2. Un résultat positif est une hausse, un résultat négatif une baisse.",
+  "blocs": [
+   {
+    "h": "La formule",
+    "p": "Avec l'ancienne valeur en A2 et la nouvelle en B2 : =(B2-A2)/A2, puis Accueil › Style de pourcentage (%). Exemples : de 200 à 250, +25 % ; de 250 à 200, -20 %."
+   },
+   {
+    "h": "Les erreurs fréquentes",
+    "liste": [
+     "Oublier les parenthèses : =B2-A2/A2 calcule autre chose, car la division passe avant la soustraction.",
+     "Diviser par la nouvelle valeur au lieu de l'ancienne : le pourcentage est faux.",
+     "Lire « points » et « pourcentage » comme la même chose : un taux qui passe de 20 % à 25 % gagne 5 points, soit +25 %.",
+     "Une ancienne valeur égale à 0 donne #DIV/0! : une évolution depuis zéro ne se calcule pas en pourcentage."
+    ]
+   },
+   {
+    "h": "Pour aller plus loin",
+    "etapes": [
+     [
+      "Recopier la formule",
+      "Tirez la poignée de recopie : chaque ligne calcule sa propre évolution.",
+      "excel/pourcentages"
+     ],
+     [
+      "Colorer hausses et baisses",
+      "Une mise en forme conditionnelle affiche les hausses en vert et les baisses en rouge.",
+      "excel/mise-en-forme-conditionnelle"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Une autre écriture donne le même résultat : =B2/A2-1. Choisissez celle que vous retenez le mieux.",
+  "lecons": [
+   "excel/pourcentages",
+   "excel/formats-de-nombre",
+   "excel/mise-en-forme-conditionnelle",
+   "excel/references-absolues"
+  ]
+ },
+ {
+  "id": "moyenne-avec-coefficients-excel",
+  "logiciel": "excel",
+  "question": "Comment calculer sa moyenne avec des coefficients sur Excel ?",
+  "titreSeo": "Calculer une moyenne avec coefficients sur Excel",
+  "reponse": "Multipliez chaque note par son coefficient, additionnez, puis divisez par la somme des coefficients. Dans Excel, une seule formule le fait : =SOMMEPROD(B2:B5;C2:C5)/SOMME(C2:C5).",
+  "blocs": [
+   {
+    "h": "Un exemple",
+    "p": "Notes en B2:B5 : 12, 15, 9 et 14 ; coefficients en C2:C5 : 2, 1, 3 et 2. SOMMEPROD donne 12×2 + 15×1 + 9×3 + 14×2 = 94 ; la somme des coefficients vaut 8 ; la moyenne est 94 / 8 = 11,75. La fonction MOYENNE, qui ignore les coefficients, donnerait 12,5."
+   },
+   {
+    "h": "Les erreurs fréquentes",
+    "liste": [
+     "Diviser par le nombre de notes (4) au lieu de la somme des coefficients (8).",
+     "Utiliser MOYENNE : elle donne le même poids à toutes les notes.",
+     "Des plages de tailles différentes dans SOMMEPROD : Excel affiche #VALEUR!."
+    ]
+   }
+  ],
+  "conseil": "Ajoutez une ligne « note visée » pour voir quelle note il vous faut au prochain devoir : modifiez-la, la moyenne se recalcule aussitôt.",
+  "lecons": [
+   "excel/moyenne-ponderee",
+   "excel/sommeprod",
+   "excel/cas-suivi-de-notes",
+   "excel/somme"
+  ]
+ },
+ {
+  "id": "faire-son-budget-excel",
+  "logiciel": "excel",
+  "question": "Comment faire son budget sur Excel ?",
+  "titreSeo": "Faire son budget étudiant sur Excel, étape par étape",
+  "reponse": "Un tableau de quatre colonnes suffit : le poste, le montant prévu, le montant réel et l'écart. SOMME fait les totaux, une formule simple calcule l'écart, et un graphique en secteurs montre où part l'argent.",
+  "blocs": [
+   {
+    "h": "Construire le tableau",
+    "etapes": [
+     [
+      "Les colonnes",
+      "Poste, Prévu, Réel, Écart ; une ligne par dépense : loyer, courses, transport, loisirs…",
+      "excel/mettre-en-forme"
+     ],
+     [
+      "Les totaux",
+      "=SOMME(B2:B5) sous chaque colonne de montants, ou Alt + = pour l'écrire tout seul.",
+      "excel/somme"
+     ],
+     [
+      "L'écart",
+      "=C2-B2 : un résultat positif signale une dépense supérieure au prévu.",
+      "excel/ecrire-une-formule"
+     ]
+    ]
+   },
+   {
+    "h": "Le rendre lisible",
+    "etapes": [
+     [
+      "Repérer les dépassements",
+      "Mise en forme conditionnelle : les écarts positifs en rouge.",
+      "excel/mise-en-forme-conditionnelle"
+     ],
+     [
+      "Voir la répartition",
+      "Un graphique en secteurs : avec un loyer de 600 € sur 1 200 € de dépenses, la moitié du disque.",
+      "excel/graphique-en-secteurs"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Commencez par un mois réel, tickets et relevés en main : un budget construit sur des estimations est presque toujours trop optimiste.",
+  "lecons": [
+   "excel/cas-budget-etudiant",
+   "excel/somme",
+   "excel/graphique-en-secteurs",
+   "excel/mise-en-forme-conditionnelle"
+  ],
+  "parcours": "excel/debuter"
+ },
+ {
+  "id": "formules-excel-test-entretien",
+  "logiciel": "excel",
+  "question": "Quelles formules Excel connaître pour un test ou un entretien d'embauche ?",
+  "titreSeo": "Formules Excel à connaître pour un test d'entretien",
+  "reponse": "Les tests Excel d'entretien portent presque toujours sur les mêmes bases : SOMME et MOYENNE, SI, NB.SI et SOMME.SI, RECHERCHEV ou RECHERCHEX, les références absolues avec $, puis le tri, les filtres et le tableau croisé dynamique.",
+  "blocs": [
+   {
+    "h": "Les formules incontournables",
+    "etapes": [
+     [
+      "SI",
+      "Afficher un résultat selon une condition : =SI(B2>=10;\"Admis\";\"Ajourné\").",
+      "excel/si"
+     ],
+     [
+      "NB.SI et SOMME.SI",
+      "Compter ou additionner selon un critère : le nombre de ventes d'une région, leur total.",
+      "excel/nb-si"
+     ],
+     [
+      "RECHERCHEV ou RECHERCHEX",
+      "Retrouver une information dans un tableau à partir d'une référence.",
+      "excel/recherchex"
+     ],
+     [
+      "Les références absolues",
+      "Figer une cellule avec $ pour recopier une formule sans erreur : le piège le plus fréquent des tests.",
+      "excel/references-absolues"
+     ]
+    ]
+   },
+   {
+    "h": "Les manipulations souvent demandées",
+    "etapes": [
+     [
+      "Trier et filtrer",
+      "Classer une liste et n'afficher que certaines lignes.",
+      "excel/trier-et-filtrer"
+     ],
+     [
+      "Le tableau croisé dynamique",
+      "Résumer des centaines de lignes en quelques clics : souvent la dernière question du test.",
+      "excel/creer-un-tableau-croise-dynamique"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Entraînez-vous en temps limité : savoir faire ne suffit pas, il faut le faire vite et sans hésiter sur les menus.",
+  "lecons": [
+   "excel/recherchev",
+   "excel/si",
+   "excel/somme-si",
+   "excel/creer-un-tableau-croise-dynamique"
+  ],
+  "parcours": "excel/test-excel-entretien"
+ },
+ {
+  "id": "combien-de-diapositives-soutenance",
+  "logiciel": "powerpoint",
+  "question": "Combien de diapositives pour une soutenance de stage ?",
+  "titreSeo": "Combien de diapositives pour une soutenance de stage ?",
+  "reponse": "Comptez environ une diapositive par minute de présentation : 10 à 15 diapositives pour un oral de 15 minutes, 15 à 20 pour 20 minutes. C'est un repère : une diapositive chargée prend plus de temps qu'une simple image.",
+  "blocs": [
+   {
+    "h": "Le repère selon la durée",
+    "p": "Ces chiffres sont des ordres de grandeur couramment conseillés, à adapter à vos consignes.",
+    "liste": [
+     "10 minutes : 8 à 10 diapositives.",
+     "15 minutes : 10 à 15 diapositives.",
+     "20 minutes : 15 à 20 diapositives.",
+     "Ajoutez la diapositive de titre et celle des remerciements, qui passent vite."
+    ]
+   },
+   {
+    "h": "Vérifier que le compte est bon",
+    "etapes": [
+     [
+      "Chronométrer une répétition",
+      "Le Coach de l'orateur ou le minuteur du mode Présentateur montre si vous tenez le temps.",
+      "powerpoint/coach-de-l-orateur"
+     ],
+     [
+      "Garder des notes",
+      "Les détails vont dans les notes de l'orateur, pas sur les diapositives.",
+      "powerpoint/mode-presentateur"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Si vous dépassez le temps à la répétition, retirez une diapositive plutôt que de parler plus vite.",
+  "lecons": [
+   "powerpoint/coach-de-l-orateur",
+   "powerpoint/mode-presentateur",
+   "powerpoint/ajouter-des-diapositives"
+  ],
+  "parcours": "powerpoint/preparer-sa-soutenance"
+ },
+ {
+  "id": "plan-soutenance-de-stage",
+  "logiciel": "powerpoint",
+  "question": "Quel plan pour une soutenance de stage ?",
+  "titreSeo": "Plan d'une soutenance de stage, diapositive par diapositive",
+  "reponse": "Un plan simple fonctionne presque toujours : titre, sommaire, présentation de l'entreprise, vos missions, les résultats, ce que le stage vous a apporté, puis les remerciements. Environ 10 diapositives pour 15 minutes.",
+  "blocs": [
+   {
+    "h": "Un plan type en 10 diapositives",
+    "liste": [
+     "1. Titre : votre nom, votre formation, l'entreprise, la date.",
+     "2. Sommaire : 3 à 5 parties.",
+     "3. L'entreprise : activité, taille, clients, en chiffres clés.",
+     "4. Le service et votre place : à qui vous rendiez compte, avec qui vous travailliez.",
+     "5 et 6. Vos missions : une diapositive par mission principale.",
+     "7. Les résultats : des chiffres, un graphique, un avant-après.",
+     "8. Les difficultés et comment vous les avez surmontées.",
+     "9. Le bilan : compétences acquises et projet professionnel.",
+     "10. Remerciements et place aux questions."
+    ]
+   },
+   {
+    "h": "Construire la présentation vite",
+    "etapes": [
+     [
+      "Partir du plan du rapport",
+      "Les titres du rapport Word deviennent les diapositives en une seule commande.",
+      "powerpoint/diapositives-depuis-un-plan-word"
+     ],
+     [
+      "Des résultats visuels",
+      "Un graphique copié depuis Excel parle plus qu'une liste de chiffres.",
+      "powerpoint/tableau-et-graphique-powerpoint"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Le jury connaît déjà votre rapport : la soutenance doit montrer ce que vous avez fait et appris, pas le résumer page par page.",
+  "lecons": [
+   "powerpoint/diapositives-depuis-un-plan-word",
+   "powerpoint/smartart-powerpoint",
+   "powerpoint/tableau-et-graphique-powerpoint",
+   "powerpoint/mode-presentateur"
+  ],
+  "parcours": "powerpoint/preparer-sa-soutenance"
+ },
+ {
+  "id": "erreurs-a-eviter-powerpoint",
+  "logiciel": "powerpoint",
+  "question": "Quelles erreurs éviter dans une présentation PowerPoint ?",
+  "titreSeo": "Les erreurs à éviter dans une présentation PowerPoint",
+  "reponse": "Les erreurs les plus fréquentes : trop de texte sur les diapositives, lire ses diapositives, des polices trop petites, des animations dans tous les sens, et dépasser le temps prévu. Chacune se corrige facilement.",
+  "blocs": [
+   {
+    "h": "Les erreurs et leur remède",
+    "etapes": [
+     [
+      "Trop de texte",
+      "Pas plus de cinq ou six lignes, des mots clés plutôt que des phrases ; le reste va dans les notes.",
+      "powerpoint/mise-en-forme-texte-et-puces"
+     ],
+     [
+      "Lire ses diapositives",
+      "Le mode Présentateur affiche vos notes ; le Coach de l'orateur signale quand vous lisez.",
+      "powerpoint/coach-de-l-orateur"
+     ],
+     [
+      "Des polices trop petites",
+      "24 points au minimum pour le texte, sinon le fond de la salle ne lit rien.",
+      "powerpoint/masque-des-diapositives"
+     ],
+     [
+      "Trop d'effets",
+      "Une seule transition discrète pour tout le diaporama ; des animations seulement pour dévoiler une liste.",
+      "powerpoint/animations-powerpoint"
+     ],
+     [
+      "Pas de numéro de diapositive",
+      "Le jury ne peut pas citer la diapositive dont il veut parler pendant les questions.",
+      "powerpoint/numeros-et-pied-de-page-powerpoint"
+     ],
+     [
+      "Pas de solution de secours",
+      "Gardez un PDF de la présentation sur une clé USB et dans vos courriels.",
+      "powerpoint/exporter-en-pdf-powerpoint"
+     ]
+    ]
+   }
+  ],
+  "conseil": "Répétez au moins trois fois à voix haute, la dernière debout et chronométrée.",
+  "lecons": [
+   "powerpoint/mise-en-forme-texte-et-puces",
+   "powerpoint/coach-de-l-orateur",
+   "powerpoint/animations-powerpoint",
+   "powerpoint/exporter-en-pdf-powerpoint"
+  ],
+  "parcours": "powerpoint/preparer-sa-soutenance"
+ },
+ {
+  "id": "tableau-excel-dans-word",
+  "logiciel": "multi",
+  "question": "Comment mettre un tableau Excel dans Word ?",
+  "titreSeo": "Mettre un tableau Excel dans Word : copier ou lier",
+  "reponse": "Sélectionnez le tableau dans Excel, copiez-le avec Ctrl + C, puis collez-le dans Word avec Ctrl + V : il devient un tableau Word modifiable. Pour qu'il se mette à jour quand le fichier Excel change, utilisez plutôt un collage avec liaison.",
+  "blocs": [
+   {
+    "h": "Coller un tableau simple",
+    "etapes": [
+     [
+      "Copier dans Excel",
+      "Sélectionnez les cellules, puis Ctrl + C.",
+      "excel/copier-coller-annuler"
+     ],
+     [
+      "Coller dans Word",
+      "Ctrl + V, puis le bouton Options de collage : Utiliser les styles de destination pour prendre l'apparence du rapport.",
+      "word/inserer-un-tableau"
+     ]
+    ]
+   },
+   {
+    "h": "Coller avec liaison, pour un tableau qui se met à jour",
+    "etapes": [
+     [
+      "Le collage spécial",
+      "Dans Word, Accueil › Coller › Collage spécial › Coller avec liaison › Objet Feuille de calcul Microsoft Excel.",
+      null
+     ],
+     [
+      "La mise à jour",
+      "Clic droit sur le tableau › Mettre à jour la liaison. Le fichier Excel doit rester au même emplacement.",
+      null
+     ]
+    ]
+   },
+   {
+    "h": "Quel collage choisir ?",
+    "liste": [
+     "Un tableau qui ne bougera plus : collage simple, plus léger et plus facile à mettre en forme.",
+     "Des chiffres qui évoluent encore : collage avec liaison.",
+     "Un rendu figé, impossible à modifier par erreur : Options de collage › Image."
+    ]
+   }
+  ],
+  "conseil": "Pour un rapport à rendre, collez sans liaison une fois les chiffres définitifs : le fichier Word restera lisible sur n'importe quel ordinateur.",
+  "lecons": [
+   "word/inserer-un-tableau",
+   "excel/copier-coller-annuler",
+   "excel/mettre-sous-forme-de-tableau",
+   "powerpoint/tableau-et-graphique-powerpoint"
+  ]
  }
 ]

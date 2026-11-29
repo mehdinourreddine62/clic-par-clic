@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculer une moyenne avec coefficients sur Excel</title>
+<meta name="description" content="Multipliez chaque note par son coefficient, additionnez, puis divisez par la somme des coefficients. Dans Excel, une seule formule le fait ">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/questions/moyenne-avec-coefficients-excel/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Calculer une moyenne avec coefficients sur Excel">
+<meta property="og:description" content="Multipliez chaque note par son coefficient, additionnez, puis divisez par la somme des coefficients. Dans Excel, une seule formule le fait ">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/questions/moyenne-avec-coefficients-excel/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Questions fréquentes","item":"https://mehdinourreddine62.github.io/clic-par-clic/questions/"},{"@type":"ListItem","position":3,"name":"Comment calculer sa moyenne avec des coefficients sur Excel ?","item":"https://mehdinourreddine62.github.io/clic-par-clic/questions/moyenne-avec-coefficients-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Comment calculer sa moyenne avec des coefficients sur Excel ?","description":"Multipliez chaque note par son coefficient, additionnez, puis divisez par la somme des coefficients. Dans Excel, une seule formule le fait ","inLanguage":"fr","url":"https://mehdinourreddine62.github.io/clic-par-clic/questions/moyenne-avec-coefficients-excel/","isAccessibleForFree":true,"author":{"@type":"Organization","name":"Clic par clic","url":"https://mehdinourreddine62.github.io/clic-par-clic/"},"publisher":{"@type":"Organization","name":"Clic par clic","url":"https://mehdinourreddine62.github.io/clic-par-clic/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/app.css?v=4a9414cf">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span>Clic par clic</a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button"></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main class="qpage">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Questions fréquentes</a><span aria-hidden="true">›</span><span>Excel</span></nav>
+    <div class="lhead"><div class="meta"><span>Question fréquente · Excel</span></div><h1>Comment calculer sa moyenne avec des coefficients sur Excel ?</h1></div>
+    <p class="qrep"><b>En bref :</b> Multipliez chaque note par son coefficient, additionnez, puis divisez par la somme des coefficients. Dans Excel, une seule formule le fait : =SOMMEPROD(B2:B5;C2:C5)/SOMME(C2:C5).</p>
+    <section class="guide qguide">
+<h2 class="qh">Un exemple</h2><p>Notes en B2:B5 : 12, 15, 9 et 14 ; coefficients en C2:C5 : 2, 1, 3 et 2. SOMMEPROD donne 12×2 + 15×1 + 9×3 + 14×2 = 94 ; la somme des coefficients vaut 8 ; la moyenne est 94 / 8 = 11,75. La fonction MOYENNE, qui ignore les coefficients, donnerait 12,5.</p>
+<h2 class="qh">Les erreurs fréquentes</h2><ul><li>Diviser par le nombre de notes (4) au lieu de la somme des coefficients (8).</li><li>Utiliser MOYENNE : elle donne le même poids à toutes les notes.</li><li>Des plages de tailles différentes dans SOMMEPROD : Excel affiche #VALEUR!.</li></ul>
+<h2 class="qh">Le conseil</h2><p>Ajoutez une ligne « note visée » pour voir quelle note il vous faut au prochain devoir : modifiez-la, la moyenne se recalcule aussitôt.</p>
+    </section>
+
+    <section class="also"><h2>Les leçons animées</h2><div class="also-l"><a href="../../excel/moyenne-ponderee/"><b>Moyenne pondérée</b><small>Excel · Calculer une moyenne avec des coefficients.</small></a><a href="../../excel/sommeprod/"><b>SOMMEPROD</b><small>Excel · Multiplier deux colonnes ligne par ligne, puis tout additionner.</small></a><a href="../../excel/cas-suivi-de-notes/"><b>Cas pratique : suivi de notes</b><small>Excel · Moyennes pondérées, mentions, classement et statistiques d'une classe.</small></a><a href="../../excel/somme/"><b>SOMME</b><small>Excel · Additionner une plage de cellules.</small></a></div></section>
+    <p class="qback"><a href="../">← Toutes les questions fréquentes</a></p>
+  </main>
+</div>
+<script src="../../assets/app.js?v=196b2886"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
+</body>
+</html>
