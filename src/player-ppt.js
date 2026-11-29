@@ -8,7 +8,7 @@ const W_RIB={
  "Création":[["Thèmes",["Office","Facette","Ion"]],["Variantes",["Couleurs","Polices"]],["Personnaliser",["Taille des diapositives","Format de l'arrière-plan","Concepteur"]]],
  "Transitions":[["Transition vers cette diapositive",["Aucune","Fondu","Poussée","Balayer"]],["Minutage",["Durée","Appliquer partout"]]],
  "Animations":[["Animation",["Aucune","Apparaître","Estomper","Entrée brusque"]],["Animation avancée",["Volet Animation"]],["Minutage",["Démarrer","Durée"]]],
- "Diaporama":[["Démarrage du diaporama",["À partir du début","À partir de la diapositive actuelle"]],["Moniteurs",["Utiliser le mode Présentateur"]]],
+ "Diaporama":[["Démarrage du diaporama",["À partir du début","À partir de la diapositive actuelle"]],["Répéter",["Répéter avec le Coach"]],["Moniteurs",["Utiliser le mode Présentateur"]]],
  "Révision":[["Vérification",["Orthographe"]],["Commentaires",["Nouveau commentaire"]]],
  "Affichage":[["Affichages des présentations",["Normal","Trieuse de diapositives","Page de notes"]],["Affichages des masques",["Masque des diapositives"]],["Afficher",["Règle","Quadrillage"]]],
  "Format de l'image":[["Ajuster",["Supprimer l'arrière-plan","Corrections"]],["Styles d'images",["Styles"]],["Taille",["Rogner","Hauteur","Largeur"]]],
@@ -25,7 +25,7 @@ const PH={titre:"Cliquez pour ajouter un titre",sous:"Cliquez pour ajouter un so
 function findSlide(st,id){return st.slides.find(x=>x.id===id);}
 function findEl(st,id){for(const sl of st.slides){const e=(sl.el||[]).find(x=>x.id===id);if(e)return{sl,e};}return null;}
 function stateAt(i){
-  const d=cur.doc,st={slides:clone(d.slides),theme:d.theme||"office",cur:d.cur||(d.slides[0]&&d.slides[0].id),vue:d.vue||"normal",pied:d.pied?clone(d.pied):null,logo:!!d.logo,notesVue:!!d.notesVue,build:0,toast:null,police:d.police||"",couleurs:d.couleurs||"",chrono:""};
+  const d=cur.doc,st={slides:clone(d.slides),theme:d.theme||"office",cur:d.cur||(d.slides[0]&&d.slides[0].id),vue:d.vue||"normal",pied:d.pied?clone(d.pied):null,logo:!!d.logo,notesVue:!!d.notesVue,build:0,toast:null,police:d.police||"",couleurs:d.couleurs||"",chrono:"",impr:"pleine",gris:false,coach:""};
   for(let n=0;n<=i;n++){const s=cur.s[n];
     if(s.theme)st.theme=s.theme;
     {const id=s.at||ls(s.sel)[0],f=id&&findEl(st,id);if(f)st.cur=f.sl.id;else if(id&&findSlide(st,id))st.cur=id;}
@@ -46,6 +46,9 @@ function stateAt(i){
     if(s.police!==undefined)st.police=s.police;
     if(s.couleurs!==undefined)st.couleurs=s.couleurs;
     st.chrono=s.chrono||st.chrono;
+    if(s.impr)st.impr=s.impr;
+    if(s.gris!==undefined)st.gris=!!s.gris;
+    st.coach=s.coach||"";
     st.build=s.build||0;
   }
   if(!findSlide(st,st.cur)&&st.slides[0])st.cur=st.slides[0].id;
@@ -74,6 +77,7 @@ function elHtml(st,e,sel,mini){
   else if(e.k==="image")h=`<div class="pimg${e.cropMode?" pcrop":""}${e.crop?" pcrop-"+e.crop:""}${e.style?" pis-"+e.style:""}">${IMG[e.img]||""}</div>`;
   else if(e.k==="tableau")h=`<table>${(e.lignes||[]).map((r,k)=>`<tr>${r.map(c=>k?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
   else if(e.k==="graph")h=graphSvg(e);
+  else if(e.k==="forme"){S+=`left:${e.x}%;top:${e.y}%;width:${e.w||22}%;height:${e.h||26}%;`;h=`<b>${esc(e.txt||"")}</b>${e.sous?`<small>${esc(e.sous)}</small>`:""}`;}
   else if(e.k==="smart"){const it=e.items||[];h=`<div class="psm${e.multi?" psm-multi":""}">${it.map((x,k)=>`<div class="psm-b psm-${k%4}">${esc(Array.isArray(x)?x[0]:x)}</div>${k<it.length-1?'<i class="psm-a"></i>':""}`).join("")}</div>`;}
   else h=esc(e.txt||"");
   const n=e.par&&e.k==="puces"?0:e.anim;
@@ -85,14 +89,16 @@ function slideHtml(st,sl,o={}){
   const n=st.slides.indexOf(sl)+1,p=st.pied;
   const foot=o.masque?`<div class="pfoot pfm"><span>Pied de page</span><span class="pnum">‹N°›</span></div>`:p&&!(p.saufTitre&&sl.layout==="titre")?`<div class="pfoot"><span>${esc(p.txt||"")}</span><span class="pnum">${p.num?n:""}</span></div>`:"";
   const f=st.police&&FONTS[st.police]?` style="--pfont:${FONTS[st.police]}"`:"";
-  return`<div class="pslide th-${st.theme}${st.couleurs?" pc-"+st.couleurs:""} lay-${sl.layout||"titre-contenu"}${o.cls||""}" data-sl="${sl.id}"${f}><div class="pdeco"></div>${st.logo?`<div class="plogo">${IMG.logo}</div>`:""}${(sl.el||[]).map(e=>elHtml(st,e,o.sel,o.mini)).join("")}${foot}</div>`;
+  return`<div class="pslide th-${st.theme}${st.couleurs?" pc-"+st.couleurs:""} lay-${sl.layout||"titre-contenu"}${o.cls||""}" data-sl="${sl.id}"${f}><div class="pdeco"></div>${st.logo?`<div class="plogo">${IMG.logo}</div>`:""}${(sl.el||[]).map(e=>elHtml(st,e,o.sel,o.mini)).join("")}${sl.guides&&!o.mini?guidesHtml(sl):""}${foot}</div>`;
 }
+function guidesHtml(sl){const f=(sl.el||[]).filter(e=>e.k==="forme");if(!f.length)return"";const y=f[0].y,h=f[0].h||26;
+  return`<i class="pguide ph" style="top:${y}%"></i><i class="pguide ph" style="top:${y+h}%"></i>`;}
 const MASTER={id:"m",layout:"titre-contenu",el:[{id:"m-t",k:"titre",txt:"Modifier le style du titre"},{id:"m-c",k:"puces",items:["Modifier les styles du texte du masque",["Deuxième niveau"]]}]};
 const LAYS=[{id:"m-l1",layout:"titre",el:[{id:"l1-t",k:"titre",txt:"Modifier le style du titre"},{id:"l1-s",k:"sous",txt:"Modifier le style des sous-titres"}]},{id:"m-l2",layout:"titre-contenu",el:[{id:"l2-t",k:"titre",txt:"Modifier le style du titre"},{id:"l2-c",k:"puces",items:["Texte"]}]},{id:"m-l3",layout:"deux",el:[{id:"l3-t",k:"titre",txt:"Modifier le style du titre"},{id:"l3-a",k:"puces",items:["Texte"]},{id:"l3-b",k:"puces",items:["Texte"]}]}];
 function renderDoc(st,s,prev){
   const sel=new Set(ls(s.sel)),cs=findSlide(st,st.cur)||st.slides[0],v=st.vue,nav=$("#wnav"),doc=$("#wdoc");
-  doc.className="wdoc"+(v==="diaporama"||v==="noir"?" pshow":v==="presentateur"?" ppres":v==="pdf"?" wpdf ppdf":"");
-  nav.hidden=v!=="normal"&&v!=="masque";const full=["diaporama","noir","presentateur","pdf"].includes(v),stg=$(".wstage"),rw=$("#ribwrap");rw.style.visibility=full?"hidden":"";stg.style.marginTop="";stg.style.height="";
+  doc.className="wdoc"+(v==="diaporama"||v==="noir"?" pshow":v==="presentateur"?" ppres":v==="pdf"?" wpdf ppdf":v==="impression"?" pimprv":"");
+  nav.hidden=v!=="normal"&&v!=="masque";const full=["diaporama","noir","presentateur","pdf","impression"].includes(v),stg=$(".wstage"),rw=$("#ribwrap");rw.style.visibility=full?"hidden":"";stg.style.marginTop="";stg.style.height="";
   if(full){const h=rw.offsetHeight,b0=stg.offsetHeight;stg.style.marginTop=-h+"px";stg.style.height=b0+h+"px";}
   const sig=(S,sl)=>sl?slideHtml(S,sl,{}):"";
   const N=st.slides.indexOf(cs)+1;
@@ -108,8 +114,17 @@ function renderDoc(st,s,prev){
   }else if(v==="pdf"){
     doc.innerHTML=`<div class="ppdfbar">Soutenance Léa Martin.pdf</div>`+st.slides.map(sl=>`<div class="pmain">${slideHtml(st,sl,{})}</div>`).join("");
     $("#wstatus").innerHTML=`<span>Lecteur PDF</span><span>${st.slides.length} pages</span>`;
+  }else if(v==="impression"){
+    const MISE={pleine:"Diapositives en pleine page",notes:"Pages de notes","3":"Documents : 3 diapositives","6":"Documents : 6 diapositives"};
+    const sl=st.slides,mini=x=>slideHtml(st,x,{mini:true});let page="";
+    if(st.impr==="3")page=sl.slice(0,3).map(x=>`<div class="pp3"><div class="pp3s">${mini(x)}</div><div class="pp3l"><i></i><i></i><i></i><i></i></div></div>`).join("");
+    else if(st.impr==="6")page=`<div class="pp6">${sl.slice(0,6).map(x=>`<div>${mini(x)}</div>`).join("")}</div>`;
+    else if(st.impr==="notes")page=`<div class="ppn">${mini(sl[0])}<p>${esc(sl[0].notes||"")}</p></div>`;
+    else page=`<div class="ppl">${mini(sl[0])}</div>`;
+    doc.innerHTML=`<div class="pimpr"><div class="pimpr-set"><b class="pimpr-t">Imprimer</b><span class="pimpr-go" data-b="impr-go">🖨 Imprimer</span><label>Imprimante</label><span class="pimpr-v">Imprimante du bureau</span><label>Paramètres</label><span class="pimpr-v">Imprimer toutes les diapositives</span><span class="pimpr-v pimpr-c" data-b="impr-mise">${MISE[st.impr]||MISE.pleine}</span><span class="pimpr-v pimpr-c" data-b="impr-couleur">${st.gris?"Nuances de gris":"Couleur"}</span></div><div class="pimpr-prev"><div class="ppage${st.gris?" pgris":""}${st.impr==="pleine"?" ppage-l":""}">${page}</div><small>Page 1 sur ${st.impr==="3"?Math.ceil(sl.length/3):st.impr==="6"?Math.ceil(sl.length/6):sl.length}</small></div></div>`;
+    $("#wstatus").innerHTML=`<span>Aperçu avant impression</span>`;
   }else if(v==="diaporama"||v==="noir"){
-    doc.innerHTML=v==="noir"?`<div class="pnoir"></div>`:`<div class="pmain${prev&&(prev.cur!==st.cur||prev.vue!==v)?" pin":""}">${slideHtml(st,cs,{})}</div>`;
+    doc.innerHTML=(v==="noir"?`<div class="pnoir"></div>`:`<div class="pmain${prev&&(prev.cur!==st.cur||prev.vue!==v)?" pin":""}">${slideHtml(st,cs,{})}</div>`)+(st.coach?`<div class="pcoach" data-pv="coach"><b>Coach de l'orateur</b>${esc(st.coach)}</div>`:"");
     $("#wstatus").innerHTML=`<span>Diaporama · diapositive ${N} sur ${st.slides.length}</span>`;
     const pm=doc.querySelector(".pmain");if(pm)pm.style.width=Math.min(doc.clientWidth,doc.clientHeight*16/9)+"px";
   }else{
@@ -208,7 +223,7 @@ function spotFx(s){document.querySelectorAll(".wspot").forEach(e=>e.classList.re
 function voirFx(s){if(s.voir){const v=$(`[data-b="${s.voir}"]`);if(v)reveal(v);}}
 async function animate(i){
   if(reduce){showStatic(i);if(playing){const run=token;await wait(3200);if(run!==token)return;if(i<cur.s.length-1)animate(i+1);else{playing=false;updatePlay();}}return;}
-  const run=++token,s=cur.s[i],ok=()=>run===token,prev=i>0?stateAt(i-1):null,fin=stateAt(i);
+  const run=++token,s=cur.s[i],ok=()=>run===token,prev=stateAt(i-1),fin=stateAt(i); /* i = 0 : état de départ du document */
   const prevTab=i>0?(cur.s[i-1].tab||"Accueil"):"Accueil",tab=s.tab||"Accueil";
   running=true;idx=i;
   const pd=i>0&&cur.s[i-1].dialog&&!cur.s[i-1].dialog.ok?cur.s[i-1].dialog:null,keep=pd&&s.dialog&&pd.titre===s.dialog.titre;

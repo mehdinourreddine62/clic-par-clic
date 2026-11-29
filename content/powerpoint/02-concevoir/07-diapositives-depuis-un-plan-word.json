@@ -1,0 +1,283 @@
+{
+ "id": "diapositives-depuis-un-plan-word",
+ "titre": "Créer les diapositives à partir d'un plan Word",
+ "niveau": 2,
+ "resume": "Importer les titres d'un rapport Word pour obtenir d'un coup une diapositive par partie.",
+ "motsCles": "powerpoint word plan importer diapositives à partir d'un plan rapport titre 1 titre 2 soutenance convertir word en powerpoint",
+ "syntaxe": "Accueil › Nouvelle diapositive › Diapositives à partir d'un plan",
+ "titreSeo": "Transformer un plan Word en diapositives PowerPoint",
+ "arguments": [
+  [
+   "Titre 1",
+   "Devient le titre d'une diapositive"
+  ],
+  [
+   "Titre 2, Titre 3",
+   "Deviennent des puces, sur deux niveaux"
+  ],
+  [
+   "Texte courant",
+   "N'est pas repris"
+  ],
+  [
+   "Réinitialiser",
+   "Applique les couleurs et polices du thème"
+  ]
+ ],
+ "document": {
+  "theme": "ion",
+  "slides": [
+   {
+    "id": "s1",
+    "layout": "titre",
+    "notes": "Bonjour, je suis Léa Martin. Je vais vous présenter mes dix semaines de stage chez Lumen.",
+    "el": [
+     {
+      "id": "s1-t",
+      "k": "titre",
+      "txt": "Soutenance de stage"
+     },
+     {
+      "id": "s1-s",
+      "k": "sous",
+      "txt": "Léa Martin · BTS Communication · juin 2026"
+     }
+    ]
+   }
+  ],
+  "cur": "s1"
+ },
+ "etapes": [
+  {
+   "at": "s1",
+   "tab": "Accueil",
+   "btn": "Nouvelle diapositive",
+   "groupe": "Diapositives",
+   "ctx": {
+    "items": [
+     "Titre et contenu",
+     "Deux contenus",
+     "Titre seul",
+     "Dupliquer les diapositives sélectionnées",
+     "Diapositives à partir d'un plan…",
+     "Réutiliser les diapositives…"
+    ],
+    "hot": 4
+   },
+   "dialog": {
+    "titre": "Insérer un plan",
+    "lignes": [
+     [
+      "Dossier",
+      "Documents › Stage"
+     ],
+     [
+      "Fichier",
+      "Rapport de stage.docx"
+     ],
+     [
+      "Type",
+      "Tous les plans"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Insérer"
+   },
+   "ajout": [
+    {
+     "slide": {
+      "id": "p1",
+      "layout": "titre-contenu",
+      "el": [
+       {
+        "id": "p1-t",
+        "k": "titre",
+        "txt": "Introduction",
+        "couleur": "#0f4761"
+       },
+       {
+        "id": "p1-c",
+        "k": "puces",
+        "items": [],
+        "couleur": "#1f1f1f"
+       }
+      ]
+     }
+    },
+    {
+     "slide": {
+      "id": "p2",
+      "layout": "titre-contenu",
+      "el": [
+       {
+        "id": "p2-t",
+        "k": "titre",
+        "txt": "Présentation de l'entreprise",
+        "couleur": "#0f4761"
+       },
+       {
+        "id": "p2-c",
+        "k": "puces",
+        "items": [
+         "Le service marketing"
+        ],
+        "couleur": "#1f1f1f"
+       }
+      ]
+     }
+    },
+    {
+     "slide": {
+      "id": "p3",
+      "layout": "titre-contenu",
+      "el": [
+       {
+        "id": "p3-t",
+        "k": "titre",
+        "txt": "Missions réalisées",
+        "couleur": "#0f4761"
+       },
+       {
+        "id": "p3-c",
+        "k": "puces",
+        "items": [
+         "Le salon Bureau Expo",
+         [
+          "La préparation"
+         ],
+         [
+          "Le bilan"
+         ],
+         "Les réseaux sociaux"
+        ],
+        "couleur": "#1f1f1f"
+       }
+      ]
+     }
+    },
+    {
+     "slide": {
+      "id": "p4",
+      "layout": "titre-contenu",
+      "el": [
+       {
+        "id": "p4-t",
+        "k": "titre",
+        "txt": "Conclusion",
+        "couleur": "#0f4761"
+       },
+       {
+        "id": "p4-c",
+        "k": "puces",
+        "items": [],
+        "couleur": "#1f1f1f"
+       }
+      ]
+     }
+    }
+   ],
+   "t": "Accueil › Nouvelle diapositive › Diapositives à partir d'un plan, puis choisissez le rapport Word."
+  },
+  {
+   "tab": "Accueil",
+   "spot": "nav",
+   "cur": "p3",
+   "t": "Chaque Titre 1 du rapport devient une diapositive ; les Titre 2 et Titre 3 deviennent des puces."
+  },
+  {
+   "tab": "Accueil",
+   "spot": "doc",
+   "t": "Le texte garde la mise en forme de Word : ici, des titres bleu foncé, illisibles sur ce thème."
+  },
+  {
+   "at": "p1",
+   "tab": "Accueil",
+   "keys": "Ctrl + A",
+   "sel": "p1 p2 p3 p4",
+   "t": "Cliquez sur une miniature, puis Ctrl + A : toutes les diapositives importées sont sélectionnées."
+  },
+  {
+   "sel": "p1 p2 p3 p4",
+   "tab": "Accueil",
+   "btn": "Réinitialiser",
+   "groupe": "Diapositives",
+   "props": {
+    "p1-t": {
+     "couleur": null
+    },
+    "p1-c": {
+     "couleur": null
+    },
+    "p2-t": {
+     "couleur": null
+    },
+    "p2-c": {
+     "couleur": null
+    },
+    "p3-t": {
+     "couleur": null
+    },
+    "p3-c": {
+     "couleur": null
+    },
+    "p4-t": {
+     "couleur": null
+    },
+    "p4-c": {
+     "couleur": null
+    }
+   },
+   "t": "Accueil › Réinitialiser : les diapositives reprennent les couleurs et les polices du thème."
+  },
+  {
+   "at": "p2-c",
+   "tab": "Accueil",
+   "textes": {
+    "p2-c": [
+     "Le service marketing",
+     "Fabricant de luminaires, à Lyon",
+     "45 salariés"
+    ]
+   },
+   "t": "Le plan est posé : il ne reste qu'à compléter chaque diapositive avec l'essentiel."
+  }
+ ],
+ "guide": {
+  "question": "Comment transformer un document Word en présentation PowerPoint ?",
+  "intro": "PowerPoint sait lire le plan d'un document Word : Accueil › Nouvelle diapositive › Diapositives à partir d'un plan, puis choisissez le fichier. Chaque paragraphe en style Titre 1 devient une diapositive, les Titre 2 et Titre 3 deviennent des puces ; le texte courant est ignoré. Sélectionnez ensuite toutes les diapositives et cliquez sur Réinitialiser pour qu'elles prennent l'apparence du thème.",
+  "exemple": {
+   "titre": "Pour une soutenance",
+   "formule": "Titre 1 = une diapositive",
+   "explication": "Dans une copie du rapport, ne gardez que les titres utiles à l'oral : PowerPoint en fera la trame de la présentation."
+  },
+  "erreurs": [
+   [
+    "Tout arrive sur une seule diapositive",
+    "Le document n'utilise pas les styles Titre 1 et Titre 2 : appliquez-les dans Word avant d'importer."
+   ],
+   [
+    "Les couleurs de Word restent",
+    "Sélectionnez les diapositives importées, puis Accueil › Réinitialiser."
+   ]
+  ],
+  "faq": [
+   [
+    "Le fichier Word doit-il être fermé ?",
+    "Oui, sinon PowerPoint ne peut pas le lire."
+   ],
+   [
+    "Peut-on importer un plan sans Word ?",
+    "Oui : un fichier texte où chaque niveau est décalé d'une tabulation fonctionne aussi."
+   ],
+   [
+    "Word peut-il envoyer le plan lui-même ?",
+    "Oui, avec la commande Envoyer à Microsoft PowerPoint, à ajouter à la barre d'accès rapide."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "ajouter-des-diapositives",
+  "mise-en-forme-texte-et-puces",
+  "masque-des-diapositives"
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "id": "coach-de-l-orateur",
+ "titre": "S'entraîner avec le Coach de l'orateur",
+ "niveau": 1,
+ "resume": "Répéter sa soutenance : PowerPoint écoute et signale le débit, les « euh » et la lecture des diapositives.",
+ "motsCles": "powerpoint coach de l'orateur répéter avec le coach s'entraîner oral soutenance débit mots de remplissage rapport de répétition",
+ "syntaxe": "Diaporama › Répéter avec le Coach",
+ "titreSeo": "Coach de l'orateur PowerPoint : s'entraîner à l'oral",
+ "arguments": [
+  [
+   "Répéter avec le Coach",
+   "Lance le diaporama et écoute votre voix"
+  ],
+  [
+   "Conseils en direct",
+   "Débit, lecture de la diapositive"
+  ],
+  [
+   "Rapport de répétition",
+   "Durée, rythme, mots de remplissage"
+  ],
+  [
+   "Micro",
+   "Celui de l'ordinateur suffit"
+  ]
+ ],
+ "document": {
+  "theme": "ion",
+  "slides": [
+   {
+    "id": "s1",
+    "layout": "titre",
+    "notes": "Bonjour, je suis Léa Martin. Je vais vous présenter mes dix semaines de stage chez Lumen.",
+    "el": [
+     {
+      "id": "s1-t",
+      "k": "titre",
+      "txt": "Soutenance de stage"
+     },
+     {
+      "id": "s1-s",
+      "k": "sous",
+      "txt": "Léa Martin · BTS Communication · juin 2026"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "layout": "titre-contenu",
+    "notes": "Une entreprise de 45 personnes : présenter ses produits et ses clients en une minute.",
+    "el": [
+     {
+      "id": "s2-t",
+      "k": "titre",
+      "txt": "Présentation de Lumen"
+     },
+     {
+      "id": "s2-c",
+      "k": "puces",
+      "items": [
+       "Fabricant de luminaires, à Lyon",
+       "45 salariés",
+       "Clients : magasins de décoration"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "layout": "deux",
+    "notes": "Insister sur le salon : 300 contacts recueillis en trois jours.",
+    "el": [
+     {
+      "id": "s3-t",
+      "k": "titre",
+      "txt": "Mes missions"
+     },
+     {
+      "id": "s3-a",
+      "k": "puces",
+      "items": [
+       "Animer les réseaux sociaux",
+       "Préparer le salon Maison & Objet",
+       "Rédiger la lettre d'information"
+      ]
+     },
+     {
+      "id": "s3-i",
+      "k": "image",
+      "img": "stand"
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "layout": "titre-contenu",
+    "notes": "Conclure sur ce que le stage m'a appris, puis remercier le jury.",
+    "el": [
+     {
+      "id": "s4-t",
+      "k": "titre",
+      "txt": "Bilan"
+     },
+     {
+      "id": "s4-c",
+      "k": "puces",
+      "items": [
+       "Abonnés Instagram : +18 %",
+       "300 contacts au salon",
+       "Des compétences en gestion de projet"
+      ]
+     }
+    ]
+   }
+  ],
+  "cur": "s1"
+ },
+ "etapes": [
+  {
+   "tab": "Diaporama",
+   "btn": "Répéter avec le Coach",
+   "vue": "diaporama",
+   "cur": "s1",
+   "coach": "Le Coach vous écoute : commencez à parler.",
+   "t": "Diaporama › Répéter avec le Coach : le diaporama démarre et PowerPoint écoute votre voix."
+  },
+  {
+   "tab": "Diaporama",
+   "keys": "→",
+   "cur": "s2",
+   "coach": "Essayez de ralentir un peu.",
+   "t": "Pendant que vous parlez, des conseils s'affichent : ici, votre débit est trop rapide."
+  },
+  {
+   "tab": "Diaporama",
+   "keys": "→",
+   "cur": "s3",
+   "coach": "Évitez de lire le texte de la diapositive.",
+   "t": "Il repère aussi quand vous lisez mot à mot le texte affiché."
+  },
+  {
+   "tab": "Diaporama",
+   "keys": "Échap",
+   "vue": "normal",
+   "dialog": {
+    "titre": "Rapport de répétition",
+    "lignes": [
+     [
+      "Temps passé",
+      "06:42"
+     ],
+     [
+      "Rythme",
+      "172 mots par minute (conseillé : 100 à 165)"
+     ],
+     [
+      "Mots de remplissage",
+      "« euh » : 9 · « en fait » : 4"
+     ],
+     [
+      "Lecture de la diapositive",
+      "2 fois"
+     ]
+    ],
+    "hot": [
+     0,
+     1
+    ],
+    "okLabel": "Fermer"
+   },
+   "t": "Échap termine la répétition : le rapport donne la durée et le rythme, ici trop rapide."
+  },
+  {
+   "tab": "Diaporama",
+   "dialog": {
+    "titre": "Rapport de répétition",
+    "lignes": [
+     [
+      "Temps passé",
+      "06:42"
+     ],
+     [
+      "Rythme",
+      "172 mots par minute (conseillé : 100 à 165)"
+     ],
+     [
+      "Mots de remplissage",
+      "« euh » : 9 · « en fait » : 4"
+     ],
+     [
+      "Lecture de la diapositive",
+      "2 fois"
+     ]
+    ],
+    "hot": [
+     2,
+     3
+    ],
+    "ok": true,
+    "okLabel": "Fermer"
+   },
+   "t": "Il compte aussi les « euh » et les passages lus : à corriger avant la prochaine répétition."
+  }
+ ],
+ "guide": {
+  "question": "Comment s'entraîner à une soutenance avec PowerPoint ?",
+  "intro": "Diaporama › Répéter avec le Coach lance la présentation et écoute votre voix grâce au micro de l'ordinateur. Pendant que vous parlez, le Coach de l'orateur affiche des conseils : débit trop rapide, lecture des diapositives, mots de remplissage. À la fin, un rapport de répétition résume la durée, le rythme en mots par minute et les points à travailler.",
+  "exemple": {
+   "titre": "Rythme conseillé",
+   "formule": "100 à 165 mots par minute",
+   "explication": "Au-delà, le jury décroche ; parlez plus lentement que vous ne le pensez nécessaire."
+  },
+  "erreurs": [
+   [
+    "Le bouton est grisé",
+    "Le Coach a besoin d'une connexion Internet et d'un compte Microsoft 365."
+   ],
+   [
+    "Aucun conseil ne s'affiche",
+    "Le micro n'est pas autorisé : vérifiez les paramètres de confidentialité de Windows."
+   ]
+  ],
+  "faq": [
+   [
+    "Le Coach enregistre-t-il ma voix ?",
+    "Il analyse la parole pendant la répétition ; l'enregistrement n'est pas conservé dans la présentation."
+   ],
+   [
+    "Peut-on masquer les conseils pendant la répétition ?",
+    "Oui, avec l'option Afficher les commentaires en temps réel, en bas de l'écran."
+   ],
+   [
+    "Combien de répétitions faire ?",
+    "Au moins trois : la dernière en conditions réelles, debout et chronométrée."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mode-presentateur",
+  "lancer-le-diaporama",
+  "imprimer-documents-powerpoint"
+ ]
+}

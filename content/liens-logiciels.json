@@ -54,5 +54,9 @@
  [
   "excel/sauts-de-page",
   "word/sauts-de-page-et-de-section"
+ ],
+ [
+  "word/styles-de-titres",
+  "powerpoint/diapositives-depuis-un-plan-word"
  ]
 ]

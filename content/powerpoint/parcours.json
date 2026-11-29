@@ -1,1 +1,29 @@
-[]
+[
+ {
+  "id": "preparer-sa-soutenance",
+  "titre": "Préparer sa soutenance",
+  "pour": "Étudiant qui prépare une soutenance de stage ou un oral",
+  "couleur": "r1",
+  "resume": "De la première diapositive à l'oral devant le jury : construire une présentation claire dans PowerPoint, la répéter et la partager.",
+  "lecons": [
+   "ecran-et-ruban-powerpoint",
+   "creer-une-presentation",
+   "ajouter-des-diapositives",
+   "diapositives-depuis-un-plan-word",
+   "masque-des-diapositives",
+   "mise-en-forme-texte-et-puces",
+   "aligner-et-repartir-powerpoint",
+   "inserer-une-image-powerpoint",
+   "tableau-et-graphique-powerpoint",
+   "smartart-powerpoint",
+   "numeros-et-pied-de-page-powerpoint",
+   "transitions-powerpoint",
+   "animations-powerpoint",
+   "mode-presentateur",
+   "coach-de-l-orateur",
+   "lancer-le-diaporama",
+   "exporter-en-pdf-powerpoint",
+   "imprimer-documents-powerpoint"
+  ]
+ }
+]

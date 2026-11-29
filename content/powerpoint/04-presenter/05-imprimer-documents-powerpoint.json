@@ -1,0 +1,239 @@
+{
+ "id": "imprimer-documents-powerpoint",
+ "titre": "Imprimer des documents pour le jury",
+ "niveau": 1,
+ "resume": "Imprimer 3 ou 6 diapositives par page, ou les pages de notes, en couleur ou en nuances de gris.",
+ "motsCles": "powerpoint imprimer documents 3 diapositives par page 6 diapositives pages de notes nuances de gris jury impression",
+ "syntaxe": "Fichier › Imprimer › Documents",
+ "titreSeo": "Imprimer plusieurs diapositives par page dans PowerPoint",
+ "arguments": [
+  [
+   "Documents : 3 diapositives",
+   "Avec des lignes pour prendre des notes"
+  ],
+  [
+   "Documents : 6 diapositives",
+   "Toute la présentation sur une feuille"
+  ],
+  [
+   "Pages de notes",
+   "Une diapositive et vos notes"
+  ],
+  [
+   "Nuances de gris",
+   "Moins d'encre, toujours lisible"
+  ]
+ ],
+ "document": {
+  "theme": "ion",
+  "slides": [
+   {
+    "id": "s1",
+    "layout": "titre",
+    "notes": "Bonjour, je suis Léa Martin. Je vais vous présenter mes dix semaines de stage chez Lumen.",
+    "el": [
+     {
+      "id": "s1-t",
+      "k": "titre",
+      "txt": "Soutenance de stage"
+     },
+     {
+      "id": "s1-s",
+      "k": "sous",
+      "txt": "Léa Martin · BTS Communication · juin 2026"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "layout": "titre-contenu",
+    "notes": "Une entreprise de 45 personnes : présenter ses produits et ses clients en une minute.",
+    "el": [
+     {
+      "id": "s2-t",
+      "k": "titre",
+      "txt": "Présentation de Lumen"
+     },
+     {
+      "id": "s2-c",
+      "k": "puces",
+      "items": [
+       "Fabricant de luminaires, à Lyon",
+       "45 salariés",
+       "Clients : magasins de décoration"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "layout": "deux",
+    "notes": "Insister sur le salon : 300 contacts recueillis en trois jours.",
+    "el": [
+     {
+      "id": "s3-t",
+      "k": "titre",
+      "txt": "Mes missions"
+     },
+     {
+      "id": "s3-a",
+      "k": "puces",
+      "items": [
+       "Animer les réseaux sociaux",
+       "Préparer le salon Maison & Objet",
+       "Rédiger la lettre d'information"
+      ]
+     },
+     {
+      "id": "s3-i",
+      "k": "image",
+      "img": "stand"
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "layout": "titre-contenu",
+    "notes": "Conclure sur ce que le stage m'a appris, puis remercier le jury.",
+    "el": [
+     {
+      "id": "s4-t",
+      "k": "titre",
+      "txt": "Bilan"
+     },
+     {
+      "id": "s4-c",
+      "k": "puces",
+      "items": [
+       "Abonnés Instagram : +18 %",
+       "300 contacts au salon",
+       "Des compétences en gestion de projet"
+      ]
+     }
+    ]
+   }
+  ],
+  "cur": "s1"
+ },
+ "etapes": [
+  {
+   "tab": "Fichier",
+   "btn": "Imprimer",
+   "vue": "impression",
+   "impr": "pleine",
+   "t": "Fichier › Imprimer, ou Ctrl + P : par défaut, une diapositive par page, en pleine page."
+  },
+  {
+   "tab": "Fichier",
+   "at": "impr-mise",
+   "ctx": {
+    "items": [
+     "Diapositives en pleine page",
+     "Pages de notes",
+     "Plan",
+     "Documents : 1 diapositive",
+     "Documents : 2 diapositives",
+     "Documents : 3 diapositives",
+     "Documents : 6 diapositives"
+    ],
+    "hot": 5
+   },
+   "impr": "3",
+   "t": "Cliquez sur Diapositives en pleine page, puis Documents, 3 diapositives : des lignes pour noter à côté."
+  },
+  {
+   "tab": "Fichier",
+   "at": "impr-mise",
+   "ctx": {
+    "items": [
+     "Diapositives en pleine page",
+     "Pages de notes",
+     "Plan",
+     "Documents : 1 diapositive",
+     "Documents : 2 diapositives",
+     "Documents : 3 diapositives",
+     "Documents : 6 diapositives"
+    ],
+    "hot": 6
+   },
+   "impr": "6",
+   "t": "Avec 6 diapositives par page, toute la présentation tient sur une seule feuille pour le jury."
+  },
+  {
+   "tab": "Fichier",
+   "at": "impr-mise",
+   "ctx": {
+    "items": [
+     "Diapositives en pleine page",
+     "Pages de notes",
+     "Plan",
+     "Documents : 1 diapositive",
+     "Documents : 2 diapositives",
+     "Documents : 3 diapositives",
+     "Documents : 6 diapositives"
+    ],
+    "hot": 1
+   },
+   "impr": "notes",
+   "t": "Pages de notes : chaque diapositive avec vos notes en dessous, idéal pour réviser l'oral."
+  },
+  {
+   "tab": "Fichier",
+   "at": "impr-couleur",
+   "ctx": {
+    "items": [
+     "Couleur",
+     "Nuances de gris",
+     "Noir et blanc intégral"
+    ],
+    "hot": 1
+   },
+   "gris": true,
+   "t": "Couleur › Nuances de gris : moins d'encre, et le texte reste lisible."
+  },
+  {
+   "tab": "Fichier",
+   "at": "impr-go",
+   "toast": "Envoyé à l'imprimante du bureau",
+   "t": "Choisissez le nombre de copies, puis cliquez sur Imprimer."
+  }
+ ],
+ "guide": {
+  "question": "Comment imprimer plusieurs diapositives par page dans PowerPoint ?",
+  "intro": "Fichier › Imprimer (Ctrl + P), puis cliquez sur le réglage Diapositives en pleine page. Choisissez Documents et le nombre de diapositives par page : 3 ajoute des lignes pour les notes, 6 fait tenir une présentation courte sur une feuille. Pages de notes imprime chaque diapositive avec ses notes. Le réglage Couleur permet de passer en nuances de gris.",
+  "exemple": {
+   "titre": "Pour le jury",
+   "formule": "Documents : 3 diapositives",
+   "explication": "Les membres du jury suivent la présentation et notent leurs questions à côté de chaque diapositive."
+  },
+  "erreurs": [
+   [
+    "Les diapositives sortent sur fond noir",
+    "Choisissez Nuances de gris : PowerPoint retire les fonds foncés à l'impression."
+   ],
+   [
+    "Les notes n'apparaissent pas",
+    "Choisissez Pages de notes, et non Documents."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment imprimer recto verso ?",
+    "Dans le réglage sous l'imprimante, choisissez Impression recto verso."
+   ],
+   [
+    "Comment n'imprimer que certaines diapositives ?",
+    "Tapez leurs numéros dans le champ Diapositives, par exemple 1-3 ou 2,5."
+   ],
+   [
+    "Peut-on enregistrer ce format en PDF ?",
+    "Oui : choisissez l'imprimante Microsoft Print to PDF, ou Exporter › Options › Documents."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "exporter-en-pdf-powerpoint",
+  "mode-presentateur",
+  "coach-de-l-orateur"
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "id": "aligner-et-repartir-powerpoint",
+ "titre": "Aligner et répartir des objets",
+ "niveau": 1,
+ "resume": "Mettre des formes sur la même ligne et les espacer régulièrement, pour des diapositives nettes.",
+ "motsCles": "powerpoint aligner répartir distribuer objets formes organiser repères alignement espacer régulièrement",
+ "syntaxe": "Accueil › Organiser › Aligner",
+ "titreSeo": "Aligner et répartir des objets dans PowerPoint",
+ "arguments": [
+  [
+   "Maj + clic",
+   "Sélectionner plusieurs objets"
+  ],
+  [
+   "Aligner en haut",
+   "Même ligne de départ"
+  ],
+  [
+   "Distribuer horizontalement",
+   "Espaces identiques entre les objets"
+  ],
+  [
+   "Repères rouges",
+   "S'affichent pendant le déplacement"
+  ]
+ ],
+ "document": {
+  "theme": "ion",
+  "slides": [
+   {
+    "id": "s1",
+    "layout": "titre",
+    "notes": "Bonjour, je suis Léa Martin. Je vais vous présenter mes dix semaines de stage chez Lumen.",
+    "el": [
+     {
+      "id": "s1-t",
+      "k": "titre",
+      "txt": "Soutenance de stage"
+     },
+     {
+      "id": "s1-s",
+      "k": "sous",
+      "txt": "Léa Martin · BTS Communication · juin 2026"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "layout": "titre-contenu",
+    "notes": "Une entreprise de 45 personnes : présenter ses produits et ses clients en une minute.",
+    "el": [
+     {
+      "id": "s2-t",
+      "k": "titre",
+      "txt": "Présentation de Lumen"
+     },
+     {
+      "id": "s2-c",
+      "k": "puces",
+      "items": [
+       "Fabricant de luminaires, à Lyon",
+       "45 salariés",
+       "Clients : magasins de décoration"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "layout": "titre-seul",
+    "notes": "Trois chiffres, trois phrases : pas plus.",
+    "el": [
+     {
+      "id": "s5-t",
+      "k": "titre",
+      "txt": "Trois chiffres clés"
+     },
+     {
+      "id": "f1",
+      "k": "forme",
+      "x": 8,
+      "y": 38,
+      "w": 24,
+      "h": 30,
+      "txt": "+18 %",
+      "sous": "abonnés Instagram"
+     },
+     {
+      "id": "f2",
+      "k": "forme",
+      "x": 36,
+      "y": 48,
+      "w": 24,
+      "h": 30,
+      "txt": "300",
+      "sous": "contacts au salon"
+     },
+     {
+      "id": "f3",
+      "k": "forme",
+      "x": 69,
+      "y": 42,
+      "w": 24,
+      "h": 30,
+      "txt": "10",
+      "sous": "semaines de stage"
+     }
+    ]
+   }
+  ],
+  "cur": "s5"
+ },
+ "etapes": [
+  {
+   "tab": "Accueil",
+   "spot": "doc",
+   "t": "Les trois blocs sont décalés et inégalement espacés : la diapositive paraît négligée."
+  },
+  {
+   "at": "f1",
+   "sel": "f1 f2 f3",
+   "tab": "Accueil",
+   "keys": "Maj + clic",
+   "t": "Cliquez sur le premier bloc, puis Maj + clic sur les deux autres pour les sélectionner ensemble."
+  },
+  {
+   "sel": "f1 f2 f3",
+   "tab": "Accueil",
+   "btn": "Organiser",
+   "groupe": "Dessin",
+   "ctx": {
+    "items": [
+     "Aligner à gauche",
+     "Centrer",
+     "Aligner à droite",
+     "Aligner en haut",
+     "Aligner au milieu",
+     "Aligner en bas",
+     "Distribuer horizontalement",
+     "Distribuer verticalement"
+    ],
+    "hot": 3
+   },
+   "props": {
+    "f2": {
+     "y": 38
+    },
+    "f3": {
+     "y": 38
+    }
+   },
+   "t": "Accueil › Organiser › Aligner › Aligner en haut : les trois blocs sont sur la même ligne."
+  },
+  {
+   "sel": "f1 f2 f3",
+   "tab": "Accueil",
+   "btn": "Organiser",
+   "groupe": "Dessin",
+   "ctx": {
+    "items": [
+     "Aligner à gauche",
+     "Centrer",
+     "Aligner à droite",
+     "Aligner en haut",
+     "Aligner au milieu",
+     "Aligner en bas",
+     "Distribuer horizontalement",
+     "Distribuer verticalement"
+    ],
+    "hot": 6
+   },
+   "props": {
+    "f2": {
+     "x": 38.5
+    }
+   },
+   "t": "Distribuer horizontalement : l'espace entre les blocs devient identique."
+  },
+  {
+   "at": "f2",
+   "tab": "Accueil",
+   "props": {
+    "s5": {
+     "guides": true
+    }
+   },
+   "t": "En déplaçant un bloc à la souris, des repères rouges en pointillés montrent qu'il est aligné sur les autres."
+  }
+ ],
+ "guide": {
+  "question": "Comment aligner des objets dans PowerPoint ?",
+  "intro": "Sélectionnez les objets (clic sur le premier, puis Maj + clic sur les autres), puis Accueil › Organiser › Aligner. Aligner en haut, au milieu ou en bas les met sur la même ligne ; Distribuer horizontalement ou verticalement rend les espaces identiques. Quand vous déplacez un objet à la souris, des repères rouges en pointillés apparaissent dès qu'il s'aligne sur un autre.",
+  "exemple": {
+   "titre": "Bon réflexe",
+   "formule": "Aligner, puis distribuer",
+   "explication": "D'abord la même ligne, ensuite des espaces égaux : deux clics suffisent pour une diapositive nette."
+  },
+  "erreurs": [
+   [
+    "Distribuer ne fait rien",
+    "Il faut au moins trois objets sélectionnés."
+   ],
+   [
+    "Les objets s'alignent sur le bord de la diapositive",
+    "Dans Aligner, l'option Aligner sur la diapositive est cochée : choisissez Aligner les objets sélectionnés."
+   ]
+  ],
+  "faq": [
+   [
+    "Où trouver la commande quand une forme est sélectionnée ?",
+    "Aussi dans Format de la forme › Aligner."
+   ],
+   [
+    "Comment centrer un objet sur la diapositive ?",
+    "Aligner › Aligner sur la diapositive, puis Centrer et Aligner au milieu."
+   ],
+   [
+    "Comment déplacer un objet très précisément ?",
+    "Avec les flèches du clavier ; Ctrl + flèche le déplace plus finement."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "smartart-powerpoint",
+  "mise-en-forme-texte-et-puces",
+  "inserer-une-image-powerpoint"
+ ]
+}
