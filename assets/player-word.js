@@ -61,6 +61,7 @@ function stateAt(i){
     (s.add||[]).forEach(a=>{const f=findBlock(st,a.after);if(f)st.pages[f.pi].splice(f.i+1,0,clone(a.block));});
     ls(s.remove).forEach(id=>{const f=findBlock(st,id);if(f)st.pages[f.pi].splice(f.i,1);});
     [].concat(s.insererPage||[]).forEach(n=>st.pages.splice(+n-1,0,[]));
+    (s.ajoutPage||[]).forEach(a=>st.pages.splice(+a.page-1,0,clone(a.blocs)));
     (s.move||[]).forEach(m=>{const f=findBlock(st,m.id);if(!f)return;const[b]=st.pages[f.pi].splice(f.i,1);
       if(m.before){const t=findBlock(st,m.before);if(t)st.pages[t.pi].splice(t.i,0,b);}
       else{while(st.pages.length<m.page)st.pages.push([]);st.pages[m.page-1].push(b);}});
@@ -157,8 +158,9 @@ function renderDoc(st,s,prev){
   else nav.hidden=true;
   const cp=(()=>{if(s.at==="footer"||s.at==="header")return s.page||2;for(const id of[s.at,...ls(s.sel),s.voir]){if(!id)continue;const f=findBlock(st,id);if(f)return f.pi+1;
     const pi=st.pages.findIndex(pg=>pg.some(b=>(b.ins||[]).some(x=>x.id===id)));if(pi>=0)return pi+1;}return 1;})();
-  const words=st.pages.flat().filter(b=>!b.hide&&b.s!=="toc").reduce((a,b)=>a+(b.txt||"").split(/\s+/).filter(Boolean).length,0);
-  $("#wstatus").innerHTML=`<span>Page ${cp} sur ${st.pages.length}</span><span>${words} mots</span><span>Français (France)</span>`;
+  const nw=b=>(b.txt||"").split(/\s+/).filter(Boolean).length,vis=st.pages.flat().filter(b=>!b.hide&&b.s!=="toc");
+  const words=vis.reduce((a,b)=>a+nw(b),0),sl=ls(s.sel),sw=vis.filter(b=>sl.includes(b.id)).reduce((a,b)=>a+nw(b),0);
+  $("#wstatus").innerHTML=`<span>Page ${cp} sur ${st.pages.length}</span><span>${sl.length&&sw?`${sw} sur ${words} mots`:`${words} mots`}</span><span>Français (France)</span>`;
 }
 /* ---------- menu contextuel et fenêtre de dialogue ---------- */
 function layer(id,cls,parent){let e=document.getElementById(id);if(!e){e=document.createElement("div");e.id=id;e.className=cls;e.hidden=true;$(parent).appendChild(e);}return e;}

@@ -1,0 +1,223 @@
+{
+ "id": "retraits-et-alineas",
+ "titre": "Retraits et alinéas",
+ "niveau": 1,
+ "resume": "Décaler la première ligne des paragraphes et détacher une citation, sans espaces ni Tab.",
+ "motsCles": "word retrait alinéa première ligne retrait gauche droit citation décaler paragraphe règle tabulation espace début de ligne",
+ "syntaxe": "Fenêtre Paragraphe › Retrait › De 1re ligne : 1,25 cm",
+ "titreSeo": "Retrait de première ligne et alinéa dans Word",
+ "arguments": [
+  [
+   "De 1re ligne",
+   "Décale seulement la première ligne de chaque paragraphe (l'alinéa)"
+  ],
+  [
+   "Retrait gauche et droit",
+   "Rentre tout le paragraphe, par exemple pour une citation longue"
+  ],
+  [
+   "Règle",
+   "Les triangles de la règle font les mêmes réglages à la souris"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "p2",
+     "txt": "Il décrit d'abord l'entreprise et son service marketing, puis les missions réalisées, avant de dresser un bilan de l'expérience."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Présentation de l'entreprise"
+    },
+    {
+     "id": "p3",
+     "txt": "Lumen conçoit des luminaires pour les bureaux. L'entreprise compte quarante-cinq salariés et vend dans toute l'Europe."
+    },
+    {
+     "id": "p4",
+     "txt": "Le service marketing réunit quatre personnes, chargées de la communication, du site internet et des salons professionnels."
+    },
+    {
+     "id": "q1",
+     "txt": "« Un stage réussi est d'abord une question de curiosité : poser des questions, observer, puis proposer. » Marc Dupont, responsable marketing."
+    },
+    {
+     "id": "p5",
+     "txt": "Cette phrase de mon tuteur a guidé tout mon stage, du premier jour au bilan."
+    }
+   ]
+  ],
+  "styles": {
+   "normal": {
+    "align": "justify"
+   }
+  }
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "t": "Pour marquer le début des paragraphes, on utilise un retrait de première ligne, jamais des espaces."
+  },
+  {
+   "sel": "p1 p2 p3 p4 p5",
+   "tab": "Accueil",
+   "btn": "Interligne",
+   "ctx": {
+    "items": [
+     "1,0",
+     "1,15",
+     "1,5",
+     "2,0",
+     "Options d'interligne…"
+    ],
+    "hot": 4
+   },
+   "dialog": {
+    "titre": "Paragraphe",
+    "lignes": [
+     [
+      "Retrait gauche",
+      "0 cm"
+     ],
+     [
+      "Retrait droit",
+      "0 cm"
+     ],
+     [
+      "De 1re ligne",
+      "1,25 cm",
+      "(aucun)"
+     ]
+    ],
+    "hot": [
+     2
+    ],
+    "ok": true
+   },
+   "forme": {
+    "p1": {
+     "retrait": 1.25
+    },
+    "p2": {
+     "retrait": 1.25
+    },
+    "p3": {
+     "retrait": 1.25
+    },
+    "p4": {
+     "retrait": 1.25
+    },
+    "p5": {
+     "retrait": 1.25
+    }
+   },
+   "t": "Sélectionnez les paragraphes, ouvrez la fenêtre Paragraphe, puis De 1re ligne : 1,25 cm. Chaque paragraphe commence en retrait."
+  },
+  {
+   "at": "q1",
+   "tab": "Accueil",
+   "btn": "Interligne",
+   "ctx": {
+    "items": [
+     "1,0",
+     "1,15",
+     "1,5",
+     "2,0",
+     "Options d'interligne…"
+    ],
+    "hot": 4
+   },
+   "dialog": {
+    "titre": "Paragraphe",
+    "lignes": [
+     [
+      "Retrait gauche",
+      "1,5 cm",
+      "0 cm"
+     ],
+     [
+      "Retrait droit",
+      "1,5 cm",
+      "0 cm"
+     ],
+     [
+      "De 1re ligne",
+      "(aucun)"
+     ]
+    ],
+    "hot": [
+     0,
+     1
+    ],
+    "ok": true
+   },
+   "forme": {
+    "q1": {
+     "retraitG": 1.5,
+     "italique": true
+    }
+   },
+   "t": "Pour la citation, retraits gauche et droit de 1,5 cm : elle se détache du texte."
+  },
+  {
+   "at": "p1",
+   "tab": "Affichage",
+   "btn": "Règle",
+   "t": "Les mêmes réglages se font à la souris : Affichage › Règle, puis faites glisser les petits triangles."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire un alinéa (retrait de première ligne) dans Word ?",
+  "intro": "Sélectionnez les paragraphes, ouvrez la fenêtre Paragraphe (Accueil › Interligne › Options d'interligne, ou la petite flèche du groupe Paragraphe), puis choisissez Retrait « De 1re ligne » et une valeur comme 1,25 cm. Pour une citation longue, utilisez plutôt les retraits gauche et droit. N'utilisez jamais d'espaces ni la touche Tab : le décalage ne serait pas régulier.",
+  "exemple": {
+   "titre": "Les réglages courants",
+   "formule": "Alinéa : De 1re ligne 1,25 cm · Citation : gauche et droit 1,5 cm",
+   "explication": "Enregistrez l'alinéa dans le style Normal (clic droit › Mettre à jour pour correspondre à la sélection) pour qu'il s'applique à tout le document."
+  },
+  "erreurs": [
+   [
+    "Des espaces au début de chaque paragraphe",
+    "Le décalage varie avec la justification : supprimez-les et utilisez le retrait de première ligne."
+   ],
+   [
+    "Le retrait s'applique aussi aux titres",
+    "Ne sélectionnez que les paragraphes de texte, ou réglez le retrait dans le style Normal seulement."
+   ],
+   [
+    "Retrait « Négatif » choisi par erreur",
+    "C'est le retrait des listes : la première ligne dépasse à gauche. Revenez à « De 1re ligne »."
+   ]
+  ],
+  "faq": [
+   [
+    "Les alinéas sont-ils obligatoires dans un rapport ?",
+    "Non : beaucoup de guides préfèrent un espace entre les paragraphes (espacement Après). Suivez la consigne de votre établissement."
+   ],
+   [
+    "Comment afficher la règle ?",
+    "Affichage › cochez Règle. Le triangle du haut règle la première ligne, celui du bas le retrait gauche."
+   ],
+   [
+    "Comment rentrer tout un paragraphe ?",
+    "Accueil › Augmenter le retrait, ou Retrait gauche dans la fenêtre Paragraphe."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "interligne-et-espacement",
+  "mettre-en-forme-le-texte",
+  "modifier-un-style"
+ ]
+}

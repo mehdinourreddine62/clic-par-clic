@@ -163,6 +163,7 @@ Le lecteur `src/player-word.js` affiche des pages. Une leçon Word remplace `gri
 | `section` | Section qui commence à une page : `{"page": 3, "lien": false, "debut": 1}` (`lien` : « Lier au précédent » ; `debut` : « À partir de »). `footer.num` règle la première section |
 | `marques` | Affiche ou masque les marques (¶, sauts) |
 | `texte` | Change le texte d'un bloc : `{"sp": "Saut de section (page suivante)"}` |
+| `ajoutPage` | Insère une page déjà remplie : `[{"page": 1, "blocs": [{…}, …]}]` (page de garde, par exemple) |
 | `remove`, `move`, `insererPage`, `orient` | Supprime des blocs ; déplace un bloc (`{"id": "h5", "before": "x"}` ou `{"id": "h5", "page": 4}`) ; insère des pages vides (`[4, 5]`) ; oriente la page d'un bloc (`{"tbl": "paysage"}`) |
 | `marges` | Marges en centimètres : `{"gauche": 3}` |
 | `props`, `lignes` | Change des propriétés d'un bloc (`{"img": {"largeur": 45}}`) ; remplace les lignes d'un tableau |

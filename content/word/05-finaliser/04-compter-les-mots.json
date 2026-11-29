@@ -1,0 +1,187 @@
+{
+ "id": "compter-les-mots",
+ "titre": "Compter les mots et les pages",
+ "niveau": 1,
+ "resume": "Connaître le nombre de mots du document ou d'une partie, notes comprises ou non.",
+ "motsCles": "word compter les mots nombre de mots caractères pages statistiques mémoire limite de mots sélection barre d'état",
+ "syntaxe": "Révision › Statistiques",
+ "titreSeo": "Compter les mots dans Word (document ou sélection)",
+ "arguments": [
+  [
+   "Barre d'état",
+   "En bas à gauche : nombre de mots du document, ou de la sélection"
+  ],
+  [
+   "Statistiques",
+   "Pages, mots, caractères (espaces compris ou non), paragraphes"
+  ],
+  [
+   "Notes de bas de page",
+   "À inclure ou non selon la consigne de votre établissement"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Rapport de stage"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Léa Martin · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "p2",
+     "txt": "Il décrit d'abord l'entreprise et son service marketing, puis les missions réalisées, avant de dresser un bilan de l'expérience."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Présentation de l'entreprise"
+    },
+    {
+     "id": "p3",
+     "txt": "Lumen conçoit des luminaires pour les bureaux. L'entreprise compte quarante-cinq salariés et vend dans toute l'Europe."
+    },
+    {
+     "id": "p4",
+     "txt": "Le service marketing réunit quatre personnes, chargées de la communication, du site internet et des salons professionnels."
+    },
+    {
+     "id": "h3",
+     "s": "titre1",
+     "txt": "Conclusion"
+    },
+    {
+     "id": "p5",
+     "txt": "Ce stage m'a permis de découvrir la gestion d'un événement de bout en bout, de la commande des supports au bilan."
+    }
+   ],
+   [
+    {
+     "id": "ha",
+     "s": "titre1",
+     "txt": "Annexes"
+    },
+    {
+     "id": "pa",
+     "txt": "Annexe 1 : questionnaire envoyé aux visiteurs du salon, avec les résultats détaillés question par question."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "spot": "statut",
+   "t": "Le nombre de mots s'affiche en bas à gauche, dans la barre d'état : 123 mots pour tout le document."
+  },
+  {
+   "sel": "h1 p1 p2 h2 p3 p4 h3 p5",
+   "spot": "statut",
+   "t": "Sélectionnez de l'introduction à la conclusion : la barre indique 98 sur 123 mots, sans la page de titre ni les annexes."
+  },
+  {
+   "at": "p1",
+   "tab": "Révision",
+   "btn": "Statistiques",
+   "dialog": {
+    "titre": "Statistiques",
+    "lignes": [
+     [
+      "Pages",
+      "3"
+     ],
+     [
+      "Mots",
+      "123"
+     ],
+     [
+      "Caractères (espaces non compris)",
+      "694"
+     ],
+     [
+      "Caractères (espaces compris)",
+      "805"
+     ],
+     [
+      "Paragraphes",
+      "12"
+     ],
+     [
+      "Inclure les zones de texte et les notes",
+      "Oui",
+      "Non"
+     ]
+    ],
+    "hot": [
+     5
+    ],
+    "ok": true,
+    "okLabel": "Fermer"
+   },
+   "t": "Révision › Statistiques détaille pages, mots et caractères ; cochez l'inclusion des notes si la consigne les compte."
+  },
+  {
+   "at": "p1",
+   "spot": "statut",
+   "t": "Raccourci : cliquez sur le nombre de mots dans la barre d'état pour ouvrir la même fenêtre."
+  }
+ ],
+ "guide": {
+  "question": "Comment compter les mots dans Word ?",
+  "intro": "Le nombre de mots s'affiche en permanence en bas à gauche de la fenêtre, dans la barre d'état. Sélectionnez une partie du texte pour ne compter qu'elle : Word indique alors « 120 sur 2 450 mots ». Pour le détail (caractères, paragraphes, notes comprises ou non), ouvrez Révision › Statistiques ou cliquez sur ce nombre.",
+  "exemple": {
+   "titre": "Compter le corps d'un mémoire",
+   "formule": "Sélection de l'introduction à la conclusion › barre d'état",
+   "explication": "Les consignes comptent souvent le texte sans la page de titre, le sommaire, la bibliographie ni les annexes : sélectionnez seulement ce qui est demandé."
+  },
+  "erreurs": [
+   [
+    "Le nombre n'apparaît pas dans la barre d'état",
+    "Clic droit sur la barre d'état, puis cochez « Nombre de mots »."
+   ],
+   [
+    "Un total différent de celui du professeur",
+    "Vérifiez si les notes de bas de page et les zones de texte doivent être comptées, et si la consigne parle de mots ou de caractères."
+   ],
+   [
+    "Compter les caractères au lieu des mots",
+    "Une limite en « signes » correspond aux caractères espaces compris, affichés dans Statistiques."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment compter les mots d'une seule page ?",
+    "Sélectionnez le texte de cette page : la barre d'état affiche le nombre de mots de la sélection."
+   ],
+   [
+    "Les titres sont-ils comptés ?",
+    "Oui, Word compte tout le texte sélectionné. Retirez-les de la sélection si la consigne ne les compte pas."
+   ],
+   [
+    "Combien de mots par page ?",
+    "Environ 300 à 400 mots par page en taille 12 avec un interligne de 1,5."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "interligne-et-espacement",
+  "notes-de-bas-de-page",
+  "exporter-en-pdf"
+ ]
+}

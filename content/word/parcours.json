@@ -9,10 +9,12 @@
    "ecran-et-ruban-word",
    "mettre-en-forme-le-texte",
    "interligne-et-espacement",
+   "retraits-et-alineas",
    "styles-de-titres",
    "modifier-un-style",
    "numeroter-les-titres",
    "marges-et-orientation",
+   "page-de-garde",
    "sauts-de-page-et-de-section",
    "supprimer-une-page-blanche",
    "inserer-un-tableau",
@@ -25,6 +27,7 @@
    "numeroter-a-partir-de-la-page-3",
    "en-tetes-et-pieds-de-page",
    "suivi-des-modifications-et-commentaires",
+   "compter-les-mots",
    "exporter-en-pdf"
   ]
  }
