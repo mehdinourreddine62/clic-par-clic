@@ -945,3 +945,26 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .gtab.tdiff td:nth-child(2){color:var(--muted);font-weight:400}
 .gtab.tdiff td:nth-child(3){font-family:var(--f-mono);color:var(--accent);font-weight:600}
 @media (max-width:640px){.gtab.tdiff td:nth-child(3){padding-top:0}}
+
+/* ---------- modèles à télécharger ---------- */
+.mod .mdl{margin:4px 0 18px;background:var(--accent-soft);border-color:var(--accent)}
+.mshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 8px}
+.mshots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.mshots img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.mshots figcaption{font-size:.85rem;color:var(--muted)}
+.mlist{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:8px}
+.mlist li{display:flex;gap:10px;align-items:baseline;line-height:1.5}
+.mlist .mok{color:var(--accent);font-weight:700;flex:none}
+.mlist a{color:var(--accent);white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.mcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;text-decoration:none;color:var(--ink)}
+.mcard:hover{border-color:var(--accent)}
+.mcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line)}
+.mcard>span{display:flex;flex-direction:column;gap:4px;padding:12px 14px}
+.mcard small{color:var(--accent);font-weight:600;font-size:.78rem}
+.mcard span span{color:var(--muted);font-size:.9rem;line-height:1.45}
+@media (max-width:640px){.mlist a{white-space:normal}}
+.mshots{align-items:start}
+.mshots figure.wide{grid-column:1/-1}
+.mcard img{object-position:left top}
+.mod .also-l b{font-family:inherit}

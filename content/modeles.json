@@ -1,0 +1,200 @@
+[
+ {
+  "id": "rapport-de-stage-word",
+  "logiciel": "word",
+  "fichier": "rapport-de-stage.docx",
+  "titre": "Modèle de rapport de stage Word",
+  "titreSeo": "Modèle de rapport de stage Word gratuit (.docx)",
+  "resume": "Un rapport de stage prêt à remplir : page de garde, sommaire automatique, parties numérotées I. 1) a), numéros de page à partir de l'introduction.",
+  "apercus": [
+   [
+    "rapport-1.webp",
+    "Page de garde"
+   ],
+   [
+    "rapport-6.webp",
+    "Partie I : titres numérotés I. 1) a) et légende de figure"
+   ],
+   [
+    "rapport-7.webp",
+    "Partie II, avec en-tête et numéro de page"
+   ]
+  ],
+  "contenu": [
+   [
+    "Page de garde avec les informations à compléter (établissement, entreprise, dates, tuteur)",
+    null
+   ],
+   [
+    "Styles Titre 1, Titre 2 et Titre 3 déjà réglés",
+    "word/styles-de-titres"
+   ],
+   [
+    "Titres numérotés automatiquement I. 1) a)",
+    "word/numeroter-les-titres"
+   ],
+   [
+    "Sommaire automatique, à mettre à jour d'un clic droit",
+    "word/sommaire-automatique"
+   ],
+   [
+    "Pages sans numéro jusqu'au sommaire, puis numérotation à partir de 1 dès l'introduction",
+    "word/numeroter-a-partir-de-la-page-3"
+   ],
+   [
+    "Deux sections séparées par un saut de section",
+    "word/sauts-de-page-et-de-section"
+   ],
+   [
+    "En-tête avec votre nom et pied de page avec le numéro",
+    "word/en-tetes-et-pieds-de-page"
+   ],
+   [
+    "Légende de figure et table des figures automatique",
+    "word/legendes-et-table-des-figures"
+   ],
+   [
+    "Bibliographie avec deux exemples de présentation",
+    "word/bibliographie"
+   ],
+   [
+    "Marges de 2,5 cm, interligne 1,5, texte justifié, langue française pour la correction",
+    "word/marges-et-orientation"
+   ]
+  ],
+  "etapes": [
+   [
+    "Remplacez les textes gris",
+    "Cliquez sur chaque texte gris entre crochets et tapez vos informations, en commençant par la page de garde."
+   ],
+   [
+    "Rédigez sous chaque titre",
+    "Les consignes grises disent quoi écrire ; supprimez-les une fois la partie rédigée."
+   ],
+   [
+    "Ajoutez vos parties",
+    "Tapez un titre, puis choisissez Titre 1, Titre 2 ou Titre 3 dans Accueil › Styles : il prend son numéro tout seul."
+   ],
+   [
+    "Mettez le sommaire à jour",
+    "À la fin, faites un clic droit sur le sommaire, puis « Mettre à jour les champs » › « Mettre à jour toute la table »."
+   ],
+   [
+    "Exportez en PDF",
+    "Fichier › Exporter › Créer un document PDF : c'est le format à rendre en général."
+   ]
+  ],
+  "lien": [
+   "word/parcours/rediger-un-rapport",
+   "Le parcours « Rédiger un rapport ou un mémoire » montre chaque réglage en animation."
+  ],
+  "faq": [
+   [
+    "Le modèle respecte-t-il les normes de mon école ?",
+    "Il suit les usages les plus courants (Calibri 12, interligne 1,5, marges de 2,5 cm, texte justifié). Si votre école impose d'autres règles, modifiez le style Normal : tout le texte suit."
+   ],
+   [
+    "Pourquoi le sommaire affiche-t-il une consigne au lieu des titres ?",
+    "Le sommaire se calcule à partir de vos titres. Faites un clic droit dessus puis « Mettre à jour les champs » : il se remplit avec les titres et leurs numéros de page."
+   ],
+   [
+    "Puis-je changer la couleur ou la police des titres ?",
+    "Oui : clic droit sur Titre 1 dans Accueil › Styles, puis Modifier. Tous les titres de ce niveau changent en même temps."
+   ],
+   [
+    "Le modèle fonctionne-t-il avec LibreOffice ou Google Docs ?",
+    "Il s'ouvre dans les deux, mais il a été conçu pour Word (Microsoft 365) : la numérotation des titres et le sommaire y fonctionnent le mieux."
+   ]
+  ]
+ },
+ {
+  "id": "suivi-candidatures-stage-excel",
+  "logiciel": "excel",
+  "fichier": "suivi-candidatures-stage.xlsx",
+  "titre": "Modèle Excel de suivi des candidatures de stage",
+  "titreSeo": "Tableau de suivi des candidatures de stage Excel gratuit",
+  "resume": "Un tableau pour suivre vos candidatures de stage : relance calculée à 10 jours, statut en liste déroulante, lignes colorées et bilan automatique.",
+  "apercus": [
+   [
+    "candidatures-1.webp",
+    "Feuille Candidatures remplie avec un exemple (le fichier téléchargé est vide)",
+    "large"
+   ],
+   [
+    "candidatures-2.webp",
+    "Feuille Bilan pour le même exemple"
+   ]
+  ],
+  "contenu": [
+   [
+    "Un tableau Excel qui s'agrandit tout seul quand vous tapez sous la dernière ligne",
+    "excel/mettre-sous-forme-de-tableau"
+   ],
+   [
+    "Statut à choisir dans une liste déroulante (À envoyer, Envoyée, Relancée, Entretien, Acceptée, Refusée)",
+    "excel/liste-deroulante"
+   ],
+   [
+    "Date de relance calculée : date d'envoi + 10 jours",
+    "excel/ecrire-une-formule"
+   ],
+   [
+    "Colonne « À faire » qui indique Relancer, Préparer l'entretien ou Signer la convention",
+    "excel/si"
+   ],
+   [
+    "Relance due repérée grâce à AUJOURDHUI",
+    "excel/aujourdhui-datedif"
+   ],
+   [
+    "Lignes colorées selon le statut (vert accepté, bleu entretien, gris refusé)",
+    "excel/mise-en-forme-conditionnelle"
+   ],
+   [
+    "Bilan : nombre de candidatures par statut et taux de réponse",
+    "excel/nb-si"
+   ],
+   [
+    "Ligne de titres figée et filtres sur chaque colonne",
+    "excel/combiner-plusieurs-filtres"
+   ]
+  ],
+  "etapes": [
+   [
+    "Une ligne par entreprise",
+    "Dans la feuille Candidatures, tapez l'entreprise, le poste, la ville et le contact."
+   ],
+   [
+    "Tapez la date d'envoi",
+    "La date de relance se calcule seule, 10 jours plus tard."
+   ],
+   [
+    "Choisissez le statut",
+    "Cliquez sur la flèche de la cellule Statut : la ligne se colore et la colonne « À faire » se met à jour."
+   ],
+   [
+    "Consultez le bilan",
+    "La feuille Bilan compte vos candidatures et calcule votre taux de réponse. Le délai de relance s'y modifie (cellule B12)."
+   ]
+  ],
+  "lien": null,
+  "faq": [
+   [
+    "Comment ajouter des lignes ?",
+    "Tapez simplement sous la dernière ligne du tableau : il s'agrandit et les formules se recopient toutes seules."
+   ],
+   [
+    "Pourquoi la colonne « À faire » affiche « Relancer » ?",
+    "Le statut est « Envoyée » ou « Relancée » et la date de relance est atteinte : c'est le moment d'envoyer un mail de relance."
+   ],
+   [
+    "Puis-je changer le délai de relance de 10 jours ?",
+    "Oui : feuille Bilan, cellule B12. Toutes les dates de relance se recalculent."
+   ],
+   [
+    "Le modèle fonctionne-t-il avec Google Sheets ?",
+    "Il s'ouvre dans Google Sheets, mais il a été conçu pour Excel (Microsoft 365) : le tableau qui s'agrandit seul et certaines couleurs n'y fonctionnent pas de la même façon."
+   ]
+  ]
+ }
+]

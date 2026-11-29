@@ -148,6 +148,7 @@ ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=
     ${PARCOURS.length?`<section class="routes" id="routes"><h2>Parcours guidés</h2><div class="rgrid">
 ${PARCOURS.map(p=>`<a class="route" href="parcours/${p.id}/" data-ids="${p.lecons.join(" ")}" style="--k:var(--${p.couleur})"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${PICO}</svg></span><span><b>${esc(p.titre)}</b><small>${esc(p.pour)}</small></span></span><span class="rd">${esc(p.resume)}</span><span class="rf"><span class="rn">${p.items.length} leçons</span><span class="tp"><i></i></span></span></a>`).join("\n")}
 </div></section>`:""}
+    ${(()=>{const M=fs.existsSync("content/modeles.json")?readJson("content/modeles.json").filter(m=>m.logiciel===sw.id):[];return M.map(m=>`<a class="xhub" href="../modeles/${m.id}/"><span class="xlk-i" aria-hidden="true">⤓</span><span><small>Modèle gratuit à télécharger</small><b>${esc(m.titre)}</b></span><span aria-hidden="true">→</span></a>`).join("");})()}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule anglaise en français (et inversement)</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="fonctions-francais-anglais/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Traduction</small><b>Les fonctions ${esc(sw.nom)} en français et en anglais</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(EXOS[sw.id]||[]).length?`<a class="xhub" href="exercices/"><span class="xlk-i" aria-hidden="true">✎</span><span><small>Exercices interactifs</small><b>S'entraîner : tapez la formule, le site corrige</b></span><span aria-hidden="true">→</span></a>`:""}
@@ -210,6 +211,7 @@ ${softs}
     ${feat}
     ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
+    ${fs.existsSync("content/modeles.json")?`<a class="xhub" href="modeles/"><span class="xlk-i" aria-hidden="true">⤓</span><span><small>Gratuit, sans inscription</small><b>Modèles à télécharger : rapport de stage Word, suivi des candidatures Excel</b></span><span aria-hidden="true">→</span></a>`:""}
     </div>
     <section id="results" hidden><div class="cards">
 ${results}
@@ -563,6 +565,63 @@ ${groups.map(([s,l])=>`    <section class="also"><h2>${esc(SWN[s])}</h2><div cla
 `;}
 if(QUESTIONS.length){write("questions/index.html",questionsIndex());urls.push(`${SITE.url}questions/`);
   QUESTIONS.forEach(q=>{write(`questions/${q.id}/index.html`,questionPage(q));urls.push(`${SITE.url}questions/${q.id}/`);});}
+/* ---------- modèles à télécharger : /modeles/<id>/ et /modeles/ ---------- */
+const MODELES=fs.existsSync("content/modeles.json")?readJson("content/modeles.json"):[];
+const EXT={docx:["Word","application/vnd.openxmlformats-officedocument.wordprocessingml.document"],xlsx:["Excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],pptx:["PowerPoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"]};
+const DLI=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
+function modelePage(m){
+  const url=`${SITE.url}modeles/${m.id}/`,ext=m.fichier.split(".").pop(),[app,mime]=EXT[ext];
+  const ko=Math.max(1,Math.round(fs.statSync(`src/modeles/${m.fichier}`).size/1024));
+  const desc=cutDesc(`${m.resume} Gratuit, sans inscription, pour ${app} (Microsoft 365).`);
+  const link=k=>{const l=findL(k);return{href:`../../${l.sw.id}/${l.id}/`,titre:l.titre};};
+  const ld={"@context":"https://schema.org","@graph":[
+    {"@type":"DigitalDocument",name:m.titre,description:m.resume,url,inLanguage:"fr",isAccessibleForFree:true,encodingFormat:mime,
+     author:{"@type":"Organization",name:SITE.nom,url:SITE.url},image:m.apercus.map(([f])=>`${SITE.url}fichiers/modeles/${f}`)},
+    {"@type":"FAQPage",mainEntity:m.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))},
+    {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Accueil",item:SITE.url},{"@type":"ListItem",position:2,name:"Modèles gratuits",item:`${SITE.url}modeles/`},{"@type":"ListItem",position:3,name:m.titre,item:url}]}]};
+  const autres=MODELES.filter(x=>x.id!==m.id);
+  const P=m.lien&&(()=>{const[s,,id]=m.lien[0].split("/");const c=CTX.find(c=>c.sw.id===s),pp=c&&c.parcours.find(p=>p.id===id);if(!pp)throw new Error(`modeles.json : parcours « ${m.lien[0]} » introuvable`);return{sw:c.sw,p:pp};})();
+  return head({title:`${m.titreSeo||m.titre} | ${SITE.nom}`,desc,url,root:"../../",ld})+`  <main class="qpage mod">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Modèles gratuits</a><span aria-hidden="true">›</span><span>${esc(app)}</span></nav>
+    <div class="lhead"><div class="meta"><span>Modèle gratuit · ${esc(app)}</span></div><h1>${esc(m.titre)}</h1><p>${esc(m.resume)}</p></div>
+    <a class="dl mdl" href="../../fichiers/modeles/${m.fichier}" download="${m.fichier}" data-dl="${m.id}">${DLI}<span><b>Télécharger le modèle</b><small>${esc(app)} · fichier .${ext} · ${ko} Ko · gratuit, sans inscription</small></span></a>
+    <section class="mshots" aria-label="Aperçu">${m.apercus.map(([f,t,lg])=>`<figure${lg?' class="wide"':""}><img src="../../fichiers/modeles/${f}" alt="${esc(t)}" loading="lazy" decoding="async"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</section>
+    <section class="guide qguide">
+      <h2 class="qh">Ce que contient le modèle</h2>
+      <ul class="mlist">${m.contenu.map(([t,k])=>{const l=k&&link(k);return`<li><span class="mok" aria-hidden="true">✓</span><span>${esc(t)}${l?` <a href="${l.href}">Voir la leçon : ${esc(l.titre)}</a>`:""}</span></li>`;}).join("")}</ul>
+      <h2 class="qh">Comment l'utiliser</h2>
+      <ol class="qsteps">${m.etapes.map(([t,x])=>`<li><b>${esc(t)}</b>${esc(x)}</li>`).join("")}</ol>
+      <h2 class="qh">Questions fréquentes</h2>
+${m.faq.map(([q,a])=>`      <h3 class="tq">${esc(q)}</h3><p>${esc(a)}</p>`).join("\n")}
+    </section>
+${P?`    <a class="resume" href="../../${P.sw.id}/parcours/${P.p.id}/"><span><small>${esc(m.lien[1])}</small><b>${esc(P.p.titre)}</b></span><span aria-hidden="true">→</span></a>`:""}
+${autres.length?`    <section class="also"><h2>Autres modèles gratuits</h2><div class="also-l">${autres.map(x=>`<a href="../${x.id}/"><b>${esc(x.titre)}</b><small>${esc(x.resume)}</small></a>`).join("")}</div></section>`:""}
+    <p class="qback"><a href="../">← Tous les modèles gratuits</a></p>
+  </main>
+</div>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
+`;}
+function modelesIndex(){
+  const url=`${SITE.url}modeles/`;
+  return head({title:`Modèles Word et Excel gratuits pour étudiants | ${SITE.nom}`,desc:cutDesc("Modèles gratuits à télécharger pour les étudiants : rapport de stage Word, suivi des candidatures de stage Excel. Prêts à remplir, avec les leçons animées pour chaque réglage."),url,root:"../",
+    ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Modèles gratuits",url,inLanguage:"fr",hasPart:MODELES.map(m=>({"@type":"DigitalDocument",name:m.titre,url:`${url}${m.id}/`}))}})+`  <main class="qpage mod">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>Modèles gratuits</span></nav>
+    <div class="lhead"><h1>Modèles gratuits à télécharger</h1><p>Des fichiers prêts à remplir, réglés comme le montrent les leçons animées. Gratuits, sans inscription.</p></div>
+    <div class="mgrid">${MODELES.map(m=>`<a class="mcard" href="${m.id}/"><img src="../fichiers/modeles/${m.apercus[0][0]}" alt="" loading="lazy" decoding="async"><span><small>${esc(EXT[m.fichier.split(".").pop()][0])}</small><b>${esc(m.titre)}</b><span>${esc(m.resume)}</span></span></a>`).join("")}</div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
+`;}
+if(MODELES.length){fs.mkdirSync("fichiers/modeles",{recursive:true});
+  for(const m of MODELES){if(!/^[a-z0-9-]+$/.test(m.id))throw new Error(`modeles.json : id invalide « ${m.id} »`);
+    fs.copyFileSync(`src/modeles/${m.fichier}`,`fichiers/modeles/${m.fichier}`);
+    for(const [f] of m.apercus)fs.copyFileSync(`src/modeles/images/${f}`,`fichiers/modeles/${f}`);
+    write(`modeles/${m.id}/index.html`,modelePage(m));urls.push(`${SITE.url}modeles/${m.id}/`);}
+  write("modeles/index.html",modelesIndex());urls.push(`${SITE.url}modeles/`);}
 for(const u of urls){const f=u.slice(SITE.url.length)+"index.html",h=fs.existsSync(f)?crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0,16):"";
   NEWD[u]=DATES[u]&&DATES[u].h===h?DATES[u]:{h,d:today};}
 write("dates.json",JSON.stringify(NEWD,null,0).replace(/},/g,"},\n")+"\n");

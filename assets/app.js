@@ -58,6 +58,8 @@ async function sharePage(ev){const btn=ev&&ev.currentTarget;
   catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}t.remove();if(ok)done();shareToast(ok?"Lien copié : collez-le où vous voulez":url);}
 }
 document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",sharePage));
+/* téléchargement d'un modèle : compté dans GoatCounter */
+document.querySelectorAll("[data-dl]").forEach(a=>a.addEventListener("click",()=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"telechargement-modele/"+a.dataset.dl,title:"Modèle téléchargé : "+a.dataset.dl,event:true});}catch(e){}}));
 
 /* ---------- avis sur la leçon : compté dans GoatCounter, sans cookie ---------- */
 (function(){const a=document.getElementById("avis");if(!a)return;

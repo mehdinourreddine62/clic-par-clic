@@ -242,3 +242,13 @@ Avis sous chaque leçon (`#avis`, `src/app.js`) : « Oui » compte `avis-oui/<pa
 
 Le moteur `src/exercices.js` calcule les formules en français. Fonctions connues : SOMME, MOYENNE, MIN, MAX, NB, NBVAL, ABS, ARRONDI, SI, ET, OU, NB.SI, SOMME.SI, MOYENNE.SI, RECHERCHEV. Pour un exercice avec une autre fonction, ajoute-la dans `FN` et dans `call`. Chaque réussite est comptée dans GoatCounter (`exercice-reussi/<id>`) et mémorisée dans le navigateur (`cpc-ex`).
 
+
+## Modèles à télécharger
+
+Pages `/modeles/` (liste) et `/modeles/<id>/`, décrites dans `content/modeles.json` : `logiciel`, `fichier` (dans `src/modeles/`), `titre`, `titreSeo`, `resume`, `apercus` ([image de `src/modeles/images/`, légende, `"large"` facultatif pour une image sur toute la largeur]), `contenu` ([texte, `logiciel/idLeçon` ou null] : chaque réglage renvoie à sa leçon), `etapes`, `lien` (parcours conseillé ou null), `faq`. Le générateur copie les fichiers et les images dans `fichiers/modeles/`, relie les pages depuis l'accueil général et l'accueil du logiciel, et compte chaque téléchargement dans GoatCounter (`telechargement-modele/<id>`).
+
+Les fichiers sont produits par des scripts Python, à relancer après une modification puis à publier (ils ne tournent pas dans le workflow) :
+- `python3 outils/modele_rapport.py` → `src/modeles/rapport-de-stage.docx` (python-docx) : section 1 sans numéro (page de garde, remerciements, sommaire, table des figures), section 2 numérotée à partir de 1, titres I. 1) a) liés aux styles Titre 1 à 3, consignes en style de caractère « Consigne » (gris italique). Attention à l'ordre des éléments XML : Word refuse un fichier où il n'est pas respecté.
+- `python3 outils/modele_candidatures.py` → `src/modeles/suivi-candidatures-stage.xlsx` (openpyxl) : tableau `Candidatures`, liste déroulante, mise en forme conditionnelle, nom `DelaiRelance` (Bilan!B12), formules écrites en anglais.
+- `python3 outils/apercus_modeles.py` → images d'aperçu (LibreOffice pour le Word ; feuille dessinée en HTML avec un exemple pour l'Excel).
+Les modèles sont vides, avec des consignes en gris (choix du propriétaire).
