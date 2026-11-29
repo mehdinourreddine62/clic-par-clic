@@ -208,7 +208,9 @@ function rootHome(racine=false){
 ${softs}
     </div></section>
     <div id="feats">
-    ${fs.existsSync("content/modeles.json")?`<a class="xhub" href="modeles/"><span class="xlk-i" aria-hidden="true">⤓</span><span><small>Gratuit, sans inscription</small><b>Modèles à télécharger : rapport de stage Word, suivi des candidatures Excel</b></span><span aria-hidden="true">→</span></a>`:""}
+    ${(()=>{if(!fs.existsSync("content/modeles.json"))return"";const M=readJson("content/modeles.json");
+      const nom=f=>({docx:"Word",xlsx:"Excel",pptx:"PowerPoint"})[f.split(".").pop()];
+      return`<a class="mtile" href="modeles/"><span class="mt-txt"><small>Gratuit, sans inscription</small><b>Modèles à télécharger</b><span>${M.map(m=>esc(m.court||m.titre)+" ("+nom(m.fichier)+")").join(" · ")}. Prêts à remplir, réglés comme dans les leçons.</span><span class="mt-go">Voir les modèles <span aria-hidden="true">→</span></span></span><span class="mt-img" aria-hidden="true">${M.slice(0,3).map(m=>`<img src="fichiers/modeles/${m.apercus[0][0]}" alt="" width="200" height="150" loading="lazy" decoding="async">`).join("")}</span></a>`;})()}
     ${feat}
     ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}

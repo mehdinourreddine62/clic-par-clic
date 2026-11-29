@@ -968,3 +968,17 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .mshots figure.wide{grid-column:1/-1}
 .mcard img{object-position:left top}
 .mod .also-l b{font-family:inherit}
+
+/* ---------- tuile « Modèles à télécharger » de l'accueil ---------- */
+.mtile{display:flex;align-items:center;gap:24px;margin:22px 0 6px;padding:22px 24px;border:1px solid var(--accent);border-radius:16px;background:var(--accent-soft);color:var(--ink);text-decoration:none;overflow:hidden}
+.mtile:hover{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.mt-txt{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mt-txt small{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.mt-txt b{font-family:var(--f-display,inherit);font-size:1.45rem;line-height:1.2}
+.mt-txt>span{color:var(--muted);line-height:1.5}
+.mt-txt .mt-go{align-self:flex-start;margin-top:6px;padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink,#fff);font-weight:600;font-size:.92rem}
+.mt-img{flex:none;display:flex;align-items:flex-end}
+.mt-img img{width:150px;height:112px;object-fit:cover;object-position:left top;border-radius:8px;border:1px solid var(--line);background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+.mt-img img+img{margin-left:-28px;transform:translateY(10px) rotate(3deg)}
+.mt-img img:first-child{transform:rotate(-3deg)}
+@media (max-width:640px){.mtile{flex-direction:column;align-items:stretch;padding:18px}.mt-img{justify-content:center}.mt-img img{width:130px;height:98px}}

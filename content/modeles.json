@@ -105,7 +105,8 @@
     "Le modèle fonctionne-t-il avec LibreOffice ou Google Docs ?",
     "Il s'ouvre dans les deux, mais il a été conçu pour Word (Microsoft 365) : la numérotation des titres et le sommaire y fonctionnent le mieux."
    ]
-  ]
+  ],
+  "court": "Rapport de stage"
  },
  {
   "id": "suivi-candidatures-stage-excel",
@@ -195,6 +196,7 @@
     "Le modèle fonctionne-t-il avec Google Sheets ?",
     "Il s'ouvre dans Google Sheets, mais il a été conçu pour Excel (Microsoft 365) : le tableau qui s'agrandit seul et certaines couleurs n'y fonctionnent pas de la même façon."
    ]
-  ]
+  ],
+  "court": "Suivi des candidatures de stage"
  }
 ]
