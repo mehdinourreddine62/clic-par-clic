@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css?v=bbfa61c3">
+<link rel="stylesheet" href="../assets/app.css?v=ffdbd9f5">
 <script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -45,6 +45,7 @@
       <div class="chips" id="levels" role="group" aria-label="Filtrer par niveau"><button class="chip" data-v="0" aria-pressed="true">Tous niveaux</button><button class="chip" data-v="1" aria-pressed="false">Débutant</button><button class="chip" data-v="2" aria-pressed="false">Intermédiaire</button><button class="chip" data-v="3" aria-pressed="false">Avancé</button></div>
     </div>
     <a class="resume" id="resume" href="enregistrer-un-fichier/"><span><small>Par où commencer ?</small><b>Enregistrer un fichier au bon endroit</b></span><span aria-hidden="true">→</span></a>
+    <section id="favs" class="favs" hidden aria-labelledby="favs-t"></section><script>(function(r,sw){try{var v=JSON.parse(localStorage.getItem("cpc-favoris")||"[]");if(sw)v=v.filter(function(f){return f.sw===sw});if(!v.length)return;var s=document.getElementById("favs"),e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};s.innerHTML='<h2 class="lbl" id="favs-t">Mes leçons</h2><div class="fgrid">'+v.map(function(f){return'<a class="fcard" href="'+r+e(f.k)+'/"><span class="fv-s" aria-hidden="true">★</span><b>'+e(f.t)+'</b></a>'}).join("")+'</div>';s.hidden=false}catch(x){}})("../","informatique")</script>
     <section class="routes" id="routes"><h2>Parcours guidés</h2><div class="rgrid">
 <a class="route" href="parcours/bien-demarrer-sur-ordinateur/" data-ids="enregistrer-un-fichier creer-des-dossiers retrouver-un-fichier renommer-copier-deplacer-supprimer copier-sur-une-cle-usb compresser-un-dossier-zip sauvegarder-sur-google-drive faire-un-pdf faire-une-capture-d-ecran raccourcis-windows afficher-deux-fenetres-cote-a-cote ecrire-un-mail-professionnel joindre-un-fichier-gmail repondre-et-transferer-gmail creer-une-signature-gmail" style="--k:var(--r5)"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c3 0 3-6 7-6s4-6 7-6"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="7" r="2"/></svg></span><span><b>Bien démarrer sur ordinateur</b><small>Étudiant peu à l'aise avec l'ordinateur</small></span></span><span class="rd">Les gestes de base dans l'ordre : enregistrer et ranger ses fichiers, faire un PDF, utiliser Windows sans perdre de temps, puis écrire des mails professionnels avec Gmail.</span><span class="rf"><span class="rn">15 leçons</span><span class="tp"><i></i></span></span></a>
 </div></section>
@@ -86,8 +87,8 @@
     </div>
   </main>
 </div>
-<script src="../assets/app.js?v=cf71713c"></script>
-<script src="../assets/home.js?v=940416a2"></script>
+<script src="../assets/app.js?v=da4890be"></script>
+<script src="../assets/home.js?v=959ef4d6"></script>
 <footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
 </body>
 </html>

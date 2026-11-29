@@ -149,6 +149,7 @@ ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=
       <div class="chips" id="levels" role="group" aria-label="Filtrer par niveau"><button class="chip" data-v="0" aria-pressed="true">Tous niveaux</button>${[1,2,3].map(n=>`<button class="chip" data-v="${n}" aria-pressed="false">${LV[n]}</button>`).join("")}</div>
     </div>
     <a class="resume" id="resume" href="${first.id}/"><span><small>Par où commencer ?</small><b>${esc(first.titre)}</b></span><span aria-hidden="true">→</span></a>
+    ${favBlock("../",sw.id)}
     ${PARCOURS.length?`<section class="routes" id="routes"><h2>Parcours guidés</h2><div class="rgrid">
 ${PARCOURS.map(p=>`<a class="route" href="parcours/${p.id}/" data-ids="${p.lecons.join(" ")}" style="--k:var(--${p.couleur})"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${PICO}</svg></span><span><b>${esc(p.titre)}</b><small>${esc(p.pour)}</small></span></span><span class="rd">${esc(p.resume)}</span><span class="rf"><span class="rn">${p.items.length} leçons</span><span class="tp"><i></i></span></span></a>`).join("\n")}
 </div></section>`:""}
@@ -200,6 +201,8 @@ const DEMO=`<div class="hdemo" aria-hidden="true"><div class="hd-bar"><i></i><i>
 <tr><th>5</th><td><b>Total</b></td><td class="n hd-b5"><span class="c1">=SOMME(</span><span class="c2">=SOMME(B2:B4)</span><span class="c3">730,00 €</span></td></tr></table>
 <span class="hd-sel"></span><span class="hd-rip"></span><svg class="hd-cur" viewBox="0 0 24 24"><path d="M5 3v16l4-3.6 3 6.1 2.8-1.3-2.9-5.9 5.4-.3z"/></svg></div>
 <div class="hd-say">${LEA}<span><b>Léa</b> · Tapez =SOMME, sélectionnez B2 à B4, puis Entrée : le total s'affiche.</span></div></div>`;
+/* « Mes leçons » : rendu immédiat (script en ligne) pour ne pas décaler la page après l'affichage */
+const favBlock=(root,sw)=>`<section id="favs" class="favs" hidden aria-labelledby="favs-t"></section><script>(function(r,sw){try{var v=JSON.parse(localStorage.getItem("cpc-favoris")||"[]");if(sw)v=v.filter(function(f){return f.sw===sw});if(!v.length)return;var s=document.getElementById("favs"),e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};s.innerHTML='<h2 class="lbl" id="favs-t">Mes leçons</h2><div class="fgrid">'+v.map(function(f){return'<a class="fcard" href="'+r+e(f.k)+'/"><span class="fv-s" aria-hidden="true">★</span><b>'+e(f.t)+'</b></a>'}).join("")+'</div>';s.hidden=false}catch(x){}})(${JSON.stringify(root)},${JSON.stringify(sw)})</script>`;
 function rootHome(racine=false){
   /* racine : copie de l'accueil publiée à l'adresse principale du compte, pour que Google y lise le nom et l'icône du site */
   const ROOT=new URL(SITE.url).origin+"/",home=racine?ROOT:SITE.url;
@@ -234,6 +237,7 @@ function rootHome(racine=false){
       <div class="tools"><input id="q" type="search" placeholder="Rechercher : sommaire Word, RECHERCHEV, faire un PDF…" aria-label="Rechercher une leçon"></div>
     </div>${DEMO}</header>
     <a class="resume" id="resume" href="${LIVE[0].sw.id}/" hidden><span><small>Continuer</small><b></b></span><span aria-hidden="true">→</span></a>
+    ${favBlock("",null)}
     <section id="softs"><h2 class="lbl">Choisir un logiciel</h2><div class="sgrid">
 ${softs}
     </div></section>
@@ -304,7 +308,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">${esc(sw.nom)}</a><span aria-hidden="true">›</span><a href="../#theme-${c.id}">${esc(c.nom)}</a><span aria-hidden="true">›</span><span>${esc(l.titre)}</span></nav>
     <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
     <div class="lhead">
-      <div class="meta"><span class="tag" style="--k:var(--${c.couleur})">${ico(c)}${esc(c.nom)}</span><span>${bars(l.niveau)} ${LV[l.niveau]}</span></div>
+      <div class="meta"><span class="tag" style="--k:var(--${c.couleur})">${ico(c)}${esc(c.nom)}</span><span>${bars(l.niveau)} ${LV[l.niveau]}</span><button class="fav" type="button" data-fav="${sw.id}/${l.id}" data-t="${esc(l.titre)}" data-sw="${sw.id}" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
       <h1>${esc(l.titre)}</h1>
       <p>${esc(l.resume)}</p>
       ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a> · <a href="../${TRAD_ID}/">Traduire une formule</a></p>`:""}
@@ -725,13 +729,13 @@ write("mentions-legales/index.html",head({title:`Mentions légales | ${SITE.nom}
     <ul>
       <li>Le site ne demande aucune inscription, ne contient aucun formulaire et ne collecte ni nom, ni adresse e-mail.</li>
       <li>Aucun cookie publicitaire ni de suivi n'est utilisé.</li>
-      <li>Mesure d'audience : le site utilise <a href="https://www.goatcounter.com">GoatCounter</a>, un outil sans cookie qui ne conserve que des statistiques anonymes et globales (pages vues, site de provenance, pays, type d'appareil et de navigateur). Il ne permet pas de suivre un visiteur d'une page à l'autre ni de l'identifier.</li>
-      <li>Votre progression (leçons vues) et votre choix de mode sombre sont enregistrés uniquement dans votre navigateur, sur votre appareil. Ils ne sont jamais envoyés au site ; vous pouvez les effacer en supprimant les données de navigation.</li>
+      <li>Mesure d'audience : le site utilise <a href="https://www.goatcounter.com">GoatCounter</a>, un outil sans cookie qui ne conserve que des statistiques anonymes et globales (pages vues, site de provenance, pays, type d'appareil et de navigateur), ainsi que quelques actions anonymes (partage d'une page, avis sur une leçon, ajout à « Mes leçons », texte d'une recherche qui n'a donné aucun résultat). Il ne permet pas de suivre un visiteur d'une page à l'autre ni de l'identifier.</li>
+      <li>Votre progression (leçons vues), vos leçons gardées dans « Mes leçons » et vos réglages d'affichage sont enregistrés uniquement dans votre navigateur, sur votre appareil. Ils ne sont jamais envoyés au site ; vous pouvez les effacer en supprimant les données de navigation.</li>
       <li>Comme pour tout site, l'hébergeur GitHub reçoit techniquement l'adresse IP des visiteurs pour afficher les pages.</li>
       <li>Les polices de caractères sont hébergées sur le site lui-même : aucun appel n'est fait à Google ni à un autre service.</li>
     </ul>
     <p>Pour toute question sur ces données, utilisez le contact ci-dessus. Vous pouvez aussi vous adresser à la <a href="https://www.cnil.fr">CNIL</a>.</p>
-    <p class="maj">Dernière mise à jour : 18 novembre 2026.</p>
+    <p class="maj">Dernière mise à jour : 29 novembre 2026.</p>
   </main>
 </div>
 <script src="../assets/app.js"></script>

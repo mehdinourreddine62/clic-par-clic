@@ -1058,3 +1058,17 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .wsp::after,.wnb::after{position:absolute;left:50%;transform:translateX(-50%);color:#2b78d0;pointer-events:none}
 .wsp::after{content:"·";top:-.05em}
 .wnb::after{content:"°";top:-.25em;font-size:.85em}
+
+/* ---------- « Mes leçons » ---------- */
+.fav{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.fav:hover{border-color:var(--accent)}
+.fav .fv-i{color:var(--accent);font-size:1rem;line-height:1}
+.fav[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.lhead .meta{flex-wrap:wrap}
+.favs{margin:0 0 24px}.favs.off{display:none}
+#home[data-mode="search"] #favs,#home[data-mode="theme"] #favs{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fcard{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.fcard:hover{border-color:var(--accent)}
+.fcard .fv-s{color:var(--accent)}
+.fcard b{font-weight:600;font-size:.95rem}

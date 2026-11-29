@@ -138,3 +138,47 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-open-text]
     try{localStorage.setItem("cpc-lisible",on?"1":"0");}catch(e){}set();
     try{if(on&&window.goatcounter&&goatcounter.count)goatcounter.count({path:"lisible-oui",title:"Texte agrandi",event:true});}catch(e){}};
   set();})();
+
+/* ---------- recherche tolérante : synonymes, mots dans le désordre, petites fautes ---------- */
+(function(){
+  const SYN=[["sommaire","table des matieres","tdm"],["pourcentage","pourcent","%"],["recherchev","recherche v","vlookup"],["recherchex","recherche x","xlookup"],
+    ["tableau croise dynamique","tcd","pivot"],["mail","email","e-mail","courriel"],["page blanche","page vide"],["numeroter les pages","numero de page","pagination"],
+    ["graphique","diagramme","courbe","histogramme","camembert"],["somme","additionner","addition","total"],["capture d'ecran","capture","screenshot","impr ecran"],
+    ["reference absolue","dollar","figer une cellule","$"],["liste deroulante","menu deroulant","validation des donnees"],["doublon","doublons","en double"],
+    ["trier","tri","classer","ordre alphabetique"],["filtre","filtrer"],["interligne","espacement","interlignage"],["note de bas de page","notes de bas de page"],
+    ["bibliographie","citation","sources"],["page de garde","couverture"],["en-tete","entete","en tete"],["mise en forme conditionnelle","mfc","couleur automatique"],
+    ["aujourdhui","aujourd'hui","date du jour"],["age","datedif"],["compresser","zip"],["mot de passe","mdp"],["pdf","exporter"],["diapositive","slide","diapo"],
+    ["si","condition","if"],["moyenne","average"],["nb.si","compter","countif"],["raccourci","raccourcis","touche"]];
+  const STOP=new Set(["le","la","les","de","du","des","un","une","en","et","ou","a","au","aux","dans","sur","pour","avec","sans","comment","faire","mettre","je","on","d","l","excel","word","powerpoint"]);
+  const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];};
+  const alts=q=>{const out=new Set([q]),Q=" "+q+" ";SYN.forEach(g=>g.forEach(v=>{if(Q.includes(" "+v+" "))g.forEach(w=>{if(w!==v)out.add((Q.replace(" "+v+" "," "+w+" ")).trim());});}));return[...out];};
+  const toks=q=>{const t=q.split(/[\s'’]+/).filter(x=>x&&!STOP.has(x));return t.length?t:q.split(/\s+/).filter(Boolean);};
+  const wordOk=(w,s,words)=>{if(w.length<=2)return words.includes(w);if(s.includes(w))return true;if(w.length<5)return false;const m=w.length>=8?2:1;return words.some(x=>Math.abs(x.length-w.length)<=m&&lev(w,x)<=m);};
+  window.cpcMatch=function(qraw,s){const q=norm(qraw.trim());if(!q)return true;const sc=s.replace(/\s+/g,""),words=s.split(/[^a-z0-9%$.]+/).filter(Boolean);
+    return alts(q).some(a=>sc.includes(a.replace(/\s+/g,""))||toks(a).every(w=>wordOk(w,s,words)));};
+  /* pertinence : le titre compte plus que la description */
+  window.cpcScore=function(qraw,s,title){const q=norm(qraw.trim());if(!q)return 0;const t=norm(title||""),tc=t.replace(/[\s.]+/g,""),tw=t.split(/[^a-z0-9%$.]+/).filter(Boolean);let best=0;
+    alts(q).forEach((a,i)=>{const ac=a.replace(/[\s.]+/g,""),tk=toks(a);let sc=0;
+      if(t===a||tc===ac)sc=1000;else if(t.startsWith(a)||tc.startsWith(ac))sc=600;else if(t.includes(a)||tc.includes(ac))sc=400;
+      else if(tk.every(w=>wordOk(w,t,tw)))sc=200;else if(window.cpcMatch(a,s))sc=50;
+      if(i>0)sc*=.9;best=Math.max(best,sc);});return best;};
+  /* recherches sans résultat : comptées dans GoatCounter (texte cherché seulement, sans cookie) */
+  const done=new Set();let tm;
+  window.cpcSearchLog=function(qraw,n,where){clearTimeout(tm);const q=norm(qraw.trim()).replace(/\s+/g," ");if(n||q.length<3)return;
+    tm=setTimeout(()=>{if(done.has(q))return;done.add(q);
+      try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"recherche-vide/"+where+"/"+encodeURIComponent(q.slice(0,60)),title:"Recherche sans résultat ("+where+") : "+q.slice(0,60),event:true});}catch(e){}},1500);};
+})();
+
+/* ---------- « Mes leçons » : favoris gardés dans le navigateur ---------- */
+(function(){
+  const KEY="cpc-favoris",get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return[];}},put=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}};
+  window.cpcFavs=get;
+  document.querySelectorAll("[data-fav]").forEach(b=>{
+    const k=b.dataset.fav,paint=()=>{const on=get().some(f=>f.k===k);b.setAttribute("aria-pressed",on);b.querySelector(".fv-i").textContent=on?"★":"☆";b.querySelector(".fv-t").textContent=on?"Dans Mes leçons":"Garder dans Mes leçons";};
+    paint();
+    b.addEventListener("click",()=>{let v=get();const on=v.some(f=>f.k===k);
+      if(on)v=v.filter(f=>f.k!==k);else{v.unshift({k,t:b.dataset.t,sw:b.dataset.sw});v=v.slice(0,30);
+        try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"favori-ajout/"+k,title:"Ajout à Mes leçons : "+b.dataset.t,event:true});}catch(e){}}
+      put(v);paint();});
+  });
+})();

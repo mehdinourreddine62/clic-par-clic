@@ -24,8 +24,12 @@
   /* recherche */
   $("#q").addEventListener("input",e=>{
     const q=norm(e.target.value.trim());let n=0;
-    cards.forEach(c=>{c.hidden=!q||!c.dataset.s.includes(q);if(!c.hidden)n++;});
+    const box=$("#results .cards");
+    cards.map((c,i)=>{const sc=q?cpcScore(q,c.dataset.s,c.querySelector(".cn").textContent):0;c.hidden=!sc;if(sc)n++;return[sc,i,c];})
+      .sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,,c])=>box.appendChild(c));
     $("#results").hidden=!q;$("#softs").hidden=!!q;$("#feats").hidden=!!q;$("#none").hidden=!q||n>0;
+    const fv=$("#favs");if(fv)fv.classList.toggle("off",!!q);
+    cpcSearchLog(e.target.value,n,"accueil");
     $("#resume").classList.toggle("off",!!q);
   });
 })();

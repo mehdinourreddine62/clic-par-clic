@@ -5,19 +5,26 @@
   const h0=decodeURIComponent(location.hash.slice(1));
   const old=h0&&cards.find(c=>c.dataset.id===h0);
   if(old){location.replace(old.getAttribute("href"));return;}
-  let lvlF=0,query="";
+  let lvlF=0,query="";const SECS=[...document.querySelectorAll(".sec")];
   const theme=()=>{const h=decodeURIComponent(location.hash.slice(1));return h.startsWith("theme-")&&tiles.some(t=>t.dataset.c===h.slice(6))?h.slice(6):"";};
   function apply(){
     const q=norm(query.trim()),th=theme(),mode=q?"search":th?"theme":"home";
     home.dataset.mode=mode;
     let total=0;
-    cards.forEach(c=>{c.hidden=!((mode!=="theme"||c.dataset.c===th)&&(!lvlF||+c.dataset.l===lvlF)&&(!q||c.dataset.s.includes(q)));});
+    cards.forEach(c=>{c.hidden=!((mode!=="theme"||c.dataset.c===th)&&(!lvlF||+c.dataset.l===lvlF)&&(!q||cpcMatch(q,c.dataset.s)));});
+    if(q){const sc=new Map(cards.map(c=>[c,c.hidden?0:cpcScore(q,c.dataset.s,c.querySelector(".cn").textContent)]));
+      [...new Set(cards.map(c=>c.parentElement))].forEach(par=>{[...par.children].filter(x=>sc.has(x)).sort((a,b)=>sc.get(b)-sc.get(a)).forEach(x=>par.appendChild(x));});
+      const secs=[...document.querySelectorAll(".sec")];const best=s=>Math.max(0,...[...s.querySelectorAll(".card")].map(c=>sc.get(c)||0));
+      if(secs.length&&secs[0].parentElement)secs.slice().sort((a,b)=>best(b)-best(a)).forEach(x=>secs[0].parentElement.appendChild(x));}
+    else if(home.dataset.sorted){cards.forEach(c=>c.parentElement.appendChild(c));SECS.forEach(x=>x.parentElement.appendChild(x));}
+    home.dataset.sorted=q?"1":"";
     document.querySelectorAll(".sec").forEach(s=>{
       const n=s.querySelectorAll(".card:not([hidden])").length;total+=n;
       s.hidden=mode==="theme"?s.id!=="theme-"+th:!n;
       s.querySelector(".st small").textContent=n+" leçon"+(n>1?"s":"");
     });
     $("#none").hidden=mode==="home"||total>0;
+    if(mode==="search")cpcSearchLog(query,total,location.pathname.split("/").filter(Boolean).slice(-1)[0]||"logiciel");
   }
   /* progression : leçons déjà vues */
   cards.forEach(c=>{if(seen.includes(c.dataset.id)){const s=c.querySelector(".cf span:last-child");s.className="seen";s.textContent="✓ Vu";}});
