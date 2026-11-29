@@ -109,5 +109,27 @@
    "tenir-sur-une-page",
    "repeter-les-titres"
   ]
+ },
+ {
+  "id": "analyser-les-donnees-du-memoire",
+  "titre": "Analyser les données de son mémoire",
+  "pour": "Étudiant avec un questionnaire",
+  "couleur": "k12",
+  "resume": "Du questionnaire codé aux tests statistiques : décrire, comparer et croiser vos réponses, puis interpréter les résultats.",
+  "lecons": [
+   "coder-les-reponses-questionnaire",
+   "moyenne-min-max",
+   "mediane",
+   "ecart-type-et-variance",
+   "tableau-de-frequences",
+   "quartiles-et-boite-a-moustaches",
+   "statistiques-descriptives",
+   "croiser-deux-questions",
+   "coefficient-de-correlation",
+   "regression-lineaire",
+   "intervalle-de-confiance",
+   "test-t-de-student",
+   "test-du-khi-deux"
+  ]
  }
 ]

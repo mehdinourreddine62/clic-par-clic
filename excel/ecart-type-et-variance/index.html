@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Écart-type dans Excel : ECARTYPE.STANDARD et variance</title>
+<meta name="description" content="L'écart-type indique si les valeurs sont proches de la moyenne ou très étalées. Deux groupes peuvent avoir la même moyenne et des écarts-types très…">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/ecart-type-et-variance/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Écart-type dans Excel : ECARTYPE.STANDARD et variance">
+<meta property="og:description" content="L'écart-type indique si les valeurs sont proches de la moyenne ou très étalées. Deux groupes peuvent avoir la même moyenne et des écarts-types très…">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/ecart-type-et-variance/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Statistiques pour le mémoire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-statistiques"},{"@type":"ListItem","position":4,"name":"Écart-type et variance","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/ecart-type-et-variance/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Écart-type et variance dans Excel","description":"Mesurer si des valeurs sont serrées autour de la moyenne ou très dispersées.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Intermédiaire","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/ecart-type-et-variance/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=9237d511">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-statistiques">Statistiques pour le mémoire</a><span aria-hidden="true">›</span><span>Écart-type et variance</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--k12)"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M8 6v3M8 15v2"/><rect x="5.5" y="9" width="5" height="6" rx="1"/><path d="M16 4v4M16 14v3"/><rect x="13.5" y="8" width="5" height="6" rx="1"/></svg>Statistiques pour le mémoire</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span><button class="fav" type="button" data-fav="excel/ecart-type-et-variance" data-t="Écart-type et variance" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Écart-type et variance</h1>
+      <p>Mesurer si des valeurs sont serrées autour de la moyenne ou très dispersées.</p>
+      <p class="enl">En anglais : <b lang="en">STDEV.S</b> · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a> · <a href="../traduire-une-formule-anglais-francais/">Traduire une formule</a></p>
+    </div>
+    <div class="win">
+      <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:14;--rows-m:14" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">Les deux groupes ont exactement la même moyenne : 10 sur 20.</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <a class="dl" href="../../fichiers/excel/ecart-type-et-variance.xlsx" download="ecart-type-et-variance.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a><div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>=ECARTYPE.STANDARD(plage)</code></summary><dl><dt>plage</dt><dd>Les valeurs de l'échantillon</dd><dt>VAR.S(plage)</dt><dd>La variance, égale au carré de l'écart-type</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Les deux groupes ont exactement la même moyenne : 10 sur 20.</li><li>ECARTYPE.STANDARD mesure l'écart habituel à la moyenne : 1,2 point pour A, 5,8 points pour B.</li><li>Le groupe B est bien plus dispersé : ses notes vont de 2 à 18, contre 8 à 12 pour A.</li><li>La variance est le carré de l'écart-type : on la cite moins, car elle ne s'exprime pas en points.</li></ol></details>
+    <section class="guide">
+      <h2>Comment calculer un écart-type dans Excel ?</h2>
+      <p>L'écart-type indique si les valeurs sont proches de la moyenne ou très étalées. Deux groupes peuvent avoir la même moyenne et des écarts-types très différents. Dans un mémoire, on présente presque toujours la moyenne avec son écart-type. Dans Excel, utilisez ECARTYPE.STANDARD pour un échantillon.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">=ECARTYPE.STANDARD(B2:B9)</code></p>
+      <p>Écart-type des 8 notes de B2 à B9, calculé comme pour un échantillon (division par n - 1).</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Choisir ECARTYPE.PEARSON pour un questionnaire</b>PEARSON s'applique quand vous avez toute la population. Pour des répondants tirés d'un groupe plus large, prenez STANDARD.</li><li><b>Présenter la variance seule</b>Elle est exprimée en points au carré : l'écart-type se lit plus facilement.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Quelle différence entre ECARTYPE.STANDARD et ECARTYPE.PEARSON ?</h4><p>STANDARD divise par n - 1 (échantillon), PEARSON par n (population entière). Sur 8 notes, B donne 5,76 avec STANDARD et 5,39 avec PEARSON.</p><h4>Comment l'écrire dans un mémoire ?</h4><p>Par exemple : moyenne = 10 ; écart-type = 5,76 (n = 8).</p><h4>Et l'ancienne fonction ECARTYPE ?</h4><p>Elle donne le même résultat que ECARTYPE.STANDARD et reste disponible pour les anciens fichiers.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../quartiles-et-boite-a-moustaches/"><b>Quartiles et boîte à moustaches</b><small>Résumer une série en cinq valeurs et les montrer dans un graphique.</small></a><a href="../statistiques-descriptives/"><b>Statistiques descriptives en un clic</b><small>Obtenir moyenne, médiane, écart-type, minimum et maximum d'un seul coup avec l'Utilitaire d'analyse.</small></a><a href="../moyenne-min-max/"><b>MOYENNE, MIN et MAX</b><small>La moyenne, la plus petite et la plus grande valeur.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../coder-les-reponses-questionnaire/"><small>← Précédente</small>Coder les réponses d'un questionnaire</a><a class="nx" id="nextLesson" href="../quartiles-et-boite-a-moustaches/"><small>Suivante →</small>Quartiles et boîte à moustaches</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"ecart-type-et-variance","g":[["Étudiant","Groupe A","Groupe B"],["E01","10","4"],["E02","11","16"],["E03","9","6"],["E04","10","14"],["E05","12","10"],["E06","8","18"],["E07","10","2"],["E08","10","10"],["","",""],["Moyenne","",""],["Écart-type","",""],["Variance","",""]],"s":[{"c":"B11","f":"=MOYENNE(B2:B9)","v":"10","fill":{"C11":"10"},"t":"Les deux groupes ont exactement la même moyenne : 10 sur 20."},{"c":"B12","f":"=ECARTYPE.STANDARD(B2:B9)","v":"1,20","fill":{"C12":"5,76"},"t":"ECARTYPE.STANDARD mesure l'écart habituel à la moyenne : 1,2 point pour A, 5,8 points pour B."},{"c":"C12","mark":"B7 C7 B8 C8","t":"Le groupe B est bien plus dispersé : ses notes vont de 2 à 18, contre 8 à 12 pour A."},{"c":"B13","f":"=VAR.S(B2:B9)","v":"1,43","fill":{"C13":"33,14"},"t":"La variance est le carré de l'écart-type : on la cite moins, car elle ne s'exprime pas en points."}],"parcours":[{"id":"analyser-les-donnees-du-memoire","t":"Analyser les données de son mémoire","l":[["coder-les-reponses-questionnaire","Coder les réponses d'un questionnaire"],["moyenne-min-max","MOYENNE, MIN et MAX"],["mediane","MEDIANE"],["ecart-type-et-variance","Écart-type et variance"],["tableau-de-frequences","Tableau de fréquences par classes"],["quartiles-et-boite-a-moustaches","Quartiles et boîte à moustaches"],["statistiques-descriptives","Statistiques descriptives en un clic"],["croiser-deux-questions","Croiser deux questions d'un questionnaire"],["coefficient-de-correlation","Coefficient de corrélation"],["regression-lineaire","Régression linéaire"],["intervalle-de-confiance","Intervalle de confiance d'une moyenne"],["test-t-de-student","Test t de Student"],["test-du-khi-deux","Test du khi-deux"]]}],"w":{"A":90}}</script>
+<script src="../../assets/app.js?v=da4890be"></script>
+<script src="../../assets/player.js?v=0d855e3d"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
+</body>
+</html>

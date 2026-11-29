@@ -1,0 +1,160 @@
+{
+ "id": "ecart-type-et-variance",
+ "titre": "Écart-type et variance",
+ "niveau": 2,
+ "resume": "Mesurer si des valeurs sont serrées autour de la moyenne ou très dispersées.",
+ "motsCles": "écart-type ecart type variance dispersion ECARTYPE.STANDARD ECARTYPE.PEARSON VAR.S statistique mémoire stdev",
+ "syntaxe": "=ECARTYPE.STANDARD(plage)",
+ "arguments": [
+  [
+   "plage",
+   "Les valeurs de l'échantillon"
+  ],
+  [
+   "VAR.S(plage)",
+   "La variance, égale au carré de l'écart-type"
+  ]
+ ],
+ "largeurs": {
+  "A": 90
+ },
+ "grille": [
+  [
+   "Étudiant",
+   "Groupe A",
+   "Groupe B"
+  ],
+  [
+   "E01",
+   "10",
+   "4"
+  ],
+  [
+   "E02",
+   "11",
+   "16"
+  ],
+  [
+   "E03",
+   "9",
+   "6"
+  ],
+  [
+   "E04",
+   "10",
+   "14"
+  ],
+  [
+   "E05",
+   "12",
+   "10"
+  ],
+  [
+   "E06",
+   "8",
+   "18"
+  ],
+  [
+   "E07",
+   "10",
+   "2"
+  ],
+  [
+   "E08",
+   "10",
+   "10"
+  ],
+  [
+   "",
+   "",
+   ""
+  ],
+  [
+   "Moyenne",
+   "",
+   ""
+  ],
+  [
+   "Écart-type",
+   "",
+   ""
+  ],
+  [
+   "Variance",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "B11",
+   "f": "=MOYENNE(B2:B9)",
+   "v": "10",
+   "fill": {
+    "C11": "10"
+   },
+   "t": "Les deux groupes ont exactement la même moyenne : 10 sur 20."
+  },
+  {
+   "c": "B12",
+   "f": "=ECARTYPE.STANDARD(B2:B9)",
+   "v": "1,20",
+   "fill": {
+    "C12": "5,76"
+   },
+   "t": "ECARTYPE.STANDARD mesure l'écart habituel à la moyenne : 1,2 point pour A, 5,8 points pour B."
+  },
+  {
+   "c": "C12",
+   "mark": "B7 C7 B8 C8",
+   "t": "Le groupe B est bien plus dispersé : ses notes vont de 2 à 18, contre 8 à 12 pour A."
+  },
+  {
+   "c": "B13",
+   "f": "=VAR.S(B2:B9)",
+   "v": "1,43",
+   "fill": {
+    "C13": "33,14"
+   },
+   "t": "La variance est le carré de l'écart-type : on la cite moins, car elle ne s'exprime pas en points."
+  }
+ ],
+ "titreSeo": "Écart-type dans Excel : ECARTYPE.STANDARD et variance",
+ "guide": {
+  "question": "Comment calculer un écart-type dans Excel ?",
+  "intro": "L'écart-type indique si les valeurs sont proches de la moyenne ou très étalées. Deux groupes peuvent avoir la même moyenne et des écarts-types très différents. Dans un mémoire, on présente presque toujours la moyenne avec son écart-type. Dans Excel, utilisez ECARTYPE.STANDARD pour un échantillon.",
+  "exemple": {
+   "formule": "=ECARTYPE.STANDARD(B2:B9)",
+   "explication": "Écart-type des 8 notes de B2 à B9, calculé comme pour un échantillon (division par n - 1)."
+  },
+  "erreurs": [
+   [
+    "Choisir ECARTYPE.PEARSON pour un questionnaire",
+    "PEARSON s'applique quand vous avez toute la population. Pour des répondants tirés d'un groupe plus large, prenez STANDARD."
+   ],
+   [
+    "Présenter la variance seule",
+    "Elle est exprimée en points au carré : l'écart-type se lit plus facilement."
+   ]
+  ],
+  "faq": [
+   [
+    "Quelle différence entre ECARTYPE.STANDARD et ECARTYPE.PEARSON ?",
+    "STANDARD divise par n - 1 (échantillon), PEARSON par n (population entière). Sur 8 notes, B donne 5,76 avec STANDARD et 5,39 avec PEARSON."
+   ],
+   [
+    "Comment l'écrire dans un mémoire ?",
+    "Par exemple : moyenne = 10 ; écart-type = 5,76 (n = 8)."
+   ],
+   [
+    "Et l'ancienne fonction ECARTYPE ?",
+    "Elle donne le même résultat que ECARTYPE.STANDARD et reste disponible pour les anciens fichiers."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "quartiles-et-boite-a-moustaches",
+  "statistiques-descriptives",
+  "moyenne-min-max"
+ ]
+}

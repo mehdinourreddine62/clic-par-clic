@@ -1,0 +1,156 @@
+{
+ "id": "test-du-khi-deux",
+ "titre": "Test du khi-deux",
+ "niveau": 3,
+ "resume": "Vérifier si deux questions d'un questionnaire sont liées.",
+ "motsCles": "khi-deux khi deux khi2 chi2 chi-carré CHISQ.TEST KHIDEUX.TEST test d'indépendance tableau croisé valeur p significatif mémoire",
+ "syntaxe": "=CHISQ.TEST(plage_observée;plage_attendue)",
+ "arguments": [
+  [
+   "plage_observée",
+   "Les effectifs réels du tableau croisé, sans les totaux"
+  ],
+  [
+   "plage_attendue",
+   "Les effectifs attendus si les questions n'étaient pas liées"
+  ]
+ ],
+ "largeurs": {
+  "A": 90,
+  "B": 90,
+  "C": 90
+ },
+ "grille": [
+  [
+   "Observé",
+   "Job : oui",
+   "Job : non",
+   "Total"
+  ],
+  [
+   "Licence",
+   "18",
+   "22",
+   "40"
+  ],
+  [
+   "BTS",
+   "27",
+   "13",
+   "40"
+  ],
+  [
+   "Total",
+   "45",
+   "35",
+   "80"
+  ],
+  [
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Attendu",
+   "Job : oui",
+   "Job : non",
+   ""
+  ],
+  [
+   "Licence",
+   "",
+   "",
+   ""
+  ],
+  [
+   "BTS",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Valeur p",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "B2",
+   "sel": "B2:C3",
+   "t": "Le tableau observé croise deux questions : la filière et le fait d'avoir un job étudiant."
+  },
+  {
+   "c": "B7",
+   "f": "=B$4*$D2/$D$4",
+   "v": "22,5",
+   "t": "Calculez l'effectif attendu sans lien : total de la colonne × total de la ligne ÷ total général."
+  },
+  {
+   "c": "B7",
+   "fill": {
+    "C7": "17,5",
+    "B8": "22,5",
+    "C8": "17,5"
+   },
+   "t": "Recopiez vers la droite et vers le bas : les $ gardent les bons totaux."
+  },
+  {
+   "c": "B10",
+   "f": "=CHISQ.TEST(B2:C3;B7:C8)",
+   "v": "0,043",
+   "t": "CHISQ.TEST compare l'observé et l'attendu, et renvoie la valeur p : 0,043."
+  },
+  {
+   "c": "B10",
+   "mark": "B10",
+   "t": "La valeur p est inférieure à 0,05 : la filière et le job étudiant sont liés."
+  }
+ ],
+ "titreSeo": "Test du khi-deux dans Excel : CHISQ.TEST",
+ "guide": {
+  "question": "Comment faire un test du khi-deux dans Excel ?",
+  "intro": "Le test du khi-deux vérifie si deux questions d'un questionnaire sont liées, par exemple la filière et le fait d'avoir un job étudiant. Il compare le tableau croisé observé au tableau qu'on obtiendrait sans aucun lien. Dans Excel, calculez ce tableau attendu, puis CHISQ.TEST renvoie la valeur p.",
+  "exemple": {
+   "formule": "=CHISQ.TEST(B2:C3;B7:C8)",
+   "explication": "Compare les effectifs observés (B2:C3) aux effectifs attendus (B7:C8). Valeur p : 0,043."
+  },
+  "erreurs": [
+   [
+    "Inclure les totaux dans les plages",
+    "Les deux plages contiennent seulement les cases du tableau, sans ligne ni colonne Total."
+   ],
+   [
+    "Tester des pourcentages",
+    "Le test se fait sur des effectifs (nombres de personnes), jamais sur des pourcentages."
+   ]
+  ],
+  "faq": [
+   [
+    "Quelle condition pour que le test soit valable ?",
+    "Chaque effectif attendu doit être d'au moins 5. Sinon, regroupez des réponses."
+   ],
+   [
+    "Que veut dire p = 0,043 ?",
+    "Sans lien entre les deux questions, un tel écart n'arriverait qu'environ 4 fois sur 100 : on conclut à un lien."
+   ],
+   [
+    "Et l'ancienne fonction KHIDEUX.TEST ?",
+    "Elle donne le même résultat et reste disponible pour les anciens fichiers."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "croiser-deux-questions",
+  "test-t-de-student",
+  "coefficient-de-correlation"
+ ]
+}

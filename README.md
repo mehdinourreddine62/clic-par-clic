@@ -100,6 +100,7 @@ L'`id` devient l'adresse de la page (`/excel/ma-fonction/`) : minuscules, chiffr
 | `note` | Commentaire sur une cellule : `{"at": "C3", "text": "…", "reply": "…", "closed": 1}` |
 | `peer` | Cellule d'un collègue en coédition : `{"at": "C4", "name": "Léa"}` |
 | `retry` | Avec `msg` : affiche les boutons Réessayer et Annuler au lieu de OK |
+| `dlg` | Fenêtre de dialogue au centre de la feuille : `{"titre": "…", "liste": [...], "hot": 3, "coche": [0], "lignes": [["Plage d'entrée", "$B$1:$B$11"]], "cases": [["Rapport détaillé", true]], "ok": "OK"}` |
 | `slicer` | Segment ou chronologie d'un tableau croisé : `{"at": "F7:G10", "title": "Région", "items": [...], "on": [0], "kind": "time"}` |
 | `bars`, `scale`, `icons` | Mise en forme conditionnelle : barres de données (`"B2:B6"`), nuances de couleurs (`{"r": "B2:E5", "inv": 1}`), jeux d'icônes (`{"r": "B2:B6", "hi": 0.001, "lo": 0}`) |
 | `unbad` | Retire la couleur posée par `bad` |
@@ -114,7 +115,8 @@ Une leçon avec graphique déclare un champ `graphique` (réglages de départ), 
 
 | Réglage | Effet |
 |---|---|
-| `type` | `col` histogramme, `bar` barres horizontales, `line` courbe, `pie` secteurs, `stack` empilé, `combo` combiné (`line`, `axis2`), `scatter` nuage de points |
+| `type` | `col` histogramme, `bar` barres horizontales, `line` courbe, `pie` secteurs, `stack` empilé, `combo` combiné (`line`, `axis2`), `scatter` nuage de points, `box` boîte à moustaches (une boîte par plage de `series`, nom tiré de la cellule au-dessus ; quartiles calculés comme QUARTILE.INCLUS, croix = moyenne) |
+| `eq` | Avec `trend` sur un nuage de points : affiche l'équation de la droite et le R² |
 | `trend`, `names` | Courbe de tendance ; noms des séries (cellules ou textes) |
 | `labels`, `series` | Plage des catégories et liste des plages de valeurs : `"A2:A5"`, `["B2:B5", "C2:C5"]` |
 | `at` | Emplacement sur la feuille : `"D2:H8"`, ou `"all"` pour toute la feuille |

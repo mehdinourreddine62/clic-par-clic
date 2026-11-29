@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coder un questionnaire dans Excel (échelle de Likert)</title>
+<meta name="description" content="Pour analyser un questionnaire, il faut d'abord coder les réponses : « Pas du tout d'accord » devient 1, « Tout à fait d'accord » devient 4, et ainsi de…">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/coder-les-reponses-questionnaire/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Coder un questionnaire dans Excel (échelle de Likert)">
+<meta property="og:description" content="Pour analyser un questionnaire, il faut d'abord coder les réponses : « Pas du tout d'accord » devient 1, « Tout à fait d'accord » devient 4, et ainsi de…">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/coder-les-reponses-questionnaire/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Statistiques pour le mémoire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-statistiques"},{"@type":"ListItem","position":4,"name":"Coder les réponses d'un questionnaire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/coder-les-reponses-questionnaire/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Coder les réponses d'un questionnaire dans Excel","description":"Transformer des réponses en texte en nombres, pour pouvoir les calculer.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Intermédiaire","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/coder-les-reponses-questionnaire/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=9237d511">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-statistiques">Statistiques pour le mémoire</a><span aria-hidden="true">›</span><span>Coder les réponses d'un questionnaire</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--k12)"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M8 6v3M8 15v2"/><rect x="5.5" y="9" width="5" height="6" rx="1"/><path d="M16 4v4M16 14v3"/><rect x="13.5" y="8" width="5" height="6" rx="1"/></svg>Statistiques pour le mémoire</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span><button class="fav" type="button" data-fav="excel/coder-les-reponses-questionnaire" data-t="Coder les réponses d'un questionnaire" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Coder les réponses d'un questionnaire</h1>
+      <p>Transformer des réponses en texte en nombres, pour pouvoir les calculer.</p>
+      <p class="enl">En anglais : <b lang="en">XLOOKUP</b> · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a> · <a href="../traduire-une-formule-anglais-francais/">Traduire une formule</a></p>
+    </div>
+    <div class="win">
+      <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:10;--rows-m:10" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">Préparez une petite table à côté : chaque réponse possible reçoit un code, de 1 à 4.</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <a class="dl" href="../../fichiers/excel/coder-les-reponses-questionnaire.xlsx" download="coder-les-reponses-questionnaire.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a><div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>=RECHERCHEX(réponse;$table_réponses;$table_codes)</code></summary><dl><dt>réponse</dt><dd>La réponse à transformer</dd><dt>table_réponses</dt><dd>Les réponses possibles, figées avec $</dd><dt>table_codes</dt><dd>Le code de chaque réponse</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Préparez une petite table à côté : chaque réponse possible reçoit un code, de 1 à 4.</li><li>RECHERCHEX cherche la réponse dans la table et renvoie son code : « Plutôt oui » devient 3.</li><li>Recopiez vers le bas : grâce aux $, la table reste la même pour chaque ligne.</li><li>Les réponses sont devenues des nombres : vous pouvez calculer une moyenne, un écart-type…</li></ol></details>
+    <section class="guide">
+      <h2>Comment transformer les réponses d'un questionnaire en nombres dans Excel ?</h2>
+      <p>Pour analyser un questionnaire, il faut d'abord coder les réponses : « Pas du tout d'accord » devient 1, « Tout à fait d'accord » devient 4, et ainsi de suite. Une petite table de correspondance et la fonction RECHERCHEX font le travail pour toutes les lignes d'un coup, sans erreur de saisie.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">=RECHERCHEX(B2;$E$2:$E$5;$F$2:$F$5)</code></p>
+      <p>Cherche la réponse de B2 dans la liste E2:E5 et renvoie le code de la même ligne en F2:F5.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Une réponse écrite autrement que dans la table</b>« Plutot oui » sans accent renvoie #N/A : vérifiez l'orthographe, ou utilisez une liste déroulante dans le questionnaire.</li><li><b>Oublier les $ sur la table</b>En recopiant, la table glisse vers le bas et les dernières réponses ne sont plus trouvées.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Et pour une question Oui / Non ?</h4><p>Une formule SI suffit : =SI(B2=&quot;Oui&quot;;1;0).</p><h4>Les réponses viennent de Google Forms ou Microsoft Forms ?</h4><p>Téléchargez les réponses au format Excel, puis ajoutez la colonne de codes à côté de chaque question.</p><h4>Faut-il coder de 1 à 4 ou de 1 à 5 ?</h4><p>Gardez le nombre de réponses de votre questionnaire : 4 réponses donnent 1 à 4, 5 réponses donnent 1 à 5.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../recherchex/"><b>RECHERCHEX</b><small>La version moderne de RECHERCHEV, plus simple et plus souple.</small></a><a href="../tableau-de-frequences/"><b>Tableau de fréquences par classes</b><small>Compter combien de réponses tombent dans chaque tranche, puis en faire un histogramme.</small></a><a href="../statistiques-descriptives/"><b>Statistiques descriptives en un clic</b><small>Obtenir moyenne, médiane, écart-type, minimum et maximum d'un seul coup avec l'Utilitaire d'analyse.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../lambda/"><small>← Précédente</small>LAMBDA : créer sa propre fonction</a><a class="nx" id="nextLesson" href="../ecart-type-et-variance/"><small>Suivante →</small>Écart-type et variance</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"coder-les-reponses-questionnaire","g":[["Étudiant","Réponse","Code","","Réponse possible","Code"],["E01","Plutôt oui","","","Pas du tout","1"],["E02","Tout à fait","","","Plutôt non","2"],["E03","Pas du tout","","","Plutôt oui","3"],["E04","Plutôt oui","","","Tout à fait","4"],["E05","Plutôt non","","","",""],["E06","Tout à fait","","","",""],["","","","","",""],["","Moyenne","","","",""]],"s":[{"c":"E1","sel":"E1:F5","t":"Préparez une petite table à côté : chaque réponse possible reçoit un code, de 1 à 4."},{"c":"C2","f":"=RECHERCHEX(B2;$E$2:$E$5;$F$2:$F$5)","v":"3","t":"RECHERCHEX cherche la réponse dans la table et renvoie son code : « Plutôt oui » devient 3."},{"c":"C2","fill":{"C3":"4","C4":"1","C5":"3","C6":"2","C7":"4"},"t":"Recopiez vers le bas : grâce aux $, la table reste la même pour chaque ligne."},{"c":"C9","f":"=MOYENNE(C2:C7)","v":"2,83","t":"Les réponses sont devenues des nombres : vous pouvez calculer une moyenne, un écart-type…"}],"parcours":[{"id":"analyser-les-donnees-du-memoire","t":"Analyser les données de son mémoire","l":[["coder-les-reponses-questionnaire","Coder les réponses d'un questionnaire"],["moyenne-min-max","MOYENNE, MIN et MAX"],["mediane","MEDIANE"],["ecart-type-et-variance","Écart-type et variance"],["tableau-de-frequences","Tableau de fréquences par classes"],["quartiles-et-boite-a-moustaches","Quartiles et boîte à moustaches"],["statistiques-descriptives","Statistiques descriptives en un clic"],["croiser-deux-questions","Croiser deux questions d'un questionnaire"],["coefficient-de-correlation","Coefficient de corrélation"],["regression-lineaire","Régression linéaire"],["intervalle-de-confiance","Intervalle de confiance d'une moyenne"],["test-t-de-student","Test t de Student"],["test-du-khi-deux","Test du khi-deux"]]}],"w":{"B":110,"E":110}}</script>
+<script src="../../assets/app.js?v=da4890be"></script>
+<script src="../../assets/player.js?v=0d855e3d"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
+</body>
+</html>

@@ -154,6 +154,13 @@
   "famille": "Analyser"
  },
  {
+  "id": "statistiques",
+  "nom": "Statistiques pour le mémoire",
+  "couleur": "k12",
+  "icone": "<path d=\"M4 20h16\"/><path d=\"M8 6v3M8 15v2\"/><rect x=\"5.5\" y=\"9\" width=\"5\" height=\"6\" rx=\"1\"/><path d=\"M16 4v4M16 14v3\"/><rect x=\"13.5\" y=\"8\" width=\"5\" height=\"6\" rx=\"1\"/>",
+  "famille": "Analyser"
+ },
+ {
   "id": "cas",
   "nom": "Cas pratiques",
   "couleur": "r3",

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quartiles et boîte à moustaches dans Excel | Clic par clic</title>
+<meta name="description" content="Une boîte à moustaches résume une série en cinq valeurs : minimum, premier quartile, médiane, troisième quartile et maximum.">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/quartiles-et-boite-a-moustaches/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Quartiles et boîte à moustaches dans Excel | Clic par clic">
+<meta property="og:description" content="Une boîte à moustaches résume une série en cinq valeurs : minimum, premier quartile, médiane, troisième quartile et maximum.">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/quartiles-et-boite-a-moustaches/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Statistiques pour le mémoire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-statistiques"},{"@type":"ListItem","position":4,"name":"Quartiles et boîte à moustaches","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/quartiles-et-boite-a-moustaches/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Quartiles et boîte à moustaches dans Excel","description":"Résumer une série en cinq valeurs et les montrer dans un graphique.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Intermédiaire","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/quartiles-et-boite-a-moustaches/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=9237d511">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-statistiques">Statistiques pour le mémoire</a><span aria-hidden="true">›</span><span>Quartiles et boîte à moustaches</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--k12)"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M8 6v3M8 15v2"/><rect x="5.5" y="9" width="5" height="6" rx="1"/><path d="M16 4v4M16 14v3"/><rect x="13.5" y="8" width="5" height="6" rx="1"/></svg>Statistiques pour le mémoire</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span><button class="fav" type="button" data-fav="excel/quartiles-et-boite-a-moustaches" data-t="Quartiles et boîte à moustaches" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Quartiles et boîte à moustaches</h1>
+      <p>Résumer une série en cinq valeurs et les montrer dans un graphique.</p>
+      <p class="enl">En anglais : <b lang="en">QUARTILE.INC</b> · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a> · <a href="../traduire-une-formule-anglais-francais/">Traduire une formule</a></p>
+    </div>
+    <div class="win">
+      <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:12;--rows-m:18" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">QUARTILE.INCLUS avec 1 donne le premier quartile : un quart des étudiants sont en dessous.</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <a class="dl" href="../../fichiers/excel/quartiles-et-boite-a-moustaches.xlsx" download="quartiles-et-boite-a-moustaches.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger le fichier d'exercice</b><small>Excel · consignes, données de départ et solution</small></span></a><div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>=QUARTILE.INCLUS(plage;numéro)</code></summary><dl><dt>plage</dt><dd>Les valeurs à analyser</dd><dt>numéro</dt><dd>0 minimum, 1 premier quartile, 2 médiane, 3 troisième quartile, 4 maximum</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>QUARTILE.INCLUS avec 1 donne le premier quartile : un quart des étudiants sont en dessous.</li><li>Avec 2, vous obtenez la médiane : la moitié des étudiants sont en dessous.</li><li>Avec 3, le troisième quartile : trois quarts des étudiants sont en dessous.</li><li>Avec 0, la fonction renvoie le minimum ; avec 4, le maximum.</li><li>Ces cinq valeurs résument toute la série, quelle que soit sa taille.</li><li>Sélectionnez les données, puis Insertion › Statistiques › Zone et valeur : la boîte à moustaches apparaît.</li><li>La boîte va de Q1 à Q3, le trait est la médiane, les moustaches vont du minimum au maximum.</li><li>Lecture : la boîte du BTS est plus haute, ses étudiants passent plus de temps sur les écrans.</li></ol></details>
+    <section class="guide">
+      <h2>Comment faire une boîte à moustaches dans Excel ?</h2>
+      <p>Une boîte à moustaches résume une série en cinq valeurs : minimum, premier quartile, médiane, troisième quartile et maximum. Elle permet de comparer plusieurs groupes d'un coup d'œil. Calculez les quartiles avec QUARTILE.INCLUS, puis insérez le graphique Zone et valeur, disponible dans Excel depuis la version 2016.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">=QUARTILE.INCLUS(A2:A9;1)</code></p>
+      <p>Premier quartile des heures d'écran des étudiants de Licence : 2 heures.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Comparer avec le graphique sans régler le calcul</b>Par défaut, le graphique utilise la médiane exclusive. Pour retrouver exactement QUARTILE.INCLUS, choisissez « Médiane inclusive » dans le format de la série.</li><li><b>Mettre les groupes l'un sous l'autre dans une seule colonne</b>Pour une boîte par groupe, placez chaque groupe dans sa propre colonne, avec son nom en titre.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Que signifie la croix dans la boîte ?</h4><p>C'est la moyenne. Si elle est loin de la médiane, la série contient des valeurs extrêmes.</p><h4>Pourquoi un point isolé au-dessus d'une moustache ?</h4><p>Excel affiche à part les valeurs très éloignées des autres (plus de 1,5 fois la hauteur de la boîte).</p><h4>Quelle différence entre QUARTILE.INCLUS et QUARTILE.EXCLURE ?</h4><p>Deux méthodes de calcul. INCLUS est la plus courante et donne le même résultat que l'ancienne fonction QUARTILE.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../mediane/"><b>MEDIANE</b><small>La valeur du milieu, moins sensible aux valeurs extrêmes que la moyenne.</small></a><a href="../ecart-type-et-variance/"><b>Écart-type et variance</b><small>Mesurer si des valeurs sont serrées autour de la moyenne ou très dispersées.</small></a><a href="../tableau-de-frequences/"><b>Tableau de fréquences par classes</b><small>Compter combien de réponses tombent dans chaque tranche, puis en faire un histogramme.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../ecart-type-et-variance/"><small>← Précédente</small>Écart-type et variance</a><a class="nx" id="nextLesson" href="../tableau-de-frequences/"><small>Suivante →</small>Tableau de fréquences par classes</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"quartiles-et-boite-a-moustaches","g":[["Licence","BTS","","Valeur","Licence","BTS"],["3","4","","Minimum","",""],["1","6","","Q1","",""],["5","2","","Médiane","",""],["2","5","","Q3","",""],["7","3","","Maximum","",""],["3","7","","","",""],["2","5","","","",""],["4","4","","","",""]],"s":[{"c":"E3","f":"=QUARTILE.INCLUS(A2:A9;1)","v":"2","fill":{"F3":"3,75"},"t":"QUARTILE.INCLUS avec 1 donne le premier quartile : un quart des étudiants sont en dessous."},{"c":"E4","f":"=QUARTILE.INCLUS(A2:A9;2)","v":"3","fill":{"F4":"4,5"},"t":"Avec 2, vous obtenez la médiane : la moitié des étudiants sont en dessous."},{"c":"E5","f":"=QUARTILE.INCLUS(A2:A9;3)","v":"4,25","fill":{"F5":"5,25"},"t":"Avec 3, le troisième quartile : trois quarts des étudiants sont en dessous."},{"c":"E2","f":"=QUARTILE.INCLUS(A2:A9;0)","v":"1","fill":{"F2":"2"},"t":"Avec 0, la fonction renvoie le minimum ; avec 4, le maximum."},{"c":"E6","f":"=QUARTILE.INCLUS(A2:A9;4)","v":"7","fill":{"F6":"7"},"t":"Ces cinq valeurs résument toute la série, quelle que soit sa taille."},{"c":"A1","sel":"A1:B9","drag":1,"tab":"Insertion","btn":"Statistiques","chart":1,"t":"Sélectionnez les données, puis Insertion › Statistiques › Zone et valeur : la boîte à moustaches apparaît."},{"c":"E5","mark":"E3 E4 E5","tab":"Création de graphique","chart":{"spot":"plot"},"t":"La boîte va de Q1 à Q3, le trait est la médiane, les moustaches vont du minimum au maximum."},{"c":"F4","mark":"E4 F4","tab":"Création de graphique","chart":{"hi":1},"t":"Lecture : la boîte du BTS est plus haute, ses étudiants passent plus de temps sur les écrans."}],"parcours":[{"id":"analyser-les-donnees-du-memoire","t":"Analyser les données de son mémoire","l":[["coder-les-reponses-questionnaire","Coder les réponses d'un questionnaire"],["moyenne-min-max","MOYENNE, MIN et MAX"],["mediane","MEDIANE"],["ecart-type-et-variance","Écart-type et variance"],["tableau-de-frequences","Tableau de fréquences par classes"],["quartiles-et-boite-a-moustaches","Quartiles et boîte à moustaches"],["statistiques-descriptives","Statistiques descriptives en un clic"],["croiser-deux-questions","Croiser deux questions d'un questionnaire"],["coefficient-de-correlation","Coefficient de corrélation"],["regression-lineaire","Régression linéaire"],["intervalle-de-confiance","Intervalle de confiance d'une moyenne"],["test-t-de-student","Test t de Student"],["test-du-khi-deux","Test du khi-deux"]]}],"rib":1,"w":{"D":90},"chart":{"type":"box","series":["A2:A9","B2:B9"],"names":["A1","B1"],"title":"Heures d'écran par jour","at":"G1:J11","legend":false}}</script>
+<script src="../../assets/app.js?v=da4890be"></script>
+<script src="../../assets/player.js?v=0d855e3d"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tri croisé d'un questionnaire dans Excel (en %)</title>
+<meta name="description" content="Un tri croisé compare les réponses de plusieurs groupes : la satisfaction selon la filière, l'usage du téléphone selon l'âge… Le tableau croisé dynamique…">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/croiser-deux-questions/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Tri croisé d'un questionnaire dans Excel (en %)">
+<meta property="og:description" content="Un tri croisé compare les réponses de plusieurs groupes : la satisfaction selon la filière, l'usage du téléphone selon l'âge… Le tableau croisé dynamique…">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/croiser-deux-questions/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Statistiques pour le mémoire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-statistiques"},{"@type":"ListItem","position":4,"name":"Croiser deux questions d'un questionnaire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/croiser-deux-questions/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Croiser deux questions d'un questionnaire dans Excel","description":"Comparer les réponses de deux groupes avec un tableau croisé en pourcentages.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Intermédiaire","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/croiser-deux-questions/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=9237d511">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-statistiques">Statistiques pour le mémoire</a><span aria-hidden="true">›</span><span>Croiser deux questions d'un questionnaire</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--k12)"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M8 6v3M8 15v2"/><rect x="5.5" y="9" width="5" height="6" rx="1"/><path d="M16 4v4M16 14v3"/><rect x="13.5" y="8" width="5" height="6" rx="1"/></svg>Statistiques pour le mémoire</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span><button class="fav" type="button" data-fav="excel/croiser-deux-questions" data-t="Croiser deux questions d'un questionnaire" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Croiser deux questions d'un questionnaire</h1>
+      <p>Comparer les réponses de deux groupes avec un tableau croisé en pourcentages.</p>
+      
+    </div>
+    <div class="win haspv">
+      <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:12;--rows-m:12" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">Dans un tableau croisé, placez Filière en lignes et comptez les étudiants.</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>Tableau croisé › clic droit › Afficher les valeurs › % du total de la ligne</code></summary><dl><dt>Lignes</dt><dd>La question qui définit les groupes (filière)</dd><dt>Colonnes</dt><dd>La question à comparer (satisfait)</dd><dt>Valeurs</dt><dd>Le nombre de répondants, puis en % de la ligne</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Dans un tableau croisé, placez Filière en lignes et comptez les étudiants.</li><li>Glissez Satisfait dans Colonnes : chaque case compte les étudiants d'une filière ayant donné une réponse.</li><li>Clic droit, Afficher les valeurs, % du total de la ligne : chaque filière fait 100 %.</li><li>Lecture : 67 % des étudiants de Licence sont satisfaits, contre 25 % en BTS.</li></ol></details>
+    <section class="guide">
+      <h2>Comment croiser deux questions d'un questionnaire dans Excel ?</h2>
+      <p>Un tri croisé compare les réponses de plusieurs groupes : la satisfaction selon la filière, l'usage du téléphone selon l'âge… Le tableau croisé dynamique compte les répondants, puis l'option « % du total de la ligne » transforme ces nombres en pourcentages comparables, même si les groupes n'ont pas la même taille.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Lignes : Filière · Colonnes : Satisfait · Valeurs : Nombre, en % du total de la ligne</code></p>
+      <p>Chaque ligne fait 100 % : on lit directement la part de satisfaits dans chaque filière.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Comparer des nombres bruts</b>6 étudiants de Licence contre 4 de BTS : les nombres seuls trompent. Comparez des pourcentages par ligne.</li><li><b>Choisir % du total général</b>Toutes les cases ensemble font 100 % : on ne peut plus comparer les filières entre elles.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Les différences sont-elles significatives ?</h4><p>Vérifiez-le avec un test du khi-deux, présenté dans la leçon dédiée.</p><h4>Ligne ou colonne ?</h4><p>Mettez en lignes les groupes à comparer et demandez le % du total de la ligne.</p><h4>Comment présenter le tableau dans le mémoire ?</h4><p>Copiez-le dans Word, donnez-lui une légende et indiquez l'effectif total (n = 10).</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../test-du-khi-deux/"><b>Test du khi-deux</b><small>Vérifier si deux questions d'un questionnaire sont liées.</small></a><a href="../tcd-pourcentage-du-total/"><b>Afficher des pourcentages</b><small>Transformer les montants en parts du total.</small></a><a href="../creer-un-tableau-croise-dynamique/"><b>Créer un tableau croisé dynamique</b><small>Résumer un tableau en quelques clics, sans formule.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../tableau-de-frequences/"><small>← Précédente</small>Tableau de fréquences par classes</a><a class="nx" id="nextLesson" href="../coefficient-de-correlation/"><small>Suivante →</small>Coefficient de corrélation</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"croiser-deux-questions","g":[["Étudiant","Filière","Satisfait"],["E01","Licence","Oui"],["E02","BTS","Non"],["E03","Licence","Oui"],["E04","Licence","Non"],["E05","BTS","Non"],["E06","Licence","Oui"],["E07","BTS","Oui"],["E08","Licence","Oui"],["E09","BTS","Non"],["E10","Licence","Non"]],"s":[{"c":"F1","tab":"Analyse du tableau croisé","pivot":{"fields":["Étudiant","Filière","Satisfait"],"filt":[],"cols":[],"rows":["Filière"],"vals":["Nombre de Étudiant"]},"set":{"F1":"Filière","G1":"Nombre","F2":"BTS","G2":"4","F3":"Licence","G3":"6","F4":"Total général","G4":"10"},"fmt":{"F1:G1":"h","F4:G4":"b"},"t":"Dans un tableau croisé, placez Filière en lignes et comptez les étudiants."},{"c":"G1","tab":"Analyse du tableau croisé","pivot":{"fields":["Étudiant","Filière","Satisfait"],"filt":[],"cols":["Satisfait"],"rows":["Filière"],"vals":["Nombre de Étudiant"],"pick":"Satisfait"},"set":{"G1":"Non","H1":"Oui","I1":"Total général","G2":"3","H2":"1","I2":"4","G3":"2","H3":"4","I3":"6","G4":"5","H4":"5","I4":"10"},"fmt":{"F1:I1":"h","F4:I4":"b"},"t":"Glissez Satisfait dans Colonnes : chaque case compte les étudiants d'une filière ayant donné une réponse."},{"c":"G2","menu":"Clic droit sur une valeur › \u003cb>Afficher les valeurs\u003c/b> › % du total de la ligne","set":{"G2":"75,00 %","H2":"25,00 %","I2":"100,00 %","G3":"33,33 %","H3":"66,67 %","I3":"100,00 %","G4":"50,00 %","H4":"50,00 %","I4":"100,00 %"},"t":"Clic droit, Afficher les valeurs, % du total de la ligne : chaque filière fait 100 %."},{"c":"H3","tab":"Analyse du tableau croisé","mark":"H2 H3","t":"Lecture : 67 % des étudiants de Licence sont satisfaits, contre 25 % en BTS."}],"parcours":[{"id":"analyser-les-donnees-du-memoire","t":"Analyser les données de son mémoire","l":[["coder-les-reponses-questionnaire","Coder les réponses d'un questionnaire"],["moyenne-min-max","MOYENNE, MIN et MAX"],["mediane","MEDIANE"],["ecart-type-et-variance","Écart-type et variance"],["tableau-de-frequences","Tableau de fréquences par classes"],["quartiles-et-boite-a-moustaches","Quartiles et boîte à moustaches"],["statistiques-descriptives","Statistiques descriptives en un clic"],["croiser-deux-questions","Croiser deux questions d'un questionnaire"],["coefficient-de-correlation","Coefficient de corrélation"],["regression-lineaire","Régression linéaire"],["intervalle-de-confiance","Intervalle de confiance d'une moyenne"],["test-t-de-student","Test t de Student"],["test-du-khi-deux","Test du khi-deux"]]}],"rib":1,"w":{"F":110}}</script>
+<script src="../../assets/app.js?v=da4890be"></script>
+<script src="../../assets/player.js?v=0d855e3d"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
+</body>
+</html>

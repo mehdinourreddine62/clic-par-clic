@@ -1,0 +1,168 @@
+{
+ "id": "coder-les-reponses-questionnaire",
+ "titre": "Coder les réponses d'un questionnaire",
+ "niveau": 2,
+ "resume": "Transformer des réponses en texte en nombres, pour pouvoir les calculer.",
+ "motsCles": "questionnaire coder codage likert échelle réponses enquête mémoire oui non recoder nombres",
+ "syntaxe": "=RECHERCHEX(réponse;$table_réponses;$table_codes)",
+ "arguments": [
+  [
+   "réponse",
+   "La réponse à transformer"
+  ],
+  [
+   "table_réponses",
+   "Les réponses possibles, figées avec $"
+  ],
+  [
+   "table_codes",
+   "Le code de chaque réponse"
+  ]
+ ],
+ "largeurs": {
+  "B": 110,
+  "E": 110
+ },
+ "grille": [
+  [
+   "Étudiant",
+   "Réponse",
+   "Code",
+   "",
+   "Réponse possible",
+   "Code"
+  ],
+  [
+   "E01",
+   "Plutôt oui",
+   "",
+   "",
+   "Pas du tout",
+   "1"
+  ],
+  [
+   "E02",
+   "Tout à fait",
+   "",
+   "",
+   "Plutôt non",
+   "2"
+  ],
+  [
+   "E03",
+   "Pas du tout",
+   "",
+   "",
+   "Plutôt oui",
+   "3"
+  ],
+  [
+   "E04",
+   "Plutôt oui",
+   "",
+   "",
+   "Tout à fait",
+   "4"
+  ],
+  [
+   "E05",
+   "Plutôt non",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E06",
+   "Tout à fait",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "Moyenne",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "E1",
+   "sel": "E1:F5",
+   "t": "Préparez une petite table à côté : chaque réponse possible reçoit un code, de 1 à 4."
+  },
+  {
+   "c": "C2",
+   "f": "=RECHERCHEX(B2;$E$2:$E$5;$F$2:$F$5)",
+   "v": "3",
+   "t": "RECHERCHEX cherche la réponse dans la table et renvoie son code : « Plutôt oui » devient 3."
+  },
+  {
+   "c": "C2",
+   "fill": {
+    "C3": "4",
+    "C4": "1",
+    "C5": "3",
+    "C6": "2",
+    "C7": "4"
+   },
+   "t": "Recopiez vers le bas : grâce aux $, la table reste la même pour chaque ligne."
+  },
+  {
+   "c": "C9",
+   "f": "=MOYENNE(C2:C7)",
+   "v": "2,83",
+   "t": "Les réponses sont devenues des nombres : vous pouvez calculer une moyenne, un écart-type…"
+  }
+ ],
+ "titreSeo": "Coder un questionnaire dans Excel (échelle de Likert)",
+ "guide": {
+  "question": "Comment transformer les réponses d'un questionnaire en nombres dans Excel ?",
+  "intro": "Pour analyser un questionnaire, il faut d'abord coder les réponses : « Pas du tout d'accord » devient 1, « Tout à fait d'accord » devient 4, et ainsi de suite. Une petite table de correspondance et la fonction RECHERCHEX font le travail pour toutes les lignes d'un coup, sans erreur de saisie.",
+  "exemple": {
+   "formule": "=RECHERCHEX(B2;$E$2:$E$5;$F$2:$F$5)",
+   "explication": "Cherche la réponse de B2 dans la liste E2:E5 et renvoie le code de la même ligne en F2:F5."
+  },
+  "erreurs": [
+   [
+    "Une réponse écrite autrement que dans la table",
+    "« Plutot oui » sans accent renvoie #N/A : vérifiez l'orthographe, ou utilisez une liste déroulante dans le questionnaire."
+   ],
+   [
+    "Oublier les $ sur la table",
+    "En recopiant, la table glisse vers le bas et les dernières réponses ne sont plus trouvées."
+   ]
+  ],
+  "faq": [
+   [
+    "Et pour une question Oui / Non ?",
+    "Une formule SI suffit : =SI(B2=\"Oui\";1;0)."
+   ],
+   [
+    "Les réponses viennent de Google Forms ou Microsoft Forms ?",
+    "Téléchargez les réponses au format Excel, puis ajoutez la colonne de codes à côté de chaque question."
+   ],
+   [
+    "Faut-il coder de 1 à 4 ou de 1 à 5 ?",
+    "Gardez le nombre de réponses de votre questionnaire : 4 réponses donnent 1 à 4, 5 réponses donnent 1 à 5."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "recherchex",
+  "tableau-de-frequences",
+  "statistiques-descriptives"
+ ]
+}

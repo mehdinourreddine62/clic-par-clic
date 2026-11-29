@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Statistiques descriptives Excel : Utilitaire d'analyse</title>
+<meta name="description" content="L'Utilitaire d'analyse (Analysis ToolPak) est un complément gratuit d'Excel. Une fois activé, son outil « Statistiques descriptives » calcule en un clic une…">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/statistiques-descriptives/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Statistiques descriptives Excel : Utilitaire d'analyse">
+<meta property="og:description" content="L'Utilitaire d'analyse (Analysis ToolPak) est un complément gratuit d'Excel. Une fois activé, son outil « Statistiques descriptives » calcule en un clic une…">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/statistiques-descriptives/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Statistiques pour le mémoire","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-statistiques"},{"@type":"ListItem","position":4,"name":"Statistiques descriptives en un clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/statistiques-descriptives/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Statistiques descriptives en un clic dans Excel","description":"Obtenir moyenne, médiane, écart-type, minimum et maximum d'un seul coup avec l'Utilitaire d'analyse.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Intermédiaire","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/statistiques-descriptives/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=9237d511">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-statistiques">Statistiques pour le mémoire</a><span aria-hidden="true">›</span><span>Statistiques descriptives en un clic</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--k12)"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M8 6v3M8 15v2"/><rect x="5.5" y="9" width="5" height="6" rx="1"/><path d="M16 4v4M16 14v3"/><rect x="13.5" y="8" width="5" height="6" rx="1"/></svg>Statistiques pour le mémoire</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span><button class="fav" type="button" data-fav="excel/statistiques-descriptives" data-t="Statistiques descriptives en un clic" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Statistiques descriptives en un clic</h1>
+      <p>Obtenir moyenne, médiane, écart-type, minimum et maximum d'un seul coup avec l'Utilitaire d'analyse.</p>
+      
+    </div>
+    <div class="win">
+      <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:15;--rows-m:15" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">Une seule fois : Fichier, Options, Compléments, Atteindre, puis cochez « Analysis ToolPak ».</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>Données › Utilitaire d'analyse › Statistiques descriptives</code></summary><dl><dt>Plage d'entrée</dt><dd>Les valeurs, avec leur titre</dd><dt>Intitulés en première ligne</dt><dd>À cocher si la plage commence par le titre</dd><dt>Rapport détaillé</dt><dd>À cocher pour obtenir le tableau complet</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Une seule fois : Fichier, Options, Compléments, Atteindre, puis cochez « Analysis ToolPak ».</li><li>Un bouton Utilitaire d'analyse apparaît dans l'onglet Données : choisissez « Statistiques descriptives ».</li><li>Indiquez la plage des notes avec son titre et une cellule de sortie, puis cochez « Rapport détaillé ».</li><li>Excel écrit d'un coup moyenne, médiane, écart-type, minimum, maximum et nombre de réponses.</li><li>Gardez l'essentiel pour le mémoire : moyenne, médiane, écart-type, minimum, maximum et effectif.</li></ol></details>
+    <section class="guide">
+      <h2>Comment obtenir des statistiques descriptives dans Excel ?</h2>
+      <p>L'Utilitaire d'analyse (Analysis ToolPak) est un complément gratuit d'Excel. Une fois activé, son outil « Statistiques descriptives » calcule en un clic une quinzaine d'indicateurs pour une ou plusieurs colonnes : moyenne, médiane, mode, écart-type, variance, minimum, maximum, effectif… Pratique pour décrire les variables d'un questionnaire.</p>
+      <h3>Exemple</h3>
+      <p><code class="gx">Données › Utilitaire d'analyse › Statistiques descriptives</code></p>
+      <p>Plage d'entrée B1:B11 avec le titre, sortie en D1, « Rapport détaillé » coché.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Chercher le bouton sans avoir activé le complément</b>Le bouton n'apparaît qu'après Fichier › Options › Compléments › Atteindre › Analysis ToolPak.</li><li><b>Modifier les notes après coup</b>Le tableau ne se met pas à jour : ce sont des valeurs fixes. Relancez l'outil après une correction.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Est-ce disponible sur Excel en ligne ?</h4><p>Non, l'Utilitaire d'analyse fonctionne dans Excel installé sur l'ordinateur.</p><h4>Que veut dire « Kurstosis » ?</h4><p>C'est le coefficient d'aplatissement, avec une coquille dans la version française d'Excel. Il est rarement utile dans un mémoire.</p><h4>Peut-on analyser plusieurs colonnes ?</h4><p>Oui : sélectionnez toutes les colonnes d'un coup, Excel fait un bloc de résultats par colonne.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../ecart-type-et-variance/"><b>Écart-type et variance</b><small>Mesurer si des valeurs sont serrées autour de la moyenne ou très dispersées.</small></a><a href="../quartiles-et-boite-a-moustaches/"><b>Quartiles et boîte à moustaches</b><small>Résumer une série en cinq valeurs et les montrer dans un graphique.</small></a><a href="../intervalle-de-confiance/"><b>Intervalle de confiance d'une moyenne</b><small>Encadrer la vraie moyenne à partir d'un échantillon, avec une marge d'erreur.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../regression-lineaire/"><small>← Précédente</small>Régression linéaire</a><a class="nx" id="nextLesson" href="../intervalle-de-confiance/"><small>Suivante →</small>Intervalle de confiance d'une moyenne</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"statistiques-descriptives","g":[["Étudiant","Note","","",""],["E01","13","","",""],["E02","11","","",""],["E03","14","","",""],["E04","9,5","","",""],["E05","12","","",""],["E06","12","","",""],["E07","8,5","","",""],["E08","10,5","","",""],["E09","12,5","","",""],["E10","15","","",""],["","","","",""],["","","","",""],["","","","",""]],"s":[{"c":"A1","menu":"Fichier › Options › Compléments › \u003cb>Atteindre…\u003c/b>","dlg":{"titre":"Macros complémentaires","liste":["Analysis ToolPak","Analysis ToolPak - VBA","Complément Solver"],"coche":[0],"hot":0},"t":"Une seule fois : Fichier, Options, Compléments, Atteindre, puis cochez « Analysis ToolPak »."},{"c":"A1","tab":"Données","btn":"Utilitaire d'analyse","dlg":{"titre":"Utilitaire d'analyse","liste":["Analyse de variance : un facteur","Corrélation","Covariance","Statistiques descriptives","Lissage exponentiel","Histogramme"],"hot":3},"t":"Un bouton Utilitaire d'analyse apparaît dans l'onglet Données : choisissez « Statistiques descriptives »."},{"c":"B1","sel":"B1:B11","dlg":{"titre":"Statistiques descriptives","lignes":[["Plage d'entrée","$B$1:$B$11"],["Plage de sortie","$D$1"]],"cases":[["Intitulés en première ligne",true],["Rapport détaillé",true]]},"t":"Indiquez la plage des notes avec son titre et une cellule de sortie, puis cochez « Rapport détaillé »."},{"c":"D1","set":{"D1":"Note","D2":"Moyenne","E2":"11,8","D3":"Erreur-type","E3":"0,63","D4":"Médiane","E4":"12","D5":"Mode","E5":"12","D6":"Écart-type","E6":"1,99","D7":"Variance de l'échantillon","E7":"3,96","D8":"Kurstosis","E8":"-0,43","D9":"Coefficient d'asymétrie","E9":"-0,09","D10":"Plage","E10":"6,5","D11":"Minimum","E11":"8,5","D12":"Maximum","E12":"15","D13":"Somme","E13":"118","D14":"Nombre d'échantillons","E14":"10"},"fmt":{"D1:E1":"b"},"t":"Excel écrit d'un coup moyenne, médiane, écart-type, minimum, maximum et nombre de réponses."},{"c":"E2","mark":"E2 E4 E6 E11 E12 E14","t":"Gardez l'essentiel pour le mémoire : moyenne, médiane, écart-type, minimum, maximum et effectif."}],"parcours":[{"id":"analyser-les-donnees-du-memoire","t":"Analyser les données de son mémoire","l":[["coder-les-reponses-questionnaire","Coder les réponses d'un questionnaire"],["moyenne-min-max","MOYENNE, MIN et MAX"],["mediane","MEDIANE"],["ecart-type-et-variance","Écart-type et variance"],["tableau-de-frequences","Tableau de fréquences par classes"],["quartiles-et-boite-a-moustaches","Quartiles et boîte à moustaches"],["statistiques-descriptives","Statistiques descriptives en un clic"],["croiser-deux-questions","Croiser deux questions d'un questionnaire"],["coefficient-de-correlation","Coefficient de corrélation"],["regression-lineaire","Régression linéaire"],["intervalle-de-confiance","Intervalle de confiance d'une moyenne"],["test-t-de-student","Test t de Student"],["test-du-khi-deux","Test du khi-deux"]]}],"rib":1,"w":{"D":190,"E":70}}</script>
+<script src="../../assets/app.js?v=da4890be"></script>
+<script src="../../assets/player.js?v=0d855e3d"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>
+</body>
+</html>

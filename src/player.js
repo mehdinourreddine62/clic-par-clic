@@ -1,12 +1,12 @@
 /* Lecteur animé d'une leçon Excel */
 const TABS=["Fichier","Accueil","Insertion","Mise en page","Formules","Données","Révision","Affichage"];
 const RIB={
- "Fichier":[["Classeur",["Informations","Nouveau","Ouvrir","Enregistrer","Enregistrer sous","Imprimer"]]],
+ "Fichier":[["Classeur",["Informations","Nouveau","Ouvrir","Enregistrer","Enregistrer sous","Imprimer","Options"]]],
  "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["G","I","S","Bordures","Remplissage"]],["Alignement",["Gauche","Centrer","Droite"]],["Nombre",["€","%","000"]],["Styles",["Mise en forme conditionnelle","Mettre sous forme de tableau"]],["Édition",["Somme","Rechercher"]]],
- "Insertion":[["Tableaux",["Tableau croisé dynamique","Tableau"]],["Illustrations",["Images","Formes"]],["Graphiques",["Histogramme","Barres","Courbes","Secteurs","Nuage de points"]],["Sparkline",["Sparkline Courbe","Sparkline Histogramme"]]],
+ "Insertion":[["Tableaux",["Tableau croisé dynamique","Tableau"]],["Illustrations",["Images","Formes"]],["Graphiques",["Histogramme","Barres","Courbes","Secteurs","Nuage de points","Statistiques"]],["Sparkline",["Sparkline Courbe","Sparkline Histogramme"]]],
  "Mise en page":[["Mise en page",["Marges","Orientation","Taille","Zone d'impression","Sauts de page","Imprimer les titres"]],["Mise à l'échelle",["Largeur : 1 page","Hauteur : Automatique"]]],
  "Formules":[["Bibliothèque de fonctions",["Insérer une fonction","Somme automatique","Logique","Texte","Date et heure","Recherche"]],["Noms définis",["Gestionnaire de noms","Définir un nom"]],["Vérification des formules",["Repérer les antécédents","Repérer les dépendants","Supprimer les flèches","Afficher les formules","Évaluer la formule"]]],
- "Données":[["Trier et filtrer",["Trier","Filtrer","Effacer"]],["Outils de données",["Validation des données","Supprimer les doublons","Convertir"]]],
+ "Données":[["Trier et filtrer",["Trier","Filtrer","Effacer"]],["Outils de données",["Validation des données","Supprimer les doublons","Convertir"]],["Analyse",["Utilitaire d'analyse"]]],
  "Révision":[["Vérification",["Orthographe"]],["Commentaires",["Nouveau commentaire"]],["Protéger",["Protéger la feuille"]]],
  "Création de graphique":[["Dispositions",["Ajouter un élément"]],["Styles",["Modifier les couleurs"]],["Données",["Intervertir lignes/colonnes","Sélectionner des données"]],["Type",["Modifier le type de graphique"]],["Emplacement",["Déplacer le graphique"]]],
  "Analyse du tableau croisé":[["Données",["Actualiser","Changer la source de données"]],["Filtrer",["Insérer un segment","Insérer une chronologie"]],["Calculs",["Champs, éléments et jeux"]],["Outils",["Graphique croisé dynamique"]]],
@@ -193,8 +193,9 @@ function chartRange(cfg){
 }
 function chartModel(st){
   const cfg=st.chart,rs=cfg.series||[cfg.vals];
-  return{cfg,labs:cellsOf(cfg.labels).map(k=>kind(st.v[k]||"")[1]),ser:rs.map(r=>cellsOf(r).map(k=>num(st.v[k]))),
-    names:cfg.names?cfg.names.map(n=>/^[A-Z]+\d+$/.test(n)?kind(st.v[n]||"")[1]:n):rs.map((r,j)=>{const g=pRange(r);return(g.r1>0&&kind(st.v[colName(g.c1)+g.r1]||"")[1])||"Série "+(j+1);})};
+  const names=cfg.names?cfg.names.map(n=>/^[A-Z]+\d+$/.test(n)?kind(st.v[n]||"")[1]:n):rs.map((r,j)=>{const g=pRange(r);return(g.r1>0&&kind(st.v[colName(g.c1)+g.r1]||"")[1])||"Série "+(j+1);});
+  return{cfg,labs:cfg.type==="box"?names:cellsOf(cfg.labels).map(k=>kind(st.v[k]||"")[1]),ser:rs.map(r=>cellsOf(r).map(k=>num(st.v[k]))),
+    names};
 }
 function drawChart(el,M,ser,min,max,p,fresh){
   const cfg=M.cfg,type=cfg.type||"col",W=el.clientWidth||300,H=el.clientHeight||200,nS=ser.length,nC=M.labs.length,CW=6.1;
@@ -236,6 +237,22 @@ function drawChart(el,M,ser,min,max,p,fresh){
       lab+=`<text x="${L-6}" y="${yc+4}" text-anchor="end"${dim(i)}>${esc(cutTxt(M.labs[i],Math.floor(lw/CW)))}</text>`;
       if(dl&&p===1)lab+=`<text class="cdl${fresh.dlabels?" cnew":""}" x="${L+w+5}" y="${yc+4}">${fr(v)}</text>`;});
     if(cfg.spot==="plot")spot=[L-2,T-2,R-L+4,B-T+4];
+  }else if(type==="box"){
+    const tk=ticks(min,max,cfg.step),tl=tk.map(fr);L+=Math.max(...tl.map(s=>s.length))*CW+8;B-=16;
+    const Y=v=>B-(clamp(v)-min)/span*(B-T),slot=(R-L)/ser.length;
+    tk.forEach((t,i)=>{const y=Y(t);grid+=`<line class="cg" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/><text x="${L-5}" y="${y+4}" text-anchor="end">${tl[i]}</text>`;});
+    grid+=`<line class="cax" x1="${L}" x2="${R}" y1="${B}" y2="${B}"/>`;
+    ser.forEach((v0,j)=>{const v=v0.slice().sort((a,b)=>a-b),n=v.length,q=k=>{const p=(n-1)*k/4,i=Math.floor(p);return v[i]+((v[Math.min(i+1,n-1)]-v[i])*(p-i));};
+      const q1=q(1),q2=q(2),q3=q(3),mn=v[0],mx=v[n-1],avg=v.reduce((a,b)=>a+b,0)/n,xc=L+slot*(j+.5),bw=Math.min(slot*.42,90),c=`var(--${tok(j)})`;
+      const sc=y=>Y(q2)+(y-Y(q2))*p;
+      body+=`<g${dim(j)}><line x1="${xc}" x2="${xc}" y1="${sc(Y(mx))}" y2="${sc(Y(q3))}" stroke="${c}" stroke-width="1.6"/><line x1="${xc}" x2="${xc}" y1="${sc(Y(q1))}" y2="${sc(Y(mn))}" stroke="${c}" stroke-width="1.6"/>`
+        +`<line x1="${xc-bw/4}" x2="${xc+bw/4}" y1="${sc(Y(mx))}" y2="${sc(Y(mx))}" stroke="${c}" stroke-width="1.6"/><line x1="${xc-bw/4}" x2="${xc+bw/4}" y1="${sc(Y(mn))}" y2="${sc(Y(mn))}" stroke="${c}" stroke-width="1.6"/>`
+        +`<rect x="${xc-bw/2}" y="${sc(Y(q3))}" width="${bw}" height="${Math.max(0,sc(Y(q1))-sc(Y(q3)))}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="1.6" rx="1.5"/>`
+        +`<line x1="${xc-bw/2}" x2="${xc+bw/2}" y1="${Y(q2)}" y2="${Y(q2)}" stroke="${c}" stroke-width="2.6"/>`
+        +(p===1?`<path d="M${xc-4} ${Y(avg)-4}l8 8m0 -8l-8 8" stroke="var(--ink)" stroke-width="1.6"/>`:"")+`</g>`;
+      if(dl&&p===1)[[q1,"Q1"],[q2,"Méd."],[q3,"Q3"]].forEach(([x,n])=>{const lf=ser.length>1&&j===ser.length-1;lab+=`<text class="cdl${fresh.dlabels?" cnew":""}" x="${lf?xc-bw/2-5:xc+bw/2+5}" y="${Y(x)+4}"${lf?' text-anchor="end"':""}>${n} ${(Math.round(x*100)/100).toLocaleString("fr-FR")}</text>`;});
+      lab+=`<text x="${xc}" y="${B+13}" text-anchor="middle"${dim(j)}>${esc(cutTxt(M.labs[j]||"",Math.max(2,Math.floor(slot/CW))))}</text>`;});
+    if(cfg.spot==="plot")spot=[L-2,T-2,R-L+4,B-T+4];
   }else if(type==="scatter"){
     const xs=M.labs.map(num),ys=ser[0],xmax=nice(Math.max(...xs,0)),tx=ticks(0,xmax),tk=ticks(min,max,cfg.step),tl=tk.map(fr),L0=L;
     L+=Math.max(...tl.map(s=>s.length))*CW+8+(cfg.yt?15:0);B-=16+(cfg.xt?15:0);
@@ -246,6 +263,9 @@ function drawChart(el,M,ser,min,max,p,fresh){
     if(cfg.xt)lab+=`<text class="cat" x="${(L+R)/2}" y="${B+28}" text-anchor="middle">${esc(cfg.xt)}</text>`;
     if(cfg.yt)lab+=`<text class="cat" transform="translate(${L0+10} ${(T+B)/2}) rotate(-90)" text-anchor="middle">${esc(cfg.yt)}</text>`;
     if(cfg.trend&&p===1)body+=trendLine(xs,ys,X,Y,Math.min(...xs),Math.max(...xs),fresh.trend);
+    if(cfg.trend&&cfg.eq&&p===1){const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n,sxy=xs.reduce((a,x,i)=>a+(x-mx)*(ys[i]-my),0),sxx=xs.reduce((a,x)=>a+(x-mx)**2,0),syy=ys.reduce((a,y)=>a+(y-my)**2,0),b=sxy/(sxx||1),a0=my-b*mx,r2=sxy*sxy/((sxx*syy)||1);
+      const f=(x,d)=>(Math.round(x*10**d)/10**d).toLocaleString("fr-FR",{maximumFractionDigits:d});
+      lab+=`<g class="ceq${fresh.eq?" cnew":""}"><text x="${R-4}" y="${T+12}" text-anchor="end">y = ${f(b,4)}x ${a0<0?"−":"+"} ${f(Math.abs(a0),4)}</text><text x="${R-4}" y="${T+27}" text-anchor="end">R² = ${f(r2,4)}</text></g>`;}
     xs.forEach((x,i)=>body+=`<circle cx="${X(x)}" cy="${B-(B-Y(ys[i]))*p}" r="${cfg.hi===i?7:4.5}" ${fill(0)} stroke="var(--surface)" stroke-width="1.5"${dim(i)}/>`);
     if(cfg.spot==="plot")spot=[L-2,T-2,R-L+4,B-T+4];
   }else{
@@ -316,7 +336,7 @@ function renderChart(st){
   const from=same?chPrev:{v:flat,min:tmin,max:tmax};
   const changed=!same||from.v.some((x,i)=>x!==flat[i])||from.min!==tmin||from.max!==tmax;
   const go=chAnim&&!reduce;
-  const fresh=go?{title:!!cfg.title&&(!pc||pc.title!==cfg.title),legend:!!pc&&!pc.legend&&!!cfg.legend,dlabels:!!cfg.dlabels&&(!pc||!pc.dlabels),trend:!!cfg.trend&&(!pc||!pc.trend),axis2:!!cfg.axis2&&(!pc||!pc.axis2),pick:true}:{};
+  const fresh=go?{title:!!cfg.title&&(!pc||pc.title!==cfg.title),legend:!!pc&&!pc.legend&&!!cfg.legend,dlabels:!!cfg.dlabels&&(!pc||!pc.dlabels),trend:!!cfg.trend&&(!pc||!pc.trend),eq:!!cfg.eq&&(!pc||!pc.eq),axis2:!!cfg.axis2&&(!pc||!pc.axis2),pick:true}:{};
   const unflat=v=>{let k=0;return M.ser.map(s=>s.map(()=>v[k++]));};
   const fv=from.v.slice(),fmin=from.min,fmax=from.max;
   chPrev={key,v:flat,min:tmin,max:tmax,M};
@@ -394,7 +414,11 @@ function transient(s){
   const map={ribbon:"#ribwrap",namebox:"#namebox",formula:"#formula",tabs:"#tabs",cols:"#sheet thead th.on",rows:"#sheet tbody th.on"};
   ls(s.spot).forEach(z=>{if(z==="cell"){if(boxes.act)boxes.act.el.classList.add("spot");return;}document.querySelectorAll(map[z]).forEach(e=>e.classList.add("spot"));});
   setBox("sel2",s.sel2?pRange(s.sel2):null,"selb");
-  const m=$("#msg");if(m){if(s.msg){m.innerHTML=`<b>Microsoft Excel</b><p>${esc(s.msg)}</p><div>${s.retry?"<span>Réessayer</span><span>Annuler</span>":"<span>OK</span>"}</div>`;m.hidden=false;}else m.hidden=true;}
+  const m=$("#msg");if(m)m.classList.toggle("dlg",!!s.dlg);
+  if(m&&s.dlg){const D=s.dlg;
+    m.innerHTML=`<b>${esc(D.titre)}</b>${D.liste?`<ul>${D.liste.map((x,i)=>`<li class="${i===D.hot?"on":""}">${D.coche?`<i class="${D.coche.includes(i)?"ck":""}"></i>`:""}${esc(x)}</li>`).join("")}</ul>`:""}${(D.lignes||[]).map(([a,b])=>`<div class="dr"><span>${esc(a)}</span><code>${esc(b)}</code></div>`).join("")}${(D.cases||[]).map(([a,on])=>`<div class="dc"><i class="${on?"ck":""}"></i>${esc(a)}</div>`).join("")}<div class="db"><span>${esc(D.ok||"OK")}</span><span>Annuler</span></div>`;
+    m.hidden=false;}
+  else if(m){if(s.msg){m.innerHTML=`<b>Microsoft Excel</b><p>${esc(s.msg)}</p><div>${s.retry?"<span>Réessayer</span><span>Annuler</span>":"<span>OK</span>"}</div>`;m.hidden=false;}else m.hidden=true;}
   const pv=$("#preview");
   if(pv){if(s.preview){const P=s.preview;
     pv.innerHTML=`<b>Aperçu avant impression</b><div class="pgs">${P.pages.map(([c,r,h],i)=>`<div class="pg${P.land?" land":""}"><div class="pgt" style="grid-template-columns:repeat(${c},1fr);width:${Math.min(c*17,P.land?138:98)}px">${Array.from({length:c*r},(_,k)=>`<i class="${h&&k<c?"ph":""}"></i>`).join("")}</div><small>Page ${i+1}</small></div>`).join("")}</div>`;

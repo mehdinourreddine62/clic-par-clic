@@ -1,0 +1,271 @@
+{
+ "id": "statistiques-descriptives",
+ "titre": "Statistiques descriptives en un clic",
+ "niveau": 2,
+ "resume": "Obtenir moyenne, médiane, écart-type, minimum et maximum d'un seul coup avec l'Utilitaire d'analyse.",
+ "motsCles": "statistiques descriptives utilitaire d'analyse analysis toolpak complément moyenne médiane écart-type mode résumé statistique mémoire",
+ "syntaxe": "Données › Utilitaire d'analyse › Statistiques descriptives",
+ "arguments": [
+  [
+   "Plage d'entrée",
+   "Les valeurs, avec leur titre"
+  ],
+  [
+   "Intitulés en première ligne",
+   "À cocher si la plage commence par le titre"
+  ],
+  [
+   "Rapport détaillé",
+   "À cocher pour obtenir le tableau complet"
+  ]
+ ],
+ "ruban": true,
+ "largeurs": {
+  "D": 190,
+  "E": 70
+ },
+ "grille": [
+  [
+   "Étudiant",
+   "Note",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E01",
+   "13",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E02",
+   "11",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E03",
+   "14",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E04",
+   "9,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E05",
+   "12",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E06",
+   "12",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E07",
+   "8,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E08",
+   "10,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E09",
+   "12,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E10",
+   "15",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "A1",
+   "menu": "Fichier › Options › Compléments › <b>Atteindre…</b>",
+   "dlg": {
+    "titre": "Macros complémentaires",
+    "liste": [
+     "Analysis ToolPak",
+     "Analysis ToolPak - VBA",
+     "Complément Solver"
+    ],
+    "coche": [
+     0
+    ],
+    "hot": 0
+   },
+   "t": "Une seule fois : Fichier, Options, Compléments, Atteindre, puis cochez « Analysis ToolPak »."
+  },
+  {
+   "c": "A1",
+   "tab": "Données",
+   "btn": "Utilitaire d'analyse",
+   "dlg": {
+    "titre": "Utilitaire d'analyse",
+    "liste": [
+     "Analyse de variance : un facteur",
+     "Corrélation",
+     "Covariance",
+     "Statistiques descriptives",
+     "Lissage exponentiel",
+     "Histogramme"
+    ],
+    "hot": 3
+   },
+   "t": "Un bouton Utilitaire d'analyse apparaît dans l'onglet Données : choisissez « Statistiques descriptives »."
+  },
+  {
+   "c": "B1",
+   "sel": "B1:B11",
+   "dlg": {
+    "titre": "Statistiques descriptives",
+    "lignes": [
+     [
+      "Plage d'entrée",
+      "$B$1:$B$11"
+     ],
+     [
+      "Plage de sortie",
+      "$D$1"
+     ]
+    ],
+    "cases": [
+     [
+      "Intitulés en première ligne",
+      true
+     ],
+     [
+      "Rapport détaillé",
+      true
+     ]
+    ]
+   },
+   "t": "Indiquez la plage des notes avec son titre et une cellule de sortie, puis cochez « Rapport détaillé »."
+  },
+  {
+   "c": "D1",
+   "set": {
+    "D1": "Note",
+    "D2": "Moyenne",
+    "E2": "11,8",
+    "D3": "Erreur-type",
+    "E3": "0,63",
+    "D4": "Médiane",
+    "E4": "12",
+    "D5": "Mode",
+    "E5": "12",
+    "D6": "Écart-type",
+    "E6": "1,99",
+    "D7": "Variance de l'échantillon",
+    "E7": "3,96",
+    "D8": "Kurstosis",
+    "E8": "-0,43",
+    "D9": "Coefficient d'asymétrie",
+    "E9": "-0,09",
+    "D10": "Plage",
+    "E10": "6,5",
+    "D11": "Minimum",
+    "E11": "8,5",
+    "D12": "Maximum",
+    "E12": "15",
+    "D13": "Somme",
+    "E13": "118",
+    "D14": "Nombre d'échantillons",
+    "E14": "10"
+   },
+   "fmt": {
+    "D1:E1": "b"
+   },
+   "t": "Excel écrit d'un coup moyenne, médiane, écart-type, minimum, maximum et nombre de réponses."
+  },
+  {
+   "c": "E2",
+   "mark": "E2 E4 E6 E11 E12 E14",
+   "t": "Gardez l'essentiel pour le mémoire : moyenne, médiane, écart-type, minimum, maximum et effectif."
+  }
+ ],
+ "titreSeo": "Statistiques descriptives Excel : Utilitaire d'analyse",
+ "guide": {
+  "question": "Comment obtenir des statistiques descriptives dans Excel ?",
+  "intro": "L'Utilitaire d'analyse (Analysis ToolPak) est un complément gratuit d'Excel. Une fois activé, son outil « Statistiques descriptives » calcule en un clic une quinzaine d'indicateurs pour une ou plusieurs colonnes : moyenne, médiane, mode, écart-type, variance, minimum, maximum, effectif… Pratique pour décrire les variables d'un questionnaire.",
+  "exemple": {
+   "formule": "Données › Utilitaire d'analyse › Statistiques descriptives",
+   "explication": "Plage d'entrée B1:B11 avec le titre, sortie en D1, « Rapport détaillé » coché."
+  },
+  "erreurs": [
+   [
+    "Chercher le bouton sans avoir activé le complément",
+    "Le bouton n'apparaît qu'après Fichier › Options › Compléments › Atteindre › Analysis ToolPak."
+   ],
+   [
+    "Modifier les notes après coup",
+    "Le tableau ne se met pas à jour : ce sont des valeurs fixes. Relancez l'outil après une correction."
+   ]
+  ],
+  "faq": [
+   [
+    "Est-ce disponible sur Excel en ligne ?",
+    "Non, l'Utilitaire d'analyse fonctionne dans Excel installé sur l'ordinateur."
+   ],
+   [
+    "Que veut dire « Kurstosis » ?",
+    "C'est le coefficient d'aplatissement, avec une coquille dans la version française d'Excel. Il est rarement utile dans un mémoire."
+   ],
+   [
+    "Peut-on analyser plusieurs colonnes ?",
+    "Oui : sélectionnez toutes les colonnes d'un coup, Excel fait un bloc de résultats par colonne."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "ecart-type-et-variance",
+  "quartiles-et-boite-a-moustaches",
+  "intervalle-de-confiance"
+ ]
+}

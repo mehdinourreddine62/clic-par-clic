@@ -222,6 +222,60 @@
   "desc": "Quartile d'une série."
  },
  {
+  "groupe": "Statistiques et comptage",
+  "fr": "ECARTYPE.STANDARD",
+  "en": "STDEV.S",
+  "desc": "Écart-type d'un échantillon."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "VAR.S",
+  "en": "VAR.S",
+  "desc": "Variance d'un échantillon."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "COEFFICIENT.CORRELATION",
+  "en": "CORREL",
+  "desc": "Coefficient de corrélation entre deux séries."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "PENTE",
+  "en": "SLOPE",
+  "desc": "Pente de la droite de régression."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "ORDONNEE.ORIGINE",
+  "en": "INTERCEPT",
+  "desc": "Ordonnée à l'origine de la droite de régression."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "COEFFICIENT.DETERMINATION",
+  "en": "RSQ",
+  "desc": "Coefficient de détermination R²."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "INTERVALLE.CONFIANCE.STUDENT",
+  "en": "CONFIDENCE.T",
+  "desc": "Marge d'erreur d'une moyenne (loi de Student)."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "T.TEST",
+  "en": "T.TEST",
+  "desc": "Valeur p du test t de Student."
+ },
+ {
+  "groupe": "Statistiques et comptage",
+  "fr": "CHISQ.TEST",
+  "en": "CHISQ.TEST",
+  "desc": "Valeur p du test du khi-deux."
+ },
+ {
   "groupe": "Logique et erreurs",
   "fr": "SI",
   "en": "IF",

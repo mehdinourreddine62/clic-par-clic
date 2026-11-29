@@ -1,0 +1,178 @@
+{
+ "id": "coefficient-de-correlation",
+ "titre": "Coefficient de corrélation",
+ "niveau": 2,
+ "resume": "Mesurer par un nombre de -1 à 1 le lien entre deux séries de valeurs.",
+ "motsCles": "corrélation coefficient de corrélation COEFFICIENT.CORRELATION CORREL lien relation deux variables Pearson r statistique mémoire",
+ "syntaxe": "=COEFFICIENT.CORRELATION(série1;série2)",
+ "arguments": [
+  [
+   "série1",
+   "La première série de valeurs"
+  ],
+  [
+   "série2",
+   "La seconde série, de même taille"
+  ]
+ ],
+ "ruban": true,
+ "largeurs": {
+  "B": 120,
+  "E": 95
+ },
+ "graphique": {
+  "type": "scatter",
+  "labels": "B2:B11",
+  "series": [
+   "C2:C11"
+  ],
+  "title": "Écran et note",
+  "xt": "Heures d'écran",
+  "yt": "Note",
+  "at": "E3:I13"
+ },
+ "grille": [
+  [
+   "Étudiant",
+   "Heures d'écran",
+   "Note",
+   "Corrélation",
+   ""
+  ],
+  [
+   "E01",
+   "2",
+   "13",
+   "",
+   ""
+  ],
+  [
+   "E02",
+   "5",
+   "11",
+   "",
+   ""
+  ],
+  [
+   "E03",
+   "3",
+   "14",
+   "",
+   ""
+  ],
+  [
+   "E04",
+   "6",
+   "9,5",
+   "",
+   ""
+  ],
+  [
+   "E05",
+   "1",
+   "12",
+   "",
+   ""
+  ],
+  [
+   "E06",
+   "4",
+   "12",
+   "",
+   ""
+  ],
+  [
+   "E07",
+   "7",
+   "8,5",
+   "",
+   ""
+  ],
+  [
+   "E08",
+   "3",
+   "10,5",
+   "",
+   ""
+  ],
+  [
+   "E09",
+   "5",
+   "12,5",
+   "",
+   ""
+  ],
+  [
+   "E10",
+   "2",
+   "15",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "F1",
+   "f": "=COEFFICIENT.CORRELATION(B2:B11;C2:C11)",
+   "v": "-0,72",
+   "t": "COEFFICIENT.CORRELATION mesure le lien entre les heures d'écran et la note."
+  },
+  {
+   "c": "F1",
+   "mark": "F1",
+   "t": "Le résultat va de -1 à 1 : -0,72 signale un lien négatif assez fort."
+  },
+  {
+   "c": "B1",
+   "sel": "B1:C11",
+   "drag": 1,
+   "tab": "Insertion",
+   "btn": "Nuage de points",
+   "chart": 1,
+   "t": "Le nuage de points le confirme : plus il y a d'heures d'écran, plus la note tend à baisser."
+  },
+  {
+   "c": "F1",
+   "tab": "Création de graphique",
+   "t": "Attention : une corrélation ne prouve pas une cause, d'autres facteurs peuvent jouer."
+  }
+ ],
+ "titreSeo": "Coefficient de corrélation dans Excel : calcul et lecture",
+ "guide": {
+  "question": "Comment calculer un coefficient de corrélation dans Excel ?",
+  "intro": "Le coefficient de corrélation (de Pearson) mesure si deux séries évoluent ensemble. Proche de 1, elles montent ensemble ; proche de -1, l'une baisse quand l'autre monte ; proche de 0, aucun lien linéaire. Dans Excel, COEFFICIENT.CORRELATION le calcule à partir des deux colonnes.",
+  "exemple": {
+   "formule": "=COEFFICIENT.CORRELATION(B2:B11;C2:C11)",
+   "explication": "Lien entre les heures d'écran (B) et la note (C) des 10 étudiants : -0,72."
+  },
+  "erreurs": [
+   [
+    "Conclure à une cause",
+    "Une corrélation montre que deux mesures varient ensemble, pas que l'une provoque l'autre."
+   ],
+   [
+    "Deux séries de tailles différentes",
+    "Les deux plages doivent avoir le même nombre de cellules, ligne à ligne : sinon, Excel renvoie #N/A."
+   ]
+  ],
+  "faq": [
+   [
+    "À partir de quand le lien est-il fort ?",
+    "Repère courant : moins de 0,3 en valeur absolue, lien faible ; de 0,3 à 0,7, moyen ; au-delà de 0,7, fort."
+   ],
+   [
+    "COEFFICIENT.CORRELATION ou PEARSON ?",
+    "Les deux fonctions donnent le même résultat."
+   ],
+   [
+    "Comment l'écrire dans un mémoire ?",
+    "Par exemple : r = -0,72 (n = 10). Ajoutez le nuage de points pour le montrer."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "regression-lineaire",
+  "nuage-de-points",
+  "test-t-de-student"
+ ]
+}

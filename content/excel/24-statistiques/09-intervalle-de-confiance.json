@@ -1,0 +1,181 @@
+{
+ "id": "intervalle-de-confiance",
+ "titre": "Intervalle de confiance d'une moyenne",
+ "niveau": 3,
+ "resume": "Encadrer la vraie moyenne à partir d'un échantillon, avec une marge d'erreur.",
+ "motsCles": "intervalle de confiance marge d'erreur INTERVALLE.CONFIANCE.STUDENT CONFIDENCE.T 95 % échantillon estimation statistique mémoire",
+ "syntaxe": "=INTERVALLE.CONFIANCE.STUDENT(alpha;écart_type;taille)",
+ "arguments": [
+  [
+   "alpha",
+   "Le risque accepté : 0,05 pour un intervalle à 95 %"
+  ],
+  [
+   "écart_type",
+   "L'écart-type de l'échantillon"
+  ],
+  [
+   "taille",
+   "Le nombre de valeurs"
+  ]
+ ],
+ "largeurs": {
+  "D": 110
+ },
+ "grille": [
+  [
+   "Étudiant",
+   "Note",
+   "",
+   "Moyenne",
+   ""
+  ],
+  [
+   "E01",
+   "13",
+   "",
+   "Écart-type",
+   ""
+  ],
+  [
+   "E02",
+   "11",
+   "",
+   "Effectif",
+   ""
+  ],
+  [
+   "E03",
+   "14",
+   "",
+   "Marge d'erreur",
+   ""
+  ],
+  [
+   "E04",
+   "9,5",
+   "",
+   "Borne basse",
+   ""
+  ],
+  [
+   "E05",
+   "12",
+   "",
+   "Borne haute",
+   ""
+  ],
+  [
+   "E06",
+   "12",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E07",
+   "8,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E08",
+   "10,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E09",
+   "12,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "E10",
+   "15",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "E1",
+   "f": "=MOYENNE(B2:B11)",
+   "v": "11,8",
+   "t": "Votre échantillon de 10 étudiants a une moyenne de 11,8 : la vraie moyenne n'est pas forcément celle-là."
+  },
+  {
+   "c": "E2",
+   "f": "=ECARTYPE.STANDARD(B2:B11)",
+   "v": "1,99",
+   "t": "Calculez l'écart-type de l'échantillon…"
+  },
+  {
+   "c": "E3",
+   "f": "=NB(B2:B11)",
+   "v": "10",
+   "t": "… puis le nombre de notes avec NB."
+  },
+  {
+   "c": "E4",
+   "f": "=INTERVALLE.CONFIANCE.STUDENT(0,05;E2;E3)",
+   "v": "1,42",
+   "t": "INTERVALLE.CONFIANCE.STUDENT donne la marge d'erreur à 95 % : 1,42 point."
+  },
+  {
+   "c": "E5",
+   "f": "=E1-E4",
+   "v": "10,38",
+   "t": "Retirez la marge à la moyenne pour obtenir la borne basse…"
+  },
+  {
+   "c": "E6",
+   "f": "=E1+E4",
+   "v": "13,22",
+   "mark": "E5 E6",
+   "t": "… et ajoutez-la pour la borne haute : la vraie moyenne est entre 10,38 et 13,22, à 95 %."
+  }
+ ],
+ "titreSeo": "Intervalle de confiance dans Excel (moyenne à 95 %)",
+ "guide": {
+  "question": "Comment calculer un intervalle de confiance dans Excel ?",
+  "intro": "La moyenne d'un échantillon n'est qu'une estimation de la moyenne de toute la population. L'intervalle de confiance l'encadre : « à 95 %, la vraie moyenne est entre 10,38 et 13,22 ». Excel calcule la marge d'erreur avec INTERVALLE.CONFIANCE.STUDENT ; il suffit ensuite de l'ajouter et de la retirer à la moyenne.",
+  "exemple": {
+   "formule": "=INTERVALLE.CONFIANCE.STUDENT(0,05;E2;E3)",
+   "explication": "Marge d'erreur à 95 % pour un écart-type de 1,99 et 10 valeurs : 1,42."
+  },
+  "erreurs": [
+   [
+    "Taper 95 % au lieu de 0,05",
+    "Le premier argument est le risque, pas la confiance : 0,05 pour 95 %, 0,01 pour 99 %."
+   ],
+   [
+    "Utiliser INTERVALLE.CONFIANCE.NORMAL sur un petit échantillon",
+    "Avec peu de valeurs (moins de 30), la version STUDENT est la bonne : elle donne une marge un peu plus large."
+   ]
+  ],
+  "faq": [
+   [
+    "Pourquoi la marge est-elle si grande ?",
+    "Avec seulement 10 réponses, l'estimation est peu précise. Plus l'échantillon est grand, plus la marge se resserre."
+   ],
+   [
+    "Et pour un pourcentage ?",
+    "La formule change : la marge vaut environ 1,96 × RACINE(p × (1 - p) / n)."
+   ],
+   [
+    "Comment l'écrire dans le mémoire ?",
+    "Par exemple : moyenne = 11,8 ; IC 95 % [10,38 ; 13,22]."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "ecart-type-et-variance",
+  "test-t-de-student",
+  "statistiques-descriptives"
+ ]
+}

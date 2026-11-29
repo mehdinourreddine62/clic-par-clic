@@ -1,0 +1,158 @@
+{
+ "id": "test-t-de-student",
+ "titre": "Test t de Student",
+ "niveau": 3,
+ "resume": "Vérifier si l'écart de moyenne entre deux groupes est dû au hasard ou non.",
+ "motsCles": "test t de student T.TEST TTEST comparer deux moyennes valeur p p-value significatif test statistique mémoire groupes",
+ "syntaxe": "=T.TEST(groupe1;groupe2;uni_bilatéral;type)",
+ "arguments": [
+  [
+   "groupe1, groupe2",
+   "Les valeurs des deux groupes"
+  ],
+  [
+   "uni_bilatéral",
+   "2 pour un test bilatéral (le plus courant)"
+  ],
+  [
+   "type",
+   "1 données appariées, 2 variances égales, 3 variances différentes (le plus sûr)"
+  ]
+ ],
+ "largeurs": {
+  "D": 130
+ },
+ "grille": [
+  [
+   "Licence",
+   "BTS",
+   "",
+   "Moyenne Licence",
+   ""
+  ],
+  [
+   "13",
+   "11",
+   "",
+   "Moyenne BTS",
+   ""
+  ],
+  [
+   "14,5",
+   "12,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "12",
+   "10",
+   "",
+   "Valeur p",
+   ""
+  ],
+  [
+   "15",
+   "13",
+   "",
+   "",
+   ""
+  ],
+  [
+   "11,5",
+   "11,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "13,5",
+   "9,5",
+   "",
+   "",
+   ""
+  ],
+  [
+   "12,5",
+   "12",
+   "",
+   "",
+   ""
+  ],
+  [
+   "14",
+   "10,5",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "E1",
+   "f": "=MOYENNE(A2:A9)",
+   "v": "13,25",
+   "t": "Calculez la moyenne de chaque groupe : 13,25 en Licence…"
+  },
+  {
+   "c": "E2",
+   "f": "=MOYENNE(B2:B9)",
+   "v": "11,25",
+   "t": "… et 11,25 en BTS, soit 2 points d'écart."
+  },
+  {
+   "c": "E2",
+   "mark": "E1 E2",
+   "t": "Cet écart est-il réel, ou dû au hasard des 16 étudiants interrogés ? Le test t répond."
+  },
+  {
+   "c": "E4",
+   "f": "=T.TEST(A2:A9;B2:B9;2;3)",
+   "v": "0,006",
+   "t": "T.TEST compare les deux groupes : 2 pour un test bilatéral, 3 pour des variances différentes."
+  },
+  {
+   "c": "E4",
+   "mark": "E4",
+   "t": "La valeur p est inférieure à 0,05 : l'écart de moyenne est significatif."
+  }
+ ],
+ "titreSeo": "Test t de Student dans Excel : T.TEST et valeur p",
+ "guide": {
+  "question": "Comment faire un test t de Student dans Excel ?",
+  "intro": "Le test t de Student vérifie si la différence entre les moyennes de deux groupes est significative, c'est-à-dire peu probable si le hasard seul jouait. Dans Excel, T.TEST renvoie directement la valeur p : si elle est inférieure à 0,05, on conclut à une différence significative.",
+  "exemple": {
+   "formule": "=T.TEST(A2:A9;B2:B9;2;3)",
+   "explication": "Compare les notes de Licence et de BTS : test bilatéral (2), variances différentes (3). Valeur p : 0,006."
+  },
+  "erreurs": [
+   [
+    "Lire le résultat comme la valeur de t",
+    "T.TEST renvoie la valeur p, pas la statistique t. Pour obtenir t, utilisez l'Utilitaire d'analyse."
+   ],
+   [
+    "Choisir le type 1 pour deux groupes différents",
+    "Le type 1 est réservé aux mêmes personnes mesurées deux fois (avant et après, par exemple)."
+   ]
+  ],
+  "faq": [
+   [
+    "Que veut dire une valeur p de 0,006 ?",
+    "Si les deux filières avaient vraiment la même moyenne, un écart aussi grand n'arriverait que 6 fois sur 1 000."
+   ],
+   [
+    "Quel type choisir ?",
+    "Le type 3 (Welch) ne suppose pas des variances égales : c'est le choix le plus prudent pour deux groupes indépendants."
+   ],
+   [
+    "Comment l'écrire dans le mémoire ?",
+    "Par exemple : la moyenne est plus élevée en Licence (13,25) qu'en BTS (11,25), test t de Welch, p = 0,006."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "intervalle-de-confiance",
+  "test-du-khi-deux",
+  "ecart-type-et-variance"
+ ]
+}

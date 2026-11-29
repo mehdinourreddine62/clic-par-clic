@@ -1,0 +1,222 @@
+{
+ "id": "quartiles-et-boite-a-moustaches",
+ "titre": "Quartiles et boîte à moustaches",
+ "niveau": 2,
+ "resume": "Résumer une série en cinq valeurs et les montrer dans un graphique.",
+ "motsCles": "quartile quartiles boîte à moustaches boite moustache box plot diagramme en boîte QUARTILE.INCLUS Q1 Q3 médiane statistique",
+ "syntaxe": "=QUARTILE.INCLUS(plage;numéro)",
+ "arguments": [
+  [
+   "plage",
+   "Les valeurs à analyser"
+  ],
+  [
+   "numéro",
+   "0 minimum, 1 premier quartile, 2 médiane, 3 troisième quartile, 4 maximum"
+  ]
+ ],
+ "ruban": true,
+ "graphique": {
+  "type": "box",
+  "series": [
+   "A2:A9",
+   "B2:B9"
+  ],
+  "names": [
+   "A1",
+   "B1"
+  ],
+  "title": "Heures d'écran par jour",
+  "at": "G1:J11",
+  "legend": false
+ },
+ "largeurs": {
+  "D": 90
+ },
+ "grille": [
+  [
+   "Licence",
+   "BTS",
+   "",
+   "Valeur",
+   "Licence",
+   "BTS"
+  ],
+  [
+   "3",
+   "4",
+   "",
+   "Minimum",
+   "",
+   ""
+  ],
+  [
+   "1",
+   "6",
+   "",
+   "Q1",
+   "",
+   ""
+  ],
+  [
+   "5",
+   "2",
+   "",
+   "Médiane",
+   "",
+   ""
+  ],
+  [
+   "2",
+   "5",
+   "",
+   "Q3",
+   "",
+   ""
+  ],
+  [
+   "7",
+   "3",
+   "",
+   "Maximum",
+   "",
+   ""
+  ],
+  [
+   "3",
+   "7",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "2",
+   "5",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "4",
+   "4",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "E3",
+   "f": "=QUARTILE.INCLUS(A2:A9;1)",
+   "v": "2",
+   "fill": {
+    "F3": "3,75"
+   },
+   "t": "QUARTILE.INCLUS avec 1 donne le premier quartile : un quart des étudiants sont en dessous."
+  },
+  {
+   "c": "E4",
+   "f": "=QUARTILE.INCLUS(A2:A9;2)",
+   "v": "3",
+   "fill": {
+    "F4": "4,5"
+   },
+   "t": "Avec 2, vous obtenez la médiane : la moitié des étudiants sont en dessous."
+  },
+  {
+   "c": "E5",
+   "f": "=QUARTILE.INCLUS(A2:A9;3)",
+   "v": "4,25",
+   "fill": {
+    "F5": "5,25"
+   },
+   "t": "Avec 3, le troisième quartile : trois quarts des étudiants sont en dessous."
+  },
+  {
+   "c": "E2",
+   "f": "=QUARTILE.INCLUS(A2:A9;0)",
+   "v": "1",
+   "fill": {
+    "F2": "2"
+   },
+   "t": "Avec 0, la fonction renvoie le minimum ; avec 4, le maximum."
+  },
+  {
+   "c": "E6",
+   "f": "=QUARTILE.INCLUS(A2:A9;4)",
+   "v": "7",
+   "fill": {
+    "F6": "7"
+   },
+   "t": "Ces cinq valeurs résument toute la série, quelle que soit sa taille."
+  },
+  {
+   "c": "A1",
+   "sel": "A1:B9",
+   "drag": 1,
+   "tab": "Insertion",
+   "btn": "Statistiques",
+   "chart": 1,
+   "t": "Sélectionnez les données, puis Insertion › Statistiques › Zone et valeur : la boîte à moustaches apparaît."
+  },
+  {
+   "c": "E5",
+   "mark": "E3 E4 E5",
+   "tab": "Création de graphique",
+   "chart": {
+    "spot": "plot"
+   },
+   "t": "La boîte va de Q1 à Q3, le trait est la médiane, les moustaches vont du minimum au maximum."
+  },
+  {
+   "c": "F4",
+   "mark": "E4 F4",
+   "tab": "Création de graphique",
+   "chart": {
+    "hi": 1
+   },
+   "t": "Lecture : la boîte du BTS est plus haute, ses étudiants passent plus de temps sur les écrans."
+  }
+ ],
+ "titreSeo": "Quartiles et boîte à moustaches dans Excel",
+ "guide": {
+  "question": "Comment faire une boîte à moustaches dans Excel ?",
+  "intro": "Une boîte à moustaches résume une série en cinq valeurs : minimum, premier quartile, médiane, troisième quartile et maximum. Elle permet de comparer plusieurs groupes d'un coup d'œil. Calculez les quartiles avec QUARTILE.INCLUS, puis insérez le graphique Zone et valeur, disponible dans Excel depuis la version 2016.",
+  "exemple": {
+   "formule": "=QUARTILE.INCLUS(A2:A9;1)",
+   "explication": "Premier quartile des heures d'écran des étudiants de Licence : 2 heures."
+  },
+  "erreurs": [
+   [
+    "Comparer avec le graphique sans régler le calcul",
+    "Par défaut, le graphique utilise la médiane exclusive. Pour retrouver exactement QUARTILE.INCLUS, choisissez « Médiane inclusive » dans le format de la série."
+   ],
+   [
+    "Mettre les groupes l'un sous l'autre dans une seule colonne",
+    "Pour une boîte par groupe, placez chaque groupe dans sa propre colonne, avec son nom en titre."
+   ]
+  ],
+  "faq": [
+   [
+    "Que signifie la croix dans la boîte ?",
+    "C'est la moyenne. Si elle est loin de la médiane, la série contient des valeurs extrêmes."
+   ],
+   [
+    "Pourquoi un point isolé au-dessus d'une moustache ?",
+    "Excel affiche à part les valeurs très éloignées des autres (plus de 1,5 fois la hauteur de la boîte)."
+   ],
+   [
+    "Quelle différence entre QUARTILE.INCLUS et QUARTILE.EXCLURE ?",
+    "Deux méthodes de calcul. INCLUS est la plus courante et donne le même résultat que l'ancienne fonction QUARTILE."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mediane",
+  "ecart-type-et-variance",
+  "tableau-de-frequences"
+ ]
+}

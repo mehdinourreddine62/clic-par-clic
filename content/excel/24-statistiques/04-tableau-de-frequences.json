@@ -1,0 +1,242 @@
+{
+ "id": "tableau-de-frequences",
+ "titre": "Tableau de fréquences par classes",
+ "niveau": 2,
+ "resume": "Compter combien de réponses tombent dans chaque tranche, puis en faire un histogramme.",
+ "motsCles": "tableau de fréquences effectifs classes tranches intervalles répartition histogramme NB.SI.ENS pourcentage statistique mémoire distribution",
+ "syntaxe": "=NB.SI.ENS(plage;\">=\"&début;plage;\"<\"&fin)",
+ "arguments": [
+  [
+   "plage",
+   "Les valeurs à répartir, figées avec $"
+  ],
+  [
+   "\">=\"&début",
+   "La borne basse de la classe, incluse"
+  ],
+  [
+   "\"<\"&fin",
+   "La borne haute, exclue"
+  ]
+ ],
+ "ruban": true,
+ "largeurs": {
+  "C": 100,
+  "E": 95
+ },
+ "graphique": {
+  "type": "col",
+  "labels": "C2:C5",
+  "series": [
+   "F2:F5"
+  ],
+  "title": "Heures d'écran par jour",
+  "at": "C8:H18",
+  "dlabels": true
+ },
+ "grille": [
+  [
+   "Heures",
+   "",
+   "Classe",
+   "De",
+   "À moins de",
+   "Effectif",
+   "Part"
+  ],
+  [
+   "3,5",
+   "",
+   "0 à 2 h",
+   "0",
+   "2",
+   "",
+   ""
+  ],
+  [
+   "1,5",
+   "",
+   "2 à 4 h",
+   "2",
+   "4",
+   "",
+   ""
+  ],
+  [
+   "5",
+   "",
+   "4 à 6 h",
+   "4",
+   "6",
+   "",
+   ""
+  ],
+  [
+   "2",
+   "",
+   "6 h et plus",
+   "6",
+   "24",
+   "",
+   ""
+  ],
+  [
+   "6",
+   "",
+   "Total",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "4",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "7",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "2,5",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "4,5",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "3",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "8",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "5,5",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "C2",
+   "sel": "C2:E5",
+   "t": "Préparez les classes : chacune a une borne basse incluse et une borne haute exclue."
+  },
+  {
+   "c": "F2",
+   "f": "=NB.SI.ENS($A$2:$A$13;\">=\"&D2;$A$2:$A$13;\"<\"&E2)",
+   "v": "1",
+   "t": "NB.SI.ENS compte les heures supérieures ou égales à 0 et inférieures à 2 : une seule."
+  },
+  {
+   "c": "F2",
+   "fill": {
+    "F3": "4",
+    "F4": "4",
+    "F5": "3"
+   },
+   "t": "Recopiez vers le bas : chaque ligne compte sa propre classe."
+  },
+  {
+   "c": "F6",
+   "f": "=SOMME(F2:F5)",
+   "v": "12",
+   "t": "Vérifiez le total : il doit être égal au nombre de réponses, ici 12."
+  },
+  {
+   "c": "G2",
+   "f": "=F2/$F$6",
+   "v": "8,3 %",
+   "fill": {
+    "G3": "33,3 %",
+    "G4": "33,3 %",
+    "G5": "25,0 %"
+   },
+   "t": "Divisez chaque effectif par le total pour obtenir la part de chaque classe."
+  },
+  {
+   "c": "C2",
+   "sel": "C1:C5",
+   "sel2": "F1:F5",
+   "tab": "Insertion",
+   "btn": "Histogramme",
+   "chart": 1,
+   "t": "Sélectionnez les classes et les effectifs, puis Insertion › Histogramme : la répartition saute aux yeux."
+  }
+ ],
+ "titreSeo": "Tableau de fréquences par classes dans Excel",
+ "guide": {
+  "question": "Comment faire un tableau de fréquences par classes dans Excel ?",
+  "intro": "Un tableau de fréquences répartit des valeurs en classes (0 à 2 heures, 2 à 4 heures…) et compte combien de réponses tombent dans chacune. C'est la première étape pour décrire une variable chiffrée dans un mémoire, avant l'histogramme. NB.SI.ENS fait le comptage avec deux conditions : à partir de la borne basse, et en dessous de la borne haute.",
+  "exemple": {
+   "formule": "=NB.SI.ENS($A$2:$A$13;\">=\"&D2;$A$2:$A$13;\"<\"&E2)",
+   "explication": "Compte les valeurs de A2:A13 au moins égales à D2 et strictement inférieures à E2."
+  },
+  "erreurs": [
+   [
+    "Des classes qui se chevauchent",
+    "Avec « <= » des deux côtés, une valeur de 2 serait comptée deux fois. Gardez « >= » en bas et « < » en haut."
+   ],
+   [
+    "Un total différent du nombre de réponses",
+    "Une valeur hors de toutes les classes, ou une cellule en texte, n'est pas comptée : vérifiez la dernière borne."
+   ]
+  ],
+  "faq": [
+   [
+    "Combien de classes choisir ?",
+    "Entre 4 et 8 en général, de même largeur si possible, pour que l'histogramme reste lisible."
+   ],
+   [
+    "Existe-t-il une fonction toute faite ?",
+    "FREQUENCE donne les effectifs d'un coup, mais NB.SI.ENS est plus simple à comprendre et à vérifier."
+   ],
+   [
+    "Et pour des réponses en texte ?",
+    "Utilisez NB.SI avec la réponse : =NB.SI($B$2:$B$40;\"Oui\")."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "nb-si-ens",
+  "histogramme",
+  "quartiles-et-boite-a-moustaches"
+ ]
+}
