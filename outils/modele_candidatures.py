@@ -69,6 +69,8 @@ for r in range(2, N + 2):
 tab = Table(displayName=T, ref=f"A1:K{N+1}")
 tab.tableStyleInfo = TableStyleInfo(name="TableStyleMedium7", showRowStripes=True)
 tab._initialise_columns()
+for col, (n, _) in zip(tab.tableColumns, cols):  # noms réels (sinon « Column1… » : Excel doit réparer le fichier)
+    col.name = n
 tab.tableColumns[6].calculatedColumnFormula = TableFormula(attr_text=f_relance[1:])
 tab.tableColumns[9].calculatedColumnFormula = TableFormula(attr_text=f_afaire[1:])
 ws.add_table(tab)
