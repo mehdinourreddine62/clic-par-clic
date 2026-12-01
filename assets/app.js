@@ -187,3 +187,22 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-open-text]
 (function(){document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("a[data-ask]");if(!a)return;
   const q=document.getElementById("q");if(a.hasAttribute("data-ask-q")&&q&&q.value.trim())a.href=a.dataset.base+encodeURIComponent(q.value.trim().slice(0,80));
   try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"demande-lecon/"+a.dataset.ask,title:"Demande de leçon ("+a.dataset.ask+")",event:true});}catch(x){}});})();
+
+/* ---------- site installable : script, bouton « Installer l'application », comptage dans GoatCounter ---------- */
+(function(){const cnt=(p,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t,event:true});}catch(e){}};
+  const m=document.querySelector('link[rel="manifest"]');
+  if("serviceWorker" in navigator&&m)navigator.serviceWorker.register(m.href.replace("manifest.webmanifest","sw.js")).catch(function(){});
+  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true){
+    try{if(!sessionStorage.getItem("cpc-app")){sessionStorage.setItem("cpc-app","1");cnt("app-ouverte","Ouverture depuis l'application installée");}}catch(e){}
+    return;}
+  let ev=null,ready=null;const ua=navigator.userAgent;
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;if(ready)ready();});
+  function init(){const a=document.querySelector("[data-install]"),h=document.querySelector(".inst-hint");if(!a)return;
+    ready=function(){a.hidden=false;};if(ev)ready();
+    addEventListener("appinstalled",function(){a.hidden=true;if(h)h.hidden=true;cnt("app-installee","Application installée");});
+    if(/iphone|ipad|ipod/i.test(ua)&&/safari/i.test(ua)&&!/crios|fxios|edgios/i.test(ua))a.hidden=false;
+    a.addEventListener("click",function(e){e.preventDefault();
+      if(ev){cnt("installer-clic/navigateur","Clic sur Installer l'application");ev.prompt();ev=null;}
+      else if(h){cnt("installer-clic/iphone","Clic sur Installer l'application (iPhone)");h.hidden=!h.hidden;}});}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();

@@ -16,7 +16,7 @@ const readJson=f=>JSON.parse(fs.readFileSync(f,"utf8"));
 /* Numéro de version des fichiers CSS et JS : le navigateur recharge la nouvelle version après chaque publication */
 const VER={};const ver=n=>VER[n]??=(()=>{const src=n==="app.css"?"src/style.css":`src/${n}`;return fs.existsSync(src)?crypto.createHash("sha1").update(fs.readFileSync(src)).digest("hex").slice(0,8):"0";})();
 const write=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(f.endsWith(".html")){s=s.replace(/assets\/([\w-]+\.(?:css|js))"/g,(m,n)=>`assets/${n}?v=${ver(n)}"`);
-    if(f!=="404.html")s=s.replace("</body>",`<footer class="sfoot"><a href="${SITE.url}mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span></footer>\n</body>`);}fs.writeFileSync(f,s);};
+    if(f!=="404.html")s=s.replace("</body>",`<footer class="sfoot"><a href="${SITE.url}mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span><a class="inst" href="#" data-install hidden>Installer l'application</a><span class="inst-hint" hidden>Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».</span></footer>\n</body>`);}fs.writeFileSync(f,s);};
 const bars=n=>`<span class="lvl" role="img" title="${LV[n]}" aria-label="${LV[n]}">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`;
 const kbd=x=>x.split(" + ").map(k=>`<kbd>${esc(k)}</kbd>`).join(" + ");
 const ico=c=>`<svg viewBox="0 0 24 24">${c.icone}</svg>`;
@@ -116,6 +116,7 @@ ${FONTS}
 <link rel="icon" href="${root}assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="${root}assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="preload" href="${root}assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/app.css">
@@ -596,7 +597,10 @@ for(const ctx of CTX){const{sw,lessons,parcours}=ctx;
 }
 /* feuille de style allégée : sans commentaires ni retours à la ligne */
 write("assets/app.css",fs.readFileSync("src/style.css","utf8").replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s*\n\s*/g," ").replace(/\s*([{};,])\s*(?![^"]*"\))/g,"$1"));
-for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-icon.png"])fs.copyFileSync(`src/${f}`,`assets/${f}`);
+for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-icon.png","icon-512.png"])fs.copyFileSync(`src/${f}`,`assets/${f}`);
+/* site installable : manifeste et script minimal (pas de mode hors connexion) */
+write("manifest.webmanifest",JSON.stringify({id:"./",name:SITE.nom,short_name:SITE.nom,description:"Leçons animées gratuites : Excel, Word, PowerPoint et les bases de l'ordinateur.",lang:"fr",start_url:"./",scope:"./",display:"standalone",background_color:"#f4f6fa",theme_color:"#2f4b7c",icons:[{src:"assets/favicon-192.png",sizes:"192x192",type:"image/png"},{src:"assets/icon-512.png",sizes:"512x512",type:"image/png"}]},null,1)+"\n");
+write("sw.js","/* Script minimal : nécessaire à l'installation, sans mise en cache (le site reste toujours à jour). */\nself.addEventListener(\"install\",()=>self.skipWaiting());\nself.addEventListener(\"activate\",e=>e.waitUntil(self.clients.claim()));\nself.addEventListener(\"fetch\",()=>{});\n");
 for(const f of fs.readdirSync("src/og"))fs.copyFileSync(`src/og/${f}`,`assets/${f}`);
 fs.mkdirSync("assets/fonts",{recursive:true});for(const f of fs.readdirSync("src/fonts"))fs.copyFileSync(`src/fonts/${f}`,`assets/fonts/${f}`);
 fs.copyFileSync("src/favicon-48.png","favicon.ico");

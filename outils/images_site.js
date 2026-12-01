@@ -39,7 +39,7 @@ td.n{text-align:right;font:15px M}td.act{outline:3px solid #2f4b7c;outline-offse
 .h{font:600 26px I;color:#2f4b7c;margin:6px 0 14px}.h2{font:500 20px I;color:#2f4b7c;margin:-4px 0 12px}.l{height:10px;border-radius:5px;background:#e1e6ee;margin:0 0 12px}.l.s{width:55%;margin-bottom:28px}
 </style><div class="lg">${SVG}<div>Clic par <span>clic</span></div></div><h1>${t}<em>clic par clic.</em></h1><p>${sub}</p><div class="ill">${ILL[ill]}</div>`;}
 (async()=>{const b=await chromium.launch();
-  for(const [f,s,svg] of [["favicon-48",48,SVG],["favicon-192",192,SVG],["apple-touch-icon",180,SQUARE]]){
+  for(const [f,s,svg] of [["favicon-48",48,SVG],["favicon-192",192,SVG],["apple-touch-icon",180,SQUARE],["icon-512",512,SQUARE]]){
     const p=await b.newPage({viewport:{width:s,height:s}});await p.setContent(`<style>body{margin:0;background:transparent}svg{width:${s}px;height:${s}px;display:block}</style>${svg}`);
     await p.screenshot({path:`${R}/src/${f}.png`,omitBackground:true});await p.close();}
   for(const k of Object.keys(OG)){const p=await b.newPage({viewport:{width:1200,height:630}});const tmp=require("os").tmpdir()+`/og-${k}.html`;fs.writeFileSync(tmp,og(k));await p.goto("file://"+tmp);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);

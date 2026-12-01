@@ -1,4 +1,5 @@
 [
+  {"date":"2026-12-01","titre":"Installer le site comme une application","texte":"Un lien « Installer l'application » en bas de page ajoute Clic par clic à l'écran d'accueil du téléphone ou de l'ordinateur (sur iPhone : Partager, puis Sur l'écran d'accueil)."},
   {"date":"2026-12-01","titre":"Zotero pour le mémoire","texte":"Six leçons : installer Zotero, enregistrer une source en un clic, ajouter un livre avec son ISBN, classer ses sources, citer dans Word et créer la bibliographie.","liens":[["Parcours Zotero pour le mémoire","word/parcours/zotero-pour-le-memoire/"]]},
   {"date":"2026-12-01","titre":"Demander une leçon","texte":"Une leçon manque ? Le bouton « Demandez-la » (sous le choix du logiciel, et après une recherche sans résultat) ouvre une demande préremplie."},
   {"date":"2026-11-29","titre":"Travailler en ligne","texte":"Trois leçons OneDrive (enregistrer, partager un lien, synchroniser), deux leçons Word (rédiger à plusieurs, commentaires avec mention, versions) et une leçon PowerPoint pour préparer un exposé à plusieurs.","liens":[["Parcours Bien démarrer sur ordinateur","informatique/parcours/bien-demarrer-sur-ordinateur/"]]},

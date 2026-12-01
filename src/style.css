@@ -1152,3 +1152,5 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .zpop{position:absolute;right:8px;top:38px;z-index:3;background:#fff;color:#1f1f1f;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:10px 14px;max-width:min(260px,80%);display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.4}
 .zrow.pop,.ztag.pop,.zpop.pop,.zf.pop,.zinfo.pop,.zcol li.pop,.zbtn.pop{animation:wpop 1.6s ease-out}
 @media (max-width:640px){.zcol{width:104px}.zinfo{display:none}.zhas .zlist{display:none}.zhas .zinfo{display:block;flex:1;width:auto}.zrow{grid-template-columns:minmax(0,1fr) 44px}.zrow>span:nth-child(2){display:none}}
+.sfoot .inst{color:var(--accent);font-weight:600}
+.sfoot .inst-hint{flex-basis:100%;text-align:center}
