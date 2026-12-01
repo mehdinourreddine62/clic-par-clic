@@ -1129,3 +1129,26 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .nsec h2{font-size:1.1rem}
 .askline{margin:14px 0 0;color:var(--muted);font-size:.95rem}
 .ask{color:var(--accent);font-weight:600}
+/* Zotero (lecteur des bases de l'informatique) */
+.pc-web{position:relative}
+.pcapp-z{background:#cc2936;color:#fff}
+.zbar{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #e5e5e5;font-size:12px;flex:none}
+.zbtn{border:1px solid #cfcfcf;border-radius:4px;padding:3px 9px;background:#fafafa;white-space:nowrap}
+.zsearch{margin-left:auto;border:1px solid #d0d0d0;border-radius:4px;padding:2px 8px;color:#555;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbody{flex:1;min-height:0;display:flex;font-size:12px}
+.zcol{flex:none;width:150px;border-right:1px solid #eee;display:flex;flex-direction:column;min-height:0}
+.zcol ul{list-style:none;margin:0;padding:8px 4px}.zcol li{padding:4px 8px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zcol li.on{background:#e5f0fb}
+.ztags{margin-top:auto;border-top:1px solid #eee;padding:6px 8px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:62px}
+.ztags small{width:100%;color:#666;font-size:10.5px}.ztags i{color:#888}
+.ztag{display:inline-block;border:1px solid #d5d5d5;border-radius:10px;padding:1px 8px;font-size:11px;font-style:normal;background:#f6f6f6}.ztag.on{background:#cc2936;border-color:#cc2936;color:#fff}
+.zlist{flex:1;min-width:0;overflow:auto;padding:4px 6px}
+.zrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) 44px;gap:8px;align-items:center;padding:5px 6px;border-radius:4px}
+.zrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zrow.psel{background:#cc2936;color:#fff}
+.zrow.zhead{color:#666;font-size:11px;border-bottom:1px solid #eee;border-radius:0}
+.zinfo{flex:none;width:34%;min-width:0;border-left:1px solid #eee;padding:10px 12px;overflow:auto}
+.zh{display:block;font-size:13px;margin-bottom:8px;line-height:1.3}
+.zf{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;padding:3px 0;border-bottom:1px solid #f1f1f1}.zf small{color:#777}.zf span{overflow-wrap:anywhere}
+.zconn{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:#fff;font-size:12px;font-weight:700;color:#cc2936}
+.zpop{position:absolute;right:8px;top:38px;z-index:3;background:#fff;color:#1f1f1f;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:10px 14px;max-width:min(260px,80%);display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.4}
+.zrow.pop,.ztag.pop,.zpop.pop,.zf.pop,.zinfo.pop,.zcol li.pop,.zbtn.pop{animation:wpop 1.6s ease-out}
+@media (max-width:640px){.zcol{width:104px}.zinfo{display:none}.zhas .zlist{display:none}.zhas .zinfo{display:block;flex:1;width:auto}.zrow{grid-template-columns:minmax(0,1fr) 44px}.zrow>span:nth-child(2){display:none}}

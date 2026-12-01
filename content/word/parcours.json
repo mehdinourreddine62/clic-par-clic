@@ -34,5 +34,20 @@
    "compter-les-mots",
    "exporter-en-pdf"
   ]
+ },
+ {
+  "id": "zotero-pour-le-memoire",
+  "titre": "Zotero pour le mémoire",
+  "pour": "Étudiant qui cite des sources dans un rapport ou un mémoire",
+  "couleur": "r1",
+  "resume": "Du téléchargement de Zotero à la bibliographie automatique : enregistrez vos sources en un clic, rangez-les, citez-les dans Word.",
+  "lecons": [
+   "installer-zotero",
+   "enregistrer-une-source-zotero",
+   "ajouter-un-livre-zotero",
+   "classer-ses-sources-zotero",
+   "citer-avec-zotero",
+   "bibliographie-avec-zotero"
+  ]
  }
 ]

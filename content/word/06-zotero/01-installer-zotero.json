@@ -1,0 +1,132 @@
+{
+ "id": "installer-zotero",
+ "titre": "Installer Zotero et son extension pour le navigateur",
+ "niveau": 1,
+ "resume": "Télécharger Zotero (gratuit), l'installer, puis ajouter l'extension Zotero Connector à Chrome ou Edge.",
+ "motsCles": "zotero installer télécharger gratuit gestionnaire de références bibliographie mémoire zotero connector extension chrome edge mendeley endnote",
+ "syntaxe": "zotero.org/download › Download › Install Chrome Connector",
+ "titreSeo": "Installer Zotero gratuitement et son extension Chrome",
+ "arguments": [
+  [
+   "Zotero",
+   "Le logiciel qui garde toutes vos sources au même endroit"
+  ],
+  [
+   "Zotero Connector",
+   "L'extension du navigateur qui enregistre une source en un clic"
+  ],
+  [
+   "Download",
+   "Le bouton de téléchargement du site zotero.org"
+  ]
+ ],
+ "lecteur": "player-pc.js",
+ "document": {
+  "app": "navigateur",
+  "zotero": {
+   "collections": [],
+   "items": []
+  },
+  "web": {
+   "onglet": "Download – Zotero",
+   "url": "zotero.org/download",
+   "html": "<h2>Download Zotero</h2><p>Zotero 7 for Windows</p><p><b data-e=\"z-dl\" style=\"display:inline-block;background:#cc2936;color:#fff;border-radius:6px;padding:6px 14px\">Download</b></p><p style=\"margin-top:16px\">Zotero Connector : enregistre les sources depuis votre navigateur.</p><p><b data-e=\"z-conn\" style=\"display:inline-block;border:1px solid #cc2936;color:#cc2936;border-radius:6px;padding:5px 12px\">Install Chrome Connector</b></p>"
+  }
+ },
+ "etapes": [
+  {
+   "at": "z-dl",
+   "t": "Zotero est gratuit : sur zotero.org/download, cliquez sur Download (le site est en anglais)."
+  },
+  {
+   "app": "explorateur",
+   "chemin": [
+    "Ce PC",
+    "Téléchargements"
+   ],
+   "fichiers": [
+    {
+     "id": "setup",
+     "nom": "Zotero_setup.exe",
+     "t": "exe",
+     "date": "01/12/2026 10:02",
+     "type": "Application"
+    }
+   ],
+   "at": "setup",
+   "keys": "Double-clic",
+   "t": "Ouvrez le fichier téléchargé, puis acceptez les choix proposés jusqu'à la fin de l'installation."
+  },
+  {
+   "app": "zotero",
+   "zot": {},
+   "t": "Zotero s'ouvre : c'est votre bibliothèque, vide pour l'instant. Gardez-le installé sur l'ordinateur."
+  },
+  {
+   "app": "navigateur",
+   "at": "z-conn",
+   "t": "Revenez sur zotero.org/download et cliquez sur Install Chrome Connector (Edge accepte aussi cette extension)."
+  },
+  {
+   "web": {
+    "onglet": "Zotero Connector – Chrome Web Store",
+    "url": "chromewebstore.google.com/detail/zotero-connector",
+    "html": "<h2>Zotero Connector</h2><p>Enregistrez des références en un clic depuis votre navigateur.</p><p><b data-e=\"z-add\" style=\"display:inline-block;background:#1a73e8;color:#fff;border-radius:16px;padding:6px 16px\">Ajouter à Chrome</b></p>"
+   },
+   "at": "z-add",
+   "t": "Dans la boutique Chrome, cliquez sur Ajouter à Chrome, puis confirmez l'ajout de l'extension."
+  },
+  {
+   "web": {
+    "onglet": "Zotero Connector – Chrome Web Store",
+    "url": "chromewebstore.google.com/detail/zotero-connector",
+    "html": "<h2>Zotero Connector</h2><p>Extension ajoutée à Chrome.</p>",
+    "connecteur": "defaut"
+   },
+   "at": "z-connecteur",
+   "toast": "Extension Zotero Connector ajoutée",
+   "t": "Une icône Z apparaît à droite de la barre d'adresse : c'est elle qui enregistrera vos sources."
+  },
+  {
+   "t": "Zotero et son extension sont prêts : la leçon suivante enregistre une première source en un clic."
+  }
+ ],
+ "guide": {
+  "question": "Comment installer Zotero gratuitement ?",
+  "intro": "Zotero est un logiciel gratuit qui garde toutes vos sources (livres, articles, pages web) au même endroit. Téléchargez-le sur zotero.org/download, lancez le fichier téléchargé et acceptez les choix proposés. Ajoutez ensuite l'extension Zotero Connector à Chrome ou à Edge : elle enregistre une source en un clic depuis le navigateur.",
+  "exemple": {
+   "titre": "Les deux éléments à installer",
+   "formule": "zotero.org/download › Download, puis Install Chrome Connector",
+   "explication": "Le logiciel garde vos sources ; l'extension les y envoie depuis le navigateur. Word reçoit son onglet Zotero à l'installation."
+  },
+  "erreurs": [
+   [
+    "L'icône Z n'apparaît pas",
+    "Cliquez sur l'icône puzzle du navigateur, puis sur l'épingle à côté de Zotero Connector."
+   ],
+   [
+    "Pas d'onglet Zotero dans Word",
+    "Fermez Word, relancez-le, puis vérifiez dans Zotero (Édition › Paramètres › Citer) que le module Word est installé."
+   ]
+  ],
+  "faq": [
+   [
+    "Zotero est-il vraiment gratuit ?",
+    "Oui, le logiciel est libre et gratuit. Un stockage en ligne supplémentaire est payant, mais inutile pour un mémoire."
+   ],
+   [
+    "Faut-il Chrome pour utiliser Zotero ?",
+    "Non : l'extension existe aussi pour Firefox et Edge, et Zotero fonctionne sans elle."
+   ],
+   [
+    "Pourquoi le site est-il en anglais ?",
+    "Le site zotero.org est surtout en anglais, mais le logiciel Zotero lui-même s'affiche en français."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "enregistrer-une-source-zotero",
+  "citer-avec-zotero",
+  "bibliographie"
+ ]
+}

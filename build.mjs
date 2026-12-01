@@ -313,7 +313,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
   const also=voir.length?`
     <section class="also"><h2>Voir aussi</h2><div class="also-l">${voir.map(x=>`<a href="../${x.id}/"><b>${esc(x.titre)}</b><small>${esc(x.resume)}</small></a>`).join("")}${ail.map(x=>`<a href="../../${x.sw.id}/${x.id}/"><b>${esc(x.titre)}</b><small>Dans ${esc(x.sw.nom)} · ${esc(x.resume)}</small></a>`).join("")}</div></section>`:"";
   const ld={"@context":"https://schema.org","@type":"LearningResource",name:`${l.titre} dans ${sw.nom}`,description:l.resume,inLanguage:"fr",isAccessibleForFree:true,educationalLevel:LV[l.niveau],learningResourceType:"Leçon animée",url,isPartOf:{"@type":"Course",name:`${SITE.nom} : apprendre ${sw.nom} en animation`,url:hub}};
-  const isWord=sw.lecteur!=="player.js",isPpt=sw.lecteur==="player-ppt.js";
+  const lec=l.lecteur||sw.lecteur,isWord=lec!=="player.js",isPpt=lec==="player-ppt.js";
   const data=isWord?{id:l.id,doc:l.document,s:l.etapes}:{id:l.id,g:l.grille,s:l.etapes};
   const inP=PARCOURS.filter(p=>p.lecons.includes(l.id)).map(p=>({id:p.id,t:p.titre,l:p.items.map(x=>[x.id,x.titre])}));
   if(inP.length)data.parcours=inP;
@@ -327,7 +327,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
       <p>${esc(l.resume)}</p>
       ${l.en&&l.en.length?`<p class="enl">En anglais : ${l.en.map(f=>`<b lang="en">${esc(f.en)}</b>`).join(", ")} · <a href="../fonctions-francais-anglais/">Toutes les fonctions en anglais</a> · <a href="../${TRAD_ID}/">Traduire une formule</a></p>`:""}
     </div>
-    ${isWord?`<div class="win wword${isPpt?" wppt":sw.lecteur==="player-pc.js"?" wpc":""}">
+    ${isWord?`<div class="win wword${isPpt?" wppt":lec==="player-pc.js"?" wpc":""}">
       <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
       <div class="wstage"><aside class="wnav" id="wnav" tabindex="0" aria-label="Volet de gauche" hidden></aside><div class="wdoc" id="wdoc" tabindex="0" aria-label="Document"></div><div class="keys" id="keys" hidden></div></div>
       <div class="wstatus" id="wstatus"></div><div class="cursor" id="wcursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.6-4.2 3 7 2.9-1.2-3-6.9h6.3z"/></svg></div>`:`<div class="win${l.etapes.some(e=>e.pivot)?" haspv":""}">
@@ -357,7 +357,7 @@ function lessonPage(l,i,{sw,lessons,parcours:PARCOURS}){
 </div>
 <script type="application/json" id="lesson-data">${JSON.stringify(data).replace(/</g,"\\u003c")}</script>
 <script src="../../assets/app.js"></script>
-<script src="../../assets/${sw.lecteur}"></script>
+<script src="../../assets/${lec}"></script>
 </body>
 </html>
 `;}
@@ -600,7 +600,7 @@ for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-ic
 for(const f of fs.readdirSync("src/og"))fs.copyFileSync(`src/og/${f}`,`assets/${f}`);
 fs.mkdirSync("assets/fonts",{recursive:true});for(const f of fs.readdirSync("src/fonts"))fs.copyFileSync(`src/fonts/${f}`,`assets/fonts/${f}`);
 fs.copyFileSync("src/favicon-48.png","favicon.ico");
-for(const f of new Set(["app.js","home.js","root.js","exercices.js","traducteur.js","besoins.js",...CTX.map(c=>c.sw.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
+for(const f of new Set(["app.js","home.js","root.js","exercices.js","traducteur.js","besoins.js",...CTX.map(c=>c.sw.lecteur),...ALL.filter(l=>l.lecteur).map(l=>l.lecteur)]))write(`assets/${f}`,fs.readFileSync(`src/${f}`,"utf8"));
 /* Date de dernière modification de chaque page : empreinte du HTML gardée dans dates.json (fichier généré) */
 const DATES=fs.existsSync("dates.json")?readJson("dates.json"):{},today=new Date().toISOString().slice(0,10),NEWD={};
 /* ---------- questions fréquentes : /questions/<id>/ et /questions/ ---------- */

@@ -1,0 +1,151 @@
+{
+ "id": "ajouter-un-livre-zotero",
+ "titre": "Ajouter un livre dans Zotero avec son ISBN",
+ "niveau": 1,
+ "resume": "Saisir l'ISBN d'un livre (ou le DOI d'un article) : Zotero retrouve la fiche complète.",
+ "motsCles": "zotero isbn ajouter un livre doi identifiant baguette fiche référence ouvrage mémoire bibliographie",
+ "syntaxe": "Ajouter par identifiant › ISBN › OK",
+ "titreSeo": "Ajouter un livre dans Zotero avec son ISBN",
+ "arguments": [
+  [
+   "ISBN",
+   "Le numéro à 13 chiffres au dos du livre"
+  ],
+  [
+   "DOI",
+   "L'identifiant d'un article scientifique, par exemple 10.xxxx/…"
+  ],
+  [
+   "Ajouter par identifiant",
+   "Retrouve la fiche complète sur internet"
+  ]
+ ],
+ "lecteur": "player-pc.js",
+ "document": {
+  "app": "zotero",
+  "zotero": {
+   "collections": [],
+   "items": [
+    {
+     "id": "dumont",
+     "type": "article",
+     "titre": "Réussir un salon professionnel : mesurer le retour sur investissement",
+     "auteur": "Dumont, Claire",
+     "annee": "2024",
+     "source": "Observatoire du marketing événementiel",
+     "url": "observatoire-evenementiel-exemple.fr/roi-salon",
+     "tags": []
+    },
+    {
+     "id": "lumen",
+     "type": "web",
+     "titre": "Nos luminaires de bureau",
+     "auteur": "Lumen",
+     "annee": "2026",
+     "source": "Lumen",
+     "url": "lumen-exemple.fr/luminaires",
+     "tags": []
+    }
+   ],
+   "sel": "dumont"
+  }
+ },
+ "etapes": [
+  {
+   "spot": "pv:z-liste",
+   "t": "Votre mémoire cite aussi un livre : pas besoin de saisir sa fiche à la main."
+  },
+  {
+   "at": "z-ident",
+   "dialog": {
+    "titre": "Ajouter un document par son identifiant",
+    "lignes": [
+     [
+      "ISBN, DOI ou adresse",
+      "978-2-9876-5432-2",
+      ""
+     ]
+    ],
+    "hot": [
+     0
+    ]
+   },
+   "t": "Cliquez sur Ajouter par identifiant, puis tapez l'ISBN : les 13 chiffres inscrits au dos du livre."
+  },
+  {
+   "at": "z-ident",
+   "dialog": {
+    "titre": "Ajouter un document par son identifiant",
+    "lignes": [
+     [
+      "ISBN, DOI ou adresse",
+      "978-2-9876-5432-2"
+     ]
+    ],
+    "ok": true
+   },
+   "zot": {
+    "ajout": [
+     {
+      "id": "garnier",
+      "type": "livre",
+      "titre": "Le guide du marketing événementiel",
+      "auteur": "Garnier, Sophie",
+      "annee": "2022",
+      "source": "Éditions Horizon",
+      "isbn": "978-2-9876-5432-2",
+      "tags": []
+     }
+    ],
+    "sel": "garnier"
+   },
+   "t": "Validez avec OK : Zotero retrouve le livre sur internet et crée sa fiche en quelques secondes."
+  },
+  {
+   "spot": "pv:z-fiche",
+   "t": "Relisez la fiche : titre, auteur, année et éditeur sont remplis. Corrigez-la si besoin."
+  },
+  {
+   "spot": "pv:z-liste",
+   "t": "Même principe pour un article scientifique : tapez son DOI à la place de l'ISBN."
+  }
+ ],
+ "guide": {
+  "question": "Comment ajouter un livre dans Zotero avec son ISBN ?",
+  "intro": "Dans Zotero, cliquez sur le bouton Ajouter par identifiant (l'icône baguette), tapez l'ISBN du livre, les 13 chiffres inscrits au dos, puis validez. Zotero retrouve le titre, les auteurs, l'année et l'éditeur sur internet et crée la fiche. Pour un article scientifique, tapez son DOI à la place.",
+  "exemple": {
+   "titre": "Un ISBN à taper",
+   "formule": "978-2-9876-5432-2",
+   "explication": "Un ISBN est composé de 13 chiffres ; les tirets sont facultatifs."
+  },
+  "erreurs": [
+   [
+    "Zotero ne trouve pas le livre",
+    "Vérifiez les 13 chiffres, ou saisissez la fiche à la main (bouton Nouveau document)."
+   ],
+   [
+    "Un livre ancien sans ISBN",
+    "Créez la fiche à la main : choisissez le type Livre, puis remplissez les champs."
+   ]
+  ],
+  "faq": [
+   [
+    "Où trouver l'ISBN d'un livre ?",
+    "Au dos du livre, près du code-barres, ou sur la page de copyright au début."
+   ],
+   [
+    "Zotero peut-il ajouter un chapitre de livre ?",
+    "Oui, en créant la fiche à la main avec le type Chapitre de livre."
+   ],
+   [
+    "Qu'est-ce qu'un DOI ?",
+    "L'identifiant unique d'un article scientifique, souvent affiché en haut de la première page."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "enregistrer-une-source-zotero",
+  "classer-ses-sources-zotero",
+  "bibliographie"
+ ]
+}

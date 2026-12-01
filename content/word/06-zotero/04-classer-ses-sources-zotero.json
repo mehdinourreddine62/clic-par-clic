@@ -1,0 +1,209 @@
+{
+ "id": "classer-ses-sources-zotero",
+ "titre": "Classer ses sources dans Zotero : collections et étiquettes",
+ "niveau": 1,
+ "resume": "Ranger les sources dans une collection, puis les retrouver avec des étiquettes (mots-clés).",
+ "motsCles": "zotero collection étiquette tag classer ranger sources dossier mots-clés trier bibliothèque mémoire",
+ "syntaxe": "Nouvelle collection › Ajouter à la collection › Étiquettes",
+ "titreSeo": "Classer ses sources dans Zotero : collections et étiquettes",
+ "arguments": [
+  [
+   "Collection",
+   "Un dossier : un document peut être dans plusieurs collections"
+  ],
+  [
+   "Étiquette",
+   "Un mot-clé libre, par exemple marketing"
+  ],
+  [
+   "Ma bibliothèque",
+   "Toutes les sources, sans tri"
+  ]
+ ],
+ "lecteur": "player-pc.js",
+ "document": {
+  "app": "zotero",
+  "zotero": {
+   "collections": [],
+   "items": [
+    {
+     "id": "dumont",
+     "type": "article",
+     "titre": "Réussir un salon professionnel : mesurer le retour sur investissement",
+     "auteur": "Dumont, Claire",
+     "annee": "2024",
+     "source": "Observatoire du marketing événementiel",
+     "url": "observatoire-evenementiel-exemple.fr/roi-salon",
+     "tags": []
+    },
+    {
+     "id": "lumen",
+     "type": "web",
+     "titre": "Nos luminaires de bureau",
+     "auteur": "Lumen",
+     "annee": "2026",
+     "source": "Lumen",
+     "url": "lumen-exemple.fr/luminaires",
+     "tags": []
+    },
+    {
+     "id": "garnier",
+     "type": "livre",
+     "titre": "Le guide du marketing événementiel",
+     "auteur": "Garnier, Sophie",
+     "annee": "2022",
+     "source": "Éditions Horizon",
+     "isbn": "978-2-9876-5432-2",
+     "tags": []
+    }
+   ],
+   "sel": ""
+  }
+ },
+ "etapes": [
+  {
+   "spot": "pv:z-liste",
+   "t": "Avec le temps, la bibliothèque grossit : on la range dans des collections, comme des dossiers."
+  },
+  {
+   "at": "z-coll-lib",
+   "ctx": {
+    "items": [
+     "Nouvelle collection…",
+     "Nouvelle sous-collection…"
+    ],
+    "hot": 0
+   },
+   "dialog": {
+    "titre": "Nouvelle collection",
+    "lignes": [
+     [
+      "Nom",
+      "Mémoire de Léa",
+      ""
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true
+   },
+   "zot": {
+    "collAjout": [
+     {
+      "id": "mem",
+      "nom": "Mémoire de Léa"
+     }
+    ]
+   },
+   "t": "Clic droit sur Ma bibliothèque › Nouvelle collection, puis donnez un nom, par exemple le titre du mémoire."
+  },
+  {
+   "at": "z-item-garnier",
+   "ctx": {
+    "items": [
+     "Ajouter à la collection",
+     "Afficher dans la bibliothèque",
+     "Mettre à la corbeille"
+    ],
+    "hot": 0
+   },
+   "zot": {
+    "ranger": {
+     "coll": "mem",
+     "items": [
+      "dumont",
+      "lumen",
+      "garnier"
+     ]
+    }
+   },
+   "t": "Sélectionnez les documents (Ctrl + clic), puis clic droit › Ajouter à la collection › Mémoire de Léa."
+  },
+  {
+   "at": "z-coll-mem",
+   "zot": {
+    "cur": "mem"
+   },
+   "t": "Cliquez sur la collection : seuls les documents qu'elle contient s'affichent."
+  },
+  {
+   "at": "z-item-dumont",
+   "zot": {
+    "sel": "dumont",
+    "modif": {
+     "dumont": {
+      "tags": [
+       "marketing",
+       "salons"
+      ]
+     },
+     "garnier": {
+      "tags": [
+       "marketing"
+      ]
+     },
+     "lumen": {
+      "tags": [
+       "entreprise"
+      ]
+     }
+    }
+   },
+   "t": "Ajoutez des mots-clés dans le champ Étiquettes de la fiche, par exemple marketing ou salons."
+  },
+  {
+   "at": "z-tag-salons",
+   "zot": {
+    "filtre": "salons",
+    "sel": ""
+   },
+   "t": "Cliquez sur une étiquette en bas à gauche : seuls les documents concernés restent affichés."
+  },
+  {
+   "at": "z-tag-salons",
+   "zot": {
+    "filtre": ""
+   },
+   "t": "Cliquez de nouveau sur l'étiquette pour retirer le filtre : vos sources sont rangées et faciles à retrouver."
+  }
+ ],
+ "guide": {
+  "question": "Comment classer ses sources dans Zotero ?",
+  "intro": "Dans Zotero, créez une collection par projet (clic droit sur Ma bibliothèque › Nouvelle collection), puis glissez-y vos documents ou utilisez clic droit › Ajouter à la collection. Les étiquettes complètent le classement : ce sont des mots-clés libres, ajoutés dans la fiche, qui permettent de filtrer les sources par thème.",
+  "exemple": {
+   "titre": "Un rangement simple",
+   "formule": "Collection : Mémoire de Léa · Étiquettes : marketing, salons",
+   "explication": "Une collection par projet, quelques étiquettes par thème : c'est suffisant pour un mémoire."
+  },
+  "erreurs": [
+   [
+    "Une source disparaît de la collection",
+    "Elle est toujours dans Ma bibliothèque : une collection est un rangement, pas une copie."
+   ],
+   [
+    "Trop d'étiquettes différentes",
+    "Gardez quelques mots-clés courts et réutilisez les mêmes."
+   ]
+  ],
+  "faq": [
+   [
+    "Un document peut-il être dans plusieurs collections ?",
+    "Oui : il n'est jamais dupliqué, seulement rangé à plusieurs endroits."
+   ],
+   [
+    "Supprimer une collection supprime-t-il les sources ?",
+    "Non, les documents restent dans Ma bibliothèque."
+   ],
+   [
+    "Peut-on glisser-déposer ?",
+    "Oui : glissez un document sur le nom d'une collection."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "ajouter-un-livre-zotero",
+  "citer-avec-zotero",
+  "bibliographie"
+ ]
+}

@@ -9,6 +9,7 @@ const W_RIB={
  "Références":[["Table des matières",["Table des matières","Mettre à jour la table"]],["Notes de bas de page",["Insérer une note de bas de page"]],["Citations et bibliographie",["Insérer une citation","Gérer les sources","Style","Bibliographie"]],["Légendes",["Insérer une légende","Table des illustrations","Mettre à jour la table","Renvoi"]]],
  "Révision":[["Vérification",["Éditeur","Grammaire et orthographe","Statistiques"]],["Langue",["Langue"]],["Commentaires",["Nouveau commentaire","Supprimer","Afficher les commentaires"]],["Suivi",["Suivi des modifications","Marques simples"]],["Modifications",["Accepter","Refuser","Précédente","Suivante"]]],
  "Affichage":[["Affichage",["Page","Lecture"]],["Afficher",["Volet de navigation","Règle"]],["Zoom",["Zoom","Plusieurs pages"]]],
+ "Zotero":[["Zotero",["Ajouter/modifier une citation","Ajouter/modifier la bibliographie","Ajouter une note","Préférences du document","Actualiser"]]],
  "Création de tableau":[["Options de style de tableau",["Ligne d'en-tête","Lignes à bandes","Première colonne"]],["Styles de tableau",["Grille du tableau","Grille 4 - Accentuation 1","Grille 5 Foncé - Accentuation 1"]],["Bordures",["Trame de fond","Bordures"]]],
  "Disposition":[["Lignes et colonnes",["Supprimer","Insérer au-dessus","Insérer en dessous","Insérer à gauche","Insérer à droite"]],["Taille de cellule",["Ajustement automatique"]],["Alignement",["Centrer"]],["Données",["Répéter les lignes d'en-tête","Trier"]]],
  "Format de l'image":[["Ajuster",["Corrections","Couleur"]],["Styles d'images",["Bordure de l'image","Effets"]],["Organiser",["Position","Habillage du texte","Aligner"]],["Taille",["Rogner","Hauteur","Largeur"]]],
@@ -191,7 +192,7 @@ function ribbon(s,press){
   const rb=$("#ribbon"),pn=$("#ribpanel"),tab=s.tab||"Accueil";
   const right=curCo?`<span class="wright">${curCo.map(x=>`<span class="wav" style="--pc:${x.c}" title="${esc(x.nom)}">${esc(x.ini)}</span>`).join("")}<span class="wshare" data-b="partager">Partager</span></span>`:"";
   if(s.menu)rb.innerHTML=`<span class="tab cur">${esc(tab)}</span><span class="path">${s.menu}${s.rule?` &nbsp;<code>${esc(s.rule)}</code>`:""}</span>${right}`;
-  else{const tabs=W_TABS.includes(tab)?W_TABS:[...W_TABS,tab];rb.innerHTML=tabs.map(t=>`<span class="tab${t===tab?" cur":""}">${t}</span>`).join("")+right;const ct=rb.querySelector(".tab.cur");if(ct)reveal(ct);}
+  else{const TB=cur&&cur.doc&&cur.doc.zotero?[...W_TABS,"Zotero"]:W_TABS,tabs=TB.includes(tab)?TB:[...TB,tab];rb.innerHTML=tabs.map(t=>`<span class="tab${t===tab?" cur":""}">${t}</span>`).join("")+right;const ct=rb.querySelector(".tab.cur");if(ct)reveal(ct);}
   pn.hidden=false;
   if(pn.dataset.tab!==tab){pn.dataset.tab=tab;pn.scrollLeft=0;
     pn.innerHTML=(W_RIB[tab]||[]).map(([g,bs])=>`<div class="rg" data-g="${esc(g)}"><div class="rbs">${bs.map(b=>`<span class="rb${g==="Styles"?" wsty wsty-"+b.replace(/ /g,""):""}" data-b="${esc(b)}">${esc(b)}</span>`).join("")}</div><small>${esc(g)}</small></div>`).join("");}

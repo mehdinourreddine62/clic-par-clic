@@ -13,7 +13,8 @@ const APPS={
  onedrive:{nom:"OneDrive"},
  bureau:{nom:"Bureau"},
  assist:{nom:"Ancrage"},
- gmail:{nom:"Gmail"}
+ gmail:{nom:"Gmail"},
+ zotero:{nom:"Zotero"}
 };
 let W_TABS=[],W_RIB={},W_DEF="Accueil";
 let cur=null,idx=0,playing=false,running=false,token=0,curDefs={},curSuivi=false;
@@ -25,7 +26,7 @@ const clone=clone0;
 function stateAt(i){
   const d=cur.doc,st={app:d.app||"word",titre:d.titre||"Document1",texte:clone(d.texte||[]),chemin:clone(d.chemin||["Ce PC","Documents"]),fichiers:clone(d.fichiers||[]),
     web:clone(d.web||null),mails:clone(d.mails||[]),compose:d.compose?clone(d.compose):null,envoyes:0,
-    recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
+    zot:clone(d.zotero||{collections:[],items:[]}),recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
   for(let n=0;n<=i;n++){const s=cur.s[n];
     if(s.app)st.app=s.app;
     if(s.titre)st.titre=s.titre;
@@ -41,6 +42,12 @@ function stateAt(i){
     if(s.lecture!==undefined)st.lecture=s.lecture;
     if(s.gvue)st.gvue=s.gvue;
     if(s.sig!==undefined)st.sig=s.sig;
+    if(s.zot){const z=st.zot,o=s.zot;
+      if(o.cur!==undefined)z.cur=o.cur;if(o.sel!==undefined)z.sel=o.sel;if(o.filtre!==undefined)z.filtre=o.filtre;
+      (o.collAjout||[]).forEach(c=>z.collections.push(clone(c)));
+      (o.ajout||[]).forEach(x=>z.items.push(clone(x)));
+      Object.entries(o.modif||{}).forEach(([id,v])=>{const x=z.items.find(y=>y.id===id);if(x)Object.assign(x,clone(v));});
+      if(o.ranger)o.ranger.items.forEach(id=>{const x=z.items.find(y=>y.id===id);if(x){x.coll=x.coll||[];if(!x.coll.includes(o.ranger.coll))x.coll.push(o.ranger.coll);}});}
     (s.sync?Object.entries(s.sync):[]).forEach(([id,v])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.sync=v;});
     (s.partage?Object.entries(s.partage):[]).forEach(([id,v])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.type=v;});
     (s.renomme?Object.entries(s.renomme):[]).forEach(([id,nom])=>{const f=st.fichiers.find(x=>x.id===id);if(f)f.nom=nom;});
@@ -54,15 +61,26 @@ function stateAt(i){
 }
 
 /* ---------- rendu ---------- */
-const FICO={dossier:"📁",docx:"W",pdf:"PDF",xlsx:"X",pptx:"P",zip:"ZIP",jpg:"IMG"};
+const FICO={dossier:"📁",docx:"W",pdf:"PDF",xlsx:"X",pptx:"P",zip:"ZIP",jpg:"IMG",exe:"EXE"};
 const fico=t=>`<span class="pcfi pcfi-${t}" aria-hidden="true">${FICO[t]||"•"}</span>`;
 const CLOUD='<svg viewBox="0 0 16 12" width="14" height="11"><path d="M4.5 11h7.3a3.2 3.2 0 0 0 .4-6.4A4.3 4.3 0 0 0 4 4.2 3.4 3.4 0 0 0 4.5 11z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 const SYNC={nuage:"Disponible en ligne",local:"Disponible sur cet appareil",toujours:"Toujours disponible sur cet appareil"};
-const BAR=[["explorateur","📁","Explorateur de fichiers"],["navigateur","🌐","Chrome"],["word","W","Word"]];
+const BAR=[["explorateur","📁","Explorateur de fichiers"],["navigateur","🌐","Chrome"],["word","W","Word"]],ZBAR=["zotero","Z","Zotero"];
+const ZTYPE={livre:["Livre","📘"],web:["Page web","🌐"],article:["Article","📰"]};
+function zotWin(st){const z=st.zot,cur=z.cur||"",sel=z.sel,flt=z.filtre||"",inC=it=>!cur||(it.coll||[]).includes(cur);
+  const items=z.items.filter(it=>inC(it)&&(!flt||(it.tags||[]).includes(flt))),tags=[...new Set(z.items.filter(inC).flatMap(it=>it.tags||[]))].sort((a,b)=>a.localeCompare(b,"fr")),it=z.items.find(x=>x.id===sel),cn=z.collections.find(c=>c.id===cur);
+  const f=(l,v)=>v?`<div class="zf"><small>${l}</small><span>${esc(v)}</span></div>`:"";
+  return`<div class="pcwin pc-zot"><div class="pctitle"><span class="pcapp pcapp-z">Z</span><b>Zotero</b></div>
+  <div class="zbar"><span class="zbtn" data-e="z-ident" title="Ajouter un document par son identifiant">✨ Ajouter par identifiant</span><span class="zsearch">🔍 ${esc(cn?cn.nom:"Ma bibliothèque")}</span></div>
+  <div class="zbody${it?" zhas":""}"><div class="zcol"><ul data-pv="z-coll"><li class="${cur?"":"on"}" data-e="z-coll-lib">📚 Ma bibliothèque</li>${z.collections.map(c=>`<li class="${cur===c.id?"on":""}" data-e="z-coll-${c.id}">📁 ${esc(c.nom)}</li>`).join("")}</ul>
+  <div class="ztags" data-pv="z-tags"><small>Étiquettes</small>${tags.map(t=>`<span class="ztag${flt===t?" on":""}" data-e="z-tag-${esc(t)}">${esc(t)}</span>`).join("")||"<i>Aucune</i>"}</div></div>
+  <div class="zlist" data-pv="z-liste"><div class="zrow zhead"><span>Titre</span><span>Auteur</span><span>Année</span></div>${items.map(x=>`<div class="zrow${sel===x.id?" psel":""}" data-e="z-item-${x.id}"><span class="zt">${(ZTYPE[x.type]||["",""])[1]} ${esc(x.titre)}</span><span>${esc(x.auteur||"")}</span><span>${esc(x.annee||"")}</span></div>`).join("")||`<p class="pcvide">Aucun document ici.</p>`}</div>
+  <div class="zinfo" data-pv="z-fiche">${it?`<b class="zh">${esc(it.titre)}</b>${f("Type",(ZTYPE[it.type]||[""])[0])}${f("Auteur",it.auteur)}${f("Date",it.annee)}${f(it.type==="livre"?"Éditeur":it.type==="web"?"Site":"Revue",it.source)}${f("ISBN",it.isbn)}${f("Adresse",it.url)}<div class="zf"><small>Étiquettes</small><span data-e="z-etiquettes">${(it.tags||[]).map(t=>`<i class="ztag">${esc(t)}</i>`).join(" ")||"—"}</span></div>`:`<p class="pcvide">Sélectionnez un document pour voir sa fiche.</p>`}</div></div></div>`;}
 function listHtml(st,sel){return st.fichiers.map(f=>`<div class="pcrow${sel.has(f.id)?" psel":""}" data-e="${f.id}">${fico(f.t)}<span class="pcn${st.edit===f.id?" pcedit":""}">${esc(f.nom)}${f.sync?`<i class="pcsync pcs-${f.sync}" title="${SYNC[f.sync]}" aria-hidden="true">${f.sync==="nuage"?CLOUD:"✓"}</i>`:""}</span><span>${esc(f.date||"")}</span><span>${esc(f.type||"")}</span></div>`).join("")||`<p class="pcvide">Ce dossier est vide.</p>`;}
 function winOf(st,s,app){
   const sel=new Set(ls(s.sel));
   if(app==="word")return`<div class="pcwin pc-word"><div class="pctitle" data-pv="titre"><span class="pcapp pcapp-w">W</span><b>${esc(st.titre)} – Word</b></div><div class="pcwbody"><div class="pcpage" data-pv="page">${st.texte.map((p,k)=>typeof p==="object"?`<div class="pccap" data-e="img-capture"><span>Capture d'écran</span></div>`:`<p class="${k?"":"pch"}">${esc(p)}</p>`).join("")}</div></div></div>`;
+  if(app==="zotero")return zotWin(st);
   if(app==="explorateur"){
     const places=["Accueil",...(cur.doc.onedrive?["OneDrive - Personnel"]:[]),"Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)","Corbeille"];
     return`<div class="pcwin pc-explo"><div class="pctitle"><span class="pcapp">📁</span><b>${esc(st.chemin[st.chemin.length-1])}</b></div>
@@ -70,7 +88,7 @@ function winOf(st,s,app){
     <div class="pcxbody"><ul class="pcnav">${places.map(p=>`<li data-b="nav-${p}"${st.chemin.includes(p)?' class="on"':""}>${esc(p)}</li>`).join("")}</ul>
     <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Type</span></div>${listHtml(st,sel)}</div></div></div>`;}
   if(app==="navigateur"){const w=st.web||{};
-    return`<div class="pcwin pc-web"><div class="pcbrowser"><span class="pctab">${esc(w.onglet||"Nouvel onglet")}</span><div class="pcurl" data-pv="url">${esc(w.url||"")}</div></div><div class="pcwebpage" data-pv="page">${w.html||""}</div></div>`;}
+    return`<div class="pcwin pc-web"><div class="pcbrowser"><span class="pctab">${esc(w.onglet||"Nouvel onglet")}</span><div class="pcurl" data-pv="url">${esc(w.url||"")}</div>${w.connecteur?`<span class="zconn" data-e="z-connecteur" title="Zotero Connector">${w.connecteur==="livre"?"📘":w.connecteur==="web"?"🌐":w.connecteur==="article"?"📰":"Z"}</span>`:""}</div>${w.popup?`<div class="zpop" data-pv="z-pop"><b>${esc(w.popup[0])}</b><span>${esc(w.popup[1]||"")}</span></div>`:""}<div class="pcwebpage" data-pv="page">${w.html||""}</div></div>`;}
   if(app==="drive")return`<div class="pcwin pc-web pc-gmail"><div class="pcbrowser"><span class="pctab">Mon Drive – Google Drive</span><div class="pcurl">drive.google.com</div></div>
     <div class="pcg"><div class="pcgside"><span class="pcgnew" data-e="d-nouveau">＋ Nouveau</span><ul><li class="on">Mon Drive</li><li>Partagés avec moi</li><li>Récents</li><li>Corbeille</li></ul></div>
     <div class="pclist" data-pv="liste"><div class="pcrow pchead"><span>Nom</span><span>Modifié le</span><span>Taille</span></div>${listHtml(st,sel)}</div></div></div>`;
@@ -110,7 +128,7 @@ function renderDoc(st,s,prev){
     if(JSON.stringify(prev.chemin)!==JSON.stringify(st.chemin)){const t=doc.querySelector('[data-pv="chemin"]');if(t)t.classList.add("pop");}
     if(prev.compose&&st.compose){["a","objet","corps"].forEach(k=>{if(prev.compose[k]!==st.compose[k]){const t=doc.querySelector(`[data-e="g-${k==="corps"?"corps":k}"]`);if(t)t.classList.add("pop");}});}
   }
-  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${BAR.map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive","onedrive"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}${cur.doc.onedrive?`<span class="pctask pcod" data-b="tache-onedrive" title="OneDrive">${CLOUD}</span>`:""}<span class="pcclock">14:35</span>`;
+  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${(cur.doc.zotero?[...BAR,ZBAR]:BAR).map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive","onedrive"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}${cur.doc.onedrive?`<span class="pctask pcod" data-b="tache-onedrive" title="OneDrive">${CLOUD}</span>`:""}<span class="pcclock">14:35</span>`;
   const ts=$(".wstage");let to=document.getElementById("wtoast");if(s.toast){if(!to){to=document.createElement("div");to.id="wtoast";to.className="wtoast";ts.appendChild(to);}to.textContent=s.toast;to.hidden=false;to.classList.remove("in");void to.offsetWidth;to.classList.add("in");}else if(to)to.hidden=true;
 }
 

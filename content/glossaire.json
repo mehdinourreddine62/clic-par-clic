@@ -698,5 +698,39 @@
    "excel/raccourcis-se-deplacer"
   ],
   "motsCles": "Ctrl+C Ctrl+V Ctrl+Z touches"
+ },
+ {
+  "id": "zotero",
+  "mot": "Zotero",
+  "logiciel": "word",
+  "court": "Un logiciel gratuit qui garde vos sources et insère citations et bibliographie dans Word.",
+  "definition": "Zotero est un gestionnaire de références : il enregistre vos livres, articles et pages web dans une bibliothèque, puis les cite dans Word grâce à son propre onglet. La bibliographie se construit toute seule et change de norme (APA, IEEE…) en quelques clics. Le logiciel est libre et gratuit.",
+  "exemple": "Un clic sur l'icône Zotero du navigateur enregistre un article ; dans Word, Zotero › Ajouter/modifier une citation insère (Dumont, 2024).",
+  "lies": [
+   "bibliographie",
+   "note-de-bas-de-page"
+  ],
+  "lecons": [
+   "word/installer-zotero",
+   "word/citer-avec-zotero"
+  ],
+  "motsCles": "gestionnaire de références mendeley endnote citation source zotero connector"
+ },
+ {
+  "id": "bibliographie",
+  "mot": "Bibliographie",
+  "logiciel": "word",
+  "court": "La liste des livres, articles et sites cités dans un rapport ou un mémoire.",
+  "definition": "La bibliographie est la liste, placée à la fin du document, de toutes les sources citées dans le texte. Elle suit une norme de présentation (APA, IEEE, ISO 690…) demandée par l'école : ordre alphabétique ou numérotation, présentation du nom, de l'année et du titre. Word et Zotero peuvent la construire automatiquement.",
+  "exemple": "Garnier, S. (2022). Le guide du marketing événementiel. Éditions Horizon.",
+  "lies": [
+   "zotero",
+   "note-de-bas-de-page"
+  ],
+  "lecons": [
+   "word/bibliographie",
+   "word/bibliographie-avec-zotero"
+  ],
+  "motsCles": "références sources citations norme apa mémoire liste des ouvrages cités"
  }
 ]

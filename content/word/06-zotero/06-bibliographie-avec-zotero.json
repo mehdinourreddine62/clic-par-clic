@@ -1,0 +1,226 @@
+{
+ "id": "bibliographie-avec-zotero",
+ "titre": "Créer la bibliographie avec Zotero et changer de style",
+ "niveau": 2,
+ "resume": "Générer la bibliographie du mémoire avec Zotero, puis changer de norme (APA, IEEE…) en un clic.",
+ "motsCles": "zotero bibliographie word style apa ieee chicago changer de style préférences du document actualiser mémoire norme",
+ "syntaxe": "Zotero › Ajouter/modifier la bibliographie",
+ "titreSeo": "Créer une bibliographie avec Zotero dans Word",
+ "arguments": [
+  [
+   "Ajouter/modifier la bibliographie",
+   "Construit la liste des sources citées"
+  ],
+  [
+   "Préférences du document",
+   "Choisit le style : APA, IEEE, Chicago…"
+  ],
+  [
+   "Actualiser",
+   "Remet à jour citations et bibliographie"
+  ]
+ ],
+ "document": {
+  "numerotation": {
+   "1": "I.",
+   "2": "1)",
+   "3": "a)"
+  },
+  "footer": {
+   "num": true,
+   "first": true
+  },
+  "zotero": true,
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Rapport de stage"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Assistante marketing · Société Lumen · juin 2026"
+    },
+    {
+     "id": "aut",
+     "s": "sous",
+     "txt": "Léa Martin · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Présentation de l'entreprise"
+    },
+    {
+     "id": "p2",
+     "txt": "Lumen conçoit des luminaires pour les bureaux. L'entreprise compte quarante-cinq salariés et vend dans toute l'Europe."
+    }
+   ],
+   [
+    {
+     "id": "h4",
+     "s": "titre1",
+     "txt": "Missions réalisées"
+    },
+    {
+     "id": "h4a",
+     "s": "titre2",
+     "txt": "Le salon Bureau Expo"
+    },
+    {
+     "id": "p4b",
+     "txt": "Commande des supports, réservation du stand et planning de l'équipe.",
+     "ins": [
+      {
+       "t": "cit",
+       "id": "c2",
+       "src": "garnier",
+       "apres": "équipe"
+      }
+     ]
+    },
+    {
+     "id": "p4c",
+     "txt": "Cent vingt contacts ont été recueillis en trois jours de salon.",
+     "ins": [
+      {
+       "t": "cit",
+       "id": "c1",
+       "src": "dumont",
+       "apres": "salon"
+      }
+     ]
+    },
+    {
+     "id": "h5",
+     "s": "titre1",
+     "txt": "Conclusion"
+    },
+    {
+     "id": "p5",
+     "txt": "Ce stage m'a permis de découvrir la gestion d'un événement de bout en bout."
+    }
+   ],
+   [
+    {
+     "id": "bib",
+     "s": "biblio",
+     "hide": true
+    }
+   ]
+  ],
+  "sources": {
+   "dumont": {
+    "court": "(Dumont, 2024)",
+    "long": "Dumont, C. (2024). Réussir un salon professionnel : mesurer le retour sur investissement. Observatoire du marketing événementiel. observatoire-evenementiel-exemple.fr/roi-salon"
+   },
+   "garnier": {
+    "court": "(Garnier, 2022)",
+    "long": "Garnier, S. (2022). Le guide du marketing événementiel. Éditions Horizon."
+   }
+  }
+ },
+ "etapes": [
+  {
+   "at": "p4c",
+   "tab": "Zotero",
+   "spot": "onglet:Zotero",
+   "t": "Le texte est cité avec Zotero : il reste à construire la bibliographie, en fin de document."
+  },
+  {
+   "at": "bib",
+   "tab": "Zotero",
+   "btn": "Ajouter/modifier la bibliographie",
+   "show": "bib",
+   "t": "Cliquez à la fin du document, puis sur Ajouter/modifier la bibliographie : la liste des sources citées se construit."
+  },
+  {
+   "at": "bib",
+   "tab": "Zotero",
+   "btn": "Préférences du document",
+   "dialog": {
+    "titre": "Zotero · Préférences du document",
+    "lignes": [
+     [
+      "Style de citation",
+      "IEEE",
+      "American Psychological Association 7th edition"
+     ]
+    ],
+    "hot": [
+     0
+    ],
+    "ok": true
+   },
+   "sources": {
+    "dumont": {
+     "court": "[1]",
+     "long": "[1] C. Dumont, « Réussir un salon professionnel : mesurer le retour sur investissement », Observatoire du marketing événementiel, 2024."
+    },
+    "garnier": {
+     "court": "[2]",
+     "long": "[2] S. Garnier, Le guide du marketing événementiel. Éditions Horizon, 2022."
+    }
+   },
+   "t": "Votre école impose une autre norme ? Préférences du document, choisissez le style : tout est mis à jour."
+  },
+  {
+   "at": "c1",
+   "tab": "Zotero",
+   "btn": "Actualiser",
+   "toast": "Citations et bibliographie actualisées",
+   "t": "Après une correction dans Zotero, cliquez sur Actualiser : citations et bibliographie suivent."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire une bibliographie avec Zotero dans Word ?",
+  "intro": "Placez le curseur à la fin du document puis cliquez, dans l'onglet Zotero, sur Ajouter/modifier la bibliographie : Zotero construit la liste de toutes les sources citées dans le texte, classée selon la norme choisie. Pour changer de norme (APA, IEEE, Chicago, ISO 690…), ouvrez Préférences du document et choisissez un autre style.",
+  "exemple": {
+   "titre": "Changer de style",
+   "formule": "Zotero › Préférences du document › Style de citation",
+   "explication": "Les citations du texte et la bibliographie se mettent à jour ensemble."
+  },
+  "erreurs": [
+   [
+    "Une source manque dans la bibliographie",
+    "Elle n'est pas citée dans le texte : insérez la citation avec Ajouter/modifier une citation, puis Actualiser."
+   ],
+   [
+    "La bibliographie ne change pas après une correction",
+    "Cliquez sur Actualiser dans l'onglet Zotero."
+   ]
+  ],
+  "faq": [
+   [
+    "Où placer la bibliographie ?",
+    "À la fin du document, sur sa propre page, après la conclusion."
+   ],
+   [
+    "Peut-on mélanger Zotero et la bibliographie de Word ?",
+    "Non : choisissez l'un ou l'autre pour tout le document."
+   ],
+   [
+    "Quel style choisir ?",
+    "Celui demandé par votre école ; à défaut, APA est le plus courant."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "citer-avec-zotero",
+  "bibliographie",
+  "sommaire-automatique"
+ ]
+}

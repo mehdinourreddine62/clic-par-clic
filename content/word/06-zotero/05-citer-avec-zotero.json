@@ -1,0 +1,269 @@
+{
+ "id": "citer-avec-zotero",
+ "titre": "Citer une source dans Word avec Zotero",
+ "niveau": 2,
+ "resume": "Insérer une citation dans Word depuis l'onglet Zotero, sans retaper la source.",
+ "motsCles": "zotero word citer une source insérer une citation onglet zotero add edit citation barre rouge mémoire rapport de stage",
+ "syntaxe": "Zotero › Ajouter/modifier une citation",
+ "titreSeo": "Citer une source dans Word avec Zotero",
+ "arguments": [
+  [
+   "Ajouter/modifier une citation",
+   "Ouvre la barre de recherche rouge de Zotero"
+  ],
+  [
+   "La barre rouge",
+   "Tapez un nom d'auteur ou un mot du titre"
+  ],
+  [
+   "Actualiser",
+   "Remet à jour les citations après une correction dans Zotero"
+  ]
+ ],
+ "document": {
+  "numerotation": {
+   "1": "I.",
+   "2": "1)",
+   "3": "a)"
+  },
+  "footer": {
+   "num": true,
+   "first": true
+  },
+  "zotero": true,
+  "pages": [
+   [
+    {
+     "id": "ttl",
+     "s": "titre",
+     "txt": "Rapport de stage"
+    },
+    {
+     "id": "sub",
+     "s": "sous",
+     "txt": "Assistante marketing · Société Lumen · juin 2026"
+    },
+    {
+     "id": "aut",
+     "s": "sous",
+     "txt": "Léa Martin · BTS Communication"
+    }
+   ],
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Introduction"
+    },
+    {
+     "id": "p1",
+     "txt": "Ce rapport présente les dix semaines de stage effectuées au sein du service marketing de la société Lumen, à Lyon."
+    },
+    {
+     "id": "h2",
+     "s": "titre1",
+     "txt": "Présentation de l'entreprise"
+    },
+    {
+     "id": "p2",
+     "txt": "Lumen conçoit des luminaires pour les bureaux. L'entreprise compte quarante-cinq salariés et vend dans toute l'Europe."
+    }
+   ],
+   [
+    {
+     "id": "h4",
+     "s": "titre1",
+     "txt": "Missions réalisées"
+    },
+    {
+     "id": "h4a",
+     "s": "titre2",
+     "txt": "Le salon Bureau Expo"
+    },
+    {
+     "id": "p4b",
+     "txt": "Commande des supports, réservation du stand et planning de l'équipe."
+    },
+    {
+     "id": "p4c",
+     "txt": "Cent vingt contacts ont été recueillis en trois jours de salon."
+    },
+    {
+     "id": "h5",
+     "s": "titre1",
+     "txt": "Conclusion"
+    },
+    {
+     "id": "p5",
+     "txt": "Ce stage m'a permis de découvrir la gestion d'un événement de bout en bout."
+    }
+   ],
+   [
+    {
+     "id": "bib",
+     "s": "biblio",
+     "hide": true
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p4c",
+   "tab": "Zotero",
+   "spot": "onglet:Zotero",
+   "t": "Une fois Zotero installé, Word affiche un onglet Zotero : c'est lui qui insère les citations."
+  },
+  {
+   "at": "p4c",
+   "tab": "Zotero",
+   "btn": "Ajouter/modifier une citation",
+   "dialog": {
+    "titre": "Zotero · Ajouter une citation",
+    "lignes": [
+     [
+      "Barre rouge",
+      "Dumont",
+      ""
+     ],
+     [
+      "Résultat",
+      "(tapez pour chercher)",
+      ""
+     ]
+    ],
+    "hot": [
+     0
+    ]
+   },
+   "t": "Placez le curseur après la phrase à sourcer, cliquez sur Ajouter/modifier une citation, puis tapez un nom d'auteur."
+  },
+  {
+   "at": "p4c",
+   "tab": "Zotero",
+   "btn": "Ajouter/modifier une citation",
+   "dialog": {
+    "titre": "Zotero · Ajouter une citation",
+    "lignes": [
+     [
+      "Barre rouge",
+      "Dumont"
+     ],
+     [
+      "Résultat",
+      "Dumont, 2024 · Réussir un salon professionnel",
+      "(tapez pour chercher)"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Entrée"
+   },
+   "sources": {
+    "dumont": {
+     "court": "(Dumont, 2024)",
+     "long": "Dumont, C. (2024). Réussir un salon professionnel : mesurer le retour sur investissement. Observatoire du marketing événementiel. observatoire-evenementiel-exemple.fr/roi-salon"
+    }
+   },
+   "insAjout": [
+    {
+     "bloc": "p4c",
+     "t": "cit",
+     "id": "c1",
+     "src": "dumont",
+     "apres": "salon"
+    }
+   ],
+   "t": "Choisissez la source dans la liste, puis Entrée : la citation s'insère dans le texte."
+  },
+  {
+   "at": "p4b",
+   "tab": "Zotero",
+   "btn": "Ajouter/modifier une citation",
+   "dialog": {
+    "titre": "Zotero · Ajouter une citation",
+    "lignes": [
+     [
+      "Barre rouge",
+      "Garnier",
+      ""
+     ],
+     [
+      "Résultat",
+      "Garnier, 2022 · Le guide du marketing événementiel",
+      ""
+     ]
+    ],
+    "hot": [
+     0,
+     1
+    ],
+    "ok": true,
+    "okLabel": "Entrée"
+   },
+   "sources": {
+    "garnier": {
+     "court": "(Garnier, 2022)",
+     "long": "Garnier, S. (2022). Le guide du marketing événementiel. Éditions Horizon."
+    }
+   },
+   "insAjout": [
+    {
+     "bloc": "p4b",
+     "t": "cit",
+     "id": "c2",
+     "src": "garnier",
+     "apres": "équipe"
+    }
+   ],
+   "t": "Même geste pour une deuxième source, un livre par exemple : chaque citation est ajoutée à la liste de Zotero."
+  },
+  {
+   "at": "c1",
+   "tab": "Zotero",
+   "btn": "Actualiser",
+   "toast": "Citations actualisées",
+   "t": "Si vous corrigez une fiche dans Zotero, cliquez sur Actualiser : les citations du document suivent."
+  }
+ ],
+ "guide": {
+  "question": "Comment citer une source dans Word avec Zotero ?",
+  "intro": "Quand Zotero est installé, Word affiche un onglet Zotero. Placez le curseur à l'endroit de la citation, cliquez sur Ajouter/modifier une citation, tapez un nom d'auteur dans la barre rouge puis choisissez la source et appuyez sur Entrée. La citation s'insère, liée à la fiche de Zotero.",
+  "exemple": {
+   "titre": "Le geste à retenir",
+   "formule": "Zotero › Ajouter/modifier une citation › taper l'auteur › Entrée",
+   "explication": "Le résultat dépend du style choisi : (Dumont, 2024) en APA, [1] en IEEE."
+  },
+  "erreurs": [
+   [
+    "L'onglet Zotero n'est pas dans Word",
+    "Fermez Word et rouvrez-le avec Zotero déjà lancé ; sinon, réinstallez le module Word depuis les paramètres de Zotero."
+   ],
+   [
+    "La barre rouge est cachée derrière Word",
+    "Cliquez sur son icône dans la barre des tâches pour la remettre au premier plan."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on citer deux sources ensemble ?",
+    "Oui : dans la barre rouge, cliquez sur la première source puis tapez la suivante, avant Entrée."
+   ],
+   [
+    "Comment ajouter un numéro de page ?",
+    "Cliquez sur la citation dans la barre rouge puis renseignez le champ Page."
+   ],
+   [
+    "La citation est-elle modifiable ?",
+    "Oui : cliquez dessus dans Word, puis sur Ajouter/modifier une citation."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "bibliographie-avec-zotero",
+  "bibliographie",
+  "notes-de-bas-de-page"
+ ]
+}

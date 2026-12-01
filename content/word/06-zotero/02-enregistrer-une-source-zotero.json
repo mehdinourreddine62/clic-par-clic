@@ -1,0 +1,162 @@
+{
+ "id": "enregistrer-une-source-zotero",
+ "titre": "Enregistrer une source dans Zotero en un clic",
+ "niveau": 1,
+ "resume": "Depuis un article ou une page web, enregistrer la source dans Zotero avec l'icône du navigateur.",
+ "motsCles": "zotero enregistrer une source ajouter un article page web connector référence bibliographique zotero connector mémoire",
+ "syntaxe": "Page web › icône Zotero › Enregistrer",
+ "titreSeo": "Enregistrer une source dans Zotero depuis le navigateur",
+ "arguments": [
+  [
+   "Icône Zotero",
+   "Change de forme selon la page : article, livre, page web"
+  ],
+  [
+   "Ma bibliothèque",
+   "L'endroit où la source est enregistrée"
+  ],
+  [
+   "La fiche",
+   "Titre, auteur, date et adresse, remplis automatiquement"
+  ]
+ ],
+ "lecteur": "player-pc.js",
+ "document": {
+  "app": "navigateur",
+  "zotero": {
+   "collections": [],
+   "items": []
+  },
+  "web": {
+   "onglet": "Réussir un salon professionnel – Observatoire",
+   "url": "observatoire-evenementiel-exemple.fr/roi-salon",
+   "html": "<h2>Réussir un salon professionnel : mesurer le retour sur investissement</h2><p><small>Par Claire Dumont · 12 mars 2024 · Observatoire du marketing événementiel</small></p><p>Un salon coûte cher : stand, déplacements, supports. Pour savoir s'il a été rentable, comptez les contacts qualifiés et suivez-les pendant six mois.</p>",
+   "connecteur": "article"
+  }
+ },
+ "etapes": [
+  {
+   "t": "Vous lisez un article pour votre rapport : l'icône Zotero du navigateur prend la forme d'un article."
+  },
+  {
+   "at": "z-connecteur",
+   "web": {
+    "onglet": "Réussir un salon professionnel – Observatoire",
+    "url": "observatoire-evenementiel-exemple.fr/roi-salon",
+    "html": "<h2>Réussir un salon professionnel : mesurer le retour sur investissement</h2><p><small>Par Claire Dumont · 12 mars 2024 · Observatoire du marketing événementiel</small></p><p>Un salon coûte cher : stand, déplacements, supports. Pour savoir s'il a été rentable, comptez les contacts qualifiés et suivez-les pendant six mois.</p>",
+    "connecteur": "article",
+    "popup": [
+     "Enregistrement dans Zotero…",
+     "Ma bibliothèque"
+    ]
+   },
+   "t": "Cliquez sur l'icône Zotero : l'extension lit le titre, l'auteur et la date de l'article."
+  },
+  {
+   "web": {
+    "onglet": "Réussir un salon professionnel – Observatoire",
+    "url": "observatoire-evenementiel-exemple.fr/roi-salon",
+    "html": "<h2>Réussir un salon professionnel : mesurer le retour sur investissement</h2><p><small>Par Claire Dumont · 12 mars 2024 · Observatoire du marketing événementiel</small></p><p>Un salon coûte cher : stand, déplacements, supports. Pour savoir s'il a été rentable, comptez les contacts qualifiés et suivez-les pendant six mois.</p>",
+    "connecteur": "article",
+    "popup": [
+     "Enregistré dans Ma bibliothèque",
+     "Réussir un salon professionnel : mesurer le retour sur investissement"
+    ]
+   },
+   "t": "Un message confirme l'enregistrement. Il n'y a rien à copier ni à taper."
+  },
+  {
+   "app": "zotero",
+   "zot": {
+    "ajout": [
+     {
+      "id": "dumont",
+      "type": "article",
+      "titre": "Réussir un salon professionnel : mesurer le retour sur investissement",
+      "auteur": "Dumont, Claire",
+      "annee": "2024",
+      "source": "Observatoire du marketing événementiel",
+      "url": "observatoire-evenementiel-exemple.fr/roi-salon",
+      "tags": []
+     }
+    ],
+    "sel": "dumont"
+   },
+   "at": "z-item-dumont",
+   "t": "Dans Zotero, la source est déjà dans la bibliothèque, avec sa fiche complète."
+  },
+  {
+   "spot": "pv:z-fiche",
+   "t": "Vérifiez la fiche : un auteur ou une date manquants se corrigent ici, une seule fois."
+  },
+  {
+   "app": "navigateur",
+   "web": {
+    "onglet": "Nos luminaires de bureau – Lumen",
+    "url": "lumen-exemple.fr/luminaires",
+    "html": "<h2>Nos luminaires de bureau</h2><p>Lumen conçoit des luminaires pour les bureaux, fabriqués en Europe.</p>",
+    "connecteur": "web"
+   },
+   "at": "z-connecteur",
+   "t": "Sur une page web ordinaire, l'icône devient un globe : le même clic enregistre la page comme source."
+  },
+  {
+   "app": "zotero",
+   "zot": {
+    "ajout": [
+     {
+      "id": "lumen",
+      "type": "web",
+      "titre": "Nos luminaires de bureau",
+      "auteur": "Lumen",
+      "annee": "2026",
+      "source": "Lumen",
+      "url": "lumen-exemple.fr/luminaires",
+      "tags": []
+     }
+    ],
+    "sel": "lumen"
+   },
+   "at": "z-item-lumen",
+   "t": "Zotero range la page web avec son type, sa date de consultation et son adresse."
+  }
+ ],
+ "guide": {
+  "question": "Comment enregistrer une source dans Zotero ?",
+  "intro": "Ouvrez la page ou l'article dans votre navigateur, puis cliquez sur l'icône Zotero Connector. L'extension lit le titre, l'auteur, la date et l'adresse, et les envoie dans votre bibliothèque Zotero. Vous n'avez rien à copier : vérifiez simplement la fiche dans Zotero.",
+  "exemple": {
+   "titre": "Ce que fait l'icône",
+   "formule": "Page web › icône Zotero › Enregistré dans Ma bibliothèque",
+   "explication": "L'icône change selon la page : article, livre ou page web ; la fiche créée n'est pas la même."
+  },
+  "erreurs": [
+   [
+    "La fiche est incomplète",
+    "Certains sites donnent peu d'informations : complétez l'auteur et la date dans Zotero."
+   ],
+   [
+    "Rien ne se passe au clic",
+    "Zotero doit être ouvert sur l'ordinateur pour recevoir la source."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on enregistrer un PDF ?",
+    "Oui : sur une page d'article, Zotero enregistre aussi le PDF lorsqu'il est accessible gratuitement."
+   ],
+   [
+    "Une page web peut-elle être une source ?",
+    "Oui, avec son auteur, sa date et l'adresse ; la date de consultation est ajoutée automatiquement."
+   ],
+   [
+    "Où est enregistrée la source ?",
+    "Dans Ma bibliothèque, ou dans la collection ouverte au moment du clic."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "installer-zotero",
+  "ajouter-un-livre-zotero",
+  "classer-ses-sources-zotero"
+ ]
+}
