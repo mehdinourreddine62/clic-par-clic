@@ -276,6 +276,10 @@ Accueil général : sous la tuile des modèles, une section « Outils gratuits �
 
 `content/glossaire.json` : une entrée par mot (`id`, `mot`, `logiciel` parmi excel, word, powerpoint, informatique, `court` (une phrase, sert de description et dans la recherche), `definition`, `exemple`, `lies` (ids d'autres mots), `lecons` (`logiciel/idLeçon`, au moins une), `motsCles` (synonymes pour la recherche)). Le générateur produit `/glossaire/<id>/` et l'index `/glossaire/` (avec un filtre), ajoute les mots en tête des résultats de la recherche de l'accueil, une carte dans « Outils gratuits », et une ligne « Glossaire : … » sous le guide de chaque leçon citée dans `lecons`. Un mot lié ou une leçon introuvable arrête la génération.
 
+## Nouveautés
+
+`content/nouveautes.json` : liste de nouveautés écrite à la main, du plus récent au plus ancien ou dans le désordre (la page trie par date). Champs : `date` (`AAAA-MM-JJ`), `titre`, `texte` (une ou deux phrases), `liens` (facultatif : `["texte", "adresse/depuis/la/racine/"]`). Un lien vers une page inexistante arrête la génération. Le générateur produit `/nouveautes/` (groupée par date) et une carte « Nouveautés » dans « Outils gratuits » de l'accueil général. À mettre à jour après chaque ajout important.
+
 ## Identité visuelle (29 novembre 2026)
 
 Direction « bleu nuit » choisie par le propriétaire : couleur du site `--accent` #2f4b7c (clair) / #8fb0da (sombre), fonds gris-bleu (`--bg`, `--line`, `--muted` dans `src/style.css`). Les fenêtres des leçons (`.win`) et les feuilles d'exercice (`.xsheet`) gardent le vert d'Excel : elles redéfinissent `--accent` pour imiter le logiciel ; ne pas les rattacher à la couleur du site.

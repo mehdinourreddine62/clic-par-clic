@@ -25,6 +25,7 @@ const ico=c=>`<svg viewBox="0 0 24 24">${c.icone}</svg>`;
 const SOFTS=readJson("content/logiciels.json");
 
 const SWN={word:"Word",excel:"Excel",powerpoint:"PowerPoint",informatique:"Bases de l'informatique",multi:"Excel et Word"};
+const NOUVEAUTES=fs.existsSync("content/nouveautes.json")?readJson("content/nouveautes.json"):[];
 const GLOSSAIRE=fs.existsSync("content/glossaire.json")?readJson("content/glossaire.json"):[];
 const TRAD_ID="traduire-une-formule-anglais-francais";
 const BESOIN_ID="quelle-fonction-utiliser";
@@ -196,6 +197,7 @@ function toolsTile(){
   T.push([`excel/${TRAD_ID}/`,"⇄","Traduire une formule","Collez une formule anglaise (VLOOKUP, IF…) : elle est traduite en français, séparateurs compris."]);
   if((ex.fonctions||[]).length)T.push(["excel/fonctions-francais-anglais/","Aa","Fonctions en français et en anglais",`Les ${ex.fonctions.length} fonctions Excel les plus utilisées dans les deux langues.`]);
   if(GLOSSAIRE.length)T.push(["glossaire/","?","Glossaire",`${GLOSSAIRE.length} mots d'Excel, Word, PowerPoint et de l'ordinateur, expliqués simplement.`]);
+  if(NOUVEAUTES.length)T.push(["nouveautes/","★","Nouveautés","Les dernières leçons et les derniers outils ajoutés au site."]);
   if((ex.exercices||[]).length)T.push(["excel/exercices/","✎","Exercices Excel interactifs","Tapez la formule, le site corrige aussitôt."]);
   return`<section class="otile" aria-labelledby="outils-t"><h2 class="lbl" id="outils-t">Outils gratuits</h2><div class="ogrid">${T.map(([h,i,t,d])=>`<a class="ocard" href="${h}"><span class="oi" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="og" aria-hidden="true">→</span></a>`).join("")}</div></section>`;}
 /* démonstration animée de l'accueil (CSS seul, décorative) */
@@ -685,6 +687,25 @@ if(GLOSSAIRE.length){const vus=new Set();
   for(const g of GLOSSAIRE){if(!/^[a-z0-9-]+$/.test(g.id)||vus.has(g.id))throw new Error(`glossaire : id invalide ou en double « ${g.id} »`);vus.add(g.id);
     write(`glossaire/${g.id}/index.html`,glossTerm(g));urls.push(`${SITE.url}glossaire/${g.id}/`);}
   write("glossaire/index.html",glossIndex());urls.push(`${SITE.url}glossaire/`);}
+/* ---------- nouveautés : /nouveautes/ ---------- */
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const dateFr=d=>{const[y,m,j]=d.split("-").map(Number);return`${j===1?"1er":j} ${MOIS[m-1]} ${y}`;};
+function nouveautesPage(){
+  const url=`${SITE.url}nouveautes/`,jours=[...new Set(NOUVEAUTES.map(n=>n.date))].sort().reverse();
+  const ld={"@context":"https://schema.org","@type":"CollectionPage",name:"Nouveautés",url,inLanguage:"fr"};
+  return head({title:`Nouveautés : leçons et outils ajoutés | ${SITE.nom}`,desc:cutDesc("Les dernières leçons Excel, Word, PowerPoint et informatique, et les derniers outils gratuits ajoutés au site, avec leur date."),url,root:"../",ld})+`  <main class="qpage">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span>Nouveautés</span></nav>
+    <div class="lhead"><h1>Nouveautés</h1><p>Ce qui a été ajouté au site, du plus récent au plus ancien.</p></div>
+${jours.map(j=>`    <section class="also nsec"><h2>${dateFr(j)}</h2><ul class="nlist">${NOUVEAUTES.filter(n=>n.date===j).map(n=>`<li><b>${esc(n.titre)}</b><span>${esc(n.texte)}</span>${(n.liens||[]).length?`<span class="nl">${n.liens.map(([t,h])=>`<a href="../${h}">${esc(t)}</a>`).join(" · ")}</span>`:""}</li>`).join("")}</ul></section>`).join("\n")}
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
+`;}
+if(NOUVEAUTES.length){
+  for(const n of NOUVEAUTES)for(const[,h]of n.liens||[])if(!fs.existsSync(`${h}index.html`))throw new Error(`nouveautés : lien introuvable « ${h} » (${n.titre})`);
+  write("nouveautes/index.html",nouveautesPage());urls.push(`${SITE.url}nouveautes/`);}
 /* ---------- modèles à télécharger : /modeles/<id>/ et /modeles/ ---------- */
 const MODELES=fs.existsSync("content/modeles.json")?readJson("content/modeles.json"):[];
 const EXT={docx:["Word","application/vnd.openxmlformats-officedocument.wordprocessingml.document"],xlsx:["Excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],pptx:["PowerPoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"]};
