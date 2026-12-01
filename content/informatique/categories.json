@@ -19,5 +19,12 @@
   "couleur": "k8",
   "famille": "Débuter",
   "icone": "<rect x=\"3\" y=\"3\" width=\"8\" height=\"8\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"8\"/><rect x=\"3\" y=\"13\" width=\"8\" height=\"8\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\"/>"
+ },
+ {
+  "id": "questionnaires",
+  "nom": "Questionnaires Google Forms",
+  "couleur": "r4",
+  "famille": "Enquête de mémoire",
+  "icone": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>"
  }
 ]

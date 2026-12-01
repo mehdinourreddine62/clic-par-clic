@@ -1,0 +1,176 @@
+{
+ "id": "envoyer-un-questionnaire-google-forms",
+ "titre": "Envoyer un questionnaire Google Forms, anonyme ou non",
+ "niveau": 1,
+ "resume": "Vérifier les paramètres d'anonymat, puis copier un lien court à partager.",
+ "motsCles": "google forms envoyer partager lien questionnaire anonyme collecter les adresses e-mail raccourcir l'url limiter à une réponse rgpd",
+ "syntaxe": "Paramètres › Réponses · Envoyer › 🔗 › Raccourcir l'URL › Copier",
+ "titreSeo": "Envoyer un questionnaire Google Forms anonyme",
+ "arguments": [
+  [
+   "Collecter les adresses e-mail",
+   "Ne pas collecter : le questionnaire peut rester anonyme"
+  ],
+  [
+   "Limiter à une réponse",
+   "Oblige à se connecter à Google"
+  ],
+  [
+   "Raccourcir l'URL",
+   "Un lien court, facile à partager"
+  ]
+ ],
+ "document": {
+  "app": "forms",
+  "forms": {
+   "titre": "Temps d'écran et réussite des étudiants",
+   "desc": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "type": "choix",
+     "options": [
+      "Licence",
+      "BTS"
+     ]
+    },
+    {
+     "id": "q2",
+     "q": "Combien d'heures passez-vous sur un écran par jour, hors cours ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 24",
+     "obl": true
+    },
+    {
+     "id": "q3",
+     "q": "Quelle est votre note moyenne du dernier semestre (sur 20) ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 20",
+     "obl": true
+    },
+    {
+     "id": "q4",
+     "q": "Le téléphone vous gêne-t-il pour réviser ?",
+     "type": "choix",
+     "options": [
+      "Pas du tout",
+      "Plutôt non",
+      "Plutôt oui",
+      "Tout à fait"
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Utilisez-vous une application pour limiter votre temps d'écran ?",
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non"
+     ]
+    }
+   ],
+   "onglet": "questions",
+   "params": [
+    {
+     "id": "email",
+     "label": "Collecter les adresses e-mail",
+     "val": "Ne pas collecter"
+    },
+    {
+     "id": "limiter",
+     "label": "Limiter à une réponse",
+     "aide": "Les répondants devront se connecter à Google.",
+     "val": "Désactivé"
+    },
+    {
+     "id": "modifier",
+     "label": "Autoriser la modification des réponses",
+     "val": "Désactivé"
+    }
+   ],
+   "resume": []
+  }
+ },
+ "etapes": [
+  {
+   "at": "f-tab-parametres",
+   "fo": {
+    "onglet": "parametres"
+   },
+   "t": "Avant d'envoyer, ouvrez l'onglet Paramètres : c'est là que se décide l'anonymat des réponses."
+  },
+  {
+   "at": "f-param-email",
+   "t": "Collecter les adresses e-mail : gardez Ne pas collecter si votre présentation annonce un questionnaire anonyme."
+  },
+  {
+   "at": "f-param-limiter",
+   "t": "Limiter à une réponse oblige à se connecter à Google : laissez Désactivé pour un questionnaire anonyme."
+  },
+  {
+   "at": "f-envoyer",
+   "fo": {
+    "onglet": "questions",
+    "envoi": {
+     "lien": "https://docs.google.com/forms/d/e/1FAIpQLSc8…/viewform",
+     "court": false
+    }
+   },
+   "t": "Cliquez sur Envoyer, puis sur l'icône de lien : l'adresse du questionnaire s'affiche."
+  },
+  {
+   "at": "f-raccourcir",
+   "fo": {
+    "envoi": {
+     "lien": "https://forms.gle/Xq7Lm2RtA9qe5",
+     "court": true
+    }
+   },
+   "t": "Cochez Raccourcir l'URL : le lien devient court, facile à coller dans un message."
+  },
+  {
+   "at": "f-copier",
+   "toast": "Lien copié dans le presse-papiers",
+   "t": "Cliquez sur Copier, puis collez le lien dans un mail, un groupe de classe ou l'espace de cours."
+  }
+ ],
+ "guide": {
+  "question": "Comment envoyer un questionnaire Google Forms anonyme ?",
+  "intro": "Dans l'onglet Paramètres, vérifiez que Collecter les adresses e-mail est sur Ne pas collecter et que Limiter à une réponse est désactivé (ce réglage oblige à se connecter à Google). Cliquez ensuite sur Envoyer, choisissez l'icône de lien, cochez Raccourcir l'URL et copiez le lien pour le partager.",
+  "exemple": {
+   "titre": "Un lien court",
+   "formule": "https://forms.gle/…",
+   "explication": "Le lien court mène au même questionnaire ; il passe mieux dans un message ou sur une affiche (avec un QR code)."
+  },
+  "erreurs": [
+   [
+    "Annoncer « anonyme » en collectant les adresses",
+    "C'est trompeur pour les répondants : réglez Ne pas collecter, ou retirez la mention anonyme."
+   ],
+   [
+    "Demander nom et prénom « au cas où »",
+    "Une donnée inutile à l'enquête ne doit pas être collectée (principe de minimisation du RGPD)."
+   ]
+  ],
+  "faq": [
+   [
+    "Un questionnaire sans e-mail est-il vraiment anonyme ?",
+    "Pas toujours : une réponse libre, ou un croisement (filière, âge, ville dans une petite promotion), peut identifier quelqu'un."
+   ],
+   [
+    "Comment éviter les réponses en double ?",
+    "Limiter à une réponse le fait, mais exige une connexion Google : à éviter pour un questionnaire anonyme."
+   ],
+   [
+    "Peut-on modifier le questionnaire après l'envoi ?",
+    "Oui, le lien reste le même ; évitez de changer les questions une fois les premières réponses reçues."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "sections-google-forms",
+  "lire-les-reponses-google-forms",
+  "exporter-les-reponses-google-forms"
+ ]
+}

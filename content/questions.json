@@ -851,5 +851,66 @@
    "informatique/raccourcis-windows"
   ],
   "parcours": "informatique/bien-demarrer-sur-ordinateur"
+ },
+ {
+  "id": "questionnaire-memoire-rgpd",
+  "logiciel": "informatique",
+  "question": "Questionnaire de mémoire : que dit le RGPD ?",
+  "titreSeo": "Questionnaire de mémoire et RGPD : les règles",
+  "reponse": "Un questionnaire d'étudiant est soumis au RGPD dès qu'il permet de reconnaître une personne. Ne demandez que ce qui sert l'enquête, présentez clairement l'étude en tête du questionnaire, évitez les données sensibles, et supprimez les réponses une fois le mémoire évalué. En cas de doute, demandez à votre directeur de mémoire et au délégué à la protection des données de votre établissement.",
+  "blocs": [
+   {
+    "h": "Anonyme ou pas : ce qui change tout",
+    "p": "Le RGPD protège les données qui permettent d'identifier quelqu'un, directement (nom, adresse e-mail, photo) ou indirectement. Des réponses vraiment anonymes, où personne ne peut être reconnu, même en croisant les informations, sortent du RGPD. Mais l'anonymat est fragile.",
+    "liste": [
+     "Une adresse e-mail collectée par Google Forms identifie le répondant : réglez Collecter les adresses e-mail sur Ne pas collecter.",
+     "« Limiter à une réponse » oblige à se connecter à un compte Google : à éviter si vous annoncez un questionnaire anonyme.",
+     "Un croisement peut suffire : filière, âge et ville dans une promotion de 30 étudiants désignent parfois une seule personne. Proposez des tranches (moins de 20 ans, 20 à 24 ans…) plutôt que des valeurs exactes.",
+     "Une réponse libre peut contenir un nom ou un détail reconnaissable : limitez les questions ouvertes."
+    ]
+   },
+   {
+    "h": "Ne demander que l'utile",
+    "p": "C'est le principe de minimisation : chaque question doit servir l'analyse annoncée. Pas de nom, de date de naissance ou de numéro d'étudiant « au cas où ». Une question personnelle non indispensable doit rester facultative."
+   },
+   {
+    "h": "Les données à éviter",
+    "p": "Certaines données sont dites sensibles et leur collecte est en principe interdite, sauf exceptions encadrées : origine ethnique, opinions politiques, convictions religieuses ou philosophiques, appartenance syndicale, santé, vie ou orientation sexuelle, données génétiques ou biométriques. Si votre sujet l'exige (un mémoire sur la santé mentale, par exemple), n'envoyez rien avant l'accord écrit de votre directeur de mémoire et l'avis du délégué à la protection des données de votre établissement."
+   },
+   {
+    "h": "Présenter l'étude aux répondants",
+    "p": "En tête du questionnaire (champ Description de Google Forms), en quelques lignes :",
+    "liste": [
+     "qui mène l'enquête (votre nom, votre formation, votre établissement) ;",
+     "pourquoi (le sujet du mémoire) et combien de temps cela prend ;",
+     "si les réponses sont anonymes, et qui pourra les lire ;",
+     "combien de temps elles seront gardées (par exemple, jusqu'à la soutenance) ;",
+     "que la participation est libre, et comment vous contacter pour exercer ses droits (accès, effacement) si des données identifiantes sont collectées."
+    ]
+   },
+   {
+    "h": "Répondants mineurs",
+    "p": "Pour interroger des moins de 18 ans (lycéens, par exemple), demandez l'avis de votre établissement avant tout envoi : une autorisation des parents est en général exigée, et passer par l'établissement scolaire concerné est souvent nécessaire."
+   },
+   {
+    "h": "Garder et supprimer les réponses",
+    "liste": [
+     "Rangez les exports dans un espace personnel protégé, jamais sur un ordinateur partagé ou une clé USB qui traîne.",
+     "Dans le mémoire, présentez des résultats agrégés (pourcentages, moyennes), pas le tableau brut des réponses s'il permet de reconnaître quelqu'un.",
+     "Après la soutenance, supprimez les réponses dans Google Forms (onglet Réponses › ⋮ › Supprimer toutes les réponses), la feuille Sheets associée et les fichiers téléchargés, sauf consigne contraire de votre établissement."
+    ]
+   },
+   {
+    "h": "Google Forms ou l'outil de l'établissement ?",
+    "p": "Les réponses d'un questionnaire Google Forms sont hébergées par Google. Certaines universités demandent d'utiliser leur propre outil d'enquête (souvent LimeSurvey) ou Microsoft Forms avec le compte de l'établissement, en particulier pour des données identifiantes ou sensibles. Renseignez-vous avant de lancer l'enquête."
+   }
+  ],
+  "conseil": "Cette page donne des points de vigilance, pas un avis juridique. Les règles de votre établissement s'appliquent en priorité ; en cas de doute, adressez-vous au délégué à la protection des données (DPO) de votre établissement, et consultez le site de la CNIL (cnil.fr).",
+  "parcours": "informatique/realiser-un-questionnaire",
+  "lecons": [
+   "informatique/envoyer-un-questionnaire-google-forms",
+   "informatique/creer-un-questionnaire-google-forms",
+   "informatique/exporter-les-reponses-google-forms"
+  ]
  }
 ]

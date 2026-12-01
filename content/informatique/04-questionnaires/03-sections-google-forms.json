@@ -1,0 +1,203 @@
+{
+ "id": "sections-google-forms",
+ "titre": "Questions obligatoires et sections dans Google Forms",
+ "niveau": 2,
+ "resume": "Rendre des questions obligatoires, puis envoyer chaque répondant vers la section qui le concerne.",
+ "motsCles": "google forms question obligatoire section aller à la section en fonction de la réponse logique conditionnelle saut de question questionnaire",
+ "syntaxe": "Obligatoire · Section · ⋮ › Aller à la section en fonction de la réponse",
+ "titreSeo": "Google Forms : questions obligatoires et sections",
+ "arguments": [
+  [
+   "Obligatoire",
+   "Impossible d'envoyer sans répondre"
+  ],
+  [
+   "Section",
+   "Une page du questionnaire"
+  ],
+  [
+   "Aller à la section…",
+   "Chaque réponse mène à une section différente"
+  ]
+ ],
+ "document": {
+  "app": "forms",
+  "forms": {
+   "titre": "Temps d'écran et réussite des étudiants",
+   "desc": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "type": "choix",
+     "options": [
+      "Licence",
+      "BTS"
+     ]
+    },
+    {
+     "id": "q2",
+     "q": "Combien d'heures passez-vous sur un écran par jour, hors cours ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 24"
+    },
+    {
+     "id": "q3",
+     "q": "Quelle est votre note moyenne du dernier semestre (sur 20) ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 20"
+    },
+    {
+     "id": "q4",
+     "q": "Le téléphone vous gêne-t-il pour réviser ?",
+     "type": "choix",
+     "options": [
+      "Pas du tout",
+      "Plutôt non",
+      "Plutôt oui",
+      "Tout à fait"
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Utilisez-vous une application pour limiter votre temps d'écran ?",
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non"
+     ]
+    }
+   ],
+   "onglet": "questions",
+   "params": [
+    {
+     "id": "email",
+     "label": "Collecter les adresses e-mail",
+     "val": "Ne pas collecter"
+    },
+    {
+     "id": "limiter",
+     "label": "Limiter à une réponse",
+     "aide": "Les répondants devront se connecter à Google.",
+     "val": "Désactivé"
+    },
+    {
+     "id": "modifier",
+     "label": "Autoriser la modification des réponses",
+     "val": "Désactivé"
+    }
+   ],
+   "resume": [],
+   "sel": "q2"
+  }
+ },
+ "etapes": [
+  {
+   "at": "f-obl-q2",
+   "fo": {
+    "qModif": {
+     "q2": {
+      "obl": true
+     }
+    }
+   },
+   "t": "Activez Obligatoire pour une question indispensable à l'analyse : un astérisque rouge apparaît."
+  },
+  {
+   "at": "f-obl-q3",
+   "fo": {
+    "sel": "q3",
+    "qModif": {
+     "q3": {
+      "obl": true
+     }
+    }
+   },
+   "t": "Faites de même pour chaque question clé, mais laissez facultatives les questions plus personnelles."
+  },
+  {
+   "at": "f-section",
+   "fo": {
+    "sel": "q6",
+    "qAjout": [
+     {
+      "id": "s2",
+      "type": "section",
+      "q": "Votre application"
+     },
+     {
+      "id": "q6",
+      "q": "Laquelle utilisez-vous ?",
+      "type": "courte"
+     }
+    ]
+   },
+   "t": "Le bouton Section ajoute une page : ici, une page pour ceux qui utilisent une application."
+  },
+  {
+   "at": "f-plus-q5",
+   "ctx": {
+    "items": [
+     "Description",
+     "Aller à la section en fonction de la réponse",
+     "Mélanger l'ordre des options"
+    ],
+    "hot": 1
+   },
+   "fo": {
+    "sel": "q5",
+    "qModif": {
+     "q5": {
+      "aller": {
+       "Oui": "Section 2 (Votre application)",
+       "Non": "Envoyer le formulaire"
+      }
+     }
+    }
+   },
+   "t": "Sur la question Oui/Non, cliquez sur ⋮ › Aller à la section en fonction de la réponse."
+  },
+  {
+   "at": "f-aller-q5-1",
+   "t": "Oui mène à la section 2, Non envoie le formulaire : chacun ne voit que les questions qui le concernent."
+  }
+ ],
+ "guide": {
+  "question": "Comment rendre une question obligatoire et créer des sections dans Google Forms ?",
+  "intro": "Sous chaque question, le bouton Obligatoire empêche d'envoyer le questionnaire sans y répondre. Pour orienter les répondants, ajoutez une section (bouton aux deux rectangles), puis sur une question à choix multiples, ⋮ › Aller à la section en fonction de la réponse : chaque réponse mène à une section ou à la fin du questionnaire.",
+  "exemple": {
+   "titre": "Un saut de question",
+   "formule": "Oui → Section 2 · Non → Envoyer le formulaire",
+   "explication": "Ceux qui n'ont pas d'application ne voient pas la question « Laquelle ? »."
+  },
+  "erreurs": [
+   [
+    "Tout rendre obligatoire",
+    "Des répondants abandonnent ou répondent au hasard ; laissez facultatives les questions sensibles."
+   ],
+   [
+    "Le saut ne fonctionne pas",
+    "Il n'existe que pour les questions Choix multiples et Liste déroulante, et il faut d'abord créer la section."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on rendre obligatoire une question à cases à cocher ?",
+    "Oui, et la validation peut imposer un nombre de cases cochées."
+   ],
+   [
+    "Comment tester les sauts ?",
+    "Ouvrez l'aperçu (l'icône œil) et répondez comme un participant."
+   ],
+   [
+    "Une question obligatoire est-elle compatible avec le RGPD ?",
+    "Oui, si elle sert l'enquête ; ne rendez jamais obligatoire une question sur des données personnelles non indispensables."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "types-de-questions-google-forms",
+  "envoyer-un-questionnaire-google-forms",
+  "lire-les-reponses-google-forms"
+ ]
+}

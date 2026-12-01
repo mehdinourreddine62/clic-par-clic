@@ -1,0 +1,213 @@
+{
+ "id": "lire-les-reponses-google-forms",
+ "titre": "Lire les réponses d'un questionnaire Google Forms",
+ "niveau": 1,
+ "resume": "Voir le nombre de réponses, les graphiques par question, puis fermer le questionnaire.",
+ "motsCles": "google forms réponses résumé graphiques résultats questionnaire accepter les réponses fermer un questionnaire",
+ "syntaxe": "Onglet Réponses › Résumé · Accepter les réponses",
+ "titreSeo": "Lire les réponses d'un Google Forms",
+ "arguments": [
+  [
+   "Résumé",
+   "Un graphique par question"
+  ],
+  [
+   "Accepter les réponses",
+   "Désactivé : le questionnaire est fermé"
+  ],
+  [
+   "Associer à Sheets",
+   "Envoie les réponses dans une feuille de calcul"
+  ]
+ ],
+ "document": {
+  "app": "forms",
+  "forms": {
+   "titre": "Temps d'écran et réussite des étudiants",
+   "desc": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "type": "choix",
+     "options": [
+      "Licence",
+      "BTS"
+     ]
+    },
+    {
+     "id": "q2",
+     "q": "Combien d'heures passez-vous sur un écran par jour, hors cours ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 24",
+     "obl": true
+    },
+    {
+     "id": "q3",
+     "q": "Quelle est votre note moyenne du dernier semestre (sur 20) ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 20",
+     "obl": true
+    },
+    {
+     "id": "q4",
+     "q": "Le téléphone vous gêne-t-il pour réviser ?",
+     "type": "choix",
+     "options": [
+      "Pas du tout",
+      "Plutôt non",
+      "Plutôt oui",
+      "Tout à fait"
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Utilisez-vous une application pour limiter votre temps d'écran ?",
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non"
+     ]
+    }
+   ],
+   "onglet": "questions",
+   "params": [
+    {
+     "id": "email",
+     "label": "Collecter les adresses e-mail",
+     "val": "Ne pas collecter"
+    },
+    {
+     "id": "limiter",
+     "label": "Limiter à une réponse",
+     "aide": "Les répondants devront se connecter à Google.",
+     "val": "Désactivé"
+    },
+    {
+     "id": "modifier",
+     "label": "Autoriser la modification des réponses",
+     "val": "Désactivé"
+    }
+   ],
+   "resume": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "data": [
+      [
+       "Licence",
+       24
+      ],
+      [
+       "BTS",
+       18
+      ]
+     ]
+    },
+    {
+     "id": "q4",
+     "q": "Le téléphone vous gêne-t-il pour réviser ?",
+     "data": [
+      [
+       "Pas du tout",
+       6
+      ],
+      [
+       "Plutôt non",
+       11
+      ],
+      [
+       "Plutôt oui",
+       16
+      ],
+      [
+       "Tout à fait",
+       9
+      ]
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Utilisez-vous une application pour limiter votre temps d'écran ?",
+     "data": [
+      [
+       "Oui",
+       13
+      ],
+      [
+       "Non",
+       29
+      ]
+     ]
+    }
+   ],
+   "reponses": 42,
+   "accepte": true
+  }
+ },
+ "etapes": [
+  {
+   "at": "f-tab-reponses",
+   "fo": {
+    "onglet": "reponses"
+   },
+   "t": "L'onglet Réponses affiche leur nombre : ici, 42 étudiants ont répondu au questionnaire de Léa."
+  },
+  {
+   "spot": "pv:f-resume",
+   "t": "Le résumé dessine un graphique par question, mis à jour à chaque nouvelle réponse."
+  },
+  {
+   "at": "f-r-q4",
+   "t": "Un coup d'œil suffit : 25 étudiants sur 42 trouvent que le téléphone gêne leurs révisions."
+  },
+  {
+   "at": "f-accepte",
+   "fo": {
+    "accepte": false
+   },
+   "t": "Quand vous avez assez de réponses, désactivez Accepter les réponses : le questionnaire se ferme."
+  },
+  {
+   "at": "f-sheets",
+   "t": "Ces graphiques donnent un aperçu ; pour calculer des moyennes ou croiser deux questions, exportez vers Excel."
+  }
+ ],
+ "guide": {
+  "question": "Comment voir les réponses d'un Google Forms ?",
+  "intro": "Ouvrez le questionnaire puis l'onglet Réponses : le nombre de réponses s'affiche, et le Résumé présente un graphique par question. L'onglet Individuel montre chaque répondant. Pour fermer le questionnaire, désactivez Accepter les réponses ; pour analyser les données, exportez-les vers une feuille de calcul.",
+  "exemple": {
+   "titre": "Lire un pourcentage",
+   "formule": "Plutôt oui : 16 (38,1 %) · Tout à fait : 9 (21,4 %)",
+   "explication": "16 + 9 = 25 étudiants sur 42, soit environ 60 %."
+  },
+  "erreurs": [
+   [
+    "Fermer trop tôt",
+    "Annoncez une date limite dans la présentation, puis fermez le questionnaire ce jour-là."
+   ],
+   [
+    "Copier les graphiques tels quels dans le mémoire",
+    "Refaites-les dans Excel : vous choisissez le titre, l'ordre et les pourcentages."
+   ]
+  ],
+  "faq": [
+   [
+    "Qui voit les réponses ?",
+    "Seuls les propriétaires et les collaborateurs du formulaire, sauf si vous publiez le résumé."
+   ],
+   [
+    "Les répondants voient-ils les résultats ?",
+    "Seulement si Afficher le résumé des réponses est activé dans les paramètres : laissez-le désactivé."
+   ],
+   [
+    "Peut-on supprimer une réponse ?",
+    "Oui, dans l'onglet Individuel, avec l'icône corbeille."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "envoyer-un-questionnaire-google-forms",
+  "exporter-les-reponses-google-forms"
+ ]
+}

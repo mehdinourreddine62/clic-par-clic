@@ -14,7 +14,8 @@ const APPS={
  bureau:{nom:"Bureau"},
  assist:{nom:"Ancrage"},
  gmail:{nom:"Gmail"},
- zotero:{nom:"Zotero"}
+ zotero:{nom:"Zotero"},
+ forms:{nom:"Google Forms"}
 };
 let W_TABS=[],W_RIB={},W_DEF="Accueil";
 let cur=null,idx=0,playing=false,running=false,token=0,curDefs={},curSuivi=false;
@@ -26,7 +27,7 @@ const clone=clone0;
 function stateAt(i){
   const d=cur.doc,st={app:d.app||"word",titre:d.titre||"Document1",texte:clone(d.texte||[]),chemin:clone(d.chemin||["Ce PC","Documents"]),fichiers:clone(d.fichiers||[]),
     web:clone(d.web||null),mails:clone(d.mails||[]),compose:d.compose?clone(d.compose):null,envoyes:0,
-    zot:clone(d.zotero||{collections:[],items:[]}),recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
+    zot:clone(d.zotero||{collections:[],items:[]}),fo:clone(d.forms||{titre:"Formulaire sans titre",desc:"",questions:[],onglet:"questions",params:[],resume:[]}),recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
   for(let n=0;n<=i;n++){const s=cur.s[n];
     if(s.app)st.app=s.app;
     if(s.titre)st.titre=s.titre;
@@ -42,6 +43,12 @@ function stateAt(i){
     if(s.lecture!==undefined)st.lecture=s.lecture;
     if(s.gvue)st.gvue=s.gvue;
     if(s.sig!==undefined)st.sig=s.sig;
+    if(s.fo){const f=st.fo,o=s.fo;
+      ["onglet","titre","desc","sel","reponses","accepte","sheets"].forEach(k=>{if(o[k]!==undefined)f[k]=clone(o[k]);});
+      if(o.envoi!==undefined)f.envoi=clone(o.envoi);
+      (o.qAjout||[]).forEach(q=>f.questions.push(clone(q)));
+      Object.entries(o.qModif||{}).forEach(([id,v])=>{const q=f.questions.find(x=>x.id===id);if(q)Object.assign(q,clone(v));});
+      Object.entries(o.params||{}).forEach(([id,v])=>{const x=f.params.find(y=>y.id===id);if(x)x.val=v;});}
     if(s.zot){const z=st.zot,o=s.zot;
       if(o.cur!==undefined)z.cur=o.cur;if(o.sel!==undefined)z.sel=o.sel;if(o.filtre!==undefined)z.filtre=o.filtre;
       (o.collAjout||[]).forEach(c=>z.collections.push(clone(c)));
@@ -61,11 +68,27 @@ function stateAt(i){
 }
 
 /* ---------- rendu ---------- */
-const FICO={dossier:"📁",docx:"W",pdf:"PDF",xlsx:"X",pptx:"P",zip:"ZIP",jpg:"IMG",exe:"EXE"};
+const FICO={dossier:"📁",docx:"W",pdf:"PDF",xlsx:"X",pptx:"P",zip:"ZIP",jpg:"IMG",exe:"EXE",csv:"CSV"};
 const fico=t=>`<span class="pcfi pcfi-${t}" aria-hidden="true">${FICO[t]||"•"}</span>`;
 const CLOUD='<svg viewBox="0 0 16 12" width="14" height="11"><path d="M4.5 11h7.3a3.2 3.2 0 0 0 .4-6.4A4.3 4.3 0 0 0 4 4.2 3.4 3.4 0 0 0 4.5 11z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 const SYNC={nuage:"Disponible en ligne",local:"Disponible sur cet appareil",toujours:"Toujours disponible sur cet appareil"};
 const BAR=[["explorateur","📁","Explorateur de fichiers"],["navigateur","🌐","Chrome"],["word","W","Word"]],ZBAR=["zotero","Z","Zotero"];
+const FTYPE={choix:"Choix multiples",cases:"Cases à cocher",liste:"Liste déroulante",echelle:"Échelle linéaire",courte:"Réponse courte",longue:"Paragraphe"};
+function formsWin(st){const f=st.fo,on=f.onglet||"questions",n=f.reponses||0;
+  const opt=q=>q.type==="courte"||q.type==="longue"?`<div class="fq-ph">${q.type==="courte"?"Texte de réponse courte":"Texte de réponse longue"}</div>${q.valid?`<div class="fq-val" data-e="f-valid-${q.id}">✓ Validation : ${esc(q.valid)}</div>`:""}`
+    :q.type==="echelle"?`<div class="fq-sc"><small>${esc(q.min||"")}</small>${(q.options||[]).map(o=>`<span>${esc(o)}</span>`).join("")}<small>${esc(q.max||"")}</small></div>`
+    :`<ul class="fq-op">${(q.options||[]).map((o,k)=>`<li>${q.type==="cases"?"☐":q.type==="liste"?(k+1)+".":"○"} ${esc(o)}${q.aller&&q.aller[o]?`<em data-e="f-aller-${q.id}-${k}">→ ${esc(q.aller[o])}</em>`:""}</li>`).join("")}</ul>`;
+  const card=q=>q.type==="section"?`<div class="fsec" data-e="f-q-${q.id}"><span>Après la section 1</span><b>${esc(q.q)}</b></div>`
+    :`<div class="fq${f.sel===q.id?" on":""}" data-e="f-q-${q.id}"><div class="fq-h"><b>${esc(q.q)}${q.obl?' <i class="fq-star">*</i>':""}</b><span class="fq-t" data-e="f-type-${q.id}">${FTYPE[q.type]||""} ▾</span></div>${opt(q)}<div class="fq-f"><span data-e="f-obl-${q.id}" class="fq-obl${q.obl?" on":""}">Obligatoire <i></i></span><span data-e="f-plus-${q.id}">⋮</span></div></div>`;
+  let body;
+  if(on==="reponses")body=`<div class="fcol"><div class="fmc fr-h"><b>${n} réponse${n>1?"s":""}</b><span class="fr-b" data-e="f-sheets">${f.sheets?"Afficher dans Sheets":"Associer à Sheets"}</span><span data-e="f-rmenu">⋮</span><div class="fr-acc" data-e="f-accepte"><span>${f.accepte===false?"N'accepte pas les réponses":"Accepter les réponses"}</span><i class="fq-obl${f.accepte===false?"":" on"}"><i></i></i></div></div><div data-pv="f-resume">${(f.resume||[]).map(r=>{const t=r.data.reduce((a,b)=>a+b[1],0)||1;return`<div class="fmc fr-q" data-e="f-r-${r.id}"><b>${esc(r.q)}</b><small>${t} réponses</small>${r.data.map(([l,v])=>`<div class="fr-bar"><span>${esc(l)}</span><i style="width:${Math.round(v/t*100)}%"></i><em>${v} (${Math.round(v/t*1000)/10} %)</em></div>`).join("")}</div>`;}).join("")}</div></div>`;
+  else if(on==="parametres")body=`<div class="fcol"><div class="fmc fset" data-pv="f-params"><b>Réponses</b>${f.params.map(x=>`<div class="fset-r" data-e="f-param-${x.id}"><span>${esc(x.label)}${x.aide?`<small>${esc(x.aide)}</small>`:""}</span><em${x.val==="Désactivé"?' class="off"':""}>${esc(x.val)}</em></div>`).join("")}</div></div>`;
+  else body=`<div class="fcol" data-pv="f-questions"><div class="fmc ft"><b data-e="f-titre">${esc(f.titre)}</b><p data-e="f-desc">${esc(f.desc||"Description du formulaire")}</p></div>${f.questions.map(card).join("")}</div><div class="ftool"><span data-e="f-ajout" title="Ajouter une question">⊕</span><span title="Importer des questions">⇥</span><span title="Ajouter un titre">Tт</span><span data-e="f-section" title="Ajouter une section">▭</span></div>`;
+  const e=f.envoi;
+  return`<div class="pcwin pc-web pc-forms"><div class="pcbrowser"><span class="pctab">${esc(f.titre)} – Google Forms</span><div class="pcurl">docs.google.com/forms/d/1FAIpQL…/edit</div></div>
+  <div class="fhead"><span class="fico">≡</span><b>${esc(f.titre)}</b><span class="fsend" data-e="f-envoyer">Envoyer</span></div>
+  <div class="ftabs">${[["questions","Questions"],["reponses","Réponses"+(n?` <i>${n}</i>`:"")],["parametres","Paramètres"]].map(([k,l])=>`<span data-e="f-tab-${k}"${on===k?' class="on"':""}>${l}</span>`).join("")}</div>
+  <div class="fbody">${body}</div>${e?`<div class="fenv" data-pv="f-envoi"><b>Envoyer le formulaire</b><div class="fenv-t"><span>✉</span><span class="on">🔗</span><span>&lt;&gt;</span></div><small>Lien</small><div class="fenv-l">${esc(e.lien)}</div><div class="fenv-b"><span data-e="f-raccourcir">${e.court?"☑":"☐"} Raccourcir l'URL</span><span class="fenv-c" data-e="f-copier">Copier</span></div></div>`:""}</div>`;}
 const ZTYPE={livre:["Livre","📘"],web:["Page web","🌐"],article:["Article","📰"]};
 function zotWin(st){const z=st.zot,cur=z.cur||"",sel=z.sel,flt=z.filtre||"",inC=it=>!cur||(it.coll||[]).includes(cur);
   const items=z.items.filter(it=>inC(it)&&(!flt||(it.tags||[]).includes(flt))),tags=[...new Set(z.items.filter(inC).flatMap(it=>it.tags||[]))].sort((a,b)=>a.localeCompare(b,"fr")),it=z.items.find(x=>x.id===sel),cn=z.collections.find(c=>c.id===cur);
@@ -81,6 +104,7 @@ function winOf(st,s,app){
   const sel=new Set(ls(s.sel));
   if(app==="word")return`<div class="pcwin pc-word"><div class="pctitle" data-pv="titre"><span class="pcapp pcapp-w">W</span><b>${esc(st.titre)} – Word</b></div><div class="pcwbody"><div class="pcpage" data-pv="page">${st.texte.map((p,k)=>typeof p==="object"?`<div class="pccap" data-e="img-capture"><span>Capture d'écran</span></div>`:`<p class="${k?"":"pch"}">${esc(p)}</p>`).join("")}</div></div></div>`;
   if(app==="zotero")return zotWin(st);
+  if(app==="forms")return formsWin(st);
   if(app==="explorateur"){
     const places=["Accueil",...(cur.doc.onedrive?["OneDrive - Personnel"]:[]),"Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)","Corbeille"];
     return`<div class="pcwin pc-explo"><div class="pctitle"><span class="pcapp">📁</span><b>${esc(st.chemin[st.chemin.length-1])}</b></div>
@@ -128,7 +152,7 @@ function renderDoc(st,s,prev){
     if(JSON.stringify(prev.chemin)!==JSON.stringify(st.chemin)){const t=doc.querySelector('[data-pv="chemin"]');if(t)t.classList.add("pop");}
     if(prev.compose&&st.compose){["a","objet","corps"].forEach(k=>{if(prev.compose[k]!==st.compose[k]){const t=doc.querySelector(`[data-e="g-${k==="corps"?"corps":k}"]`);if(t)t.classList.add("pop");}});}
   }
-  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${(cur.doc.zotero?[...BAR,ZBAR]:BAR).map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive","onedrive"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}${cur.doc.onedrive?`<span class="pctask pcod" data-b="tache-onedrive" title="OneDrive">${CLOUD}</span>`:""}<span class="pcclock">14:35</span>`;
+  $("#wstatus").innerHTML=`<span class="pcstart" data-b="demarrer" aria-label="Démarrer">⊞</span><span class="pcsearch">Rechercher</span>${(cur.doc.zotero?[...BAR,ZBAR]:BAR).map(([a,i,n])=>`<span class="pctask${st.app===a||(a==="navigateur"&&["gmail","drive","onedrive","forms"].includes(st.app))?" on":""}" data-b="tache-${a}" title="${n}">${i}</span>`).join("")}${cur.doc.onedrive?`<span class="pctask pcod" data-b="tache-onedrive" title="OneDrive">${CLOUD}</span>`:""}<span class="pcclock">14:35</span>`;
   const ts=$(".wstage");let to=document.getElementById("wtoast");if(s.toast){if(!to){to=document.createElement("div");to.id="wtoast";to.className="wtoast";ts.appendChild(to);}to.textContent=s.toast;to.hidden=false;to.classList.remove("in");void to.offsetWidth;to.classList.add("in");}else if(to)to.hidden=true;
 }
 
@@ -167,6 +191,8 @@ function ribbon(s,press){
 function keysFx(s){const k=$("#keys");if(s.keys){k.innerHTML=s.keys.split(" + ").map(x=>`<kbd>${esc(x)}</kbd>`).join(" + ");k.hidden=false;k.classList.remove("in");void k.offsetWidth;k.classList.add("in");}else k.hidden=true;}
 /* ---------- curseur : position calculée après défilement, dans le repère de la fenêtre ---------- */
 function reveal(el){
+  const sc=el.closest&&el.closest(".fbody,.zlist,.pclist,.pcwebpage,.pcglist");
+  if(sc&&sc!==el){const r0=el.getBoundingClientRect(),d0=sc.getBoundingClientRect();if(r0.bottom>d0.bottom-12)sc.scrollTop+=Math.min(r0.bottom-d0.bottom+24,r0.top-d0.top-12);else if(r0.top<d0.top+8)sc.scrollTop-=d0.top+8-r0.top;}
   const box=["#wnav","#wdoc","#ribbon","#ribpanel"].map(q=>$(q)).find(b=>b&&b.contains(el));if(!box)return;
   const r=el.getBoundingClientRect(),d=box.getBoundingClientRect(),m=box.id==="wdoc"?16:8;
   if(r.left<d.left+m)box.scrollLeft-=d.left+m-r.left;
@@ -205,10 +231,11 @@ function showStatic(i){
   token++;running=false;idx=i;const s=cur.s[i];
   renderDoc(stateAt(i),s,null);ribbon(s,false);keysFx(s);ui(s,i);$("#wcursor").classList.remove("on");
   hideCtx();if(s.dialog&&!s.dialog.ok){showDlg(s.dialog);(s.dialog.hot||[]).forEach(k=>{const r=$(`#wdlg .dl-r[data-r="${k}"]`);if(r)r.classList.add("hot");});}else hideDlg();
-  voirFx(s);const el=targetEl(s);if(el)reveal(el);spotFx(s);
+  voirFx(s);const el=targetEl(s);if(el)reveal(el);selFx(s);spotFx(s);
 }
 function spotEl(k){if(!k)return null;if(k==="onglets")return $("#ribbon");if(k==="ruban")return $("#ribpanel");if(k==="doc")return $("#wdoc");if(k==="statut")return $("#wstatus");if(k==="nav"||k==="miniatures")return $("#wnav");if(k.startsWith("pv:"))return $(`[data-pv="${k.slice(3)}"]`);if(k.startsWith("groupe:"))return $(`#ribpanel .rg[data-g="${k.slice(7)}"]`);if(k.startsWith("onglet:"))return tabEl(k.slice(7));return null;}
 function spotFx(s){document.querySelectorAll(".wspot").forEach(e=>e.classList.remove("wspot"));const e=spotEl(s.spot);if(e){if(e.closest("#ribpanel")||e.closest("#ribbon"))reveal(e);e.classList.add("wspot");}return e;}
+function selFx(s){const id=s.fo&&s.fo.sel;const e=id&&$(`[data-e="f-q-${id}"]`);if(e)reveal(e);}
 function voirFx(s){if(s.voir){const v=$(`[data-b="${s.voir}"]`);if(v)reveal(v);}}
 async function animate(i){
   if(reduce){showStatic(i);if(playing){const run=token;await wait(3200);if(run!==token)return;if(i<cur.s.length-1)animate(i+1);else{playing=false;updatePlay();}}return;}
@@ -252,7 +279,7 @@ async function animate(i){
   renderDoc(fin,s,prev);ribbon(s,false);keysFx(s);
   if(s.dialog&&!s.dialog.ok){(s.dialog.hot||[]).forEach(k=>{const r=$(`#wdlg .dl-r[data-r="${k}"]`);if(r)r.classList.add("hot");});}
   {const sp=spotFx(s);if(sp&&!targetEl(s)&&!s.btn){cursorTo(sp,"center");}}
-  const el2=targetEl(s);if(el2&&!s.btn&&!s.dialog){cursorTo(el2);}else if(el2)reveal(el2);
+  const el2=targetEl(s);if(el2&&!s.btn&&!s.dialog){cursorTo(el2);}else if(el2)reveal(el2);selFx(s);
   await wait(900);if(!ok())return;
   cu.classList.remove("on");running=false;updatePlay();
   if(playing){

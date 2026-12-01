@@ -1,0 +1,163 @@
+{
+ "id": "creer-un-questionnaire-google-forms",
+ "titre": "Créer un questionnaire avec Google Forms",
+ "niveau": 1,
+ "resume": "Créer un formulaire vierge, lui donner un titre, une présentation claire et une première question.",
+ "motsCles": "google forms créer un questionnaire formulaire enquête sondage mémoire questionnaire en ligne gratuit google form",
+ "syntaxe": "forms.google.com › Formulaire vierge",
+ "titreSeo": "Créer un questionnaire Google Forms : tutoriel animé",
+ "arguments": [
+  [
+   "Formulaire vierge",
+   "Un questionnaire vide, enregistré dans votre Google Drive"
+  ],
+  [
+   "Description",
+   "Le texte de présentation : qui, pourquoi, anonymat"
+  ],
+  [
+   "⊕",
+   "Ajoute une question"
+  ]
+ ],
+ "document": {
+  "app": "navigateur",
+  "web": {
+   "onglet": "Google Forms",
+   "url": "docs.google.com/forms",
+   "html": "<h2>Créer un formulaire</h2><div style=\"display:flex;gap:14px;flex-wrap:wrap\"><span data-e=\"f-vierge\" style=\"display:inline-flex;flex-direction:column;align-items:center;gap:6px\"><b style=\"width:110px;height:80px;border:1px solid #dadce0;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#673ab7\">+</b><small>Formulaire vierge</small></span><span style=\"display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:#777\"><b style=\"width:110px;height:80px;border:1px solid #dadce0;border-radius:6px;display:flex;align-items:center;justify-content:center\">☑</b><small>Coordonnées</small></span></div>"
+  },
+  "forms": {
+   "titre": "Formulaire sans titre",
+   "desc": "",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Question sans titre",
+     "type": "choix",
+     "options": [
+      "Option 1"
+     ]
+    }
+   ],
+   "onglet": "questions",
+   "params": [
+    {
+     "id": "email",
+     "label": "Collecter les adresses e-mail",
+     "val": "Ne pas collecter"
+    },
+    {
+     "id": "limiter",
+     "label": "Limiter à une réponse",
+     "aide": "Les répondants devront se connecter à Google.",
+     "val": "Désactivé"
+    },
+    {
+     "id": "modifier",
+     "label": "Autoriser la modification des réponses",
+     "val": "Désactivé"
+    }
+   ],
+   "resume": [],
+   "sel": "q1"
+  }
+ },
+ "etapes": [
+  {
+   "at": "f-vierge",
+   "t": "Connecté à votre compte Google, ouvrez forms.google.com et cliquez sur Formulaire vierge."
+  },
+  {
+   "app": "forms",
+   "at": "f-titre",
+   "fo": {
+    "titre": "Temps d'écran et réussite des étudiants"
+   },
+   "t": "Cliquez sur Formulaire sans titre et tapez un titre qui dit clairement le sujet de l'enquête."
+  },
+  {
+   "at": "f-desc",
+   "fo": {
+    "desc": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance."
+   },
+   "t": "Dans la description, dites qui vous êtes, à quoi servent les réponses, et si elles sont anonymes."
+  },
+  {
+   "at": "f-q-q1",
+   "fo": {
+    "qModif": {
+     "q1": {
+      "id": "q1",
+      "q": "Dans quelle filière êtes-vous ?",
+      "type": "choix",
+      "options": [
+       "Licence",
+       "BTS"
+      ]
+     }
+    }
+   },
+   "t": "Cliquez sur la question, tapez-la, puis une réponse possible par ligne d'option."
+  },
+  {
+   "at": "f-ajout",
+   "fo": {
+    "sel": "q2",
+    "qAjout": [
+     {
+      "id": "q2",
+      "q": "Question sans titre",
+      "type": "choix",
+      "options": [
+       "Option 1"
+      ]
+     }
+    ]
+   },
+   "t": "Le bouton ⊕ à droite ajoute une question en dessous de celle qui est sélectionnée."
+  },
+  {
+   "spot": "pv:f-questions",
+   "t": "Il n'y a pas de bouton Enregistrer : Forms enregistre chaque modification dans votre Google Drive."
+  }
+ ],
+ "guide": {
+  "question": "Comment créer un questionnaire avec Google Forms ?",
+  "intro": "Ouvrez forms.google.com avec votre compte Google, puis cliquez sur Formulaire vierge. Donnez un titre, rédigez une description qui présente l'enquête (qui la mène, pourquoi, si elle est anonyme, combien de temps elle prend), puis écrivez vos questions. Forms enregistre tout automatiquement dans Google Drive.",
+  "exemple": {
+   "titre": "Une description qui rassure",
+   "formule": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance.",
+   "explication": "Les répondants savent qui vous êtes, ce que deviennent leurs réponses, et combien de temps cela prend."
+  },
+  "erreurs": [
+   [
+    "Un titre vague (« Questionnaire »)",
+    "Les répondants ne savent pas de quoi il s'agit et répondent moins."
+   ],
+   [
+    "Aucune présentation",
+    "Sans description, on ne sait ni qui pose les questions ni ce que deviennent les réponses : c'est aussi une obligation du RGPD."
+   ]
+  ],
+  "faq": [
+   [
+    "Google Forms est-il gratuit ?",
+    "Oui, avec un compte Google gratuit."
+   ],
+   [
+    "Où est enregistré le questionnaire ?",
+    "Dans votre Google Drive, comme un document."
+   ],
+   [
+    "Combien de questions prévoir ?",
+    "Le moins possible : un questionnaire de 3 à 5 minutes obtient plus de réponses complètes."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "types-de-questions-google-forms",
+  "sections-google-forms",
+  "envoyer-un-questionnaire-google-forms"
+ ]
+}

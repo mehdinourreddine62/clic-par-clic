@@ -1,0 +1,200 @@
+{
+ "id": "types-de-questions-google-forms",
+ "titre": "Choisir le bon type de question dans Google Forms",
+ "niveau": 1,
+ "resume": "Réponse courte, choix multiples, cases à cocher : choisir le type qui rendra les réponses faciles à analyser.",
+ "motsCles": "google forms type de question choix multiples cases à cocher réponse courte échelle linéaire liste déroulante validation de la réponse questionnaire",
+ "syntaxe": "Question › type ▾ › ⋮ › Validation de la réponse",
+ "titreSeo": "Types de questions Google Forms : lequel choisir",
+ "arguments": [
+  [
+   "Réponse courte",
+   "Un nombre ou quelques mots ; avec validation, un nombre seulement"
+  ],
+  [
+   "Choix multiples",
+   "Une seule réponse parmi une liste fixe"
+  ],
+  [
+   "Cases à cocher",
+   "Plusieurs réponses possibles"
+  ]
+ ],
+ "document": {
+  "app": "forms",
+  "forms": {
+   "titre": "Temps d'écran et réussite des étudiants",
+   "desc": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "type": "choix",
+     "options": [
+      "Licence",
+      "BTS"
+     ]
+    },
+    {
+     "id": "q2",
+     "q": "Question sans titre",
+     "type": "choix",
+     "options": [
+      "Option 1"
+     ]
+    }
+   ],
+   "onglet": "questions",
+   "params": [
+    {
+     "id": "email",
+     "label": "Collecter les adresses e-mail",
+     "val": "Ne pas collecter"
+    },
+    {
+     "id": "limiter",
+     "label": "Limiter à une réponse",
+     "aide": "Les répondants devront se connecter à Google.",
+     "val": "Désactivé"
+    },
+    {
+     "id": "modifier",
+     "label": "Autoriser la modification des réponses",
+     "val": "Désactivé"
+    }
+   ],
+   "resume": [],
+   "sel": "q2"
+  }
+ },
+ "etapes": [
+  {
+   "spot": "pv:f-questions",
+   "t": "Le type de question décide de la forme des réponses, donc de la facilité de l'analyse ensuite."
+  },
+  {
+   "at": "f-type-q2",
+   "ctx": {
+    "items": [
+     "Réponse courte",
+     "Paragraphe",
+     "Choix multiples",
+     "Cases à cocher",
+     "Liste déroulante",
+     "Échelle linéaire"
+    ],
+    "hot": 0
+   },
+   "fo": {
+    "qModif": {
+     "q2": {
+      "q": "Combien d'heures passez-vous sur un écran par jour, hors cours ?",
+      "type": "courte",
+      "options": []
+     }
+    }
+   },
+   "t": "Pour un nombre (heures, note), choisissez Réponse courte : chaque réponse sera une valeur à calculer."
+  },
+  {
+   "at": "f-plus-q2",
+   "ctx": {
+    "items": [
+     "Description",
+     "Validation de la réponse"
+    ],
+    "hot": 1
+   },
+   "fo": {
+    "qModif": {
+     "q2": {
+      "valid": "Nombre entre 0 et 24"
+     }
+    }
+   },
+   "t": "Avec ⋮ › Validation de la réponse, imposez un nombre entre 0 et 24 : aucune réponse « beaucoup » à recoder."
+  },
+  {
+   "at": "f-ajout",
+   "fo": {
+    "sel": "q4",
+    "qAjout": [
+     {
+      "id": "q4",
+      "q": "Le téléphone vous gêne-t-il pour réviser ?",
+      "type": "choix",
+      "options": [
+       "Pas du tout",
+       "Plutôt non",
+       "Plutôt oui",
+       "Tout à fait"
+      ]
+     }
+    ]
+   },
+   "t": "Pour une opinion, gardez Choix multiples avec 4 réponses fixes : elles se coderont ensuite de 1 à 4."
+  },
+  {
+   "at": "f-ajout",
+   "fo": {
+    "sel": "q6",
+    "qAjout": [
+     {
+      "id": "q6",
+      "q": "Quels réseaux sociaux utilisez-vous chaque jour ?",
+      "type": "cases",
+      "options": [
+       "Instagram",
+       "TikTok",
+       "Snapchat",
+       "Autre"
+      ]
+     }
+    ]
+   },
+   "t": "Cases à cocher autorise plusieurs réponses : utile pour une liste, mais plus long à analyser."
+  },
+  {
+   "at": "f-type-q6",
+   "t": "Évitez Paragraphe pour les questions clés : des phrases libres ne se comptent pas, et peuvent identifier quelqu'un."
+  }
+ ],
+ "guide": {
+  "question": "Quel type de question choisir dans Google Forms ?",
+  "intro": "Choisissez le type en pensant à l'analyse : Réponse courte avec validation pour un nombre (heures, âge, note), Choix multiples pour une seule réponse parmi une liste fixe (oui ou non, une échelle d'accord), Cases à cocher quand plusieurs réponses sont possibles, et Paragraphe seulement pour un commentaire libre facultatif.",
+  "exemple": {
+   "titre": "Une échelle d'accord en 4 réponses",
+   "formule": "Pas du tout · Plutôt non · Plutôt oui · Tout à fait",
+   "explication": "Quatre réponses fixes se codent ensuite de 1 à 4 dans Excel ; un nombre pair évite la réponse « neutre »."
+  },
+  "erreurs": [
+   [
+    "Une note demandée en texte libre",
+    "On obtient « 12 », « 12/20 », « environ 12 » : utilisez Réponse courte avec validation Nombre."
+   ],
+   [
+    "Des réponses qui se recoupent",
+    "« 0 à 2 h » et « 2 à 4 h » : où va 2 h ? Écrivez « moins de 2 h » et « de 2 à moins de 4 h »."
+   ]
+  ],
+  "faq": [
+   [
+    "Quelle différence entre Choix multiples et Cases à cocher ?",
+    "Choix multiples : une seule réponse. Cases à cocher : plusieurs."
+   ],
+   [
+    "Échelle linéaire ou Choix multiples ?",
+    "Les deux se codent en nombres ; Choix multiples affiche le libellé de chaque réponse, plus clair pour les répondants."
+   ],
+   [
+    "Faut-il une option Autre ?",
+    "Pour une liste qui ne peut pas être complète, oui : cochez Ajouter « Autre »."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "creer-un-questionnaire-google-forms",
+  "sections-google-forms",
+  "envoyer-un-questionnaire-google-forms"
+ ]
+}

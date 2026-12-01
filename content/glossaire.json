@@ -732,5 +732,18 @@
    "word/bibliographie-avec-zotero"
   ],
   "motsCles": "références sources citations norme apa mémoire liste des ouvrages cités"
+ },
+ {
+  "id": "rgpd",
+  "mot": "RGPD",
+  "logiciel": "informatique",
+  "court": "Le règlement européen qui protège les données personnelles, y compris dans un questionnaire d'étudiant.",
+  "definition": "Le RGPD (Règlement général sur la protection des données) encadre toute collecte d'informations permettant d'identifier une personne : nom, adresse e-mail, mais aussi un croisement de réponses. Il impose de ne demander que l'utile, d'informer les personnes, de protéger les données et de les supprimer quand elles ne servent plus. En France, la CNIL veille à son application.",
+  "exemple": "Un questionnaire de mémoire sans adresse e-mail, avec des tranches d'âge et une présentation claire en tête, limite les risques.",
+  "lies": [],
+  "lecons": [
+   "informatique/envoyer-un-questionnaire-google-forms"
+  ],
+  "motsCles": "données personnelles cnil anonymat questionnaire protection des données dpo"
  }
 ]

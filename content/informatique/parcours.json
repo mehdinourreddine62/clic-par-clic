@@ -25,5 +25,20 @@
    "repondre-et-transferer-gmail",
    "creer-une-signature-gmail"
   ]
+ },
+ {
+  "id": "realiser-un-questionnaire",
+  "titre": "Réaliser un questionnaire pour son mémoire",
+  "pour": "Étudiant qui mène une enquête par questionnaire",
+  "couleur": "r4",
+  "resume": "De la première question à l'export vers Excel : un questionnaire Google Forms clair, anonyme si besoin, et des réponses prêtes à analyser.",
+  "lecons": [
+   "creer-un-questionnaire-google-forms",
+   "types-de-questions-google-forms",
+   "sections-google-forms",
+   "envoyer-un-questionnaire-google-forms",
+   "lire-les-reponses-google-forms",
+   "exporter-les-reponses-google-forms"
+  ]
  }
 ]

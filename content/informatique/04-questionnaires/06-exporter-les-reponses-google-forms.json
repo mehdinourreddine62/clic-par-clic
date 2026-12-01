@@ -1,0 +1,269 @@
+{
+ "id": "exporter-les-reponses-google-forms",
+ "titre": "Exporter les réponses Google Forms vers Excel",
+ "niveau": 1,
+ "resume": "Envoyer les réponses dans Google Sheets, puis les télécharger au format Excel pour les analyser.",
+ "motsCles": "google forms exporter les réponses excel sheets télécharger xlsx csv associer à sheets analyser questionnaire mémoire",
+ "syntaxe": "Réponses › Associer à Sheets › Fichier › Télécharger › Microsoft Excel (.xlsx)",
+ "titreSeo": "Exporter les réponses Google Forms vers Excel",
+ "arguments": [
+  [
+   "Associer à Sheets",
+   "Crée une feuille avec une ligne par répondant"
+  ],
+  [
+   "Microsoft Excel (.xlsx)",
+   "Le format qui s'ouvre directement dans Excel"
+  ],
+  [
+   "CSV",
+   "À éviter avec Excel en français : séparateur différent"
+  ]
+ ],
+ "document": {
+  "app": "forms",
+  "forms": {
+   "titre": "Temps d'écran et réussite des étudiants",
+   "desc": "Questionnaire anonyme pour mon mémoire de BTS (Léa Martin). 3 minutes. Aucune adresse e-mail n'est collectée ; réponses supprimées après la soutenance.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "type": "choix",
+     "options": [
+      "Licence",
+      "BTS"
+     ]
+    },
+    {
+     "id": "q2",
+     "q": "Combien d'heures passez-vous sur un écran par jour, hors cours ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 24",
+     "obl": true
+    },
+    {
+     "id": "q3",
+     "q": "Quelle est votre note moyenne du dernier semestre (sur 20) ?",
+     "type": "courte",
+     "valid": "Nombre entre 0 et 20",
+     "obl": true
+    },
+    {
+     "id": "q4",
+     "q": "Le téléphone vous gêne-t-il pour réviser ?",
+     "type": "choix",
+     "options": [
+      "Pas du tout",
+      "Plutôt non",
+      "Plutôt oui",
+      "Tout à fait"
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Utilisez-vous une application pour limiter votre temps d'écran ?",
+     "type": "choix",
+     "options": [
+      "Oui",
+      "Non"
+     ]
+    }
+   ],
+   "onglet": "reponses",
+   "params": [
+    {
+     "id": "email",
+     "label": "Collecter les adresses e-mail",
+     "val": "Ne pas collecter"
+    },
+    {
+     "id": "limiter",
+     "label": "Limiter à une réponse",
+     "aide": "Les répondants devront se connecter à Google.",
+     "val": "Désactivé"
+    },
+    {
+     "id": "modifier",
+     "label": "Autoriser la modification des réponses",
+     "val": "Désactivé"
+    }
+   ],
+   "resume": [
+    {
+     "id": "q1",
+     "q": "Dans quelle filière êtes-vous ?",
+     "data": [
+      [
+       "Licence",
+       24
+      ],
+      [
+       "BTS",
+       18
+      ]
+     ]
+    },
+    {
+     "id": "q4",
+     "q": "Le téléphone vous gêne-t-il pour réviser ?",
+     "data": [
+      [
+       "Pas du tout",
+       6
+      ],
+      [
+       "Plutôt non",
+       11
+      ],
+      [
+       "Plutôt oui",
+       16
+      ],
+      [
+       "Tout à fait",
+       9
+      ]
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Utilisez-vous une application pour limiter votre temps d'écran ?",
+     "data": [
+      [
+       "Oui",
+       13
+      ],
+      [
+       "Non",
+       29
+      ]
+     ]
+    }
+   ],
+   "reponses": 42,
+   "accepte": false
+  }
+ },
+ "etapes": [
+  {
+   "at": "f-sheets",
+   "dialog": {
+    "titre": "Sélectionner la destination des réponses",
+    "lignes": [
+     [
+      "Destination",
+      "Créer une feuille de calcul"
+     ],
+     [
+      "Nom",
+      "Temps d'écran et réussite (réponses)"
+     ]
+    ],
+    "ok": true,
+    "okLabel": "Créer"
+   },
+   "fo": {
+    "sheets": true
+   },
+   "t": "Dans l'onglet Réponses, cliquez sur Associer à Sheets, puis sur Créer."
+  },
+  {
+   "app": "navigateur",
+   "web": {
+    "onglet": "Temps d'écran et réussite (réponses) – Google Sheets",
+    "url": "docs.google.com/spreadsheets/d/1aB…/edit",
+    "html": "<div style=\"font-size:12px\"><div style=\"display:flex;gap:14px;padding:4px 2px 8px;color:#3c4043\"><span data-e=\"s-fichier\">Fichier</span><span>Édition</span><span>Affichage</span><span>Insertion</span><span>Format</span><span>Données</span></div><table style=\"border-collapse:collapse;width:100%;table-layout:fixed\"><tr><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f3f3f3;font-weight:600\">Horodateur</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f3f3f3;font-weight:600\">Filière</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f3f3f3;font-weight:600\">Heures d'écran</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f3f3f3;font-weight:600\">Note</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f3f3f3;font-weight:600\">Téléphone gênant</td></tr><tr><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">02/12/2026 09:14:05</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Licence</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">2</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">13</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Plutôt non</td></tr><tr><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">02/12/2026 09:21:40</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">BTS</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">5</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">10</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Plutôt oui</td></tr><tr><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">02/12/2026 10:02:17</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Licence</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">3</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">12</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Plutôt oui</td></tr><tr><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">02/12/2026 11:45:52</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">BTS</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">6</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">9</td><td style=\"border:1px solid #e2e2e2;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">Tout à fait</td></tr></table></div>"
+   },
+   "t": "Chaque ligne est un répondant, chaque colonne une question ; l'horodateur donne la date de réponse."
+  },
+  {
+   "at": "s-fichier",
+   "ctx": {
+    "items": [
+     "Nouveau",
+     "Ouvrir",
+     "Créer une copie",
+     "Télécharger",
+     "Partager"
+    ],
+    "hot": 3
+   },
+   "t": "Ouvrez le menu Fichier, puis Télécharger."
+  },
+  {
+   "at": "s-fichier",
+   "ctx": {
+    "items": [
+     "Microsoft Excel (.xlsx)",
+     "Format OpenDocument (.ods)",
+     "Document PDF (.pdf)",
+     "Valeurs séparées par une virgule (.csv)"
+    ],
+    "hot": 0
+   },
+   "toast": "Téléchargement terminé",
+   "t": "Choisissez Microsoft Excel (.xlsx) : le fichier s'ouvrira dans Excel avec ses colonnes."
+  },
+  {
+   "app": "explorateur",
+   "chemin": [
+    "Ce PC",
+    "Téléchargements"
+   ],
+   "fichiers": [
+    {
+     "id": "x1",
+     "nom": "Temps d'écran et réussite des étudiants (réponses).xlsx",
+     "t": "xlsx",
+     "date": "05/12/2026 18:03",
+     "type": "Feuille Microsoft Excel"
+    }
+   ],
+   "at": "x1",
+   "t": "Le fichier est dans Téléchargements : ouvrez-le dans Excel pour coder les réponses et les analyser."
+  },
+  {
+   "at": "x1",
+   "t": "Évitez le format .csv : Excel en français attend des points-virgules et mettrait tout en colonne A."
+  }
+ ],
+ "guide": {
+  "question": "Comment exporter les réponses d'un Google Forms vers Excel ?",
+  "intro": "Dans l'onglet Réponses, cliquez sur Associer à Sheets puis sur Créer : une feuille Google Sheets reçoit une ligne par répondant. Dans cette feuille, Fichier › Télécharger › Microsoft Excel (.xlsx) produit un fichier qui s'ouvre directement dans Excel, prêt à être codé et analysé.",
+  "exemple": {
+   "titre": "Le chemin",
+   "formule": "Réponses › Associer à Sheets › Fichier › Télécharger › Microsoft Excel (.xlsx)",
+   "explication": "La feuille Sheets reste reliée au questionnaire : les nouvelles réponses s'y ajoutent ; il suffit de retélécharger."
+  },
+  "erreurs": [
+   [
+    "Tout arrive dans la colonne A",
+    "Le fichier est un .csv, séparé par des virgules : téléchargez plutôt le .xlsx, ou passez par Données › À partir d'un fichier texte/CSV dans Excel."
+   ],
+   [
+    "Les nombres sont alignés à gauche dans Excel",
+    "Ils sont lus comme du texte : imposez une validation Nombre dans le questionnaire, ou convertissez la colonne."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on exporter sans Google Sheets ?",
+    "Oui : dans Réponses, ⋮ › Télécharger les réponses (.csv), mais le .xlsx évite le problème de séparateur."
+   ],
+   [
+    "Où ranger le fichier ?",
+    "Dans un dossier personnel protégé, pas sur un ordinateur partagé ; supprimez-le après la soutenance."
+   ],
+   [
+    "La feuille Sheets se met-elle à jour ?",
+    "Oui, à chaque nouvelle réponse ; le fichier Excel téléchargé, lui, ne change plus."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "lire-les-reponses-google-forms",
+  "creer-un-questionnaire-google-forms",
+  "envoyer-un-questionnaire-google-forms"
+ ]
+}

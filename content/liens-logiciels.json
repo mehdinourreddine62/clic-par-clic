@@ -86,5 +86,13 @@
  [
   "informatique/enregistrer-sur-onedrive",
   "excel/travailler-a-plusieurs"
+ ],
+ [
+  "informatique/exporter-les-reponses-google-forms",
+  "excel/coder-les-reponses-questionnaire"
+ ],
+ [
+  "informatique/lire-les-reponses-google-forms",
+  "excel/croiser-deux-questions"
  ]
 ]
