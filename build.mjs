@@ -159,6 +159,7 @@ ${cats.filter(c=>(c.famille||"Rubriques")===f).map(c=>{const n=lessons.filter(l=
 ${PARCOURS.map(p=>`<a class="route" href="parcours/${p.id}/" data-ids="${p.lecons.join(" ")}" style="--k:var(--${p.couleur})"><span class="rh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${PICO}</svg></span><span><b>${esc(p.titre)}</b><small>${esc(p.pour)}</small></span></span><span class="rd">${esc(p.resume)}</span><span class="rf"><span class="rn">${p.items.length} leçons</span><span class="tp"><i></i></span></span></a>`).join("\n")}
 </div></section>`:""}
     ${modTile("../",sw.id)}
+    ${askLine(sw.id)}
     ${(ctx.besoins||[]).length?`<a class="xhub" href="${BESOIN_ID}/"><span class="xlk-i" aria-hidden="true">ƒ</span><span><small>Outil gratuit</small><b>Quelle fonction utiliser ? Trouvez la bonne formule selon votre besoin</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="${TRAD_ID}/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Outil gratuit</small><b>Traduire une formule anglaise en français (et inversement)</b></span><span aria-hidden="true">→</span></a>`:""}
     ${(GLOS[sw.id]||[]).length?`<a class="xhub" href="fonctions-francais-anglais/"><span class="xlk-i" aria-hidden="true">⇄</span><span><small>Traduction</small><b>Les fonctions ${esc(sw.nom)} en français et en anglais</b></span><span aria-hidden="true">→</span></a>`:""}
@@ -169,7 +170,7 @@ ${tiles}
     <div id="list">
     <a class="back" id="backHome" href="#">← Toutes les rubriques</a>
 ${sections}
-    <p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche.</p>
+    <p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche. ${askLink(sw.id,"Demandez-la",true)}</p>
     </div>
   </main>
 </div>
@@ -183,6 +184,10 @@ ${sections}
 const jsonld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,"\\u003c")}</script>\n`;
 function qList(){return fs.existsSync("content/questions.json")?readJson("content/questions.json"):[];}
 /* tuile « Modèles à télécharger » : accueil général (tous les modèles) ou accueil d'un logiciel (les siens) */
+/* « Demander une leçon » : nouvelle issue GitHub préremplie (le texte cherché est ajouté au titre au clic, voir src/app.js) */
+const ASK_BASE="https://github.com/mehdinourreddine62/clic-par-clic/issues/new?body="+encodeURIComponent("Logiciel et sujet de la leçon souhaitée :\n\nPourquoi (devoir, stage, mémoire…) :\n")+"&title=";
+const askLink=(where,txt="Demandez-la",q=false)=>`<a class="ask" data-ask="${where}"${q?" data-ask-q":""} data-base="${ASK_BASE}${encodeURIComponent("Demande de leçon : ")}" href="${ASK_BASE}${encodeURIComponent("Demande de leçon")}" target="_blank" rel="noopener">${txt}</a>`;
+const askLine=where=>`<p class="askline">Une leçon manque ? ${askLink(where,"Demandez-la")} (gratuit, avec un compte GitHub).</p>`;
 function modTile(root,swId){
   if(!fs.existsSync("content/modeles.json"))return"";
   const M=readJson("content/modeles.json").filter(m=>!swId||m.logiciel===swId);if(!M.length)return"";
@@ -252,6 +257,7 @@ ${softs}
     <div id="feats">
     ${modTile("",null)}
     ${toolsTile()}
+    ${askLine("accueil")}
     ${feat}
     ${(()=>{const Q=qList();if(!Q.length)return"";const pick=["informatique","word","excel","powerpoint"].map(s=>Q.find(q=>q.logiciel===s)).filter(Boolean);
       return`<section class="feat"><h2 class="lbl">Questions fréquentes</h2><div class="also-l">${pick.map(q=>`<a href="questions/${q.id}/"><b>${esc(q.question)}</b><small>${esc(cutDesc(q.reponse))}</small></a>`).join("")}</div><p class="qall"><a href="questions/">Toutes les questions fréquentes →</a></p></section>`;})()}
@@ -259,7 +265,7 @@ ${softs}
     <section id="results" hidden><div class="cards">
 ${gcards}
 ${results}
-    </div><p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche.</p></section>
+    </div><p class="empty" id="none" hidden>Aucune leçon ne correspond à votre recherche. ${askLink("accueil","Demandez-la",true)}</p></section>
   </main>
 </div>
 <script type="application/json" id="themes">${JSON.stringify(themes)}</script>

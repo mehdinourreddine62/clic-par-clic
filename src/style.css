@@ -1127,3 +1127,5 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .nlist li>span{font-size:.92rem;color:var(--muted);line-height:1.5}
 .nlist .nl a{color:var(--accent)}
 .nsec h2{font-size:1.1rem}
+.askline{margin:14px 0 0;color:var(--muted);font-size:.95rem}
+.ask{color:var(--accent);font-weight:600}

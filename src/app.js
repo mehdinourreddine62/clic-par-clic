@@ -182,3 +182,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-open-text]
       put(v);paint();});
   });
 })();
+
+/* ---------- « Demander une leçon » : texte cherché ajouté au titre, clic compté ---------- */
+(function(){document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest("a[data-ask]");if(!a)return;
+  const q=document.getElementById("q");if(a.hasAttribute("data-ask-q")&&q&&q.value.trim())a.href=a.dataset.base+encodeURIComponent(q.value.trim().slice(0,80));
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"demande-lecon/"+a.dataset.ask,title:"Demande de leçon ("+a.dataset.ask+")",event:true});}catch(x){}});})();

@@ -280,6 +280,10 @@ Accueil général : sous la tuile des modèles, une section « Outils gratuits �
 
 `content/nouveautes.json` : liste de nouveautés écrite à la main, du plus récent au plus ancien ou dans le désordre (la page trie par date). Champs : `date` (`AAAA-MM-JJ`), `titre`, `texte` (une ou deux phrases), `liens` (facultatif : `["texte", "adresse/depuis/la/racine/"]`). Un lien vers une page inexistante arrête la génération. Le générateur produit `/nouveautes/` (groupée par date) et une carte « Nouveautés » dans « Outils gratuits » de l'accueil général. À mettre à jour après chaque ajout important.
 
+## Demander une leçon
+
+`askLink` et `askLine` de build.mjs : lien « Demandez-la » vers une nouvelle issue GitHub préremplie (titre « Demande de leçon : … », corps avec deux questions). Placé sous « Outils gratuits » de l'accueil général, sous les modèles de chaque accueil de logiciel, et après « Aucune leçon ne correspond à votre recherche » (le texte cherché est alors ajouté au titre, au clic, par `src/app.js`). Il faut un compte GitHub gratuit. Clics comptés dans GoatCounter : `demande-lecon/<lieu>` (`accueil`, `excel`, `word`…). Les demandes se lisent sur https://github.com/mehdinourreddine62/clic-par-clic/issues.
+
 ## Identité visuelle (29 novembre 2026)
 
 Direction « bleu nuit » choisie par le propriétaire : couleur du site `--accent` #2f4b7c (clair) / #8fb0da (sombre), fonds gris-bleu (`--bg`, `--line`, `--muted` dans `src/style.css`). Les fenêtres des leçons (`.win`) et les feuilles d'exercice (`.xsheet`) gardent le vert d'Excel : elles redéfinissent `--accent` pour imiter le logiciel ; ne pas les rattacher à la couleur du site.

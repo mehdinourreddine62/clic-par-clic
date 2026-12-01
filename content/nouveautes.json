@@ -1,4 +1,5 @@
 [
+  {"date":"2026-12-01","titre":"Demander une leçon","texte":"Une leçon manque ? Le bouton « Demandez-la » (sous le choix du logiciel, et après une recherche sans résultat) ouvre une demande préremplie."},
   {"date":"2026-11-29","titre":"Travailler en ligne","texte":"Trois leçons OneDrive (enregistrer, partager un lien, synchroniser), deux leçons Word (rédiger à plusieurs, commentaires avec mention, versions) et une leçon PowerPoint pour préparer un exposé à plusieurs.","liens":[["Parcours Bien démarrer sur ordinateur","informatique/parcours/bien-demarrer-sur-ordinateur/"]]},
   {"date":"2026-11-29","titre":"Statistiques pour le mémoire","texte":"Onze leçons Excel : coder un questionnaire, écart-type, quartiles, corrélation, régression, intervalle de confiance, test t et khi-deux.","liens":[["Parcours Analyser les données du mémoire","excel/parcours/analyser-les-donnees-du-memoire/"]]},
   {"date":"2026-11-29","titre":"Quelle fonction utiliser ?","texte":"Choisissez votre besoin (compter, chercher, calculer un âge…) : le site propose la bonne fonction Excel, un exemple et la leçon.","liens":[["Ouvrir l'outil","excel/quelle-fonction-utiliser/"]]},
