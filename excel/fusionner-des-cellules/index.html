@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fusionner des cellules dans Excel (et l'alternative)</title>
+<meta name="description" content="Sélectionnez les cellules, puis cliquez sur Accueil › Fusionner et centrer : elles deviennent une seule cellule, au texte centré.">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/fusionner-des-cellules/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Fusionner des cellules dans Excel (et l'alternative)">
+<meta property="og:description" content="Sélectionnez les cellules, puis cliquez sur Accueil › Fusionner et centrer : elles deviennent une seule cellule, au texte centré.">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/fusionner-des-cellules/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Découvrir Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-decouverte"},{"@type":"ListItem","position":4,"name":"Fusionner des cellules (et l'alternative)","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/fusionner-des-cellules/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fusionner des cellules (et l'alternative) dans Excel","description":"Fusionner et centrer un titre, l'annuler, et préférer Centré sur plusieurs colonnes, qui ne bloque pas le tri.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Débutant","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/fusionner-des-cellules/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=90b2057c">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-decouverte">Découvrir Excel</a><span aria-hidden="true">›</span><span>Fusionner des cellules (et l'alternative)</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--k9)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Découvrir Excel</span><span><span class="lvl" role="img" title="Débutant" aria-label="Débutant"><i class="on"></i><i class=""></i><i class=""></i></span> Débutant</span><button class="fav" type="button" data-fav="excel/fusionner-des-cellules" data-t="Fusionner des cellules (et l'alternative)" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Fusionner des cellules (et l'alternative)</h1>
+      <p>Fusionner et centrer un titre, l'annuler, et préférer Centré sur plusieurs colonnes, qui ne bloque pas le tri.</p>
+      
+    </div>
+    <div class="win">
+      <div id="ribwrap" style="min-height:103px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:7;--rows-m:7" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">Sélectionnez A1 à D1, puis Accueil › Fusionner et centrer : le titre se centre au-dessus du tableau.</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>Accueil › Fusionner et centrer · Ctrl + 1 › Alignement › Centré sur plusieurs colonnes</code></summary><dl><dt>Fusionner et centrer</dt><dd>Réunit les cellules en une seule et centre le texte</dd><dt>Centré sur plusieurs colonnes</dt><dd>Même rendu, chaque cellule reste indépendante</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Sélectionnez A1 à D1, puis Accueil › Fusionner et centrer : le titre se centre au-dessus du tableau.</li><li>Inconvénient : Excel refuse ensuite de trier, ou de copier certaines plages, qui contiennent une fusion.</li><li>Recliquez sur Fusionner et centrer pour annuler la fusion : le titre revient dans A1.</li><li>Mieux : Ctrl + 1 › Alignement › Horizontal › Centré sur plusieurs colonnes, pour le même rendu.</li><li>Sans fusion, chaque cellule reste indépendante : le tri et la copie fonctionnent normalement.</li></ol></details>
+    <section class="guide">
+      <h2>Comment fusionner des cellules dans Excel ?</h2>
+      <p>Sélectionnez les cellules, puis cliquez sur Accueil › Fusionner et centrer : elles deviennent une seule cellule, au texte centré. Recliquez sur le même bouton pour annuler la fusion. Pour un simple titre, préférez Format de cellule (Ctrl + 1) › Alignement › Centré sur plusieurs colonnes : le rendu est identique, sans les blocages de la fusion pour trier ou copier.</p>
+      <h3>L'alternative recommandée</h3>
+      <p><code class="gx">Ctrl + 1 › Alignement › Horizontal › Centré sur plusieurs colonnes</code></p>
+      <p>Le texte reste dans la première cellule et s'affiche centré sur toute la sélection.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Seul le texte de la première cellule est gardé</b>La fusion efface le contenu des autres cellules : Excel vous prévient avant.</li><li><b>Impossible de trier le tableau</b>Une fusion traverse la plage : annulez-la ou utilisez Centré sur plusieurs colonnes.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Comment défusionner des cellules ?</h4><p>Sélectionnez la cellule fusionnée, puis recliquez sur Fusionner et centrer.</p><h4>Peut-on fusionner verticalement ?</h4><p>Oui, la sélection peut porter sur plusieurs lignes ; Centré sur plusieurs colonnes, lui, ne marche qu'en largeur.</p><h4>Comment garder le texte de deux cellules ?</h4><p>Assemblez-les d'abord avec =A1&amp;&quot; &quot;&amp;B1, puis fusionnez si besoin.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../mettre-en-forme/"><b>Mettre en forme un tableau</b><small>Gras, couleur de fond, alignement et bordures.</small></a><a href="../retour-a-la-ligne-dans-une-cellule/"><b>Retour à la ligne dans une cellule</b><small>Aller à la ligne dans une cellule avec Alt + Entrée, ou laisser Excel renvoyer le texte à la ligne.</small></a><a href="../trier-et-filtrer/"><b>Trier et filtrer</b><small>Classer une liste et n'afficher que certaines lignes.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../retour-a-la-ligne-dans-une-cellule/"><small>← Précédente</small>Retour à la ligne dans une cellule</a><a class="nx" id="nextLesson" href="../raccourcis-se-deplacer/"><small>Suivante →</small>Se déplacer au clavier</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"fusionner-des-cellules","g":[["Planning du stage","","",""],["Semaine","Lundi","Mardi","Mercredi"],["S1","Accueil","Formation","Salon"],["S2","Dossier","Réunion","Bilan"]],"s":[{"c":"A1","sel":"A1:D1","drag":1,"tab":"Accueil","btn":"Fusionner et centrer","merge":["A1:D1"],"fmt":{"A1:D1":"b","A2:D2":"b"},"t":"Sélectionnez A1 à D1, puis Accueil › Fusionner et centrer : le titre se centre au-dessus du tableau."},{"c":"A2","sel":"A1:D4","menu":"Données › \u003cb>Trier\u003c/b>","msg":"Cette opération requiert que toutes les cellules fusionnées soient de taille identique.","t":"Inconvénient : Excel refuse ensuite de trier, ou de copier certaines plages, qui contiennent une fusion."},{"c":"A1","tab":"Accueil","btn":"Fusionner et centrer","merge":[],"t":"Recliquez sur Fusionner et centrer pour annuler la fusion : le titre revient dans A1."},{"c":"A1","sel":"A1:D1","keys":"Ctrl + 1","menu":"Format de cellule › Alignement › Horizontal › \u003cb>Centré sur plusieurs colonnes\u003c/b>","merge":["A1:D1"],"t":"Mieux : Ctrl + 1 › Alignement › Horizontal › Centré sur plusieurs colonnes, pour le même rendu."},{"c":"B1","t":"Sans fusion, chaque cellule reste indépendante : le tri et la copie fonctionnent normalement."}],"rib":1,"nh":1}</script>
+<script src="../../assets/app.js?v=2b577c13"></script>
+<script src="../../assets/player.js?v=48e216f8"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span><a class="inst" href="#" data-install hidden>Installer l'application</a><span class="inst-hint" hidden>Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».</span></footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+{
+ "id": "fusionner-des-pdf",
+ "titre": "Fusionner plusieurs PDF en un seul",
+ "niveau": 1,
+ "resume": "Regrouper CV, lettre et relevé de notes dans un seul PDF, dans le bon ordre, avec l'outil gratuit d'Adobe.",
+ "motsCles": "fusionner pdf combiner pdf assembler plusieurs pdf en un seul regrouper dossier de candidature adobe gratuit en ligne",
+ "syntaxe": "adobe.com › Fusionner des PDF › Sélectionner des fichiers › Fusionner",
+ "titreSeo": "Fusionner plusieurs PDF en un seul (gratuit)",
+ "arguments": [
+  [
+   "Sélectionner des fichiers",
+   "Choisir les PDF à réunir (Ctrl + clic)"
+  ],
+  [
+   "Vignettes",
+   "Les glisser pour changer l'ordre"
+  ],
+  [
+   "Fusionner",
+   "Crée un seul PDF à télécharger"
+  ]
+ ],
+ "document": {
+  "app": "navigateur",
+  "web": {
+   "onglet": "Fusionner des PDF – Adobe Acrobat",
+   "url": "adobe.com/fr/acrobat/online/merge-pdf.html",
+   "html": "<h2>Fusionner des fichiers PDF</h2><p>Regroupez plusieurs PDF en un seul fichier.</p><p><b class=\"acbtn\" data-e=\"a-select\">Sélectionner des fichiers</b></p>"
+  }
+ },
+ "etapes": [
+  {
+   "t": "Un dossier de candidature demande souvent un seul PDF : l'outil gratuit d'Adobe réunit plusieurs fichiers."
+  },
+  {
+   "at": "a-select",
+   "dialog": {
+    "titre": "Ouvrir",
+    "lignes": [
+     [
+      "Fichier 1",
+      "Lettre de motivation.pdf",
+      ""
+     ],
+     [
+      "Fichier 2",
+      "CV - Lea Martin.pdf",
+      ""
+     ],
+     [
+      "Fichier 3",
+      "Releve de notes.pdf",
+      ""
+     ]
+    ],
+    "hot": [
+     0,
+     1,
+     2
+    ],
+    "ok": true,
+    "okLabel": "Ouvrir"
+   },
+   "web": {
+    "onglet": "Fusionner des PDF – Adobe Acrobat",
+    "url": "adobe.com/fr/acrobat/online/merge-pdf.html",
+    "html": "<h2>Fusionner des fichiers PDF</h2><div style=\"display:flex;gap:12px;flex-wrap:wrap\"><span class=\"pdfthumb\" data-e=\"a-lettre\"><i></i>Lettre de motivation.pdf</span><span class=\"pdfthumb\" data-e=\"a-cv\"><i></i>CV - Lea Martin.pdf</span><span class=\"pdfthumb\" data-e=\"a-releve\"><i></i>Releve de notes.pdf</span></div><p style=\"margin-top:12px\"><b class=\"acbtn\" data-e=\"a-merge\">Fusionner</b></p>"
+   },
+   "t": "Cliquez sur Sélectionner des fichiers, choisissez les PDF avec Ctrl + clic, puis Ouvrir."
+  },
+  {
+   "at": "a-cv",
+   "web": {
+    "onglet": "Fusionner des PDF – Adobe Acrobat",
+    "url": "adobe.com/fr/acrobat/online/merge-pdf.html",
+    "html": "<h2>Fusionner des fichiers PDF</h2><div style=\"display:flex;gap:12px;flex-wrap:wrap\"><span class=\"pdfthumb\" data-e=\"a-cv\"><i></i>CV - Lea Martin.pdf</span><span class=\"pdfthumb\" data-e=\"a-lettre\"><i></i>Lettre de motivation.pdf</span><span class=\"pdfthumb\" data-e=\"a-releve\"><i></i>Releve de notes.pdf</span></div><p style=\"margin-top:12px\"><b class=\"acbtn\" data-e=\"a-merge\">Fusionner</b></p>"
+   },
+   "t": "Les fichiers s'affichent en vignettes : faites-les glisser pour les remettre dans l'ordre, CV en premier."
+  },
+  {
+   "at": "a-merge",
+   "web": {
+    "onglet": "Fusionner des PDF – Adobe Acrobat",
+    "url": "adobe.com/fr/acrobat/online/merge-pdf.html",
+    "html": "<h2>Vos fichiers sont fusionnés</h2><div style=\"display:flex;gap:12px;align-items:center\"><span class=\"pdfthumb\" data-e=\"a-res\"><i></i>CV - Lea Martin.pdf<br><small>5 pages</small></span><b class=\"acbtn\" data-e=\"a-dl\">Télécharger</b></div>"
+   },
+   "t": "Cliquez sur Fusionner : un seul PDF est créé, avec toutes les pages dans cet ordre."
+  },
+  {
+   "at": "a-dl",
+   "app": "explorateur",
+   "chemin": [
+    "Ce PC",
+    "Téléchargements"
+   ],
+   "fichiers": [
+    {
+     "id": "f1",
+     "nom": "CV - Lea Martin (fusionné).pdf",
+     "t": "pdf",
+     "date": "01/12/2026 18:12",
+     "type": "Document PDF"
+    }
+   ],
+   "t": "Téléchargez-le : le fichier arrive dans Téléchargements."
+  },
+  {
+   "at": "f1",
+   "renomme": {
+    "f1": "Candidature - Lea Martin.pdf"
+   },
+   "edit": "f1",
+   "keys": "F2",
+   "t": "Renommez-le clairement avec F2 : le destinataire sait tout de suite ce qu'il reçoit."
+  }
+ ],
+ "guide": {
+  "question": "Comment fusionner plusieurs PDF en un seul ?",
+  "intro": "Ouvrez l'outil gratuit Fusionner des PDF sur le site d'Adobe, cliquez sur Sélectionner des fichiers et choisissez vos PDF (Ctrl + clic pour en prendre plusieurs). Faites glisser les vignettes pour les mettre dans l'ordre, cliquez sur Fusionner, puis téléchargez le fichier obtenu et renommez-le.",
+  "exemple": {
+   "titre": "Un ordre logique",
+   "formule": "CV › Lettre de motivation › Relevé de notes",
+   "explication": "Suivez l'ordre demandé dans l'offre ; à défaut, du plus important au moins important."
+  },
+  "erreurs": [
+   [
+    "Un fichier au format Word dans la sélection",
+    "Transformez-le d'abord en PDF (Fichier › Enregistrer sous › PDF)."
+   ],
+   [
+    "Le fichier final est trop lourd",
+    "Réduisez-le ensuite avec l'outil Compresser un PDF du même site."
+   ]
+  ],
+  "faq": [
+   [
+    "Est-ce vraiment gratuit ?",
+    "Oui pour un usage ponctuel ; le site peut demander de se connecter avec un compte gratuit."
+   ],
+   [
+    "Mes documents sont-ils en sécurité ?",
+    "Ils sont envoyés sur les serveurs d'Adobe. Pour des documents sensibles, préférez un logiciel installé, comme PDFsam Basic (gratuit)."
+   ],
+   [
+    "Peut-on fusionner sur Mac sans site ?",
+    "Oui : dans Aperçu, glissez les vignettes d'un PDF dans la barre latérale de l'autre."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "signer-un-pdf",
+  "faire-un-pdf",
+  "renommer-copier-deplacer-supprimer"
+ ]
+}

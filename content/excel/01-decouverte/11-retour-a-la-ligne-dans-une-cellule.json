@@ -1,0 +1,108 @@
+{
+ "id": "retour-a-la-ligne-dans-une-cellule",
+ "titre": "Retour à la ligne dans une cellule",
+ "niveau": 1,
+ "resume": "Aller à la ligne dans une cellule avec Alt + Entrée, ou laisser Excel renvoyer le texte à la ligne.",
+ "motsCles": "retour à la ligne cellule alt entrée aller à la ligne saut de ligne renvoyer à la ligne automatiquement texte sur plusieurs lignes",
+ "syntaxe": "Alt + Entrée · Accueil › Renvoyer à la ligne automatiquement",
+ "titreSeo": "Retour à la ligne dans une cellule Excel (Alt + Entrée)",
+ "ruban": true,
+ "largeurs": {
+  "A": 150,
+  "B": 190
+ },
+ "arguments": [
+  [
+   "Alt + Entrée",
+   "Va à la ligne à l'endroit choisi, pendant la saisie"
+  ],
+  [
+   "Renvoyer à la ligne automatiquement",
+   "Coupe le texte selon la largeur de la colonne"
+  ]
+ ],
+ "grille": [
+  [
+   "Tâche",
+   "Commentaire"
+  ],
+  [
+   "Questionnaire",
+   "Envoyé le 2 février aux 42 étudiants de la promotion"
+  ],
+  [
+   "Relance",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "B3",
+   "keys": "Alt + Entrée",
+   "kb": 1,
+   "f": "Relancer par mail\npuis en cours",
+   "fmt": {
+    "B3": "w"
+   },
+   "t": "Pendant la saisie, Alt + Entrée va à la ligne dans la cellule ; Entrée seule passerait à la cellule suivante."
+  },
+  {
+   "c": "B2",
+   "tab": "Accueil",
+   "btn": "Renvoyer à la ligne automatiquement",
+   "fmt": {
+    "B2": "w"
+   },
+   "t": "Pour un texte long, Accueil › Renvoyer à la ligne automatiquement : il suit la largeur de la colonne."
+  },
+  {
+   "c": "B2",
+   "w": {
+    "B": 300
+   },
+   "t": "Élargissez la colonne : le retour automatique se replace, alors qu'un Alt + Entrée reste à sa place."
+  },
+  {
+   "c": "B3",
+   "t": "Pour supprimer un retour, double-cliquez dans la cellule, placez-vous après le premier mot et appuyez sur Suppr."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire un retour à la ligne dans une cellule Excel ?",
+  "intro": "Pendant la saisie, appuyez sur Alt + Entrée à l'endroit où vous voulez aller à la ligne : le texte continue sur une nouvelle ligne de la même cellule. Pour qu'un texte long se coupe tout seul selon la largeur de la colonne, sélectionnez la cellule puis Accueil › Renvoyer à la ligne automatiquement.",
+  "exemple": {
+   "titre": "Le raccourci",
+   "formule": "Alt + Entrée",
+   "explication": "Sur Mac : Option + Commande + Entrée. Dans une formule, CAR(10) insère aussi un retour, à condition d'activer Renvoyer à la ligne automatiquement."
+  },
+  "erreurs": [
+   [
+    "Entrée passe à la cellule du dessous",
+    "C'est normal : seule la combinaison Alt + Entrée va à la ligne dans la cellule."
+   ],
+   [
+    "Le texte déborde sur les cellules voisines",
+    "Activez Renvoyer à la ligne automatiquement, ou élargissez la colonne."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment ajuster la hauteur de la ligne ?",
+    "Double-cliquez sur le trait sous le numéro de la ligne : la hauteur s'adapte au texte."
+   ],
+   [
+    "Comment supprimer tous les retours à la ligne ?",
+    "Rechercher et remplacer : dans Rechercher, tapez Ctrl + J, laissez Remplacer par vide ou mettez une espace."
+   ],
+   [
+    "Le retour à la ligne existe-t-il dans une formule ?",
+    "Oui : =A2&CAR(10)&B2 assemble deux textes sur deux lignes."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "saisir-des-donnees",
+  "raccourcis-saisir",
+  "fusionner-des-cellules"
+ ]
+}

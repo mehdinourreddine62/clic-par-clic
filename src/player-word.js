@@ -2,9 +2,9 @@
 const W_TABS=["Fichier","Accueil","Insertion","Conception","Mise en page","Références","Révision","Affichage"];
 const W_RIB={
  "Fichier":[["Fichier",["Informations","Historique des versions","Ouvrir","Enregistrer sous","Exporter","Imprimer","Options"]]],
- "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["Police","Taille","G","I","S","Couleur"]],["Paragraphe",["Puces","Numérotation","Liste à plusieurs niveaux","Aligner à gauche","Centrer","Justifier","Interligne","Afficher tout"]],["Styles",["Normal","Titre","Titre 1","Titre 2","Titre 3"]],["Édition",["Rechercher","Remplacer"]]],
+ "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["Police","Taille","G","I","S","x₂","x²","Couleur"]],["Paragraphe",["Puces","Numérotation","Liste à plusieurs niveaux","Aligner à gauche","Centrer","Justifier","Interligne","Afficher tout"]],["Styles",["Normal","Titre","Titre 1","Titre 2","Titre 3"]],["Édition",["Rechercher","Remplacer"]]],
  "Insertion":[["Pages",["Page de garde","Saut de page"]],["Tableaux",["Tableau"]],["Illustrations",["Images","Formes","Graphique"]],["Liens",["Lien","Renvoi"]],["En-tête et pied de page",["En-tête","Pied de page","Numéro de page"]],["Texte",["Objet"]]],
- "Conception":[["Mise en forme du document",["Thèmes","Couleurs","Polices"]]],
+ "Conception":[["Mise en forme du document",["Thèmes","Couleurs","Polices"]],["Arrière-plan de la page",["Filigrane","Couleur de page","Bordures de page"]]],
  "Mise en page":[["Mise en page",["Marges","Orientation","Taille","Sauts de page"]]],
  "Références":[["Table des matières",["Table des matières","Mettre à jour la table"]],["Notes de bas de page",["Insérer une note de bas de page"]],["Citations et bibliographie",["Insérer une citation","Gérer les sources","Style","Bibliographie"]],["Légendes",["Insérer une légende","Table des illustrations","Mettre à jour la table","Renvoi"]]],
  "Révision":[["Vérification",["Éditeur","Grammaire et orthographe","Statistiques"]],["Langue",["Langue"]],["Commentaires",["Nouveau commentaire","Supprimer","Afficher les commentaires"]],["Suivi",["Suivi des modifications","Marques simples"]],["Modifications",["Accepter","Refuser","Précédente","Suivante"]]],
@@ -40,7 +40,7 @@ function richText(st,b,nn,mot){const t=b.txt||"",L=t.length,op=[...Array(L+1)].m
   (b.ins||[]).forEach(x=>{
     if(x.t==="note")at[insPos(b,x)].push(`<sup class="wref" data-n="${x.id}">${nn.get(x.id)}</sup>`);
     else if(x.t==="cit"){const src=st.sources[x.src];at[insPos(b,x)].push(` <span class="wcit" data-n="${x.id}">${esc(src?src.court:"(source)")}</span>`);}
-    else if(x.t==="fmt"){const c=[x.gras?"wfb":"",x.italique?"wfi":"",x.souligne?"wfu":"",x.faute?"wfaute":"",x.surligne?"wfs":""].join(" ");range(x.mot,`<span class="${c}" data-n="${x.id}">`,"</span>");}
+    else if(x.t==="fmt"){const c=[x.gras?"wfb":"",x.italique?"wfi":"",x.souligne?"wfu":"",x.faute?"wfaute":"",x.surligne?"wfs":""].join(" "),tg=x.exposant?"sup":x.indice?"sub":"span";range(x.mot,`<${tg} class="${c}" data-n="${x.id}">`,`</${tg}>`);}
     else if(x.t==="rempl"){range(x.mot,`<del class="wdel" data-n="${x.id}">`,`</del><ins class="wins">${esc(x.par)}</ins>`);}
     else if(x.t==="com"){range(x.mot,`<span class="wcomh" data-n="${x.id}">`,"</span>");}});
   if(mot)range(mot,'<span class="wselm">',"</span>");
@@ -52,7 +52,7 @@ function pageNo(st,p){const k=secOf(st,p),x=st.secs[k];if(k>0&&x.debut)return x.
 function showNum(st,p){const k=secOf(st,p);return secNum(st,k)&&!(k===0&&p===1&&st.footer&&st.footer.first);}
 function stateAt(i){
   const d=cur.doc,st={pages:clone(d.pages),nav:!!d.nav,footer:d.footer?clone(d.footer):null,header:d.entete?clone(d.entete):null,edit:false,marques:!!d.marques,
-    marges:{haut:2.5,bas:2.5,gauche:2.5,droite:2.5,...(d.marges||{})},secs:[{page:1},...clone(d.sections||[])],defs:clone(DEFS),num:d.numerotation?clone(d.numerotation):null,toc:null,tof:null,sources:clone(d.sources||{}),suivi:false,pdf:false,mot:null,presence:clone(d.presence||{}),co:d.coauteurs?clone(d.coauteurs):null,ver:null};
+    marges:{haut:2.5,bas:2.5,gauche:2.5,droite:2.5,...(d.marges||{})},secs:[{page:1},...clone(d.sections||[])],defs:clone(DEFS),num:d.numerotation?clone(d.numerotation):null,toc:null,tof:null,sources:clone(d.sources||{}),suivi:false,pdf:false,mot:null,presence:clone(d.presence||{}),co:d.coauteurs?clone(d.coauteurs):null,ver:null,fili:d.filigrane||null};
   for(const[k,v]of Object.entries(d.styles||{}))st.defs[k]={...st.defs[k],...v};
   if(d.tocAuto)st.toc=headings(st);
   if(d.tofAuto)st.tof=figures(st);
@@ -86,6 +86,7 @@ function stateAt(i){
     if(s.numerotation!==undefined)st.num=s.numerotation?clone(s.numerotation):null;
     if(s.nav!==undefined)st.nav=!!s.nav;
     if(s.marques!==undefined)st.marques=!!s.marques;
+    if(s.filigrane!==undefined)st.fili=s.filigrane;
     if(s.marges)st.marges={...st.marges,...s.marges};
     if(s.footer!==undefined)st.footer=s.footer?{...(st.footer||{}),...s.footer}:null;
     if(s.entete!==undefined)st.header=s.entete?{...(st.header||{}),...s.entete}:null;
@@ -150,7 +151,7 @@ function renderDoc(st,s,prev){
     const m=st.marges,ins=`${(m.haut*20).toFixed(0)}px ${(m.droite*19.2).toFixed(0)}px ${(m.bas*21.6).toFixed(0)}px ${(m.gauche*19.2).toFixed(0)}px`;
     const mpop=prev&&JSON.stringify(prev.marges)!==JSON.stringify(m)?" pop":"";
     const k=secOf(st,p),many=st.secs.length>1,sn=many?` -Section ${k+1}-`:"",same=k>0&&st.secs[k].lien!==false&&st.secs[k].page===p?'<em>Identique au précédent</em>':"";
-    return`<div class="wpage${st.edit?" wedit":""}${land?" wland":""}${coms.length?" wcomp":""}" data-p="${p}">${comHtml}<div class="whead${hh!==phh?" pop":""}" data-h="${p}">${st.edit?`<small class="wtag">En-tête${sn}</small>`:""}${hh}</div><div class="wbody${mpop}" style="inset:${ins}">${body}</div><div class="wfoot${fh!==pfh?" pop":""}" data-f="${p}">${st.edit?`<small class="wtag">Pied de page${sn}</small>${same}`:""}${fh}</div></div>`;
+    return`<div class="wpage${st.edit?" wedit":""}${land?" wland":""}${coms.length?" wcomp":""}" data-p="${p}">${st.fili?`<div class="wfili" aria-hidden="true" style="font-size:${Math.min(54,Math.round(520/st.fili.length))}px">${esc(st.fili)}</div>`:""}${comHtml}<div class="whead${hh!==phh?" pop":""}" data-h="${p}">${st.edit?`<small class="wtag">En-tête${sn}</small>`:""}${hh}</div><div class="wbody${mpop}" style="inset:${ins}">${body}</div><div class="wfoot${fh!==pfh?" pop":""}" data-f="${p}">${st.edit?`<small class="wtag">Pied de page${sn}</small>${same}`:""}${fh}</div></div>`;
   }).join("");
   const doc=$("#wdoc");doc.innerHTML=`${st.pdf?`<div class="wpdfbar"><b>PDF</b>${esc(cur.doc.pdfNom||"Document.pdf")}<span>Page 1 sur ${st.pages.length}</span></div>`:""}<div class="wpages">${pages}</div>`;doc.classList.toggle("wpdf",!!st.pdf);
   curSuivi=!!st.suivi;curCo=st.co;

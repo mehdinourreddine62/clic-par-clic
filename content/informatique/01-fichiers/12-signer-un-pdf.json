@@ -1,0 +1,159 @@
+{
+ "id": "signer-un-pdf",
+ "titre": "Signer un PDF sans l'imprimer",
+ "niveau": 1,
+ "resume": "Ajouter sa signature et la date sur un PDF (convention de stage) avec Adobe Acrobat Reader, gratuit.",
+ "motsCles": "signer un pdf signature pdf sans imprimer convention de stage adobe acrobat reader remplir et signer signature électronique ajouter une signature",
+ "syntaxe": "Adobe Acrobat Reader › Remplir et signer › Signer › Ajouter une signature",
+ "titreSeo": "Signer un PDF sans l'imprimer (gratuit)",
+ "arguments": [
+  [
+   "Remplir et signer",
+   "L'outil gratuit d'Adobe Acrobat Reader pour écrire et signer sur un PDF"
+  ],
+  [
+   "Ajouter une signature",
+   "Taper son nom, la tracer à la souris, ou importer une photo"
+  ],
+  [
+   "Ajouter du texte",
+   "Compléter une date, un lieu, une case"
+  ]
+ ],
+ "document": {
+  "app": "fenetre",
+  "fen": {
+   "titre": "Convention de stage - Lea Martin.pdf – Adobe Acrobat Reader",
+   "ico": "A",
+   "bg": "#b30b00",
+   "barre": [
+    [
+     "r-outils",
+     "Tous les outils"
+    ],
+    [
+     "r-remplir",
+     "Remplir et signer"
+    ],
+    [
+     "r-commenter",
+     "Commenter"
+    ]
+   ],
+   "html": "<div class=\"pdfpg\"><h3>Convention de stage</h3><p>Entre la société Lumen, représentée par Sophie Durand, et Léa Martin, étudiante en BTS Communication.</p><p>Le stage se déroulera du 2 juin au 8 août 2026, au service marketing, à Lyon.</p><p>Fait à ………, le ………</p><div class=\"pdfsig\"><div>Pour l'entreprise</div><div data-e=\"sig-zone\">Signature du stagiaire</div></div></div>"
+  }
+ },
+ "etapes": [
+  {
+   "spot": "pv:page",
+   "t": "Ouvrez la convention avec Adobe Acrobat Reader, gratuit : pas besoin d'imprimer, signer puis scanner."
+  },
+  {
+   "at": "r-remplir",
+   "fen": {
+    "barre": [
+     [
+      "r-remplir",
+      "Remplir et signer"
+     ],
+     [
+      "r-texte",
+      "Ab Ajouter du texte"
+     ],
+     [
+      "r-signer",
+      "✒ Signer"
+     ]
+    ]
+   },
+   "t": "Cliquez sur Remplir et signer : une barre d'outils apparaît au-dessus du document."
+  },
+  {
+   "at": "r-signer",
+   "ctx": {
+    "items": [
+     "Ajouter une signature",
+     "Ajouter des initiales"
+    ],
+    "hot": 0
+   },
+   "dialog": {
+    "titre": "Ajouter une signature",
+    "lignes": [
+     [
+      "Mode",
+      "Taper · Tracer · Image"
+     ],
+     [
+      "Nom",
+      "Léa Martin",
+      ""
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Appliquer"
+   },
+   "t": "Signer › Ajouter une signature : tapez votre nom, tracez-la à la souris, ou importez une photo."
+  },
+  {
+   "at": "sig-zone",
+   "fen": {
+    "html": "<div class=\"pdfpg\"><h3>Convention de stage</h3><p>Entre la société Lumen, représentée par Sophie Durand, et Léa Martin, étudiante en BTS Communication.</p><p>Le stage se déroulera du 2 juin au 8 août 2026, au service marketing, à Lyon.</p><p>Fait à ………, le ………</p><div class=\"pdfsig\"><div>Pour l'entreprise</div><div data-e=\"sig-zone\">Signature du stagiaire<span class=\"sig\" data-e=\"sig\">Léa Martin</span></div></div></div>"
+   },
+   "t": "Cliquez dans la case prévue : la signature se place, et vous pouvez la faire glisser ou la réduire."
+  },
+  {
+   "at": "r-texte",
+   "fen": {
+    "html": "<div class=\"pdfpg\"><h3>Convention de stage</h3><p>Entre la société Lumen, représentée par Sophie Durand, et Léa Martin, étudiante en BTS Communication.</p><p>Le stage se déroulera du 2 juin au 8 août 2026, au service marketing, à Lyon.</p><p><span class=\"pdftxt\" data-e=\"pdf-date\">Fait à Lyon, le 12 mai 2026</span></p><div class=\"pdfsig\"><div>Pour l'entreprise</div><div data-e=\"sig-zone\">Signature du stagiaire<span class=\"sig\" data-e=\"sig\">Léa Martin</span></div></div></div>"
+   },
+   "t": "Ajouter du texte complète le lieu et la date : cliquez sur la ligne, puis tapez."
+  },
+  {
+   "keys": "Ctrl + S",
+   "toast": "Document enregistré",
+   "t": "Enregistrez avec Ctrl + S : le PDF signé est prêt à être renvoyé par mail."
+  }
+ ],
+ "guide": {
+  "question": "Comment signer un PDF sans l'imprimer ?",
+  "intro": "Ouvrez le PDF avec Adobe Acrobat Reader (gratuit), choisissez Remplir et signer, puis Signer › Ajouter une signature : tapez votre nom, tracez votre signature à la souris ou importez la photo d'une signature sur papier. Cliquez à l'endroit prévu pour la placer, complétez la date avec Ajouter du texte, puis enregistrez.",
+  "exemple": {
+   "titre": "Le chemin",
+   "formule": "Remplir et signer › Signer › Ajouter une signature › Appliquer",
+   "explication": "La signature est mémorisée : la prochaine fois, elle apparaît directement dans le menu Signer."
+  },
+  "erreurs": [
+   [
+    "Le PDF est enregistré sous le même nom que l'original",
+    "Utilisez Enregistrer sous pour garder une version non signée."
+   ],
+   [
+    "La signature déborde de la case",
+    "Cliquez dessus et réduisez-la avec la poignée d'angle."
+   ]
+  ],
+  "faq": [
+   [
+    "Est-ce une signature électronique valable ?",
+    "C'est une image de signature, acceptée par la plupart des établissements pour une convention. Si une plateforme demande une signature électronique (Docusign, Yousign…), utilisez la sienne."
+   ],
+   [
+    "Peut-on signer sans installer de logiciel ?",
+    "Oui : dans Microsoft Edge, ouvrez le PDF et utilisez Dessiner pour tracer votre signature."
+   ],
+   [
+    "Et sur téléphone ?",
+    "L'application Adobe Acrobat Reader (gratuite) propose aussi Remplir et signer."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "fusionner-des-pdf",
+  "faire-un-pdf",
+  "scanner-un-document-avec-son-telephone"
+ ]
+}

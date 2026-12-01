@@ -1,0 +1,96 @@
+{
+ "id": "scanner-un-document-avec-son-telephone",
+ "titre": "Scanner un document en PDF avec son téléphone",
+ "niveau": 1,
+ "resume": "Numériser une feuille avec l'application Google Drive : bords recadrés, PDF lisible, rangé dans Drive.",
+ "motsCles": "scanner avec son téléphone numériser un document pdf google drive scanner un document sans scanner photo en pdf iphone notes android",
+ "syntaxe": "Google Drive › ＋ Nouveau › Numériser",
+ "titreSeo": "Scanner un document en PDF avec son téléphone",
+ "arguments": [
+  [
+   "Numériser",
+   "Le scanner intégré à l'application Google Drive"
+  ],
+  [
+   "Recadrer",
+   "Ajuster les bords de la feuille"
+  ],
+  [
+   "＋ Page",
+   "Ajouter une autre page au même PDF"
+  ]
+ ],
+ "document": {
+  "app": "telephone",
+  "tel": "<div class=\"ph-top\"><span>Drive</span><span>🔍</span></div><div class=\"ph-list\"><div class=\"ph-row\">📁 Stage</div><div class=\"ph-row\">📁 Cours</div><div class=\"ph-row\">📄 Rapport de stage.docx</div></div><span class=\"ph-fab\" data-e=\"t-plus\">＋ Nouveau</span>"
+ },
+ "etapes": [
+  {
+   "spot": "pv:tel",
+   "t": "Pas de scanner ? L'application Google Drive du téléphone crée un PDF propre à partir d'une feuille."
+  },
+  {
+   "at": "t-plus",
+   "tel": "<div class=\"ph-top\"><span>Drive</span><span>🔍</span></div><div class=\"ph-list\"><div class=\"ph-row\">📁 Stage</div><div class=\"ph-row\">📁 Cours</div><div class=\"ph-row\">📄 Rapport de stage.docx</div></div><span class=\"ph-fab\" data-e=\"t-plus\">＋ Nouveau</span><div class=\"ph-dim\"></div><div class=\"ph-sheet\"><span><b>📁</b>Dossier</span><span><b>⬆</b>Importer</span><span data-e=\"t-scan\"><b>📷</b>Numériser</span><span><b>W</b>Google Docs</span><span><b>X</b>Google Sheets</span><span><b>P</b>Google Slides</span></div>",
+   "t": "Dans Google Drive, touchez ＋ Nouveau : un menu s'ouvre en bas de l'écran."
+  },
+  {
+   "at": "t-scan",
+   "tel": "<div class=\"ph-cam\"><div class=\"ph-doc\"><b>ATTESTATION DE STAGE</b><br><br>La société Lumen atteste que Léa Martin a effectué un stage du 2 juin au 8 août 2026.<br><br>Fait à Lyon</div><span class=\"ph-shut\" data-e=\"t-shut\"></span></div>",
+   "t": "Touchez Numériser : la caméra s'ouvre et repère les bords de la feuille, posée à plat et bien éclairée."
+  },
+  {
+   "at": "t-shut",
+   "tel": "<div class=\"ph-cam\"><div class=\"ph-doc ok\"><b>ATTESTATION DE STAGE</b><br><br>La société Lumen atteste que Léa Martin a effectué un stage du 2 juin au 8 août 2026.<br><br>Fait à Lyon</div><div class=\"ph-bar\"><span>＋ Page</span><span>Recadrer</span><span class=\"ph-save\" data-e=\"t-save\">Enregistrer</span></div></div>",
+   "t": "Appuyez sur le déclencheur : la feuille est redressée et recadrée automatiquement."
+  },
+  {
+   "at": "t-save",
+   "tel": "<div class=\"ph-top\"><span>Enregistrer dans Drive</span></div><div class=\"ph-form\"><small>Nom du fichier</small><div data-e=\"t-nom\">Attestation de stage - Lea Martin.pdf</div><small>Dossier</small><div>Stage</div><span class=\"ph-save\" style=\"align-self:flex-end\" data-e=\"t-ok\">Enregistrer</span></div>",
+   "t": "Touchez Enregistrer, donnez un nom clair au fichier et choisissez le dossier."
+  },
+  {
+   "at": "t-ok",
+   "tel": "<div class=\"ph-top\"><span>Drive</span><span>🔍</span></div><div class=\"ph-list\"><div class=\"ph-row\" data-e=\"t-pdf\">📕 Attestation de stage - Lea Martin.pdf</div><div class=\"ph-row\">📁 Stage</div><div class=\"ph-row\">📁 Cours</div><div class=\"ph-row\">📄 Rapport de stage.docx</div></div><span class=\"ph-fab\" data-e=\"t-plus\">＋ Nouveau</span>",
+   "t": "Le PDF est dans Drive : vous pouvez le joindre à un mail ou le télécharger sur l'ordinateur."
+  }
+ ],
+ "guide": {
+  "question": "Comment scanner un document avec son téléphone ?",
+  "intro": "Dans l'application Google Drive, touchez ＋ Nouveau puis Numériser. Posez la feuille à plat sur un fond sombre, bien éclairée, et prenez la photo : Drive repère les bords, redresse la page et crée un PDF. Ajoutez d'autres pages si besoin, puis enregistrez avec un nom clair.",
+  "exemple": {
+   "titre": "Sur iPhone, sans Drive",
+   "formule": "Notes › nouvelle note › appareil photo › Scanner des documents",
+   "explication": "Le document scanné peut ensuite être partagé en PDF depuis la note."
+  },
+  "erreurs": [
+   [
+    "Un PDF flou ou de travers",
+    "Posez la feuille à plat, sans ombre du téléphone, et recadrez avant d'enregistrer."
+   ],
+   [
+    "Plusieurs fichiers pour un document de 3 pages",
+    "Touchez ＋ Page avant d'enregistrer : toutes les pages vont dans le même PDF."
+   ]
+  ],
+  "faq": [
+   [
+    "Faut-il un compte Google ?",
+    "Oui pour Google Drive ; sur iPhone, l'application Notes scanne sans compte Google."
+   ],
+   [
+    "Le PDF est-il accepté par l'administration ?",
+    "En général oui, s'il est lisible, droit et en entier ; vérifiez qu'aucun bord n'est coupé."
+   ],
+   [
+    "Comment le récupérer sur l'ordinateur ?",
+    "Ouvrez drive.google.com, cliquez droit sur le fichier, puis Télécharger."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "sauvegarder-sur-google-drive",
+  "faire-un-pdf",
+  "signer-un-pdf"
+ ]
+}

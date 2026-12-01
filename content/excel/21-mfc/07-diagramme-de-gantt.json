@@ -1,0 +1,299 @@
+{
+ "id": "diagramme-de-gantt",
+ "titre": "Diagramme de Gantt : planifier son mémoire",
+ "niveau": 2,
+ "resume": "Un planning en semaines dont les barres se dessinent seules avec la mise en forme conditionnelle.",
+ "motsCles": "diagramme de gantt planning planifier mémoire stage projet rétroplanning calendrier semaines mise en forme conditionnelle modèle",
+ "syntaxe": "Mise en forme conditionnelle › Nouvelle règle › Utiliser une formule : =ET(E$1>=$B2;E$1<=$C2)",
+ "titreSeo": "Diagramme de Gantt dans Excel : planning du mémoire",
+ "largeurs": {
+  "A": 170,
+  "B": 58,
+  "C": 50,
+  "D": 58,
+  "E": 30,
+  "F": 30,
+  "G": 30,
+  "H": 30,
+  "I": 30,
+  "J": 30,
+  "K": 30,
+  "L": 30,
+  "M": 30,
+  "N": 30,
+  "O": 30,
+  "P": 30
+ },
+ "mfcXlsx": {
+  "plage": "E2:P8",
+  "formule": "=ET(E$1>=$B2;E$1<=$C2)",
+  "couleur": "4472C4"
+ },
+ "arguments": [
+  [
+   "Début, Fin",
+   "Les numéros de semaine de chaque tâche"
+  ],
+  [
+   "=C2-B2+1",
+   "La durée en semaines"
+  ],
+  [
+   "=ET(E$1>=$B2;E$1<=$C2)",
+   "Vrai si la semaine de la colonne tombe dans la tâche"
+  ]
+ ],
+ "grille": [
+  [
+   "Tâche",
+   "Début",
+   "Fin",
+   "Durée",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  [
+   "Choisir le sujet",
+   "1",
+   "1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Recherche documentaire",
+   "1",
+   "3",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Questionnaire",
+   "3",
+   "4",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Analyse des données",
+   "5",
+   "6",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Rédaction",
+   "5",
+   "10",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Relecture",
+   "10",
+   "11",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Soutenance",
+   "12",
+   "12",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "A1",
+   "t": "Un diagramme de Gantt place chaque tâche du mémoire sur un calendrier : ici, 12 semaines numérotées."
+  },
+  {
+   "c": "D2",
+   "f": "=C2-B2+1",
+   "v": "1",
+   "t": "En D2, =C2-B2+1 calcule la durée de la tâche en semaines, première et dernière comprises."
+  },
+  {
+   "c": "D2",
+   "sel": "D2:D8",
+   "fill": {
+    "D3": "3",
+    "D4": "2",
+    "D5": "2",
+    "D6": "6",
+    "D7": "2",
+    "D8": "1"
+   },
+   "t": "Recopiez vers le bas : chaque tâche a maintenant sa durée."
+  },
+  {
+   "c": "E2",
+   "sel": "E2:P8",
+   "drag": 1,
+   "menu": "Mise en forme conditionnelle › Nouvelle règle › <b>Utiliser une formule</b>",
+   "rule": "=ET(E$1>=$B2;E$1<=$C2)",
+   "fmt": {
+    "E2": "n",
+    "E3": "n",
+    "F3": "n",
+    "G3": "n",
+    "G4": "n",
+    "H4": "n",
+    "I5": "n",
+    "J5": "n",
+    "I6": "n",
+    "J6": "n",
+    "K6": "n",
+    "L6": "n",
+    "M6": "n",
+    "N6": "n",
+    "N7": "n",
+    "O7": "n",
+    "P8": "n"
+   },
+   "t": "Sélectionnez E2:P8, puis Mise en forme conditionnelle › Nouvelle règle › Utiliser une formule, et un fond bleu."
+  },
+  {
+   "c": "E2",
+   "mark": "E1 B2 C2",
+   "t": "E$1 garde la ligne des semaines, $B2 et $C2 les colonnes Début et Fin : une seule règle pour tout le tableau."
+  },
+  {
+   "c": "C6",
+   "f": "11",
+   "v": "11",
+   "set": {
+    "D6": "7"
+   },
+   "fmt": {
+    "O6": "n"
+   },
+   "t": "Décalez une date de fin : la durée et la barre se mettent à jour toutes seules."
+  }
+ ],
+ "guide": {
+  "question": "Comment faire un diagramme de Gantt dans Excel ?",
+  "intro": "Listez les tâches avec leur semaine de début et de fin, numérotez les semaines en ligne 1, puis sélectionnez la zone du calendrier et créez une règle de mise en forme conditionnelle par formule : =ET(E$1>=$B2;E$1<=$C2) colore chaque case dont la semaine tombe entre le début et la fin de la tâche. Les barres se redessinent dès qu'une date change.",
+  "exemple": {
+   "titre": "La règle de mise en forme",
+   "formule": "=ET(E$1>=$B2;E$1<=$C2)",
+   "explication": "Avec de vraies dates en ligne 1 (un lundi par colonne), la même règle fonctionne en comparant les dates."
+  },
+  "erreurs": [
+   [
+    "Une seule case se colore, ou tout se colore",
+    "Vérifiez les $ : E$1 (ligne figée) et $B2, $C2 (colonnes figées)."
+   ],
+   [
+    "La règle s'écrit avec des virgules",
+    "Dans Excel en français, le séparateur est le point-virgule : =ET(E$1>=$B2;E$1<=$C2)."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on utiliser des dates plutôt que des semaines ?",
+    "Oui : mettez une date de lundi par colonne et des dates de début et de fin ; la formule reste la même."
+   ],
+   [
+    "Comment marquer la semaine en cours ?",
+    "Ajoutez une seconde règle, par exemple =E$1=NO.SEMAINE.ISO(AUJOURDHUI()), avec une bordure."
+   ],
+   [
+    "Un modèle prêt à remplir existe-t-il ?",
+    "Oui : le fichier à télécharger sous la leçon contient le planning et la règle, à adapter à vos tâches."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mise-en-forme-conditionnelle",
+  "references-absolues",
+  "et-ou"
+ ]
+}

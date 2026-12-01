@@ -15,7 +15,9 @@ const APPS={
  assist:{nom:"Ancrage"},
  gmail:{nom:"Gmail"},
  zotero:{nom:"Zotero"},
- forms:{nom:"Google Forms"}
+ forms:{nom:"Google Forms"},
+ fenetre:{nom:"Application"},
+ telephone:{nom:"Téléphone"}
 };
 let W_TABS=[],W_RIB={},W_DEF="Accueil";
 let cur=null,idx=0,playing=false,running=false,token=0,curDefs={},curSuivi=false;
@@ -27,7 +29,7 @@ const clone=clone0;
 function stateAt(i){
   const d=cur.doc,st={app:d.app||"word",titre:d.titre||"Document1",texte:clone(d.texte||[]),chemin:clone(d.chemin||["Ce PC","Documents"]),fichiers:clone(d.fichiers||[]),
     web:clone(d.web||null),mails:clone(d.mails||[]),compose:d.compose?clone(d.compose):null,envoyes:0,
-    zot:clone(d.zotero||{collections:[],items:[]}),fo:clone(d.forms||{titre:"Formulaire sans titre",desc:"",questions:[],onglet:"questions",params:[],resume:[]}),recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
+    zot:clone(d.zotero||{collections:[],items:[]}),fo:clone(d.forms||{titre:"Formulaire sans titre",desc:"",questions:[],onglet:"questions",params:[],resume:[]}),fen:clone(d.fen||{}),tel:d.tel||"",recherche:"",lecture:null,gvue:"boite",sig:d.sig||"",capture:"",alttab:false,split:null,cache:false,edit:""};
   for(let n=0;n<=i;n++){const s=cur.s[n];
     if(s.app)st.app=s.app;
     if(s.titre)st.titre=s.titre;
@@ -43,6 +45,8 @@ function stateAt(i){
     if(s.lecture!==undefined)st.lecture=s.lecture;
     if(s.gvue)st.gvue=s.gvue;
     if(s.sig!==undefined)st.sig=s.sig;
+    if(s.fen)Object.assign(st.fen,clone(s.fen));
+    if(s.tel!==undefined)st.tel=s.tel;
     if(s.fo){const f=st.fo,o=s.fo;
       ["onglet","titre","desc","sel","reponses","accepte","sheets"].forEach(k=>{if(o[k]!==undefined)f[k]=clone(o[k]);});
       if(o.envoi!==undefined)f.envoi=clone(o.envoi);
@@ -105,6 +109,8 @@ function winOf(st,s,app){
   if(app==="word")return`<div class="pcwin pc-word"><div class="pctitle" data-pv="titre"><span class="pcapp pcapp-w">W</span><b>${esc(st.titre)} – Word</b></div><div class="pcwbody"><div class="pcpage" data-pv="page">${st.texte.map((p,k)=>typeof p==="object"?`<div class="pccap" data-e="img-capture"><span>Capture d'écran</span></div>`:`<p class="${k?"":"pch"}">${esc(p)}</p>`).join("")}</div></div></div>`;
   if(app==="zotero")return zotWin(st);
   if(app==="forms")return formsWin(st);
+  if(app==="fenetre"){const f=st.fen;return`<div class="pcwin pc-fen"><div class="pctitle"><span class="pcapp" style="background:${f.bg||"#555"};color:#fff">${esc(f.ico||"•")}</span><b data-pv="titre">${esc(f.titre||"")}</b></div><div class="fenbar" data-pv="barre">${(f.barre||[]).map(([id,l])=>`<span data-e="${id}">${esc(l)}</span>`).join("")}</div><div class="fenbody" data-pv="page">${f.html||""}</div></div>`;}
+  if(app==="telephone")return`<div class="pcphone"><div class="pcph-in" data-pv="tel">${st.tel}</div></div>`;
   if(app==="explorateur"){
     const places=["Accueil",...(cur.doc.onedrive?["OneDrive - Personnel"]:[]),"Bureau","Documents","Téléchargements","Images","Ce PC","Clé USB (E:)","Corbeille"];
     return`<div class="pcwin pc-explo"><div class="pctitle"><span class="pcapp">📁</span><b>${esc(st.chemin[st.chemin.length-1])}</b></div>

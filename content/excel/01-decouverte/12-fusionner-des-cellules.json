@@ -1,0 +1,130 @@
+{
+ "id": "fusionner-des-cellules",
+ "titre": "Fusionner des cellules (et l'alternative)",
+ "niveau": 1,
+ "resume": "Fusionner et centrer un titre, l'annuler, et préférer Centré sur plusieurs colonnes, qui ne bloque pas le tri.",
+ "motsCles": "fusionner des cellules fusionner et centrer centrer sur plusieurs colonnes annuler fusion défusionner titre centré tableau",
+ "syntaxe": "Accueil › Fusionner et centrer · Ctrl + 1 › Alignement › Centré sur plusieurs colonnes",
+ "titreSeo": "Fusionner des cellules dans Excel (et l'alternative)",
+ "ruban": true,
+ "sansEnTete": true,
+ "arguments": [
+  [
+   "Fusionner et centrer",
+   "Réunit les cellules en une seule et centre le texte"
+  ],
+  [
+   "Centré sur plusieurs colonnes",
+   "Même rendu, chaque cellule reste indépendante"
+  ]
+ ],
+ "grille": [
+  [
+   "Planning du stage",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Semaine",
+   "Lundi",
+   "Mardi",
+   "Mercredi"
+  ],
+  [
+   "S1",
+   "Accueil",
+   "Formation",
+   "Salon"
+  ],
+  [
+   "S2",
+   "Dossier",
+   "Réunion",
+   "Bilan"
+  ]
+ ],
+ "etapes": [
+  {
+   "c": "A1",
+   "sel": "A1:D1",
+   "drag": 1,
+   "tab": "Accueil",
+   "btn": "Fusionner et centrer",
+   "merge": [
+    "A1:D1"
+   ],
+   "fmt": {
+    "A1:D1": "b",
+    "A2:D2": "b"
+   },
+   "t": "Sélectionnez A1 à D1, puis Accueil › Fusionner et centrer : le titre se centre au-dessus du tableau."
+  },
+  {
+   "c": "A2",
+   "sel": "A1:D4",
+   "menu": "Données › <b>Trier</b>",
+   "msg": "Cette opération requiert que toutes les cellules fusionnées soient de taille identique.",
+   "t": "Inconvénient : Excel refuse ensuite de trier, ou de copier certaines plages, qui contiennent une fusion."
+  },
+  {
+   "c": "A1",
+   "tab": "Accueil",
+   "btn": "Fusionner et centrer",
+   "merge": [],
+   "t": "Recliquez sur Fusionner et centrer pour annuler la fusion : le titre revient dans A1."
+  },
+  {
+   "c": "A1",
+   "sel": "A1:D1",
+   "keys": "Ctrl + 1",
+   "menu": "Format de cellule › Alignement › Horizontal › <b>Centré sur plusieurs colonnes</b>",
+   "merge": [
+    "A1:D1"
+   ],
+   "t": "Mieux : Ctrl + 1 › Alignement › Horizontal › Centré sur plusieurs colonnes, pour le même rendu."
+  },
+  {
+   "c": "B1",
+   "t": "Sans fusion, chaque cellule reste indépendante : le tri et la copie fonctionnent normalement."
+  }
+ ],
+ "guide": {
+  "question": "Comment fusionner des cellules dans Excel ?",
+  "intro": "Sélectionnez les cellules, puis cliquez sur Accueil › Fusionner et centrer : elles deviennent une seule cellule, au texte centré. Recliquez sur le même bouton pour annuler la fusion. Pour un simple titre, préférez Format de cellule (Ctrl + 1) › Alignement › Centré sur plusieurs colonnes : le rendu est identique, sans les blocages de la fusion pour trier ou copier.",
+  "exemple": {
+   "titre": "L'alternative recommandée",
+   "formule": "Ctrl + 1 › Alignement › Horizontal › Centré sur plusieurs colonnes",
+   "explication": "Le texte reste dans la première cellule et s'affiche centré sur toute la sélection."
+  },
+  "erreurs": [
+   [
+    "Seul le texte de la première cellule est gardé",
+    "La fusion efface le contenu des autres cellules : Excel vous prévient avant."
+   ],
+   [
+    "Impossible de trier le tableau",
+    "Une fusion traverse la plage : annulez-la ou utilisez Centré sur plusieurs colonnes."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment défusionner des cellules ?",
+    "Sélectionnez la cellule fusionnée, puis recliquez sur Fusionner et centrer."
+   ],
+   [
+    "Peut-on fusionner verticalement ?",
+    "Oui, la sélection peut porter sur plusieurs lignes ; Centré sur plusieurs colonnes, lui, ne marche qu'en largeur."
+   ],
+   [
+    "Comment garder le texte de deux cellules ?",
+    "Assemblez-les d'abord avec =A1&\" \"&B1, puis fusionnez si besoin."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "mettre-en-forme",
+  "retour-a-la-ligne-dans-une-cellule",
+  "trier-et-filtrer"
+ ]
+}

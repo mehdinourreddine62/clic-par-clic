@@ -1,0 +1,161 @@
+{
+ "id": "modifier-un-pdf-dans-word",
+ "titre": "Modifier un PDF dans Word",
+ "niveau": 1,
+ "resume": "Ouvrir un PDF avec Word pour le transformer en document modifiable, puis le réenregistrer en PDF.",
+ "motsCles": "modifier un pdf convertir pdf en word transformer un pdf en word ouvrir avec word éditer un pdf gratuit cv pdf",
+ "syntaxe": "Clic droit sur le PDF › Ouvrir avec › Word",
+ "titreSeo": "Modifier un PDF dans Word (convertir PDF en Word)",
+ "arguments": [
+  [
+   "Ouvrir avec › Word",
+   "Word convertit le PDF en document modifiable"
+  ],
+  [
+   "Enregistrer sous › PDF",
+   "Refait un PDF une fois les modifications faites"
+  ]
+ ],
+ "document": {
+  "app": "explorateur",
+  "chemin": [
+   "Ce PC",
+   "Documents",
+   "Stage"
+  ],
+  "fichiers": [
+   {
+    "id": "cv",
+    "nom": "CV - Lea Martin.pdf",
+    "t": "pdf",
+    "date": "15/11/2026 10:20",
+    "type": "Document PDF"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "cv",
+   "t": "Vous n'avez plus le fichier Word de votre CV, seulement le PDF ? Word sait le rouvrir pour le modifier."
+  },
+  {
+   "at": "cv",
+   "ctx": {
+    "items": [
+     "Ouvrir",
+     "Ouvrir avec",
+     "Partager",
+     "Renommer"
+    ],
+    "hot": 1
+   },
+   "t": "Clic droit sur le PDF, puis Ouvrir avec."
+  },
+  {
+   "at": "cv",
+   "ctx": {
+    "items": [
+     "Microsoft Edge",
+     "Adobe Acrobat Reader",
+     "Word",
+     "Choisir une autre application"
+    ],
+    "hot": 2
+   },
+   "dialog": {
+    "titre": "Microsoft Word",
+    "lignes": [
+     [
+      "",
+      "Word va maintenant convertir votre PDF en document Word modifiable. Le résultat peut ne pas ressembler exactement au PDF d'origine."
+     ]
+    ],
+    "ok": true
+   },
+   "app": "word",
+   "titre": "CV - Lea Martin",
+   "texte": [
+    "Léa Martin",
+    "BTS Communication – Lyon",
+    "Expérience : stage d'assistante marketing, Lumen (juin à août 2026)",
+    "Formation : BTS Communication, 2025-2027"
+   ],
+   "t": "Choisissez Word, puis OK au message : Word convertit le PDF en document modifiable."
+  },
+  {
+   "texte": [
+    "Léa Martin",
+    "BTS Communication – Lyon",
+    "Expérience : stage d'assistante marketing, Lumen (juin à août 2026)",
+    "Formation : BTS Communication, 2025-2027",
+    "Compétences : Excel, Word, PowerPoint, Canva"
+   ],
+   "t": "Le texte se modifie comme dans n'importe quel document Word : ajoutez ou corrigez ce qu'il faut."
+  },
+  {
+   "tab": "Fichier",
+   "btn": "Enregistrer sous",
+   "dialog": {
+    "titre": "Enregistrer sous",
+    "lignes": [
+     [
+      "Nom",
+      "CV - Lea Martin"
+     ],
+     [
+      "Type",
+      "PDF (*.pdf)",
+      "Document Word (*.docx)"
+     ]
+    ],
+    "hot": [
+     1
+    ],
+    "ok": true,
+    "okLabel": "Enregistrer"
+   },
+   "t": "Pour renvoyer un PDF, Fichier › Enregistrer sous, type PDF : la mise en page est de nouveau figée."
+  },
+  {
+   "t": "Vérifiez la mise en page : tableaux, colonnes et images complexes peuvent bouger pendant la conversion."
+  }
+ ],
+ "guide": {
+  "question": "Comment modifier un PDF dans Word ?",
+  "intro": "Faites un clic droit sur le PDF, puis Ouvrir avec › Word (ou, dans Word, Fichier › Ouvrir). Word prévient qu'il va convertir le PDF en document modifiable : cliquez sur OK. Modifiez le texte, puis Fichier › Enregistrer sous et choisissez le type PDF pour obtenir un nouveau PDF.",
+  "exemple": {
+   "titre": "Le chemin",
+   "formule": "Clic droit › Ouvrir avec › Word › OK",
+   "explication": "Gardez aussi la version Word (.docx) : la prochaine modification sera plus simple."
+  },
+  "erreurs": [
+   [
+    "La mise en page est décalée",
+    "Les PDF complexes (colonnes, tableaux, images) se convertissent mal : corrigez à la main ou repartez d'un modèle."
+   ],
+   [
+    "Un PDF scanné reste une image",
+    "Word ne lit que le texte d'un PDF créé par ordinateur, pas toujours celui d'une photo de feuille."
+   ]
+  ],
+  "faq": [
+   [
+    "Peut-on modifier un document officiel de cette façon ?",
+    "Non : une attestation ou un relevé de notes ne doit jamais être modifié ; demandez une nouvelle version à l'organisme."
+   ],
+   [
+    "Faut-il Word payant ?",
+    "Word de Microsoft 365, fourni par la plupart des établissements, suffit."
+   ],
+   [
+    "Peut-on juste ajouter une signature ?",
+    "Pas besoin de Word : voyez la leçon Signer un PDF sans l'imprimer."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "faire-un-pdf",
+  "signer-un-pdf",
+  "fusionner-des-pdf"
+ ]
+}

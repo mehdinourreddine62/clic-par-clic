@@ -2,7 +2,7 @@
 const TABS=["Fichier","Accueil","Insertion","Mise en page","Formules","Données","Révision","Affichage"];
 const RIB={
  "Fichier":[["Classeur",["Informations","Nouveau","Ouvrir","Enregistrer","Enregistrer sous","Imprimer","Options"]]],
- "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["G","I","S","Bordures","Remplissage"]],["Alignement",["Gauche","Centrer","Droite"]],["Nombre",["€","%","000"]],["Styles",["Mise en forme conditionnelle","Mettre sous forme de tableau"]],["Édition",["Somme","Rechercher"]]],
+ "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["G","I","S","Bordures","Remplissage"]],["Alignement",["Gauche","Centrer","Droite","Renvoyer à la ligne automatiquement","Fusionner et centrer"]],["Nombre",["€","%","000"]],["Styles",["Mise en forme conditionnelle","Mettre sous forme de tableau"]],["Édition",["Somme","Rechercher"]]],
  "Insertion":[["Tableaux",["Tableau croisé dynamique","Tableau"]],["Illustrations",["Images","Formes"]],["Graphiques",["Histogramme","Barres","Courbes","Secteurs","Nuage de points","Statistiques"]],["Sparkline",["Sparkline Courbe","Sparkline Histogramme"]]],
  "Mise en page":[["Mise en page",["Marges","Orientation","Taille","Zone d'impression","Sauts de page","Imprimer les titres"]],["Mise à l'échelle",["Largeur : 1 page","Hauteur : Automatique"]]],
  "Formules":[["Bibliothèque de fonctions",["Insérer une fonction","Somme automatique","Logique","Texte","Date et heure","Recherche"]],["Noms définis",["Gestionnaire de noms","Définir un nom"]],["Vérification des formules",["Repérer les antécédents","Repérer les dépendants","Supprimer les flèches","Afficher les formules","Évaluer la formule"]]],
@@ -41,7 +41,7 @@ function selR(x){
 }
 function stateAt(les,i){
   const v={},fm={};les.g.forEach((row,r)=>row.forEach((x,c)=>{if(x!=="")v[colName(c)+(r+1)]=x;}));
-  let bad={},spill=[],hide=[],fmt={},w={...(les.w||{})},copy="",sheets={list:["Feuil1"],on:0},chart=null,spark={},pivot=null,dd=null,freeze={},hidec=[],note=null,peer=null,arrows=[],slicer=null,bars="",scale=null,icons=null;
+  let bad={},spill=[],hide=[],fmt={},w={...(les.w||{})},copy="",sheets={list:["Feuil1"],on:0},chart=null,spark={},pivot=null,dd=null,freeze={},hidec=[],note=null,peer=null,arrows=[],slicer=null,bars="",scale=null,icons=null,merge=[];
   const put=(k,val)=>{if(val==="")delete v[k];else v[k]=val;};
   for(let n=0;n<=i;n++){const s=les.s[n];
     if(s.f!==undefined){if(s.f[0]==="=")fm[s.c]=s.f;else delete fm[s.c];put(s.c,s.v!==undefined?s.v:s.f);}
@@ -64,6 +64,7 @@ function stateAt(les,i){
     if(s.bars!==undefined)bars=s.bars;
     if(s.scale!==undefined)scale=s.scale;
     if(s.icons!==undefined)icons=s.icons;
+    if(s.merge!==undefined)merge=s.merge;
     ls(s.unbad).forEach(k=>delete bad[k]);
     if(s.note!==undefined)note=s.note||null;
     if(s.peer!==undefined)peer=s.peer||null;
@@ -74,7 +75,7 @@ function stateAt(les,i){
       if(!s.chart)chart=null;
       else{chart={...(chart||les.chart||{})};if(typeof s.chart==="object")Object.assign(chart,s.chart);}
     }}
-  return{v,fm,bad,spill,hide,fmt,w,copy,sheets,chart,spark,pivot,dd,freeze,hidec,note,peer,arrows,slicer,bars,scale,icons};
+  return{v,fm,bad,spill,hide,fmt,w,copy,sheets,chart,spark,pivot,dd,freeze,hidec,note,peer,arrows,slicer,bars,scale,icons,merge};
 }
 function build(les){
   const{C,R}=dims(les);curC=C;curR=R;
@@ -86,6 +87,14 @@ function build(les){
   $("#sheet").innerHTML=h+"</tbody>";
   $("#ov").innerHTML='<div class="cursor" id="cursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.6-4.2 3 7 2.9-1.2-3-6.9h6.3z"/></svg></div>';
   boxes={};$("#sheetwrap").scrollLeft=0;$("#ribpanel").dataset.tab="";
+}
+/* cellules fusionnées (merge) : le texte de la première cellule s'étend sur la plage, sans trait intérieur */
+function mergeFx(st){
+  document.querySelectorAll("#sheet td.mg,#sheet td.mg0").forEach(td=>{td.classList.remove("mg","mg0");paint(td,st.v[td.dataset.k]||"");});
+  (st.merge||[]).forEach(rg=>{const ks=cellsOf(rg),els=ks.map(cellEl).filter(Boolean);if(els.length<2)return;
+    const w=els.reduce((a,e)=>a+e.getBoundingClientRect().width,0),txt=kind(st.v[ks[0]]||"")[1];
+    els.forEach((e,j)=>{e.classList.add(j<els.length-1?"mg":"mg0");if(j)e.textContent="";});
+    els[0].innerHTML=`<span class="mspan" style="width:${w}px">${esc(txt)}</span>`;});
 }
 function paint(td,raw,pop){
   const[kd,txt]=kind(raw);td.textContent=txt;
@@ -100,7 +109,8 @@ function applyState(st){
 let lastW="";
 function persist(st){
   document.querySelectorAll("#sheet td").forEach(td=>{const f=st.fmt[td.dataset.k]||"";
-    td.classList.toggle("fb",f.includes("b"));td.classList.toggle("ff",f.includes("f"));td.classList.toggle("fc",f.includes("c"));td.classList.toggle("fbd",f.includes("d"));td.classList.toggle("fg",f.includes("g"));td.classList.toggle("fh",f.includes("h"));td.classList.toggle("fz",f.includes("z"));td.classList.toggle("fi",f.includes("i"));td.classList.toggle("fu",f.includes("u"));});
+    td.classList.toggle("fb",f.includes("b"));td.classList.toggle("ff",f.includes("f"));td.classList.toggle("fc",f.includes("c"));td.classList.toggle("fbd",f.includes("d"));td.classList.toggle("fg",f.includes("g"));td.classList.toggle("fh",f.includes("h"));td.classList.toggle("fz",f.includes("z"));td.classList.toggle("fi",f.includes("i"));td.classList.toggle("fu",f.includes("u"));td.classList.toggle("fw",f.includes("w"));td.classList.toggle("fn",f.includes("n"));});
+  mergeFx(st);
   const wk=JSON.stringify(st.w);
   if(wk!==lastW){lastW=wk;
     for(let c=0;c<curC;c++){const w=st.w[colName(c)],px=w?w+"px":"";
