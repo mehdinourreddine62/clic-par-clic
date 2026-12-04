@@ -1,5 +1,5 @@
 # Vérifie les liens internes de toutes les pages générées (et le sitemap) : python3 outils/verifier_liens.py, après node build.mjs.
-# Les liens externes sont seulement comptés. Un lien « '+r+e(f.k)+'/ » est un faux positif (gabarit JavaScript des favoris).
+# Les liens externes sont seulement comptés ; les gabarits JavaScript ("'+…+'") sont ignorés.
 import os,re,html,urllib.parse,collections,json
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 SITE=json.load(open('site.json'))['url']
@@ -21,7 +21,7 @@ for p in pages:
     base=re.search(r'<base href="([^"]+)"',s)
     for attr,u in re.findall(r'\s(href|src)="([^"]*)"',s):
         u=html.unescape(u)
-        if not u or u.startswith(('mailto:','tel:','javascript:','data:')): continue
+        if not u or "'+" in u or u.startswith(('mailto:','tel:','javascript:','data:')): continue
         n+=1
         if u.startswith(SITE): u='/'+u[len(SITE):]; root=True
         elif re.match(r'https?://',u): ext[urllib.parse.urlparse(u).netloc]+=1; continue
