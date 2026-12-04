@@ -251,6 +251,7 @@
  "voirAussi": [
   "suivi-des-modifications-et-commentaires",
   "sommaire-automatique",
-  "numeroter-les-pages"
+  "numeroter-les-pages",
+  "filigrane"
  ]
 }

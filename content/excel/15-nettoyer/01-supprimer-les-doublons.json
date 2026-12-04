@@ -35,7 +35,7 @@
    ]
   ]
  },
- "voirAussi": ["mfc-doublons","unique-trier","supprespace"],
+ "voirAussi": ["mfc-doublons","unique-trier","supprespace","supprimer-les-lignes-vides"],
  "arguments": [
   ["Colonnes cochées","Celles qui servent à comparer les lignes"],
   ["Résultat","La première occurrence est gardée"],

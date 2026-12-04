@@ -127,6 +127,7 @@
  "voirAussi": [
   "mettre-sous-forme-de-tableau",
   "reproduire-la-mise-en-forme",
-  "formats-de-nombre"
+  "formats-de-nombre",
+  "fusionner-des-cellules"
  ]
 }

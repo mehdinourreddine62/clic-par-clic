@@ -38,7 +38,7 @@
    ]
   ]
  },
- "voirAussi": ["mfc-doublons","mfc-barres-de-donnees","mfc-jeux-d-icones"],
+ "voirAussi": ["mfc-doublons","mfc-barres-de-donnees","mfc-jeux-d-icones","diagramme-de-gantt"],
  "arguments": [
   ["Règle simple","Colore les cellules supérieures, inférieures ou égales à une valeur"],
   ["Règle par formule","Colore quand la formule renvoie VRAI"]

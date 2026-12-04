@@ -193,7 +193,8 @@
   "lecons": [
    "excel/mise-en-forme-conditionnelle",
    "excel/mfc-barres-de-donnees",
-   "excel/mfc-doublons"
+   "excel/mfc-doublons",
+   "excel/diagramme-de-gantt"
   ],
   "motsCles": "MFC couleur automatique règle"
  },
@@ -612,7 +613,10 @@
   "lecons": [
    "informatique/faire-un-pdf",
    "word/exporter-en-pdf",
-   "powerpoint/exporter-en-pdf-powerpoint"
+   "powerpoint/exporter-en-pdf-powerpoint",
+   "informatique/signer-un-pdf",
+   "informatique/fusionner-des-pdf",
+   "informatique/modifier-un-pdf-dans-word"
   ],
   "motsCles": "Portable Document Format exporter"
  },
@@ -745,5 +749,67 @@
    "informatique/envoyer-un-questionnaire-google-forms"
   ],
   "motsCles": "données personnelles cnil anonymat questionnaire protection des données dpo"
+ },
+ {
+  "id": "filigrane",
+  "mot": "Filigrane",
+  "logiciel": "word",
+  "court": "Un texte pâle (BROUILLON, CONFIDENTIEL) affiché en travers de chaque page.",
+  "definition": "Le filigrane est un texte ou une image très clairs, placés derrière le texte de chaque page. Il signale l'état d'un document (brouillon, confidentiel, version provisoire) sans gêner la lecture. Dans Word, il se règle dans Conception › Filigrane et s'imprime avec le document.",
+  "exemple": "Un rapport envoyé pour relecture porte le filigrane BROUILLON ; on le supprime avant la version finale.",
+  "lies": [
+   "en-tete-et-pied-de-page",
+   "pdf"
+  ],
+  "lecons": [
+   "word/filigrane"
+  ],
+  "motsCles": "brouillon confidentiel texte en arrière-plan watermark"
+ },
+ {
+  "id": "cellules-fusionnees",
+  "mot": "Cellules fusionnées",
+  "logiciel": "excel",
+  "court": "Plusieurs cellules réunies en une seule, souvent pour centrer un titre.",
+  "definition": "Fusionner des cellules les transforme en une seule grande cellule : seul le contenu de la première est gardé. C'est pratique pour un titre, mais une fusion bloque ensuite le tri et certaines copies. L'alignement Centré sur plusieurs colonnes donne le même rendu sans ces inconvénients.",
+  "exemple": "A1:D1 fusionnées affichent « Planning du stage » centré au-dessus du tableau.",
+  "lies": [
+   "cellule",
+   "plage-de-cellules"
+  ],
+  "lecons": [
+   "excel/fusionner-des-cellules"
+  ],
+  "motsCles": "fusionner et centrer défusionner centrer sur plusieurs colonnes"
+ },
+ {
+  "id": "detourer",
+  "mot": "Détourer une image",
+  "logiciel": "powerpoint",
+  "court": "Retirer le fond d'une photo pour ne garder que l'objet.",
+  "definition": "Détourer une image, c'est supprimer son arrière-plan pour isoler le sujet : un produit, une personne, un logo. Dans PowerPoint et Word, le bouton Format de l'image › Supprimer l'arrière-plan le fait en quelques clics ; le fond n'est que masqué et peut être rétabli.",
+  "exemple": "La photo de la lampe, détourée, se pose directement sur la couleur de la diapositive.",
+  "lies": [
+   "diapositive"
+  ],
+  "lecons": [
+   "powerpoint/supprimer-l-arriere-plan-d-une-image"
+  ],
+  "motsCles": "supprimer l'arrière-plan fond transparent enlever le fond png"
+ },
+ {
+  "id": "equation",
+  "mot": "Équation",
+  "logiciel": "word",
+  "court": "Une formule mathématique écrite avec l'éditeur d'équations de Word.",
+  "definition": "Une équation Word est une zone spéciale où fractions, indices, exposants, racines et symboles s'écrivent proprement et restent modifiables. Elle s'insère par Insertion › Équation ou Alt + =, et se construit avec les structures de l'onglet Équation ou au clavier (x_i, a/b, \\sqrt).",
+  "exemple": "La moyenne x̄ = Σxᵢ / n s'écrit avec Fraction, Grand opérateur et Script.",
+  "lies": [
+   "style"
+  ],
+  "lecons": [
+   "word/ecrire-une-equation"
+  ],
+  "motsCles": "formule mathématique fraction indice exposant alt ="
  }
 ]

@@ -34,7 +34,8 @@
   ["Calculer le nombre de jours entre deux dates", "Soustraction", "=C2-B2", "Une date est un nombre de jours : une simple soustraction suffit.", "ecart-entre-deux-dates", "durée écart jours"],
   ["Compter les jours ouvrés", "NB.JOURS.OUVRES", "=NB.JOURS.OUVRES(B2;C2)", "Compte les jours du lundi au vendredi ; un 3e argument retire les jours fériés.", "nb-jours-ouvres", "jours travaillés ouvrables"],
   ["Trouver la fin du mois", "FIN.MOIS", "=FIN.MOIS(B2;0)", "0 pour le mois en cours, 1 pour le mois suivant.", "fin-mois", "dernier jour échéance"],
-  ["Afficher le jour de la semaine", "TEXTE", "=TEXTE(B2;\"jjjj\")", "\"jjjj\" donne « lundi », \"jjj\" donne « lun. ».", "texte", "nom du jour lundi"]
+  ["Afficher le jour de la semaine", "TEXTE", "=TEXTE(B2;\"jjjj\")", "\"jjjj\" donne « lundi », \"jjj\" donne « lun. ».", "texte", "nom du jour lundi"],
+  ["Colorer un planning entre une date de début et une date de fin", "ET", "=ET(E$1>=$B2;E$1<=$C2)", "Dans une règle de mise en forme conditionnelle : colore les cases dont la semaine tombe dans la tâche (diagramme de Gantt).", "diagramme-de-gantt", "gantt planning rétroplanning calendrier barres semaines projet"]
  ]},
  {"id": "texte", "titre": "Texte", "items": [
   ["Assembler prénom et nom", "Esperluette &", "=A2&\" \"&B2", "Le & colle les textes ; \" \" ajoute l'espace.", "assembler-texte", "concaténer fusionner"],

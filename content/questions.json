@@ -83,7 +83,9 @@
    "word/styles-de-titres",
    "word/sommaire-automatique",
    "word/numeroter-a-partir-de-la-page-3",
-   "word/exporter-en-pdf"
+   "word/exporter-en-pdf",
+   "word/filigrane",
+   "word/ecrire-une-equation"
   ]
  },
  {
@@ -134,7 +136,8 @@
    "word/numeroter-les-pages",
    "word/sauts-de-page-et-de-section",
    "word/numeroter-a-partir-de-la-page-3",
-   "word/mettre-en-forme-le-texte"
+   "word/mettre-en-forme-le-texte",
+   "word/filigrane"
   ],
   "parcours": "word/rediger-un-rapport"
  },
@@ -488,7 +491,8 @@
    "powerpoint/diapositives-depuis-un-plan-word",
    "powerpoint/smartart-powerpoint",
    "powerpoint/tableau-et-graphique-powerpoint",
-   "powerpoint/mode-presentateur"
+   "powerpoint/mode-presentateur",
+   "powerpoint/supprimer-l-arriere-plan-d-une-image"
   ],
   "parcours": "powerpoint/preparer-sa-soutenance"
  },
@@ -639,7 +643,8 @@
    "informatique/sauvegarder-sur-google-drive",
    "informatique/compresser-un-dossier-zip",
    "informatique/joindre-un-fichier-gmail",
-   "word/exporter-en-pdf"
+   "word/exporter-en-pdf",
+   "informatique/fusionner-des-pdf"
   ],
   "parcours": "informatique/bien-demarrer-sur-ordinateur"
  },

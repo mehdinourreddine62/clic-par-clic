@@ -98,5 +98,13 @@
  [
   "informatique/modifier-un-pdf-dans-word",
   "word/exporter-en-pdf"
+ ],
+ [
+  "powerpoint/supprimer-l-arriere-plan-d-une-image",
+  "word/inserer-une-image"
+ ],
+ [
+  "informatique/signer-un-pdf",
+  "word/exporter-en-pdf"
  ]
 ]
