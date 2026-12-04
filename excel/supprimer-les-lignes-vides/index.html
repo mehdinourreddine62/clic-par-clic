@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Supprimer les lignes vides dans Excel en une fois</title>
+<meta name="description" content="Sélectionnez la plage d'une colonne qui est toujours remplie quand la ligne contient des données (un nom, une date).">
+<link rel="canonical" href="https://mehdinourreddine62.github.io/clic-par-clic/excel/supprimer-les-lignes-vides/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Clic par clic">
+<meta property="og:title" content="Supprimer les lignes vides dans Excel en une fois">
+<meta property="og:description" content="Sélectionnez la plage d'une colonne qui est toujours remplie quand la ligne contient des données (un nom, une date).">
+<meta property="og:url" content="https://mehdinourreddine62.github.io/clic-par-clic/excel/supprimer-les-lignes-vides/">
+<meta property="og:image" content="https://mehdinourreddine62.github.io/clic-par-clic/assets/og-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Clic par clic","item":"https://mehdinourreddine62.github.io/clic-par-clic/"},{"@type":"ListItem","position":2,"name":"Excel","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"},{"@type":"ListItem","position":3,"name":"Nettoyer des données","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/#theme-nettoyer"},{"@type":"ListItem","position":4,"name":"Supprimer les lignes vides","item":"https://mehdinourreddine62.github.io/clic-par-clic/excel/supprimer-les-lignes-vides/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Supprimer les lignes vides dans Excel","description":"Sélectionner d'un coup les cellules vides d'une colonne, puis supprimer leurs lignes.","inLanguage":"fr","isAccessibleForFree":true,"educationalLevel":"Intermédiaire","learningResourceType":"Leçon animée","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/supprimer-les-lignes-vides/","isPartOf":{"@type":"Course","name":"Clic par clic : apprendre Excel en animation","url":"https://mehdinourreddine62.github.io/clic-par-clic/excel/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cpc-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(localStorage.getItem("cpc-lisible")==="1")document.documentElement.dataset.lisible="1"}catch(e){}</script>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/app.css?v=04e2aa4a">
+<script data-goatcounter="https://clicparclic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2f4b7c"/><path d="M27.5 9.5a9 9 0 0 1 3 4.5M24 6.8a13 13 0 0 1 6 3" stroke="#8fb0da" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 10v20l5-4.8 3.6 7.3 3.4-1.6-3.6-7.1 6.6-.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span>Clic par <span class="b2">clic</span></span></a><div class="tbtns"><button class="theme" id="share" type="button" data-share aria-label="Partager cette page"><svg viewBox="0 0 16 16"><path d="M12 10.5a2.4 2.4 0 0 0-1.9.9L6.3 9.3a2.4 2.4 0 0 0 0-1.6l3.8-2.1A2.4 2.4 0 1 0 9.6 4.2L5.8 6.3a2.4 2.4 0 1 0 0 3.4l3.8 2.1a2.4 2.4 0 1 0 2.4-1.3z"/></svg><span class="tl">Partager</span></button><button class="theme" id="lisible" type="button" aria-pressed="false" title="Texte plus grand et plus espacé"><span class="aa" aria-hidden="true">Aa</span><span class="tl">Texte agrandi</span></button><button class="theme" id="theme" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 16 16"><path d="M6.2 1.2a7 7 0 1 0 8.6 8.6 5.6 5.6 0 0 1-8.6-8.6z"/></svg><span class="tl">Mode sombre</span></button></div></header><span id="contenu" tabindex="-1"></span>
+  <main id="lesson">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span aria-hidden="true">›</span><a href="../">Excel</a><span aria-hidden="true">›</span><a href="../#theme-nettoyer">Nettoyer des données</a><span aria-hidden="true">›</span><span>Supprimer les lignes vides</span></nav>
+    <a class="sr-only sr-focus" href="#etapes-texte" data-open-text>Lire cette leçon en version texte</a>
+    <div class="lhead">
+      <div class="meta"><span class="tag" style="--k:var(--r5)"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>Nettoyer des données</span><span><span class="lvl" role="img" title="Intermédiaire" aria-label="Intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i></span> Intermédiaire</span><button class="fav" type="button" data-fav="excel/supprimer-les-lignes-vides" data-t="Supprimer les lignes vides" data-sw="excel" aria-pressed="false"><span class="fv-i" aria-hidden="true">☆</span><span class="fv-t">Garder dans Mes leçons</span></button></div>
+      <h1>Supprimer les lignes vides</h1>
+      <p>Sélectionner d'un coup les cellules vides d'une colonne, puis supprimer leurs lignes.</p>
+      
+    </div>
+    <div class="win">
+      <div id="ribwrap" style="min-height:35px"><div class="ribbon" id="ribbon"></div><div class="ribpanel" id="ribpanel" tabindex="0" aria-label="Ruban" hidden></div></div>
+      <div class="fbar"><div class="namebox" id="namebox"></div><div class="fx">fx</div><div class="formula" id="formula"></div></div>
+      <div class="stage"><div class="sheetwrap" id="sheetwrap" style="--rows-d:12;--rows-m:12" tabindex="0" role="region" aria-label="Feuille de calcul de la leçon"><div class="sheetinner"><table class="sheet" id="sheet"></table><div class="ov" id="ov"></div></div></div><aside class="pivot" id="pivot" hidden></aside><div class="keys" id="keys" hidden></div><div class="msg" id="msg" hidden></div><div class="preview" id="preview" hidden></div></div>
+      <div class="tabs" id="tabs"></div>
+      <p class="cap" id="text" aria-live="polite">Des lignes vides coupent ce tableau : le tri, les filtres et les tableaux croisés s'y arrêtent.</p>
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M10.5 2 4 8l6.5 6 1.2-1.3L6.6 8l5.1-4.7z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Lecture"></button>
+        <button class="ic" id="next" aria-label="Étape suivante"><svg viewBox="0 0 16 16"><path d="M5.5 2 12 8l-6.5 6-1.2-1.3L9.4 8 4.3 3.3z"/></svg></button>
+        <button class="ic speed" id="speed" type="button" aria-label="Vitesse normale : cliquer pour changer">1×</button>
+        <button class="ic voice" id="voice" aria-label="Lire les étapes à voix haute" aria-pressed="false" title="Lecture à voix haute" hidden></button>
+        <div class="progress" id="progress"></div>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    
+    <div class="sharebox" id="sharebox"><span class="avis" id="avis" aria-live="polite"><span class="aq">Cette leçon vous a aidé ?</span><button type="button" data-avis="oui">Oui</button><button type="button" data-avis="non">Non</button></span><button class="share-btn" type="button" data-share>Partager la leçon</button></div>
+    <p class="hint">Clavier : <kbd>←</kbd> <kbd>→</kbd> pour changer d'étape, <kbd>Espace</kbd> pour lancer ou mettre en pause.</p>
+    <div class="pband" id="pband" hidden></div>
+    <details class="sx"><summary>Syntaxe <code>F5 › Cellules… › Cellules vides, puis Accueil › Supprimer › Supprimer des lignes dans la feuille</code></summary><dl><dt>F5 › Cellules…</dt><dd>Ouvre Sélectionner les cellules</dd><dt>Cellules vides</dt><dd>Sélectionne toutes les cellules vides de la plage</dd><dt>Supprimer des lignes dans la feuille</dt><dd>Retire les lignes entières sélectionnées</dd></dl></details>
+    <details class="sx" id="etapes-texte"><summary>Toutes les étapes en texte</summary><ol class="steps"><li>Des lignes vides coupent ce tableau : le tri, les filtres et les tableaux croisés s'y arrêtent.</li><li>Sélectionnez une colonne toujours remplie, ici les entreprises, de A2 à A11.</li><li>Appuyez sur F5, cliquez sur Cellules…, choisissez Cellules vides, puis OK.</li><li>Excel sélectionne seulement les cellules vides de la colonne : A4, A7 et A10.</li><li>Accueil › Supprimer › Supprimer des lignes dans la feuille : les trois lignes vides disparaissent.</li><li>Le tableau forme un seul bloc ; choisir une colonne toujours remplie évite d'effacer une ligne à moitié vide.</li></ol></details>
+    <section class="guide">
+      <h2>Comment supprimer les lignes vides dans Excel ?</h2>
+      <p>Sélectionnez la plage d'une colonne qui est toujours remplie quand la ligne contient des données (un nom, une date). Appuyez sur F5, cliquez sur Cellules…, choisissez Cellules vides et validez : seules les cellules vides sont sélectionnées. Puis Accueil › Supprimer › Supprimer des lignes dans la feuille : toutes les lignes vides partent d'un coup.</p>
+      <h3>Le chemin</h3>
+      <p><code class="gx">F5 › Cellules… › Cellules vides › OK, puis Ctrl + - › Ligne entière</code></p>
+      <p>Ctrl + - (moins) ouvre aussi la fenêtre Supprimer : choisissez Ligne entière.</p>
+      <h3>Erreurs fréquentes</h3>
+      <ul><li><b>Des lignes avec des données ont disparu</b>La sélection portait sur tout le tableau : une ligne avec une seule case vide a été supprimée. Annulez avec Ctrl + Z et ne sélectionnez qu'une colonne toujours remplie.</li><li><b>Excel indique qu'aucune cellule n'a été trouvée</b>Les cellules contiennent peut-être une espace : utilisez Rechercher et remplacer, ou SUPPRESPACE.</li></ul>
+      <h3>Questions fréquentes</h3>
+      <h4>Y a-t-il une autre méthode ?</h4><p>Oui : filtrez la colonne sur (Vides), sélectionnez les lignes affichées, supprimez-les, puis retirez le filtre.</p><h4>Et pour un tableau mis en forme (Tableau) ?</h4><p>La même méthode fonctionne ; choisissez Supprimer des lignes de tableau.</p><h4>Peut-on trier pour regrouper les lignes vides ?</h4><p>Oui, un tri les envoie à la fin, mais il change l'ordre des données.</p>
+    </section>
+    <section class="also"><h2>Voir aussi</h2><div class="also-l"><a href="../supprimer-les-doublons/"><b>Supprimer les doublons</b><small>Ne garder qu'un exemplaire de chaque ligne.</small></a><a href="../supprespace/"><b>SUPPRESPACE</b><small>Retirer les espaces en trop qui faussent les recherches.</small></a><a href="../trier-et-filtrer/"><b>Trier et filtrer</b><small>Classer une liste et n'afficher que certaines lignes.</small></a></div></section>
+    <nav class="lnav" aria-label="Leçons voisines"><a href="../rechercher-et-remplacer/"><small>← Précédente</small>Rechercher et remplacer</a><a class="nx" id="nextLesson" href="../creer-un-graphique/"><small>Suivante →</small>Créer un graphique</a></nav>
+  </main>
+</div>
+<script type="application/json" id="lesson-data">{"id":"supprimer-les-lignes-vides","g":[["Entreprise","Poste","Statut"],["Lumen","Assistante marketing","Entretien"],["Optika","Chargée de communication","Envoyée"],["","",""],["Brico Sud","Assistante commerciale","Refusée"],["Nuances","Community manager","Envoyée"],["","",""],["Atelier 9","Assistante événementiel","Relancée"],["Vertical","Chargée de projet web","Envoyée"],["","",""],["Lyonnaise des Arts","Assistante communication","Entretien"]],"s":[{"c":"A1","mark":"A4 A7 A10","t":"Des lignes vides coupent ce tableau : le tri, les filtres et les tableaux croisés s'y arrêtent."},{"c":"A2","sel":"A2:A11","drag":1,"t":"Sélectionnez une colonne toujours remplie, ici les entreprises, de A2 à A11."},{"c":"A2","sel":"A2:A11","keys":"F5","dlg":{"titre":"Sélectionner les cellules","liste":["Commentaires","Constantes","Formules","Cellules vides","Zone en cours","Objets"],"hot":3},"t":"Appuyez sur F5, cliquez sur Cellules…, choisissez Cellules vides, puis OK."},{"c":"A4","mark":"A4 A7 A10","t":"Excel sélectionne seulement les cellules vides de la colonne : A4, A7 et A10."},{"c":"A4","menu":"Accueil › Supprimer › \u003cb>Supprimer des lignes dans la feuille\u003c/b>","set":{"A2":"Lumen","B2":"Assistante marketing","C2":"Entretien","A3":"Optika","B3":"Chargée de communication","C3":"Envoyée","A4":"Brico Sud","B4":"Assistante commerciale","C4":"Refusée","A5":"Nuances","B5":"Community manager","C5":"Envoyée","A6":"Atelier 9","B6":"Assistante événementiel","C6":"Relancée","A7":"Vertical","B7":"Chargée de projet web","C7":"Envoyée","A8":"Lyonnaise des Arts","B8":"Assistante communication","C8":"Entretien","A9":"","B9":"","C9":"","A10":"","B10":"","C10":"","A11":"","B11":"","C11":""},"t":"Accueil › Supprimer › Supprimer des lignes dans la feuille : les trois lignes vides disparaissent."},{"c":"A1","sel":"A1:C8","t":"Le tableau forme un seul bloc ; choisir une colonne toujours remplie évite d'effacer une ligne à moitié vide."}],"w":{"A":150,"B":200,"C":100}}</script>
+<script src="../../assets/app.js?v=2b577c13"></script>
+<script src="../../assets/player.js?v=48e216f8"></script>
+<footer class="sfoot"><a href="https://mehdinourreddine62.github.io/clic-par-clic/mentions-legales/">Mentions légales et confidentialité</a><span>Site indépendant, non affilié à Microsoft.</span><a class="inst" href="#" data-install hidden>Installer l'application</a><span class="inst-hint" hidden>Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».</span></footer>
+</body>
+</html>

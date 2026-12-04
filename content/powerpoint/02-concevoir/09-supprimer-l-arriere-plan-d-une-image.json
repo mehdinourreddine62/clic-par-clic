@@ -1,0 +1,147 @@
+{
+ "id": "supprimer-l-arriere-plan-d-une-image",
+ "titre": "Supprimer l'arrière-plan d'une image",
+ "niveau": 2,
+ "resume": "Détourer une photo de produit pour que l'objet se pose directement sur la diapositive.",
+ "motsCles": "supprimer l'arrière-plan powerpoint détourer une image fond transparent enlever le fond photo image sans fond png",
+ "syntaxe": "Format de l'image › Supprimer l'arrière-plan › Conserver les modifications",
+ "titreSeo": "Supprimer l'arrière-plan d'une image dans PowerPoint",
+ "arguments": [
+  [
+   "Supprimer l'arrière-plan",
+   "Colore en violet ce qui va être retiré"
+  ],
+  [
+   "Marquer les zones à conserver / à supprimer",
+   "Corrige la détection en traçant sur l'image"
+  ],
+  [
+   "Conserver les modifications",
+   "Applique la suppression"
+  ]
+ ],
+ "document": {
+  "theme": "ion",
+  "slides": [
+   {
+    "id": "s1",
+    "layout": "titre",
+    "el": [
+     {
+      "id": "s1-t",
+      "k": "titre",
+      "txt": "Soutenance de stage"
+     },
+     {
+      "id": "s1-s",
+      "k": "sous",
+      "txt": "Léa Martin · BTS Communication · juin 2026"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "layout": "deux",
+    "notes": "Présenter la lampe Nova, produit phare du salon.",
+    "el": [
+     {
+      "id": "s2-t",
+      "k": "titre",
+      "txt": "Le produit phare : la lampe Nova"
+     },
+     {
+      "id": "s2-a",
+      "k": "puces",
+      "items": [
+       "Lampe de bureau à LED",
+       "Bras orientable",
+       "Vendue en magasins de décoration"
+      ]
+     },
+     {
+      "id": "s2-i",
+      "k": "image",
+      "img": "lampe"
+     }
+    ]
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "at": "s2-i",
+   "cur": "s2",
+   "t": "Cette photo de produit a un fond de studio : sur la diapositive, il forme un rectangle peu élégant."
+  },
+  {
+   "sel": "s2-i",
+   "tab": "Format de l'image",
+   "btn": "Supprimer l'arrière-plan",
+   "props": {
+    "s2-i": {
+     "img": "lampe-mode"
+    }
+   },
+   "t": "Sélectionnez l'image, puis Format de l'image › Supprimer l'arrière-plan : la zone à retirer devient violette."
+  },
+  {
+   "sel": "s2-i",
+   "tab": "Suppression de l'arrière-plan",
+   "btn": "Marquer les zones à conserver",
+   "t": "Si une partie de l'objet est violette, Marquer les zones à conserver, puis tracez dessus pour la récupérer."
+  },
+  {
+   "sel": "s2-i",
+   "tab": "Suppression de l'arrière-plan",
+   "btn": "Conserver les modifications",
+   "props": {
+    "s2-i": {
+     "img": "lampe-sans"
+    }
+   },
+   "t": "Cliquez sur Conserver les modifications : le fond disparaît et la lampe se pose sur la diapositive."
+  },
+  {
+   "at": "s2-i",
+   "t": "Le fond n'est que masqué : Supprimer l'arrière-plan, puis Ignorer toutes les modifications, le fait revenir."
+  }
+ ],
+ "guide": {
+  "question": "Comment supprimer l'arrière-plan d'une image dans PowerPoint ?",
+  "intro": "Sélectionnez l'image, puis Format de l'image › Supprimer l'arrière-plan. PowerPoint colore en violet ce qu'il va retirer. Corrigez si besoin avec Marquer les zones à conserver ou à supprimer, en traçant sur l'image, puis cliquez sur Conserver les modifications : l'objet seul reste visible, posé sur la diapositive.",
+  "exemple": {
+   "titre": "Le chemin",
+   "formule": "Format de l'image › Supprimer l'arrière-plan › Conserver les modifications",
+   "explication": "Pour réutiliser l'image ailleurs, clic droit › Enregistrer en tant qu'image, au format PNG qui garde la transparence."
+  },
+  "erreurs": [
+   [
+    "Une partie de l'objet disparaît",
+    "Elle était proche de la couleur du fond : Marquer les zones à conserver, et tracez dessus."
+   ],
+   [
+    "Le bouton est grisé",
+    "Il ne fonctionne que sur une image (photo, PNG), pas sur une forme, une icône ou un SmartArt."
+   ]
+  ],
+  "faq": [
+   [
+    "Quelles photos donnent le meilleur résultat ?",
+    "Un objet net sur un fond uni et contrasté."
+   ],
+   [
+    "Peut-on le faire dans Word ?",
+    "Oui, le même bouton existe dans Word : Format de l'image › Supprimer l'arrière-plan."
+   ],
+   [
+    "Le fichier est-il modifié ?",
+    "Non, la photo d'origine sur l'ordinateur reste intacte."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "inserer-une-image-powerpoint",
+  "aligner-et-repartir-powerpoint",
+  "masque-des-diapositives"
+ ]
+}

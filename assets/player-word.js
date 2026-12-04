@@ -3,12 +3,13 @@ const W_TABS=["Fichier","Accueil","Insertion","Conception","Mise en page","Réf�
 const W_RIB={
  "Fichier":[["Fichier",["Informations","Historique des versions","Ouvrir","Enregistrer sous","Exporter","Imprimer","Options"]]],
  "Accueil":[["Presse-papiers",["Coller","Couper","Copier","Reproduire la mise en forme"]],["Police",["Police","Taille","G","I","S","x₂","x²","Couleur"]],["Paragraphe",["Puces","Numérotation","Liste à plusieurs niveaux","Aligner à gauche","Centrer","Justifier","Interligne","Afficher tout"]],["Styles",["Normal","Titre","Titre 1","Titre 2","Titre 3"]],["Édition",["Rechercher","Remplacer"]]],
- "Insertion":[["Pages",["Page de garde","Saut de page"]],["Tableaux",["Tableau"]],["Illustrations",["Images","Formes","Graphique"]],["Liens",["Lien","Renvoi"]],["En-tête et pied de page",["En-tête","Pied de page","Numéro de page"]],["Texte",["Objet"]]],
+ "Insertion":[["Pages",["Page de garde","Saut de page"]],["Tableaux",["Tableau"]],["Illustrations",["Images","Formes","Graphique"]],["Liens",["Lien","Renvoi"]],["En-tête et pied de page",["En-tête","Pied de page","Numéro de page"]],["Texte",["Objet"]],["Symboles",["Équation","Symbole"]]],
  "Conception":[["Mise en forme du document",["Thèmes","Couleurs","Polices"]],["Arrière-plan de la page",["Filigrane","Couleur de page","Bordures de page"]]],
  "Mise en page":[["Mise en page",["Marges","Orientation","Taille","Sauts de page"]]],
  "Références":[["Table des matières",["Table des matières","Mettre à jour la table"]],["Notes de bas de page",["Insérer une note de bas de page"]],["Citations et bibliographie",["Insérer une citation","Gérer les sources","Style","Bibliographie"]],["Légendes",["Insérer une légende","Table des illustrations","Mettre à jour la table","Renvoi"]]],
  "Révision":[["Vérification",["Éditeur","Grammaire et orthographe","Statistiques"]],["Langue",["Langue"]],["Commentaires",["Nouveau commentaire","Supprimer","Afficher les commentaires"]],["Suivi",["Suivi des modifications","Marques simples"]],["Modifications",["Accepter","Refuser","Précédente","Suivante"]]],
  "Affichage":[["Affichage",["Page","Lecture"]],["Afficher",["Volet de navigation","Règle"]],["Zoom",["Zoom","Plusieurs pages"]]],
+ "Équation":[["Outils",["Équation","Encre"]],["Conversions",["Professionnel","Linéaire"]],["Symboles",["±","∞","≠","≈","×","√"]],["Structures",["Fraction","Script","Radical","Intégrale","Grand opérateur","Crochet","Fonction","Accentué","Matrice"]]],
  "Zotero":[["Zotero",["Ajouter/modifier une citation","Ajouter/modifier la bibliographie","Ajouter une note","Préférences du document","Actualiser"]]],
  "Création de tableau":[["Options de style de tableau",["Ligne d'en-tête","Lignes à bandes","Première colonne"]],["Styles de tableau",["Grille du tableau","Grille 4 - Accentuation 1","Grille 5 Foncé - Accentuation 1"]],["Bordures",["Trame de fond","Bordures"]]],
  "Disposition":[["Lignes et colonnes",["Supprimer","Insérer au-dessus","Insérer en dessous","Insérer à gauche","Insérer à droite"]],["Taille de cellule",["Ajustement automatique"]],["Alignement",["Centrer"]],["Données",["Répéter les lignes d'en-tête","Trier"]]],
@@ -125,6 +126,7 @@ function blockHtml(st,b,nm,nn){const C=`class="wb w-${b.s||"normal"} %C%" data-b
   if(b.s==="saut")return st.marques?`<div ${C}><span>${esc(b.txt||"Saut de page")}</span></div>`:"";
   if(b.s==="vide")return`<p ${C}>${st.marques?'<span class="wpil">¶</span>':"&nbsp;"}</p>`;
   if(b.s==="tableau")return`<div ${C}><table class="wtab ts-${b.tstyle||"grille"}${b.ajuste?" wfit":""}">${(b.lignes||[]).map((r,k)=>`<tr>${r.map(c=>k?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
+  if(b.s==="equation")return`<div ${C}><span class="weq">${b.eq||'<span class="mph"></span>'}</span>${st.marques?'<span class="wpil">¶</span>':""}</div>`;
   if(b.s==="image")return`<div ${C} style="${b.habillage==="carre"?`float:right;width:${b.largeur||50}%;margin:2px 0 4px 10px`:`text-align:center`}"><div class="wimg" style="width:${b.habillage==="carre"?100:(b.largeur||100)}%">${IMG[b.img]||""}</div></div>`;
   if(b.s==="legende"){const f=figures(st).find(x=>x.id===b.id);return`<p ${C}>Figure ${f?f.n:"?"} : ${esc(b.txt||"")}${st.marques?'<span class="wpil">¶</span>':""}</p>`;}
   const n=nm.get(b.id),pr=st.presence[b.id]&&(st.co||[]).find(x=>x.ini===st.presence[b.id]);

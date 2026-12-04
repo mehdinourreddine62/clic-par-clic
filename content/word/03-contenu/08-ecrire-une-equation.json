@@ -1,0 +1,160 @@
+{
+ "id": "ecrire-une-equation",
+ "titre": "Écrire une équation",
+ "niveau": 2,
+ "resume": "Insérer une formule mathématique propre (fraction, somme, indice) avec l'éditeur d'équations de Word.",
+ "motsCles": "équation word formule mathématique insérer une équation fraction somme sigma indice racine alt = éditeur d'équation mémoire statistiques",
+ "syntaxe": "Insertion › Équation (Alt + =) › onglet Équation",
+ "titreSeo": "Écrire une équation dans Word (fraction, somme)",
+ "arguments": [
+  [
+   "Insertion › Équation",
+   "Crée une zone d'équation ; raccourci Alt + ="
+  ],
+  [
+   "Structures",
+   "Fraction, Script (indice, exposant), Radical, Grand opérateur…"
+  ],
+  [
+   "Écriture linéaire",
+   "Taper x_i, a/b ou \\sum puis Espace : Word convertit"
+  ]
+ ],
+ "document": {
+  "pages": [
+   [
+    {
+     "id": "h1",
+     "s": "titre1",
+     "txt": "Méthode d'analyse"
+    },
+    {
+     "id": "p1",
+     "txt": "La moyenne des heures d'écran par jour se calcule ainsi :"
+    },
+    {
+     "id": "p2",
+     "txt": "où xi est la réponse de chaque étudiant et n le nombre de répondants, ici 42."
+    }
+   ]
+  ]
+ },
+ "etapes": [
+  {
+   "at": "p1",
+   "tab": "Insertion",
+   "btn": "Équation",
+   "add": [
+    {
+     "after": "p1",
+     "block": {
+      "id": "eq",
+      "s": "equation"
+     }
+    }
+   ],
+   "t": "Placez le curseur sur une ligne vide, puis Insertion › Équation (ou Alt + =) : une zone d'équation apparaît."
+  },
+  {
+   "at": "eq",
+   "tab": "Équation",
+   "btn": "Fraction",
+   "ctx": {
+    "items": [
+     "Fraction empilée",
+     "Fraction oblique",
+     "Fraction linéaire",
+     "Petite fraction"
+    ],
+    "hot": 0
+   },
+   "props": {
+    "eq": {
+     "eq": "<span class=\"mfrac\"><span><span class=\"mph\"></span></span><span><span class=\"mph\"></span></span></span>"
+    }
+   },
+   "t": "L'onglet Équation s'ouvre : Fraction › Fraction empilée place deux cases, en haut et en bas."
+  },
+  {
+   "at": "eq",
+   "tab": "Équation",
+   "btn": "Grand opérateur",
+   "ctx": {
+    "items": [
+     "Somme",
+     "Somme avec limites",
+     "Produit",
+     "Intégrale"
+    ],
+    "hot": 0
+   },
+   "props": {
+    "eq": {
+     "eq": "<span class=\"mbar\">x</span> = <span class=\"mfrac\"><span><span class=\"mbig\">∑</span><span class=\"mph\"></span></span><span>n</span></span>"
+    }
+   },
+   "t": "Grand opérateur › Somme ajoute ∑ en haut ; tapez n en bas, et x̄ = devant (Accentué › Barre)."
+  },
+  {
+   "at": "eq",
+   "tab": "Équation",
+   "btn": "Script",
+   "ctx": {
+    "items": [
+     "Indice",
+     "Exposant",
+     "Indice et exposant"
+    ],
+    "hot": 0
+   },
+   "props": {
+    "eq": {
+     "eq": "<span class=\"mbar\">x</span> = <span class=\"mfrac\"><span><span class=\"mbig\">∑</span>x<sub>i</sub></span><span>n</span></span>"
+    }
+   },
+   "t": "Script › Indice écrit x indice i ; au clavier, tapez x_i puis Espace : Word convertit seul."
+  },
+  {
+   "at": "eq",
+   "t": "L'équation se centre comme un paragraphe et reste modifiable : cliquez dedans pour la corriger."
+  }
+ ],
+ "guide": {
+  "question": "Comment écrire une équation dans Word ?",
+  "intro": "Placez le curseur sur une ligne vide puis Insertion › Équation, ou Alt + =. L'onglet Équation propose des structures toutes prêtes : Fraction, Script (indice et exposant), Radical (racine), Grand opérateur (somme, intégrale)… Cliquez dans chaque case pour la remplir. Vous pouvez aussi taper au clavier, par exemple a/b ou x_i, puis Espace : Word convertit en écriture mathématique.",
+  "exemple": {
+   "titre": "Au clavier",
+   "formule": "x_i  ·  a/b  ·  \\sqrt(x)  ·  \\sum",
+   "explication": "Tapez ces écritures dans la zone d'équation, puis Espace : elles deviennent indice, fraction, racine ou signe somme."
+  },
+  "erreurs": [
+   [
+    "Une formule écrite en texte ordinaire (x2, a/b)",
+    "Elle est peu lisible : utilisez la zone d'équation, qui gère exposants, fractions et alignement."
+   ],
+   [
+    "Une capture d'écran de formule",
+    "Elle devient floue à l'impression et ne se corrige pas : préférez une vraie équation."
+   ]
+  ],
+  "faq": [
+   [
+    "Comment numéroter les équations ?",
+    "Tapez # puis le numéro entre parenthèses à la fin de l'équation, par exemple #(1), puis Entrée : Word l'aligne à droite."
+   ],
+   [
+    "Comment écrire une racine carrée ?",
+    "Structures › Radical, ou \\sqrt puis Espace dans la zone d'équation."
+   ],
+   [
+    "L'équation est-elle conservée dans le PDF ?",
+    "Oui, l'export en PDF garde l'équation nette."
+   ]
+  ]
+ },
+ "voirAussi": [
+  "exposant-et-indice",
+  "renvois-automatiques",
+  "legendes-et-table-des-figures"
+ ]
+}

@@ -231,6 +231,8 @@ Application `forms` du lecteur `player-pc.js` : `document.forms` = `{"titre","de
 - Application `telephone` : `document.tel` (HTML de l'écran), champ d'étape `tel` ; classes `ph-top`, `ph-list`, `ph-row`, `ph-fab`, `ph-sheet`, `ph-dim`, `ph-cam`, `ph-doc`, `ph-shut`, `ph-bar`, `ph-save`, `ph-form`.
 - Lecteur Excel : `fmt` accepte `w` (renvoyer à la ligne ; un `\n` dans la valeur va à la ligne) et `n` (fond bleu, barres d'un Gantt) ; champ d'étape `merge` (`["A1:D1"]`, `[]` pour annuler) affiche des cellules fusionnées ; boutons « Renvoyer à la ligne automatiquement » et « Fusionner et centrer ».
 - Fichier Excel téléchargeable : une leçon peut déclarer `mfcXlsx` (`{"plage","formule","couleur"}`) pour écrire une mise en forme conditionnelle dans les feuilles Exercice et Solution ; `largeurs` est reporté dans le fichier (pixels ÷ 7).
+- Lecteur Word : bloc `equation` (`eq` : HTML de la formule, classes `mfrac` fraction, `mbig` grand opérateur, `mbar` barre, `mph` case vide ; modifié par `props`), onglet Équation et bouton Insertion › Équation (4 décembre 2026).
+- Lecteur PowerPoint : images `lampe`, `lampe-mode` (fond violet de suppression) et `lampe-sans` (sans fond), onglet « Suppression de l'arrière-plan » (4 décembre 2026).
 - Lecteur Word : `insAjout` fmt accepte `exposant` et `indice` ; boutons x₂ et x² (Police) ; `document.filigrane` ou champ d'étape `filigrane` (texte, `null` pour retirer), bouton Conception › Filigrane.
 
 ## Questions fréquentes
