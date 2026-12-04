@@ -38,6 +38,8 @@ node build.mjs
 
 Aucune dépendance à installer, Node 18 ou plus suffit. À chaque modification poussée sur `main` dans `content/`, `src/`, `build.mjs` ou `site.json`, GitHub régénère aussi les pages automatiquement.
 
+Pour vérifier les liens internes de toutes les pages et le sitemap : `python3 outils/verifier_liens.py` (après `node build.mjs`). Dernier passage le 4 décembre 2026 : 386 pages, 11 327 liens, aucun lien cassé.
+
 ## Ajouter une leçon
 
 1. Copier un fichier existant dans le dossier du thème, par exemple `content/excel/04-calc/01-somme.json`.
