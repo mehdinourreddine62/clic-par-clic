@@ -579,6 +579,13 @@ for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-ic
 fs.copyFileSync("src/favicon-48.png","racine/favicon.ico");
 write("racine/robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
 write("racine/.nojekyll","");
+/* 404 de la racine du domaine : les anciennes adresses /Formation-Excel/… (ancien nom du site) renvoient vers /clic-par-clic/… */
+fs.writeFileSync("racine/404.html",`<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page introuvable | ${SITE.nom}</title>
+<script>(function(){var p=location.pathname;if(p.toLowerCase().indexOf("/formation-excel")===0){var r=p.slice(16);while(r.charAt(0)==="/")r=r.slice(1);location.replace("${SITE.url}"+r+location.search+location.hash);}})();</script>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f4f6fa;color:#1d2433;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}main{max-width:460px;text-align:center}a{color:#2f4b7c;font-weight:600}</style></head>
+<body><main><h1>Page introuvable</h1><p>Cette adresse n'existe plus. Les leçons sont sur <a href="${SITE.url}">Clic par clic</a>.</p></main></body></html>
+`);
 let nFiles=0;const urls=[SITE.url];
 for(const c of CTX){EXOS[c.sw.id]=c.exercices||[];GLOS[c.sw.id]=c.fonctions||[];}
 for(const ctx of CTX){const{sw,lessons,parcours}=ctx;
