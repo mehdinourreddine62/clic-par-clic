@@ -1234,3 +1234,21 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .weq .mfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}.weq .mfrac>span{padding:0 3px;display:flex;gap:3px;align-items:center}.weq .mfrac>span:first-child{border-bottom:1px solid currentColor}
 .weq .mbig{font-size:1.5em;font-style:normal;line-height:1}.weq .mbar{text-decoration:overline}.weq sub{font-size:.7em}
 .weq .mtxt{font-style:normal;color:#666;font-size:12px}
+/* téléphone : en-tête de leçon resserré pour voir le bouton Lecture sans défiler ; zones à toucher d'au moins 24 px (8 décembre 2026) */
+@media (max-width:640px){
+#lesson .crumbs{margin-bottom:6px}
+#lesson .lhead{gap:2px;margin-bottom:10px}
+#lesson .lhead h1{font-size:1.55rem}
+#lesson .lhead p{font-size:.94rem;line-height:1.4}
+#lesson .enl{font-size:.84rem;margin-top:2px}
+#lesson .meta{gap:4px 10px}
+#lesson .fav{padding:3px 9px;min-height:26px}
+#lesson .fav .fv-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wword:not(.wppt):not(.wpc) .wstage{height:340px}
+.wpc .wstage{height:420px}
+.win{overflow:clip}
+.win .bar{position:sticky;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:8px 12px 10px;box-shadow:0 -6px 14px -10px rgba(0,0,0,.35)}
+}
+.crumbs a{display:inline-block;padding:2px 0;min-height:24px;line-height:20px}
+.seg{height:24px!important;padding:8.5px 0!important;background-clip:content-box!important}
+#ribpanel .rb.wsty{background:#fff;color:#1f1f1f;border-color:#d0d4da}

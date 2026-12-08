@@ -206,3 +206,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-open-text]
       else if(h){cnt("installer-clic/iphone","Clic sur Installer l'application (iPhone)");h.hidden=!h.hidden;}});}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* ---------- téléphone : au premier clic sur Lecture, la fenêtre de la leçon et sa phrase entrent dans l'écran ---------- */
+(function(){const b=document.getElementById("play"),w=document.querySelector(".win");if(!b||!w)return;let done=false;
+  b.addEventListener("click",function(){if(done||!matchMedia("(max-width:640px)").matches)return;done=true;
+    const r=w.getBoundingClientRect();if(r.bottom>innerHeight+2){const d=Math.min(r.bottom-innerHeight+8,r.top-4);if(d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}},true);})();

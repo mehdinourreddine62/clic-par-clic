@@ -253,6 +253,10 @@ Vérifiées le 29 novembre 2026 : la stabilité visuelle (CLS, ce qui « saute �
 - `assets/app.css` est publié sans commentaires ni retours à la ligne (la source reste `src/style.css`).
 Tout nouvel élément dessiné par un script après le chargement doit avoir sa place réservée.
 
+## Téléphone (8 décembre 2026)
+
+57 % des visites se font sur téléphone (GoatCounter, 10 novembre – 8 décembre). Sous 640 px de large : en-tête de leçon resserré (titre plus petit, « Garder dans Mes leçons » réduit à l'étoile) ; barre de lecture (`.win .bar`) collée en bas de l'écran tant que la leçon est visible (`.win{overflow:clip}` pour que `position:sticky` fonctionne) ; au premier clic sur Lecture, `src/app.js` fait défiler la page pour faire entrer la fenêtre et sa phrase ; hauteur de la zone Word ramenée à 340 px et des leçons des bases de l'informatique à 420 px. Zones à toucher : liens du fil d'Ariane et points de progression (`.seg`) hauts de 24 px. Les points de progression restent étroits quand une leçon a beaucoup d'étapes : les boutons précédent et suivant, de taille suffisante, donnent la même fonction (exception « équivalent » de la règle WCAG 2.5.8). Le bouton « Par où commencer ? » des accueils ouvre la première leçon dans son parcours (`?parcours=…`).
+
 ## Liens entre logiciels
 
 `content/liens-logiciels.json` liste des paires de leçons de logiciels différents (`["word/exporter-en-pdf", "powerpoint/exporter-en-pdf-powerpoint"]`). Chaque leçon de la paire affiche l'autre dans « Voir aussi », avec la mention « Dans Word », « Dans PowerPoint »… Une leçon d'un logiciel non publié n'est pas affichée ; un identifiant introuvable arrête la génération.
