@@ -1252,3 +1252,5 @@ table.sheet{border-collapse:collapse;font-size:14px;font-family:var(--f-body);fo
 .crumbs a{display:inline-block;padding:2px 0;min-height:24px;line-height:20px}
 .seg{height:24px!important;padding:8.5px 0!important;background-clip:content-box!important}
 #ribpanel .rb.wsty{background:#fff;color:#1f1f1f;border-color:#d0d4da}
+/* téléphone : pages Word plus grandes (texte d'environ 10,5 px), la page défile vers la zone de l'animation ; plus petites si le volet de navigation est ouvert */
+@media (max-width:640px){.wword:not(.wppt):not(.wpc) .wpages{zoom:.92}.wword:not(.wppt):not(.wpc) .wstage:has(.wnav:not([hidden])) .wpages{zoom:.72}}
