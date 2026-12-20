@@ -577,7 +577,7 @@ write("index.html",rootHome());
 write("racine/index.html",rootHome(true));
 for(const f of ["favicon.svg","favicon-48.png","favicon-192.png","apple-touch-icon.png"])fs.copyFileSync(`src/${f}`,`racine/${f}`);
 fs.copyFileSync("src/favicon-48.png","racine/favicon.ico");
-write("racine/robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
+write("racine/robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\nSitemap: ${SITE.url}sitemap.txt\n`);
 write("racine/.nojekyll","");
 /* 404 de la racine du domaine : les anciennes adresses /Formation-Excel/… (ancien nom du site) renvoient vers /clic-par-clic/… */
 fs.writeFileSync("racine/404.html",`<!doctype html>
@@ -784,7 +784,9 @@ for(const u of urls){const f=u.slice(SITE.url.length)+"index.html",h=fs.existsSy
   NEWD[u]=DATES[u]&&DATES[u].h===h?DATES[u]:{h,d:today};}
 write("dates.json",JSON.stringify(NEWD,null,0).replace(/},/g,"},\n")+"\n");
 write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${NEWD[u].d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.copyFileSync("sitemap.xml","racine/sitemap.xml"); /* même sitemap à la racine du domaine, pour la propriété Search Console https://mehdinourreddine62.github.io/ */
+fs.copyFileSync("sitemap.xml","racine/sitemap.xml");
+/* même liste en texte simple (une adresse par ligne), format accepté par Google : à envoyer si le sitemap XML reste « impossible à récupérer » */
+write("sitemap.txt",urls.join("\n")+"\n");fs.copyFileSync("sitemap.txt","racine/sitemap.txt"); /* même sitemap à la racine du domaine, pour la propriété Search Console https://mehdinourreddine62.github.io/ */
 /* ---------- mentions légales ---------- */
 {const C="https://github.com/mehdinourreddine62/clic-par-clic/issues";
 write("mentions-legales/index.html",head({title:`Mentions légales | ${SITE.nom}`,desc:`Mentions légales et politique de confidentialité du site ${SITE.nom} : éditeur, hébergeur, données personnelles, mesure d'audience sans cookie.`,url:`${SITE.url}mentions-legales/`,root:"../",ld:{"@context":"https://schema.org","@type":"WebPage",name:"Mentions légales",url:`${SITE.url}mentions-legales/`}})+`  <main class="legal">
