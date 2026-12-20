@@ -918,5 +918,62 @@
    "informatique/creer-un-questionnaire-google-forms",
    "informatique/exporter-les-reponses-google-forms"
   ]
+ },
+ {
+  "id": "faire-un-diaporama-avec-word",
+  "logiciel": "powerpoint",
+  "question": "Peut-on faire un diaporama avec Word ?",
+  "titreSeo": "Faire un diaporama avec Word : la bonne méthode",
+  "reponse": "Word n'a pas de mode diaporama : il est fait pour des pages à lire, pas pour des diapositives à projeter. La bonne méthode consiste à écrire le plan dans Word avec les styles Titre 1 et Titre 2, puis à l'ouvrir dans PowerPoint, qui crée une diapositive par titre. Si vous devez absolument rester dans Word, le Mode Lecture affiche le document en plein écran, page par page.",
+  "blocs": [
+   {
+    "h": "La bonne méthode : du plan Word aux diapositives",
+    "etapes": [
+     [
+      "Écrire le plan dans Word",
+      "Une ligne par diapositive en style Titre 1, et les idées de chaque diapositive en style Titre 2, en dessous. Enregistrez le document.",
+      "word/styles-de-titres"
+     ],
+     [
+      "L'ouvrir dans PowerPoint",
+      "Accueil › Nouvelle diapositive › Diapositives à partir d'un plan : chaque Titre 1 devient une diapositive, chaque Titre 2 une puce.",
+      "powerpoint/diapositives-depuis-un-plan-word"
+     ],
+     [
+      "Choisir un thème",
+      "Onglet Création : un thème donne d'un coup les couleurs et les polices de toutes les diapositives.",
+      "powerpoint/creer-une-presentation"
+     ],
+     [
+      "Lancer le diaporama",
+      "Touche F5 pour démarrer au début ; la touche Échap pour en sortir.",
+      "powerpoint/lancer-le-diaporama"
+     ]
+    ]
+   },
+   {
+    "h": "Si vous devez rester dans Word",
+    "liste": [
+     "Affichage › Mode Lecture : le document s'affiche en plein écran, et les flèches font défiler les pages comme des diapositives.",
+     "Pour projeter un document tel quel, exportez-le en PDF, puis ouvrez-le en plein écran (Ctrl + L dans Adobe Acrobat Reader).",
+     "Dans ces deux cas, chaque page reste une page de texte : pour un oral, une vraie présentation PowerPoint reste plus lisible."
+    ]
+   },
+   {
+    "h": "Pourquoi PowerPoint plutôt que Word",
+    "liste": [
+     "Une diapositive se lit en quelques secondes : quelques mots par ligne, pas des paragraphes.",
+     "PowerPoint gère les transitions, les animations, et le mode Présentateur qui affiche vos notes sur votre écran seulement.",
+     "Le plan déjà écrit dans Word n'est pas perdu : il devient le squelette de la présentation."
+    ]
+   }
+  ],
+  "conseil": "Pour un oral de stage, comptez une diapositive par minute environ, et gardez le détail dans les notes du présentateur plutôt que sur l'écran.",
+  "parcours": "powerpoint/preparer-sa-soutenance",
+  "lecons": [
+   "powerpoint/diapositives-depuis-un-plan-word",
+   "word/styles-de-titres",
+   "powerpoint/mode-presentateur"
+  ]
  }
 ]
