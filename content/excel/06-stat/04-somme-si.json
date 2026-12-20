@@ -3,10 +3,11 @@
  "titre": "SOMME.SI",
  "niveau": 2,
  "resume": "Additionner uniquement les lignes qui respectent un critère.",
- "motsCles": "additionner condition critère sumif catégorie",
+ "motsCles": "additionner condition critère sumif catégorie somme si plusieurs conditions 2 conditions plusieurs critères somme.si.ens",
  "syntaxe": "=SOMME.SI(plage; critère; plage_somme)",
  "titreSeo": "SOMME.SI dans Excel : additionner selon un critère",
  "guide": {
+  "question": "Comment utiliser SOMME.SI dans Excel, avec une ou plusieurs conditions ?",
   "intro": "SOMME.SI additionne uniquement les valeurs qui correspondent à un critère : le total d'une catégorie, d'un client ou d'un mois. Elle prend trois arguments : où chercher, quoi chercher, et quoi additionner.",
   "exemple": {
    "formule": "=SOMME.SI($A$2:$A$6;D2;$B$2:$B$6)",
@@ -27,6 +28,10 @@
    ]
   ],
   "faq": [
+   [
+    "Comment faire une SOMME.SI avec 2 conditions ?",
+    "Utilisez SOMME.SI.ENS : =SOMME.SI.ENS(C2:C20;A2:A20;\"Nord\";B2:B20;\"Mars\") additionne C2:C20 quand la région est Nord et le mois Mars. La plage à additionner vient en premier, puis chaque plage suivie de son critère."
+   ],
    [
     "Quelle différence avec SOMME.SI.ENS ?",
     "SOMME.SI.ENS accepte plusieurs critères, et la plage à additionner y vient en premier."

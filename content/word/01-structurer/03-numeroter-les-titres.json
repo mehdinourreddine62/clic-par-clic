@@ -3,9 +3,9 @@
  "titre": "Numéroter les titres (I. 1) a))",
  "niveau": 2,
  "resume": "Numéroter automatiquement les parties et sous-parties : I., 1), a).",
- "motsCles": "word numéroter les titres liste à plusieurs niveaux numérotation automatique titre 1 titre 2 I 1 a plan mémoire",
+ "motsCles": "word numéroter les titres liste à plusieurs niveaux numérotation automatique titre 1 titre 2 I 1 a plan mémoire numérotation word numéroter automatiquement les parties",
  "syntaxe": "Accueil › Liste à plusieurs niveaux › Définir une nouvelle liste à plusieurs niveaux",
- "titreSeo": "Numéroter les titres dans Word (I. 1) a)) : liste à plusieurs niveaux en animation",
+ "titreSeo": "Numérotation automatique des titres dans Word (I. 1) a))",
  "arguments": [
   [
    "Liste à plusieurs niveaux",
@@ -346,7 +346,7 @@
  ],
  "guide": {
   "question": "Comment numéroter les titres dans Word (I. 1) a)) ?",
-  "intro": "Une liste à plusieurs niveaux reliée aux styles Titre 1, Titre 2 et Titre 3 numérote automatiquement les parties : I., II., puis 1), 2), puis a), b). Si vous ajoutez, déplacez ou supprimez une partie, tous les numéros se recalculent seuls, et le sommaire les reprend.",
+  "intro": "La numérotation automatique des titres passe par une liste à plusieurs niveaux reliée aux styles Titre 1, Titre 2 et Titre 3 : Word numérote seul les parties I., II., puis 1), 2), puis a), b). Si vous ajoutez, déplacez ou supprimez une partie, tous les numéros se recalculent, et le sommaire les reprend.",
   "exemple": {
    "titre": "Le chemin dans Word",
    "formule": "Accueil › Liste à plusieurs niveaux › Définir une nouvelle liste à plusieurs niveaux",
@@ -368,6 +368,10 @@
   ],
   "faq": [
    [
+    "Quelle différence avec le bouton Numérotation ?",
+    "Le bouton Numérotation (Accueil) numérote une simple liste de paragraphes. Pour les titres d'un rapport ou d'un mémoire, utilisez la liste à plusieurs niveaux reliée aux styles de titres."
+   ],
+   [
     "Existe-t-il une liste toute prête ?",
     "Oui : dans Liste à plusieurs niveaux, la bibliothèque propose des listes déjà reliées aux styles Titre, au format 1, 1.1, 1.1.1."
    ],
@@ -384,6 +388,7 @@
  "voirAussi": [
   "styles-de-titres",
   "modifier-un-style",
-  "sommaire-automatique"
+  "sommaire-automatique",
+  "listes-a-puces-et-numerotees"
  ]
 }

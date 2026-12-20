@@ -3,7 +3,7 @@
  "titre": "Utiliser le mode Présentateur",
  "niveau": 2,
  "resume": "Voir ses notes, le minuteur et la diapositive suivante pendant que le public voit la diapositive en cours.",
- "motsCles": "powerpoint mode présentateur notes minuteur diapositive suivante deux écrans vidéoprojecteur alt f5 soutenance oral",
+ "motsCles": "powerpoint mode présentateur notes minuteur diapositive suivante deux écrans vidéoprojecteur alt f5 soutenance oral mode présentation ppt activer le mode présentateur",
  "syntaxe": "Diaporama › Utiliser le mode Présentateur · Alt + F5",
  "titreSeo": "Mode Présentateur PowerPoint : notes et minuteur",
  "arguments": [
@@ -186,6 +186,14 @@
    ]
   ],
   "faq": [
+   [
+    "Comment activer le mode présentateur sur PowerPoint ?",
+    "Onglet Diaporama, cochez « Utiliser le mode Présentateur », puis lancez le diaporama avec F5. Pendant un diaporama, un clic droit › Afficher le mode Présentateur l'ouvre aussi."
+   ],
+   [
+    "Le mode présentateur ne s'affiche pas, pourquoi ?",
+    "Windows doit étendre l'affichage sur les deux écrans : touches Windows + P, puis Étendre. Vérifiez aussi que la case « Utiliser le mode Présentateur » est cochée."
+   ],
    [
     "Où écrire les notes ?",
     "Sous la diapositive, dans la zone ouverte par le bouton Notes de la barre d'état."
